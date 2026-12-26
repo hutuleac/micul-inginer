@@ -22,6 +22,8 @@ const stalp = (x, y0, y1) => `<path stroke="#23404a" stroke-width="19" stroke-li
 const cutie = (altele) => `<rect ${LINIE} stroke-width="5" x="346" y="76" width="440" height="440" rx="34" ${altele}/>`;
 const PERDEA = (x0, semn) => `<g class="perdea" data-semn="${semn}"><rect fill="#b52c1e" x="${x0}" y="-1500" width="2567" height="1986"/>${Array.from({ length: 18 }, (_, i) => `<rect fill="#e2402f" x="${(semn > 0 ? 566 : 566 - 18 * 70) + i * 70 + 10}" y="-1500" width="42" height="1986"/>`).join('')}<path stroke="#ffc42e" stroke-width="12" d="M${x0} 480h2567"/></g>`;
 
+const CASE = [[-520, 270], [-290, 320], [-60, 250], [170, 330], [390, 270], [640, 340], [860, 260], [1080, 330], [1310, 260], [1540, 320]];
+
 export const LUMI = {
   omida: {
     fundal: `${CAMP}${IARBA}${floare(60, 540, '#fff')}${floare(1090, 540, '#f08cc0')}`, mare: 1.35, jos: -2, gol: [94, 100, 0], hopa: 'boing',
@@ -42,11 +44,11 @@ export const LUMI = {
     fata: `<g id="trup" transform="translate(566 292)"><path fill="none" ${LINIE} stroke-width="5" d="M-8 -90Q-20 -140 -48 -146M8 -90Q20 -140 48 -146"/><circle fill="#ffc42e" ${LINIE} cx="-50" cy="-147" r="8"/><circle fill="#ffc42e" ${LINIE} cx="50" cy="-147" r="8"/><path fill="#7a4a2a" ${LINIE} d="M-17 -60H17Q26 60 0 136Q-26 60 -17 -60Z"/><path stroke="#ffc42e" stroke-width="7" d="M-19 -20H19M-18 18H18M-14 56H14"/><circle fill="#a87a4c" ${LINIE} cy="-74" r="29"/>${ochi(11, -78, 5)}${obraji(17, -65, 5)}<path fill="none" ${LINIE} d="M-8 -64Q0 -55 8 -64"/></g>`,
   },
   rachete: {
-    fundal: `${plan('#5a74cc', -1500)}${Array.from({ length: 46 }, (_, i) => `<circle fill="#fff6df" cx="${(i * 197) % 1500 - 180}" cy="${(i * 89) % 480}" r="${1.5 + (i % 3)}"/>`).join('')}<circle fill="#ef8a2c" ${LINIE} cx="930" cy="130" r="46"/><path fill="none" stroke="#23404a" stroke-width="16" stroke-linecap="round" d="M890 124C830 160 860 176 930 152C1000 128 1036 98 970 104"/><path fill="none" stroke="#ffd0a0" stroke-width="9" stroke-linecap="round" d="M890 124C830 160 860 176 930 152C1000 128 1036 98 970 104"/><circle fill="#7fd0f5" ${LINIE} cx="180" cy="118" r="30"/><path fill="#5cb84a" d="M160 104q16 -14 26 0t-8 18zM184 128q14 -8 20 0q-6 14 -16 14z"/>${plan('#b9bfd6', 500)}${[[90, 535, 44], [480, 525, 30], [760, 538, 40], [1060, 526, 34]].map(([x, y, r]) => `<ellipse fill="#9aa2bf" cx="${x}" cy="${y}" rx="${r}" ry="${r * 0.28}"/>`).join('')}`,
+    fundal: `${plan('#5a74cc', -1500)}${Array.from({ length: 110 }, (_, i) => `<circle fill="#fff6df" cx="${(i * 967) % 2300 - 580}" cy="${(i * i * 37 + i * 91) % 780 - 300}" r="${1.5 + (i % 3)}"/>`).join('')}<circle fill="#ef8a2c" ${LINIE} cx="930" cy="130" r="46"/><path fill="none" stroke="#23404a" stroke-width="16" stroke-linecap="round" d="M890 124C830 160 860 176 930 152C1000 128 1036 98 970 104"/><path fill="none" stroke="#ffd0a0" stroke-width="9" stroke-linecap="round" d="M890 124C830 160 860 176 930 152C1000 128 1036 98 970 104"/><circle fill="#7fd0f5" ${LINIE} cx="180" cy="118" r="30"/><path fill="#5cb84a" d="M160 104q16 -14 26 0t-8 18zM184 128q14 -8 20 0q-6 14 -16 14z"/>${plan('#b9bfd6', 500)}${[[90, 535, 44], [480, 525, 30], [760, 538, 40], [1060, 526, 34]].map(([x, y, r]) => `<ellipse fill="#9aa2bf" cx="${x}" cy="${y}" rx="${r}" ry="${r * 0.28}"/>`).join('')}`,
     spate: '', fata: '', mare: 1.4, jos: 0, gol: [102, 102, 0], hopa: 'fas',
   },
   papusi: {
-    fundal: `${plan('#cfe6dc', -1500)}${Array.from({ length: 60 }, (_, i) => `<circle fill="#bbd9cc" cx="${-120 + (i % 15) * 100 + (Math.floor(i / 15) % 2) * 50}" cy="${70 + Math.floor(i / 15) * 115}" r="9"/>`).join('')}${scandura(498)}${plan('#b4d2c5', 524)}`,
+    fundal: `${plan('#cfe6dc', -1500)}${Array.from({ length: 144 }, (_, i) => `<circle fill="#bbd9cc" cx="${-620 + (i % 24) * 100 + (Math.floor(i / 24) % 2) * 50}" cy="${-160 + Math.floor(i / 24) * 115}" r="9"/>`).join('')}${scandura(498)}${plan('#b4d2c5', 524)}`,
     spate: '', fata: '', mare: 0.52, jos: 74, gol: [104, 130, -68], hopa: 'hihi',
   },
   roata: {
@@ -58,8 +60,8 @@ export const LUMI = {
     spate: `${stalp(62, 150, 500)}${stalp(1070, 150, 500)}<path fill="none" stroke="#fff" stroke-width="6" d="M62 186H1070"/><path fill="none" stroke="#23404a" stroke-width="2" d="M62 190H1070"/>`, fata: '', mare: 1.18, jos: -58, gol: [100, 122, 56], hopa: 'fas',
   },
   lampioane: {
-    fundal: `${plan('#f9b27c', -1500, 200)}${plan('#fcc78e', 200, 340)}${plan('#ffdda8', 340)}${[[-60, 250, '#b0718a'], [170, 330, '#a0668a'], [390, 270, '#b0718a'], [640, 340, '#a0668a'], [860, 260, '#b0718a'], [1080, 330, '#a0668a']].map(([x, h, c]) => `<path fill="${c}" d="M${x} 520V${530 - h * 0.62}l95 -52l95 52V520Z"/><g fill="#7f4f72"><rect x="${x + 38}" y="${570 - h * 0.62}" width="34" height="40" rx="5"/><rect x="${x + 116}" y="${570 - h * 0.62}" width="34" height="40" rx="5"/></g>`).join('')}${plan('#6f9a68', 500)}<g id="intuneric" opacity="0">${plan('#1c2350', -1500)}${Array.from({ length: 30 }, (_, i) => `<circle fill="#fff6df" cx="${(i * 211) % 1250 - 50}" cy="${(i * 67) % 380}" r="${1.5 + (i % 3)}"/>`).join('')}<circle fill="#fff0b8" cx="566" cy="88" r="38"/>${[[-60, 250], [170, 330], [390, 270], [640, 340], [860, 260], [1080, 330]].map(([x, h]) => `<path fill="#343a6e" d="M${x} 520V${530 - h * 0.62}l95 -52l95 52V520Z"/><g fill="#ffd84d"><rect x="${x + 38}" y="${570 - h * 0.62}" width="34" height="40" rx="5"/><rect x="${x + 116}" y="${570 - h * 0.62}" width="34" height="40" rx="5"/></g>`).join('')}${plan('#2f4a55', 500)}</g>`,
-    spate: `<path fill="none" stroke="#23404a" stroke-width="6" d="M${Array.from({ length: 31 }, (_, i) => -100 + i * 45).map((x) => `${x} ${SFOARA(x).toFixed(1)}`).join('L')}"/>`, fata: '', mare: 1.4, jos: 4, gol: [98, 108, 4], hopa: 'zap',
+    fundal: `${plan('#f9b27c', -1500, 200)}${plan('#fcc78e', 200, 340)}${plan('#ffdda8', 340)}${CASE.map(([x, h], i) => [x, h, i % 2 ? '#a0668a' : '#b0718a']).map(([x, h, c]) => `<path fill="${c}" d="M${x} 520V${530 - h * 0.62}l95 -52l95 52V520Z"/><g fill="#7f4f72"><rect x="${x + 38}" y="${570 - h * 0.62}" width="34" height="40" rx="5"/><rect x="${x + 116}" y="${570 - h * 0.62}" width="34" height="40" rx="5"/></g>`).join('')}${plan('#6f9a68', 500)}<g id="intuneric" opacity="0">${plan('#1c2350', -1500)}${Array.from({ length: 80 }, (_, i) => `<circle fill="#fff6df" cx="${(i * 967) % 2300 - 580}" cy="${(i * i * 37 + i * 91) % 680 - 300}" r="${1.5 + (i % 3)}"/>`).join('')}<circle fill="#fff0b8" cx="566" cy="88" r="38"/>${CASE.map(([x, h]) => `<path fill="#343a6e" d="M${x} 520V${530 - h * 0.62}l95 -52l95 52V520Z"/><g fill="#ffd84d"><rect x="${x + 38}" y="${570 - h * 0.62}" width="34" height="40" rx="5"/><rect x="${x + 116}" y="${570 - h * 0.62}" width="34" height="40" rx="5"/></g>`).join('')}${plan('#2f4a55', 500)}</g>`,
+    spate: `<path fill="none" stroke="#23404a" stroke-width="6" d="M${Array.from({ length: 51 }, (_, i) => -560 + i * 45).map((x) => `${x} ${SFOARA(x).toFixed(1)}`).join('L')}"/>`, fata: '', mare: 1.4, jos: 4, gol: [98, 108, 4], hopa: 'zap',
   },
   patura: {
     fundal: `${plan('#dbe4f8', -1500)}${[[640, 110], [760, 190], [900, 90], [1040, 170], [60, 110], [90, 330]].map(([x, y]) => `<g transform="translate(${x} ${y})">${forma('stea', '#c3d0f0', 0.5, '')}</g>`).join('')}${plan('#c99b6b', 490)}${plan('#a87a4c', 490, 498)}
@@ -68,16 +70,16 @@ export const LUMI = {
     spate: `<rect fill="#fff6df" ${LINIE} stroke-width="5" x="129" y="95" width="402" height="402" rx="18"/>`, fata: '', mare: 1.1, jos: 0, gol: [118, 118, 0], hopa: 'stranut',
   },
   fructe: {
-    fundal: `${plan('#d9f0dc', -1500)}${Array.from({ length: 40 }, (_, i) => `<rect fill="#c9e6cd" x="${-60 + (i % 10) * 130 + (Math.floor(i / 10) % 2) * 65}" y="${80 + Math.floor(i / 10) * 100}" width="60" height="50" rx="10"/>`).join('')}${scandura(470, 60)}${plan('#e6c79c', 530)}`,
+    fundal: `${plan('#d9f0dc', -1500)}${Array.from({ length: 108 }, (_, i) => `<rect fill="#c9e6cd" x="${-580 + (i % 18) * 130 + (Math.floor(i / 18) % 2) * 65}" y="${-120 + Math.floor(i / 18) * 100}" width="60" height="50" rx="10"/>`).join('')}${scandura(470, 60)}${plan('#e6c79c', 530)}`,
     spate: `<path stroke="#23404a" stroke-width="13" stroke-linecap="round" d="M212 332H1092"/><path stroke="#d9a878" stroke-width="7" stroke-linecap="round" d="M212 332H1092"/><circle fill="#e2402f" ${LINIE} cx="1096" cy="332" r="17"/>`, fata: gazda(98, 336, 1.55, HIPO), mare: 1.4, jos: 0, gol: [94, 98, 0], hopa: 'ragait',
   },
   cor: {
     fundal: `${plan('#5a4080', -1500)}<ellipse fill="#7558a0" cx="566" cy="420" rx="640" ry="330"/>${plan('#c99b6b', 440)}${plan('#a87a4c', 440, 450)}${Array.from({ length: 8 }, (_, i) => `<path fill="#ffc42e" ${LINIE} d="M${61 + i * 130} 432H${161 + i * 130}V462Q${111 + i * 130} 482 ${61 + i * 130} 462Z"/><ellipse fill="#fff0b8" ${LINIE} cx="${111 + i * 130}" cy="432" rx="50" ry="12"/>`).join('')}`,
     spate: '', fata: '', mare: 1.4, jos: 0, gol: [112, 112, 0], hopa: 'hihi',
-    peste: `${PERDEA(566, 1)}${PERDEA(-2001, -1)}<g fill="#b52c1e" ${LINIE}>${Array.from({ length: 16 }, (_, i) => `<path d="M${-60 + i * 80} -400H${20 + i * 80}V84Q${-20 + i * 80} 128 ${-60 + i * 80} 84Z"/>`).join('')}</g>`,
+    peste: `${PERDEA(566, 1)}${PERDEA(-2001, -1)}<g fill="#b52c1e" ${LINIE}>${Array.from({ length: 30 }, (_, i) => `<path d="M${-620 + i * 80} -900H${-540 + i * 80}V84Q${-580 + i * 80} 128 ${-620 + i * 80} 84Z"/>`).join('')}</g>`,
   },
   cutie: {
-    fundal: `${plan('#fbdfe8', -1500)}${Array.from({ length: 40 }, (_, i) => `<g transform="translate(${-60 + (i % 10) * 130 + (Math.floor(i / 10) % 2) * 65} ${90 + Math.floor(i / 10) * 110})">${forma('inima', '#f6cbd9', 0.4, '')}</g>`).join('')}${scandura(480, 60)}${plan('#e6c79c', 540)}`,
+    fundal: `${plan('#fbdfe8', -1500)}${Array.from({ length: 108 }, (_, i) => `<g transform="translate(${-580 + (i % 18) * 130 + (Math.floor(i / 18) % 2) * 65} ${-130 + Math.floor(i / 18) * 110})">${forma('inima', '#f6cbd9', 0.4, '')}</g>`).join('')}${scandura(480, 60)}${plan('#e6c79c', 540)}`,
     spate: `${cutie('fill="#e2402f"')}<rect fill="#fff0d8" ${LINIE} x="364" y="94" width="404" height="404" rx="22"/><path stroke="#e6c79c" stroke-width="5" d="M498 100V492M634 100V492M370 228H762M370 364H762"/>`, fata: '', mare: 1.2, jos: 0, gol: [116, 116, 0], hopa: 'boing',
     peste: `<g id="capac" visibility="hidden">${cutie('fill="#e2402f"')}<path stroke="#ffc42e" stroke-width="44" d="M566 79V513M349 296H783"/><g fill="#ffc42e" ${LINIE} stroke-width="5"><path d="M566 296C500 200 430 230 452 290C470 330 530 320 566 296Z"/><path d="M566 296C632 200 702 230 680 290C662 330 602 320 566 296Z"/><circle cx="566" cy="296" r="26"/></g></g>`,
   },
