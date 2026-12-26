@@ -13,6 +13,8 @@ import { glas } from '../glas.js';
 import { raspunsBun, rundaGata } from '../sarbatoare.js';
 import { deAles } from '../alegere.js';
 import { coada } from '../desen-alegeri.js';
+import { RUNDE_NOI } from '../sir.js';
+import { pornesteSir } from '../joc-sir.js';
 
 const JOS = 516, MARE = 1.55; // drumul; pe tavă, vehiculele sunt mai mari
 const RITM = 0.36;
@@ -22,10 +24,12 @@ let indiciu = null;
 
 export default {
   id: 'convoi',
-  runde: RUNDE.length,
-  replici: ['convoi-cere', 'convoi-mijloc', 'convoi-multe', 'convoi-hopa', 'convoi-gata'],
+  runde: RUNDE.length + RUNDE_NOI.length,
+  replici: ['convoi-cere', 'convoi-mijloc', 'convoi-multe', 'convoi-hopa', 'convoi-gata',
+    'convoi-piesa', 'convoi-gol', 'convoi-creste', 'convoi-scade', 'convoi-rotire', 'convoi-oglinda', 'convoi-patura', 'convoi-intrus', 'convoi-compune', 'convoi-priveste', 'convoi-intreg'],
 
   porneste(svg, { voce, gata, runda }) {
+    if (runda >= RUNDE.length) { indiciu = pornesteSir(svg, { voce, gata }, RUNDE_NOI[runda - RUNDE.length]); this.pas = indiciu.pas; return; } // de la 13 încolo, alte lucruri și alte reguli
     const cer = RUNDE[runda], sir = sirul(cer), x = loculDin(cer.n), feluri = [...new Set([...cer.grup, ...cer.tava])];
     const cerinta = cer.mijloc ? 'convoi-mijloc' : cer.lipsa.length > 1 ? 'convoi-multe' : 'convoi-cere';
     svg.innerHTML = `${ORAS}<g id="benzi"></g><g id="goluri"></g><g id="convoiul"></g>

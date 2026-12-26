@@ -1,7 +1,7 @@
 // Jocul fără internet: pornește mereu din ce s-a salvat. La o publicare nouă, versiunea ei se descarcă
 // în fundal și intră la următoarea deschidere, întreagă: fișiere vechi și noi nu se amestecă.
 // VERSIUNE și FISIERE le scrie tools/offline.mjs; testele pică dacă rămân în urmă.
-const VERSIUNE = '2ed63a22500f';
+const VERSIUNE = '2d34496b9bd4';
 const FISIERE = [
   './',
   'audio/replici.json',
@@ -44,22 +44,26 @@ const FISIERE = [
   'js/desen-ridica.js',
   'js/desen-robot.js',
   'js/desen-semafor.js',
+  'js/desen-sir.js',
   'js/desen-statie.js',
   'js/desen-sus.js',
   'js/desen.js',
   'js/dinamica.js',
   'js/explica.js',
   'js/ferma.js',
+  'js/final-sir.js',
   'js/forme.js',
   'js/garaj.js',
   'js/glas.js',
   'js/incarcate.js',
   'js/indiciu.js',
   'js/intersectie.js',
+  'js/joc-sir.js',
   'js/joc.js',
   'js/liber.js',
   'js/lift.js',
   'js/logica.js',
+  'js/lumi-sir.js',
   'js/lupa.js',
   'js/mana.js',
   'js/masina.js',
@@ -105,6 +109,7 @@ const FISIERE = [
   'js/scene/scade.js',
   'js/scene/semafor.js',
   'js/scene/statia.js',
+  'js/sir.js',
   'js/statie.js',
   'js/sunet.js',
   'js/text.js',
