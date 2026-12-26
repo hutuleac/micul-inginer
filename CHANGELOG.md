@@ -4,6 +4,15 @@ Ce s-a schimbat în joc, cu cele mai noi sus. Între paranteze e commitul, pentr
 
 ## 27 decembrie 2026
 
+### Robotul șofer
+
+- Săgețile arată acum încotro merge robotul pe ecran și se întorc odată cu el, și la mers, și la viraje.
+
+### Butoanele
+
+- Butonul cu buline e înapoi în meniul din stânga jos și duce la rundele jucate. Săgeata înapoi și căsuța rămân pe celelalte ecrane.
+- „Runda pentru tata” a fost scoasă.
+
 ### Mașina mea
 - Când accelerezi, mașina se vede din spate. Când frânează pentru un obstacol, camera urcă puțin, ca să se vadă ce stă pe drum. După ce se oprește, se vede iar din lateral.
 - Semnalizarea are două săgeți, stânga și dreapta, iar ambele părți se aprind. Ocolirea pornește de la săgeata stângă.

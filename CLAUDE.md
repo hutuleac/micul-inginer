@@ -29,7 +29,7 @@ Regulile fiecărui joc, cu fișierele, capcanele și măsurile lui, sunt în `.c
 |---|---|
 | `roti`, `cate`, `scade`, `remorca`, `perechi`, `ridica` | `roti.md` |
 | `rampa`, `defect` | `rampa-defect.md` |
-| `drum`, `liber`, `harta` | `drum-liber.md` |
+| `drum`, `liber` | `drum-liber.md` |
 | `robot` | `robot.md` |
 | `ferma` | `ferma.md` + `trei.md` |
 | `semafor`, `statia`, `convoi` | `semafor-statie-sir.md` |
@@ -52,7 +52,7 @@ Regulile fiecărui joc, cu fișierele, capcanele și măsurile lui, sunt în `.c
 
 - Totul se înțelege fără citit. O singură cerință odată, cel mult 8 cuvinte.
 - Alegerea pornește direct urmarea, fără buton de play (excepție: `robot`, unde programul se face întâi întreg). „Runda următoare” e mereu săgeata `MAI_DEPARTE` (`js/desen.js`).
-- Orice piesă se poate și trage, și atinge. Zonele de atins au minimum 128 × 128; în bara joasă de la `drum`, `liber` și `harta`, 132 × 88 (bara e mai mică, cerut de părinte); la `masina`, la fel, vezi regula ei.
+- Orice piesă se poate și trage, și atinge. Zonele de atins au minimum 128 × 128; în bara joasă de la `drum` și `liber`, 132 × 88 (bara e mai mică, cerut de părinte); la `masina`, la fel, vezi regula ei.
 - Fără „greșit”, scor sau cronometru. Copilul vede urmarea, apoi numărăm împreună. Niciodată blocaj.
 - **Alegerile de plăcere** (`js/alegeri.js`, `js/alegere.js`): fără răspuns greșit, șase variante, în rundele date de `ceSeAlege`, înainte de plecare. Ce a ales rămâne în toate jocurile. Nu la fiecare rundă: obosește, ca vocea.
 - La întrebări, cel mult 3 variante, cu poziția amestecată. Excepție: „Desfă motorul”, rundele 2, 3, 5, 9 și 10, cu 4–6 piese pe tavă. Răspunsul nu e mereu cel din mijloc.

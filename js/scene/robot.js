@@ -1,6 +1,6 @@
 // „Robotul șofer”: copilul pune comenzi la rând, apoi robotul le face întocmai. Dacă nu iese, vede unde s-a oprit și schimbă un cartonaș; programul rămâne.
-import { RUNDE, OPRESC, citeste, ruleaza, sfat, adauga } from '../robot.js';
-import { ROBOT, cartonas } from '../desen-robot.js';
+import { RUNDE, OPRESC, citeste, ruleaza, sfat, adauga, directii } from '../robot.js';
+import { ROBOT, cartonas, unghiul } from '../desen-robot.js';
 import { CASA, BALTA, COPACI, VACA, LUCRURI } from '../desen-drum.js';
 import { MANA } from '../desen.js';
 import { piese, apar, gest } from '../atinge.js';
@@ -46,7 +46,7 @@ export default {
       <rect class="banc" x="-2000" y="${SUS}" width="5200" height="2000"/><rect class="muchie" x="-2000" y="${SUS}" width="5200" height="6"/>
       ${Array.from({ length: h.locuri }, (_, i) => `<rect class="aici loc-comanda" x="${incap(i).x - 54}" y="${SIR.y - 54}" width="108" height="108" rx="22"/>`).join('')}
       <g id="sir"></g>
-      <g id="tava">${h.comenzi.map((c) => `<g class="piesa">${ZONA}<g>${cartonas(c)}</g></g>`).join('')}</g>
+      <g id="tava">${h.comenzi.map((c) => `<g class="piesa">${ZONA}<g>${cartonas(c, h.start.dir)}</g></g>`).join('')}</g>
       <g id="pleaca" class="piesa" role="button" aria-label="Robotul pornește" transform="translate(${PLEACA.x} ${PLEACA.y})">${ZONA}<g><circle r="54" fill="#2f9e58" stroke="#fff" stroke-width="5"/><path fill="#fff" stroke="#fff" stroke-width="10" stroke-linejoin="round" d="M-15 -24L25 0L-15 24Z"/></g></g>${MANA}`;
     const $ = (s) => svg.querySelector(s), robot = $('#robot');
     const lucruri = [...$('#lucruri').children], vaci = [...$('#vaci').children];
@@ -65,9 +65,23 @@ export default {
       h.lucruri.forEach(([c, l], i) => { gsap.killTweensOf(lucruri[i]); gsap.set(lucruri[i], { ...mijloc(c, l), scale: 1, autoAlpha: 1 }); });
       h.vaci.forEach(([c, l], i) => { gsap.killTweensOf(vaci[i]); gsap.set(vaci[i], { ...mijloc(c, l), autoAlpha: 1 }); });
     }
+    // Săgețile din tavă arată încotro ar merge robotul dacă ar pune-o acum la capătul șirului.
+    let sensTava = unghiul(h.start.dir);
+    function intoarceTava(dir) {
+      sensTava += ((unghiul(dir) - sensTava) % 360 + 540) % 360 - 180;
+      const sageti = $('#tava').querySelectorAll('.sens');
+      if (sageti.length) gsap.to(sageti, { rotation: sensTava, svgOrigin: '0 0', duration: 0.3, ease: 'power2.out', overwrite: true });
+    }
+    // Când o ia de la capăt, robotul poate privi în altă parte: cartonașele se întorc după el.
+    function intoarceSirul(dir) {
+      const sensuri = directii(program, dir);
+      [...$('#sir').children].forEach((el, i) => el.querySelector('.sens')?.setAttribute('transform', `rotate(${unghiul(sensuri[i])})`));
+    }
     // Șirul de comenzi. `oprit`: cartonașul la care s-a oprit robotul.
     function deseneaza(nou = -1, oprit = -1) {
-      $('#sir').innerHTML = program.map((c, i) => `<g class="piesa" transform="translate(${incap(i).x} ${SIR.y})">${ZONA}<g>${cartonas(c)}${i === oprit ? '<rect x="-57" y="-57" width="114" height="114" rx="26" fill="none" stroke="#ffc42e" stroke-width="9"/>' : ''}</g></g>`).join('');
+      const sensuri = directii(program, h.start.dir);
+      intoarceTava(sensuri.at(-1));
+      $('#sir').innerHTML = program.map((c, i) => `<g class="piesa" transform="translate(${incap(i).x} ${SIR.y})">${ZONA}<g>${cartonas(c, sensuri[i])}${i === oprit ? '<rect x="-57" y="-57" width="114" height="114" rx="26" fill="none" stroke="#ffc42e" stroke-width="9"/>' : ''}</g></g>`).join('');
       [...$('#sir').children].forEach((el, i) => gest(svg, el, {
         activ: () => stare === 'pune' && (tinut === null || tinut === i),
         incepe: () => { tinut = i; sunet.ia(); },
@@ -134,7 +148,7 @@ export default {
       if (!p) { terminat(r); return; }
       const timp = n > program.length ? PAS * 0.7 : PAS, apoi = () => { mers = gsap.delayedCall(0.1, () => pasul(r, n + 1)); }, tinta = mijloc(p.s.c, p.s.l);
       aprinde(p.i);
-      if (p.comanda === 'iar') { sunet.sus(); gsap.to(poz, { duration: timp, onComplete: apoi }); return; }
+      if (p.comanda === 'iar') { sunet.sus(); intoarceSirul(p.s.dir); gsap.to(poz, { duration: timp, onComplete: apoi }); return; }
       if (p.comanda === 'stanga' || p.comanda === 'dreapta') { sunet.clic(); gsap.to(poz, { r: poz.r + (p.comanda === 'dreapta' ? 90 : -90), duration: timp, ease: 'power2.inOut', onUpdate: asaza, onComplete: apoi }); return; }
       if (p.efect === 'luat') {
         sunet.prinde();

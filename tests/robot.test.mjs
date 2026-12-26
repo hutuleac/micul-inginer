@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { RUNDE, COMENZI, citeste, ruleaza, rezolva, sfat, adauga } from '../js/robot.js';
+import { RUNDE, COMENZI, citeste, ruleaza, rezolva, sfat, adauga, directii } from '../js/robot.js';
+import { cartonas } from '../js/desen-robot.js';
 
 const harti = RUNDE.map(citeste);
 const mica = (harta, comenzi = COMENZI, locuri = 8) => citeste({ harta, comenzi, locuri });
@@ -84,4 +85,14 @@ test('fiecare pas spune ce cartonaș îl face și ce vacă sau ce lucru e atins'
   assert.equal(r.final, 'gata');
   assert.deepEqual(r.pasi.map((p) => p.i), [0, 1, 2, 3, 4, 5, 6]);
   assert.deepEqual(r.pasi.map((p) => p.care), [undefined, 0, 0, undefined, undefined, 1, undefined]);
+});
+
+test('săgețile arată încotro va merge robotul pe ecran', () => {
+  // Pornește spre dreapta (0); la dreapta lui e în jos (1), apoi la stânga, iar spre dreapta.
+  assert.deepEqual(directii(['inainte', 'dreapta', 'inainte', 'stanga', 'iar'], 0), [0, 0, 1, 1, 0, 0]);
+  assert.deepEqual(directii(['stanga'], 0), [0, 3]);
+  // Desenul de bază arată în sus: spre dreapta se întoarce cu 90 de grade, în sus face o tură întreagă.
+  assert.match(cartonas('inainte', 0), /rotate\(90\)/);
+  assert.match(cartonas('inainte', 3), /rotate\(360\)/);
+  assert.doesNotMatch(cartonas('ia', 1), /rotate/);
 });

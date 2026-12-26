@@ -6,7 +6,7 @@ import { DESENE, DOSARE, dosarulLui, arataAcasa, arataDosar } from '../js/acasa.
 const scene = await Promise.all(readdirSync(new URL('../js/scene/', import.meta.url)).map(async (f) => (await import(`../js/scene/${f}`)).default));
 // Remorca și roțile duble nu au fișier în js/scene: sunt făcute în js/aduna.js.
 const IDURI = [...scene.map((s) => s.id), 'remorca', 'perechi'];
-const LIBERE = ['liber', 'harta', 'masina', 'construiesc', 'blocul', 'oras'];
+const LIBERE = ['liber', 'masina', 'construiesc', 'blocul', 'oras'];
 const stadii = Object.fromEntries(IDURI.filter((id) => !LIBERE.includes(id)).map((id) => [id, { total: 3, facute: [], acum: 0, gata: false }]));
 const carduri = (arata, ...rest) => { const svg = { innerHTML: '', querySelectorAll: () => [] }; arata(svg, () => {}, stadii, ...rest); return [...svg.innerHTML.matchAll(/data-joc="(\w+)"/g)].map((m) => m[1]); };
 

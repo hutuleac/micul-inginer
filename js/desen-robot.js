@@ -17,4 +17,7 @@ const FATA = {
   claxon: ['#e0a011', `<path fill="#fff" ${LINIE} d="M-34 -11H-18L10 -30V30L-18 11H-34Z"/>${alb('M22 -14Q31 0 22 14M33 -25Q48 0 33 25', 'style="stroke-width:7"')}`],
   iar: ['#c43d6b', alb('M27 -12A30 30 0 1 0 30 8M31 -34V-11H8', 'style="stroke-width:11"')],
 };
-export const cartonas = (comanda) => `<rect x="-50" y="-46" width="100" height="100" rx="20" fill="#23404a" fill-opacity=".22"/><rect class="fata" x="-50" y="-50" width="100" height="100" rx="20" fill="${FATA[comanda][0]}" stroke="#fff" stroke-width="5"/>${FATA[comanda][1]}`;
+// `dir`: încotro privește robotul când ajunge la comandă (0 dreapta, 1 jos, 2 stânga, 3 sus). Săgeata de mers arată chiar într-acolo, iar cea de viraj, dinspre el spre partea nouă.
+const CU_SENS = ['inainte', 'stanga', 'dreapta'];
+export const unghiul = (dir) => (dir + 1) * 90;
+export const cartonas = (comanda, dir = 0) => `<rect x="-50" y="-46" width="100" height="100" rx="20" fill="#23404a" fill-opacity=".22"/><rect class="fata" x="-50" y="-50" width="100" height="100" rx="20" fill="${FATA[comanda][0]}" stroke="#fff" stroke-width="5"/>${CU_SENS.includes(comanda) ? `<g class="sens" transform="rotate(${unghiul(dir)})">${FATA[comanda][1]}</g>` : FATA[comanda][1]}`;

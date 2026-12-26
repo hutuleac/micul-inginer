@@ -28,6 +28,13 @@ export const RUNDE = [
   { harta: ['>.*oo.', 'oT..*T', 'T.oT.F'], comenzi: [...TREI, 'ia', 'iar'], locuri: 7 },
 ];
 
+// Încotro privește robotul înainte de fiecare comandă și, ultimul, la capătul șirului (cu `iar`, înainte de el). Săgețile de pe cartonașe se întorc după asta.
+export function directii(program, dir) {
+  const d = [dir];
+  for (const c of program) d.push(c === 'stanga' ? (d.at(-1) + 3) % 4 : c === 'dreapta' ? (d.at(-1) + 1) % 4 : d.at(-1));
+  return d;
+}
+
 export function citeste(runda) {
   const h = { col: runda.harta[0].length, lin: runda.harta.length, balta: [], copaci: [], lucruri: [], vaci: [], ...runda };
   runda.harta.forEach((rand, l) => [...rand].forEach((s, c) => {
