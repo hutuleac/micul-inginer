@@ -13,6 +13,12 @@ Ce s-a schimbat în joc, cu cele mai noi sus. Între paranteze e commitul, pentr
 - Podium cu cupă la sfârșit. Ultima rundă e liberă: orice mașină din garaj, pe orice pistă.
 - Rundele jucate la cursele vechi pornesc de la zero.
 
+### Continuă șirul
+- 14 runde noi (acum 26), cu alte lucruri decât mașini: omidă, colier, turnuri, fluture, rachete, păpuși, roată mare, rufe, lampioane, pătură, fructe, un cor de animale și o cutie de bomboane.
+- Regulile sunt noi și tot mai grele: crește, se micșorează, se rotește, se oglindește, sau forma și culoarea merg fiecare în ritmul ei. În două runde, copilul scoate întâi piesa care strică șirul.
+- Fiecare rundă nouă are finalul ei: broasca urcă pe turnuri și sare în baltă, lampioanele se aprind noaptea, hipopotamul mănâncă fructele.
+- În ultima rundă, copilul face singur un șir din trei păsări, iar ele îl cântă.
+
 ### Robotul șofer
 
 - Săgețile arată acum încotro merge robotul pe ecran și se întorc odată cu el, și la mers, și la viraje.

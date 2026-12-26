@@ -12,6 +12,7 @@ import { ROATA } from './desen-curse.js';
 
 const FLACARA = '<path d="M-18 14Q-34 -12 -8 -24Q-10 -8 2 -14Q0 -36 14 -46Q36 -20 22 14Z" fill="#ff6a13"/><path d="M-8 14Q-16 -2 0 -10Q2 0 8 -4Q18 6 10 14Z" fill="#ffc42e"/>';
 import { convoiul } from './desen-convoi.js';
+import { piesa as dinSir } from './desen-sir.js';
 import { FELURI } from './alegeri.js';
 import { varianta } from './desen-alegeri.js';
 import { autobuzMic, om, COVRIG, GHIOZDAN, geamAburit } from './desen-statie.js';
@@ -99,6 +100,9 @@ const URCA = `${la(-140, -20, 0.6, om(4), 'balon-pleaca')}${sageata(-80)}${la(90
 // Șirul din desen e altul decât cele din runde, ca să nu spună răspunsul.
 const mic = (v, i) => la(-178 + i * 89, 34, 0.8, convoiul(v)), [T1, T2] = ['masina:#8a5bb0', 'tractor:#ef8a2c'], lipsa = (i) => golul(-178 + i * 89, 4, 76, 70);
 
+const lucru = (v, i, s = 0.72, y = 0, clasa = '') => la(-178 + i * 89, y, s, dinSir(v), clasa), GOL_SIR = (i) => golul(-178 + i * 89, 0, 76, 80);
+const cub = (x, n) => Array.from({ length: n }, (_, k) => `<rect fill="#8d989d" stroke="#23404a" stroke-width="4" x="${x - 30}" y="${32 - k * 24}" width="60" height="24" rx="5"/>`).join('');
+
 // Formele plate și ce se face cu ele. Ghicitul arată alt corp (cubul) decât cele din runde.
 const PLATA = '<path fill="#f0a02c" stroke="#23404a" stroke-width="5" stroke-linejoin="round" d="M-46 10L10 -6L52 10L-4 28Z"/>', CUB = '<path fill="#f0a02c" stroke="#23404a" stroke-width="5" stroke-linejoin="round" d="M-46 -18L6 -36L48 -20V28L-4 46L-46 28Z"/><path fill="none" stroke="#23404a" stroke-width="5" stroke-linejoin="round" d="M-46 -18L-4 -2L48 -20M-4 -2V46"/>';
 const FETE = '<path fill="#e2402f" stroke="#23404a" stroke-width="4" d="M-18 -18H18V18H-18Z"/>';
@@ -150,6 +154,15 @@ export const CERINTE = {
   'forme-ghiceste': `${trei([plat('M-34 -34H34V34H-34Z'), plat('M0 -38L38 30H-38Z'), plat('M36 0A36 36 0 1 1 -36 0A36 36 0 1 1 36 0Z')], -186, 74, 0.8)}${sageata(34)}${la(140, -2, 1, CUB)}`,
   'convoi-cere': `${mic(T1, 0)}${mic(T2, 1)}${mic(T1, 2)}${mic(T2, 3)}${lipsa(4)}`,
   'convoi-mijloc': `${mic(T1, 0)}${mic(T2, 1)}${lipsa(2)}${mic(T2, 3)}${mic(T1, 4)}`,
+  'convoi-piesa': `${lucru('margea:romb:mov', 0)}${lucru('margea:patrat:portocaliu', 1)}${lucru('margea:romb:mov', 2)}${lucru('margea:patrat:portocaliu', 3)}${GOL_SIR(4)}`,
+  'convoi-gol': `${lucru('margea:romb:mov', 0)}${lucru('margea:patrat:portocaliu', 1)}${GOL_SIR(2)}${lucru('margea:patrat:portocaliu', 3)}${lucru('margea:romb:mov', 4)}`,
+  'convoi-creste': `${cub(-150, 1)}${cub(-75, 2)}${cub(0, 3)}${sageata(70)}${golul(145, 0, 76, 96)}`,
+  'convoi-scade': `${cub(-178, 4)}${cub(-100, 3)}${golul(-14, 8, 72, 80)}${cub(74, 1)}${sageata(150)}`,
+  'convoi-rotire': `${la(-110, 0, 1, dinSir('racheta:45'))}<path fill="none" stroke="#23404a" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" d="M-40 -8Q0 -54 44 -10M46 -36V-8H18"/>${golul(110, 0, 100, 100)}`,
+  'convoi-oglinda': `${la(-150, 0, 0.75, dinSir('margea:romb:mov'))}${la(-62, 0, 0.75, dinSir('margea:patrat:portocaliu'))}<path stroke="#23404a" stroke-width="6" stroke-dasharray="10 9" stroke-linecap="round" d="M0 -56V56"/>${la(62, 0, 0.75, dinSir('margea:patrat:portocaliu'))}${golul(150, 0, 76, 80)}`,
+  'convoi-patura': `${[['mov', 'romb', 0, 0], ['mov', 'patrat', 1, 0], ['roz', 'romb', 0, 1]].map(([c, f, i, j]) => la(20 + i * 62, -30 + j * 60, 0.46, dinSir(`petic:${f}:${c}`))).join('')}${golul(82, 30, 50, 50)}${sageata(-46)}${la(-130, 0, 0.7, '<rect fill="#fff" stroke="#23404a" stroke-width="5" stroke-dasharray="11 9" x="-56" y="-56" width="112" height="112" rx="12"/>', 'balon-pleaca')}`,
+  'convoi-intrus': `${lucru('margea:romb:mov', 0)}${lucru('margea:romb:mov', 1)}${lucru('margea:patrat:portocaliu', 2, 0.72, -10, 'balon-sare')}${lucru('margea:romb:mov', 3)}${lucru('margea:romb:mov', 4)}${deget(6, 34)}`,
+  'convoi-compune': `${[0, 1, 2].map((i) => GOL_SIR(i)).join('')}${deget(-170, 14)}${sageata(72)}${la(158, 34, 1, '<path fill="none" stroke="#23404a" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" d="M-18 0V-56L28 -68V-12"/><ellipse fill="#23404a" cx="-29" cy="2" rx="14" ry="10"/><ellipse fill="#23404a" cx="17" cy="-10" rx="14" ry="10"/>', 'balon-sare')}`,
   'convoi-multe': `${mic(T1, 0)}${mic(T2, 1)}${mic(T1, 2)}${lipsa(3)}${lipsa(4)}`,
   'lift-du': `${SPRE_PRIETEN}${sagetile(56, true, false)}${deget(76, 16)}${la(166, -20, 0.6, om(5))}`,
   'lift-unde': `${la(-150, 0, 0.62, BLOCUL_MIC)}${sagetile(-66, true, true)}${sageata(56)}${INTREBARE}`,
