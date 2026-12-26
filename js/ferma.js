@@ -1,5 +1,5 @@
 // „Ferma noastră”: unde stă fiecare lucru, ce crește, cine ce mănâncă, comenzile de la piață. Fără DOM.
-export const ETAPE = ['grajdul', 'silozul', 'gardul', 'sera', 'aratul', 'semanatul', 'udatul', 'recolta', 'hrana', 'mulsul', 'ouale', 'piata', 'ziua', 'libera'];
+export const ETAPE = ['grajdul', 'silozul', 'gardul', 'sera', 'aratul', 'semanatul', 'udatul', 'recolta', 'hrana', 'mulsul', 'ouale', 'piata', 'ziua', 'podul', 'fantana', 'gradina', 'moara', 'painea', 'livada', 'stupii', 'fanul', 'furtuna', 'sarbatoarea', 'libera'];
 
 // ---- locurile ---- mijlocul (x, z) și cât ocupă: `l` pe lățime, `a` în adâncime.
 export const LOC = {
@@ -53,6 +53,82 @@ export const maiTrebuie = (comanda, puse) => MARFA.flatMap((m) => Array(Math.max
 
 // ---- seara ---- unde doarme fiecare
 export const DOARME = { vaca: 'grajd', gaina: 'cotet', oaie: 'tarc' };
+
+// ==== pământul nou, de peste pârâu (rundele 14–23) ==== Are camera lui și nu se amestecă cu ferma veche: locurile de aici nu intră în `LOC`, altfel ar scoate animale din ferma salvată.
+export const CURTE_X = 24.6;
+export const PARAU = { x: 12.6, l: 2.6 };
+export const LOC2 = {
+  fantana: { x: 17.2, z: -5.4, l: 5.4, a: 1.8 },
+  gradina: { x: 18.6, z: 0.9, l: 7.4, a: 6.6 },
+  moara: { x: 24.3, z: -5.4, l: 3.4, a: 3.2 },
+  cuptor: { x: 28.6, z: -5.2, l: 3, a: 2.2 },
+  livada: { x: 33, z: -4.6, l: 4.4, a: 4.4 },
+  stupi: { x: 32.4, z: 1.2, l: 4.6, a: 3 },
+  fan: { x: 25.9, z: -1.7, l: 3.8, a: 1.8 },
+  masa: { x: 26.4, z: 2.6, l: 5, a: 3.2 },
+};
+
+// ---- 14. podul ---- Grinda trebuie să ajungă de pe un mal pe celălalt și să țină cât e de greu cine trece.
+export const GRINZI = { scurta: { l: 1.9, tine: 6 }, subtire: { l: 3.6, tine: 1 }, groasa: { l: 3.6, tine: 6 } }, TRACTOR_GREU = 4;
+export const ajunge = (g) => GRINZI[g].l > PARAU.l;
+export const tine = (g, greu = TRACTOR_GREU) => GRINZI[g].tine >= greu;
+// Stâlpul de sub pod: grinda se lasă după cea mai lungă bucată rămasă fără sprijin.
+export const STALPI = [-0.95, 0, 0.95];
+export const faraSprijin = (x) => PARAU.l / 2 + Math.abs(x);
+export const PUNTE = 6; // câte scânduri are podul
+// Cât de sus e podul la `dx` metri de mijlocul pârâului: urcuș, drept, coborâș.
+export const PE_POD = 0.5;
+export const inaltPod = (dx) => PE_POD * Math.max(0, Math.min(1, (3.2 - Math.abs(dx)) / 1.4));
+
+// ---- 15. fântâna ---- Țeava merge în dreapta, cotește și coboară în jgheab. Dopul trebuie să fie cât gaura.
+export const TEVI = ['lunga', 'cot', 'scurta'], GAURA = 0.13, DOPURI = { mic: 0.07, bun: 0.13, mare: 0.21 };
+export const POMPE = 5;
+
+// ---- 16. grădina ---- Fiecare stăvilar duce apa la alt strat decât cel din dreptul lui: șanțul se urmărește cu ochii.
+export const SANTURI = [1, 2, 0];
+export const stavilarul = (strat) => SANTURI.indexOf(strat);
+
+// ---- 17. moara ---- Dinții au toți aceeași mărime, deci raza hotărăște câți sunt. O roată bună atinge ambele vecine.
+export const DINTE = 0.04, ROTI = { mica: 0.36, mijlocie: 0.52, mare: 0.72 }, AX = { sus: 0.4, jos: 0.56 };
+export const AXE = [[0, 4.5], [0.5, 3.498], [-0.1, 2.6], [0.1, 1.702]]; // de la aripi la piatră
+export const dintii = (r) => Math.round(r / DINTE);
+export const angrenaj = (d, r1, r2) => Math.sign(Math.round((r1 + r2 - d) * 25)) || 0; // −1 nu ajunge, 0 se potrivesc, 1 nu are loc
+export const intreAxe = (i) => Math.hypot(AXE[i + 1][0] - AXE[i][0], AXE[i + 1][1] - AXE[i][1]);
+export const ROTI_BUNE = ['mare', 'mica'];
+export const invarte = (viteza, r1, r2) => (-viteza * r1) / r2;
+export const SACI = 3;
+
+// ---- 18. pâinea ---- Ce intră în aluat și cât de departe de foc stă pâinea.
+export const ALUAT = { faina: true, apa: true, sare: true, cizma: false };
+export const LEMNE = { uscate: 'arde', ude: 'fum', piatra: 'nimic' };
+export const LA_FOC = [0.55, 1.25, 1.95];
+export const coace = (d) => (d < 0.9 ? 'arsa' : d < 1.6 ? 'rumena' : 'cruda');
+
+// ---- 19. livada ---- Merele se rostogolesc peste site, pe rând; fiecare cade în prima gaură mai mare decât el.
+export const SITE = { mica: 0.3, mijlocie: 0.42, mare: 0.56 }, MERE = [0.22, 0.36, 0.5, 0.36, 0.22, 0.5, 0.22, 0.36, 0.36], SITE_BUNE = ['mica', 'mijlocie', 'mare'];
+export const cade = (mar, site) => site.findIndex((s) => SITE[s] > mar);
+export const SCUTURI = 4;
+
+// ---- 20. stupii ---- Centrifuga are patru locuri; se scutură dacă greutatea nu e la fel de o parte și de alta.
+export const FLORI_CU_NECTAR = 4;
+export const dezechilibru = (locuri) => Math.hypot(locuri.reduce((s, i) => s + Math.cos((i * Math.PI) / 2), 0), locuri.reduce((s, i) => s + Math.sin((i * Math.PI) / 2), 0)) > 0.01;
+
+// ---- 21. fânul ---- Remorca are roțile la mijloc: se înclină spre partea cu mai mult.
+export const REMORCA = [{ pusi: [-1.1], locuri: [-0.35, 0.4, 1.1] }, { pusi: [-1.1, 1.1, 0.4], locuri: [-1.1, -0.4, 1.1] }, { pusi: [-1.1, 1.1, 0.4, -0.4, 0.75], locuri: [-0.75, 0, 0.75] }];
+export const inclinare = (baloti) => { const s = Math.round(baloti.reduce((a, b) => a + b, 0) * 100) / 100; return Math.max(-0.16, Math.min(0.16, s * 0.12)); };
+export const drept = (r) => r.locuri.find((x) => inclinare([...r.pusi, x]) === 0);
+
+// ---- 22. furtuna ---- Peticul acoperă toată gaura și nu lasă apa; zăvorul ține vântul.
+export const PUI = 6, SPARTURA = 0.7;
+export const PETICE = { mic: { l: 0.45, plin: true }, plasa: { l: 1.15, plin: false }, bun: { l: 1.15, plin: true } };
+export const nuPloua = (p) => PETICE[p].plin && PETICE[p].l > SPARTURA;
+export const ZAVOARE = { ata: 1, creanga: 2, bara: 5 }, VANT = 4;
+
+// ---- 23. sărbătoarea ---- Cântarul stă drept când greutățile fac cât dovleacul.
+export const CANTAR = [{ dovleac: 3, pus: 1 }, { dovleac: 5, pus: 2 }], GREUTATI = [1, 2, 3];
+export const maiGreu = ({ dovleac, pus }, g) => Math.sign(pus + g - dovleac);
+export const LADA = 10;
+export const FANIOANE = ['rosu', 'galben', 'albastru', 'rosu', 'galben', 'albastru', 'rosu', 'galben', 'albastru'], LIPSA = [4, 8];
 
 // ---- ferma liberă ---- Treaba care urmează pe o fâșie, după cum arată ea acum (ca la `campul`).
 export const TREABA = ['ara', 'seamana', 'uda', 'taie', 'ara'];

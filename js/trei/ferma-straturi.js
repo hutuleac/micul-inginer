@@ -3,7 +3,8 @@ import { T, S, FLORI, grup, cutie, cilindru, corp, bila, sir, topeste, intins } 
 import { detaliu } from './materiale.js';
 import { ANIMALE, gaina, o as rotund } from './ferma-animale.js';
 import { planta } from './casa-gradina.js';
-import { LOC, DRUM_Z, PLANTE, FASIE, fasieZ, CAPAT, GOLURI, USI, campul } from '../ferma.js';
+import { curteaNoua } from './ferma-curte.js';
+import { LOC, DRUM_Z, PLANTE, FASIE, fasieZ, CAPAT, GOLURI, USI, campul, PETICE } from '../ferma.js';
 
 const V = (x, y, z) => new T.Vector3(x, y, z), mat = (c, r = 0.9, plus) => new T.MeshStandardMaterial({ color: c, roughness: r, metalness: 0, ...plus });
 const rosu = detaliu(mat('#a93326', 0.8), 'beton', 0.8, 1.2), brazda = detaliu(mat('#5f3c23', 1), 'pamant', 0.6, 1), drumPamant = detaliu(mat('#a98258', 1), 'pamant', 0.5, 0.9), umbra = mat('#2b1c14', 1), plasaM = mat('#4f9a4a', 0.8, { transparent: true, opacity: 0.55, side: 2 }), sticlaM = mat('#c9ecfa', 0.05, { transparent: true, opacity: 0.32, side: 2 });
@@ -22,6 +23,10 @@ export const PIESA_GRAJD = {
   },
   acoperis: () => topeste(grup([-1, 1].map((k) => { const p = cutie(lungP, 0.13, GA + 0.7, S.tigla, [k * (GL / 4 + 0.09), (H + V_) / 2 + 0.05, 0], [0, 0, -k * panta]); return [p, cutie(lungP, 0.17, 0.09, S.toc, [k * (GL / 4 + 0.09), (H + V_) / 2 + 0.05, zF + 0.36], [0, 0, -k * panta])]; }), cutie(0.4, 0.12, GA + 0.74, S.tigla2, [0, V_ + 0.13, 0]))),
 };
+// Unde se sparge acoperișul la furtună: pe panta din dreapta. Peticul rămâne.
+export const PANTA = panta, PE_ACOPERIS = new T.Vector3(LOC.grajd.x + GL / 4 + 0.135, (H + V_) / 2 + 0.115, LOC.grajd.z + 0.9);
+export const petic = (l) => topeste(grup(cutie(l, 0.06, l * 0.92, S.scandura, [0, 0, 0]), [-1, 1].map((k) => cutie(l * 0.96, 0.05, 0.09, S.scandura2, [0, 0.035, k * l * 0.33])), [-1, 1].flatMap((a) => [-1, 1].map((b) => cilindru(0.03, 0.03, S.negru, [a * l * 0.4, 0.07, b * l * 0.33], 'y', 0.03, 8)))));
+export const plasaPetic = () => topeste(grup([-1, 1].map((k) => [cutie(1.15, 0.06, 0.07, S.scandura2, [0, 0, k * 0.5]), cutie(0.07, 0.06, 1.05, S.scandura2, [k * 0.54, 0, 0])]), sir(7, (i) => [cutie(1.1, 0.02, 0.025, S.tabla, [0, 0, -0.39 + i * 0.13]), cutie(0.025, 0.02, 1, S.tabla, [-0.42 + i * 0.14, 0, 0])])));
 // O ușă, cu balamaua în stânga. `foaie` se rotește la deschidere.
 export function usa({ l, h }) {
   const m = S.toc, f = grup(topeste(grup(cutie(l, h, 0.09, rosu, [l / 2, h / 2, 0]), [0.06, h - 0.06].map((y) => cutie(l, 0.12, 0.05, m, [l / 2, y, 0.06])), [0.06, l - 0.06].map((x) => cutie(0.12, h, 0.05, m, [x, h / 2, 0.06])), cutie(0.1, Math.hypot(l, h) - 0.2, 0.05, m, [l / 2, h / 2, 0.06], [0, 0, Math.atan2(l, h)]))));
@@ -121,19 +126,21 @@ export function campulNou(stare = 0, tarusi = true) {
 
 // ---- restul ----
 const drumul = () => { const g = grup(intins(70, 1.9, drumPamant, 0, 0.012, DRUM_Z), topeste(grup([-0.5, 0.5].map((z) => intins(70, 0.26, brazda, 0, 0.018, DRUM_Z + z))))); g.traverse((q) => { q.castShadow = false; }); return g; };
-const tufe = () => topeste(grup([[-9.9, -3.4, 0.5], [-9.7, -6, 0.6], [9.6, -4.2, 0.5], [3.4, -6.4, 0.45]].map(([x, z, r]) => [bila(r, S.frunze2, [x, r * 0.7, z], [1, 0.85, 1]), bila(r * 0.7, S.frunze2, [x + r * 0.7, r * 0.5, z + 0.1])]), sir(10, (i) => { const x = -9.6 + (i % 5) * 0.35, z = -1.6 + Math.floor(i / 5) * 0.4; return [cilindru(0.02, 0.3, S.tufa, [x, 0.15, z], 'y', 0.015, 5), rotund(0.08, FLORI[i % 5], [x, 0.33, z], [1, 0.7, 1])]; })));
+const frunzis = (r, loc, inalt = 1) => { const o = corp(new T.SphereGeometry(r, 16, 11), S.frunze2, loc); o.scale.y = inalt; return o; };
+const tufe = () => topeste(grup([[-9.9, -3.4, 0.5], [-9.7, -6, 0.6], [9.6, -4.2, 0.5], [3.4, -6.4, 0.45]].map(([x, z, r]) => [frunzis(r, [x, r * 0.7, z], 0.85), frunzis(r * 0.7, [x + r * 0.7, r * 0.5, z + 0.1])]), sir(10, (i) => { const x = -9.6 + (i % 5) * 0.35, z = -1.6 + Math.floor(i / 5) * 0.4; return [cilindru(0.02, 0.3, S.tufa, [x, 0.15, z], 'y', 0.015, 5), rotund(0.08, FLORI[i % 5], [x, 0.33, z], [1, 0.7, 1])]; })));
 export const baloti = () => topeste(grup([[-3.2, 0.42, -2.9], [-3.2, 0.42, -3.85], [-3.2, 1.2, -3.4]].map(([x, y, z]) => [cilindru(0.45, 0.8, paieM, [x, y, z], 'x', 0.45, 22), [-0.2, 0.2].map((d) => cilindru(0.458, 0.04, S.scandura2, [x + d, y, z], 'x', 0.458, 22))])));
 // Unde stă fiecare animal când nu are treabă.
 export const ACASA = { vaca: [-7.6, 2.6, 0.9], oaie: [-4.5, 3.2, -0.6], porc: [-5.8, 1.4, 0.4], iepure: [2.9, -2.6, 0.2], gaina: [0.3, -2.6, 0.5] };
 export function animalul(fel) { const a = Object.assign(ANIMALE[fel](), { fel }), [x, z, u] = ACASA[fel]; a.position.set(x, 0, z); a.rotation.y = u; return a; }
 
 export function fermaPana(n) {
-  const g = grup(drumul(), tufe(), cotetul()), { grajd, siloz, sera } = LOC, animale = {};
+  const drum = drumul(), g = grup(drum, tufe(), cotetul()), { grajd, siloz, sera } = LOC, animale = {};
   const pune = (o) => { g.add(o); return o; };
   if (n > 0) {
     pune(la(topeste(grup(PIESA_GRAJD.schelet(), PIESA_GRAJD.pereti(), PIESA_GRAJD.acoperis())), grajd)); pune(golUsa());
     g.usa = pune(usa(USI.find((u) => u.fel === 'buna'))); g.usa.position.copy(LA_USA);
     pune(baloti());
+    if (n > 21) { const p = pune(petic(PETICE.bun.l)); p.position.copy(PE_ACOPERIS).add(V(0.035, 0.055, 0)); p.rotation.z = -PANTA; }
   }
   if (n > 1) pune(la(topeste(grup(Object.keys(RS).map((f) => { const p = piesaSiloz(f); p.position.y = Y_SILOZ[f]; return p; }))), siloz));
   if (n > 2) pune(topeste(grup(tarcul(), GOLURI.map((q) => { const s = scanduri(q.l); s.position.set(q.x, 0, Z_TARC); return s; }), troaca())));
@@ -143,5 +150,9 @@ export function fermaPana(n) {
   for (const fel of ['gaina', 'iepure', n > 0 && 'vaca', n > 2 && 'oaie', n > 2 && 'porc']) if (fel) animale[fel] = pune(animalul(fel));
   if (n > 0 && n < 3) { animale.vaca.position.set(-8.6, 0, -1.2); animale.vaca.rotation.y = 0.8; }
   const g2 = gaina(); g2.position.set(1.6, 0, -2.9); g2.rotation.y = -0.7; g2.scale.setScalar(0.9); pune(g2);
-  return Object.assign(g, { animale, gainile: [animale.gaina, g2] });
+  // Pământul nou are camera lui. Ce nu se vede nu se desenează: `vede('veche' | 'noua' | 'tot')`; drumul și pârâul rămân mereu.
+  const vechi = g.children.filter((o) => o !== drum), noua = pune(curteaNoua(n));
+  g.vede = (care) => { vechi.forEach((o) => { o.visible = care !== 'noua'; }); noua.children.forEach((o) => { o.visible = o === noua.parau || care !== 'veche'; }); };
+  g.vede(n < 13 || n === 21 || n === 23 ? 'veche' : 'noua');
+  return Object.assign(g, { noua, animale, gainile: [animale.gaina, g2] });
 }
