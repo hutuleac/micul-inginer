@@ -17,6 +17,7 @@ import { glas } from '../glas.js';
 import * as progres from '../progres.js';
 import * as sunet from '../sunet.js';
 
+const MAL = 9.9; // utilajele pornesc de pe malul pârâului, nu de dincolo
 const PAS = 116, Y = 684, X = (i) => 566 + (i - (DE_PUS.length - 1) / 2) * PAS, SAGEATA = { x: 1066, y: 676, r: 56 }, CER = { x: 1066, y: 78, r: 56 }, DINCOLO = { x: 1066, y: 377, r: 56 }; // dincolo de pod butonul trece în stânga, spre casă
 const VREMURI = ['zi', 'ploaie', 'noapte'], SEMN = {
   zi: '<circle r="19" fill="#ffce3a"/><path stroke="#ffce3a" stroke-width="7" stroke-linecap="round" d="M0 -34V-29M0 34V29M-34 0H-29M34 0H29M-24 -24L-20 -20M24 24L20 20M24 -24L20 -20M-24 24L-20 20"/>',
@@ -36,7 +37,7 @@ export function libera(A) {
   const { L, svg, facut, scena } = A, { camp, animale } = facut, stiut = citita(progres.tinut('ferma')), stari = stiut.fasii, puse = [], coada = [], urs = fermierul();
   let vreme = 0, treaba = null, mana = null, start = null, ud = 0;
   const pod = { ...DINCOLO };
-  let curte = 'veche', trece = false;
+  let curte = 'veche', trece = false, vehicul = null;
   A.L.lumineaza(0);
   A.priveste(VEDERE.veche[0], VEDERE.veche[1]);
   urs.position.set(-1.2, 0, 1.2); scena.add(urs);
@@ -71,15 +72,15 @@ export function libera(A) {
     }
     const taie = ce === 'taie', v = taie ? combina() : tractor(), l = lucru(A, v, taie ? 1.75 : -2, -1);
     if (!taie) cuUnealta(v, ce === 'ara' ? 'plug' : 'semanatoare');
-    v.position.set(15, 0, z); v.rotation.y = Math.PI; scena.add(v);
+    v.position.set(MAL, 0, z); v.rotation.y = Math.PI; scena.add(v); apare(v); v.visible = curte === 'veche'; vehicul = v;
     glas(taie ? 'combina' : 'tractor').pleaca();
     const facutPana = { ara: (k, d) => { if (stari[i] === 4) f.paie(1 - k, -d); else f.arat(k, d); }, seamana: (k, d) => f.seminte(k, d), taie: (k, d) => { f.plantele(1, k, d); f.paie(k, d); v.plin(k); } }[ce];
     treaba = { cadru() {} };
     l.spre(i, -1, () => { treaba = l.lucreaza({ i, singur: true, facut: facutPana, gata() {
       treaba = { cadru() {} };
       const x = v.position.x, u = { k: 0 };
-      gsap.to(u, { k: 1, duration: 2, ease: 'power1.in', onUpdate() { const n = x + (16 - x) * u.k; v.rostogoleste(v.position.x - n); v.position.x = n; }, onComplete: () => A.sterge(v) });
-      gsap.delayedCall(1, gata);
+      gsap.to(u, { k: 1, duration: 1.3, ease: 'power1.inOut', onUpdate() { const n = x + (MAL - x) * u.k; v.rostogoleste(v.position.x - n); v.position.x = n; }, onComplete: () => gsap.to(v.scale, { x: 0.01, y: 0.01, z: 0.01, duration: 0.3, onComplete: () => A.sterge(v) }) });
+      gsap.delayedCall(1.7, gata);
     } }); });
   }
   function cere(i) { if (coada.includes(i)) { sunet.clic(); return; } sunet.sus(); coada.push(i); if (coada.length === 1) urmeaza(); }
@@ -110,12 +111,12 @@ export function libera(A) {
     if (trece) return;
     trece = true; sunet.sus(); curte = curte === 'veche' ? 'noua' : 'veche';
     const [de, spre, x] = VEDERE[curte];
-    facut.vede('tot'); puse.forEach((o) => { o.visible = true; });
+    facut.vede('tot'); [...puse, ...(vehicul ? [vehicul] : [])].forEach((o) => { o.visible = true; });
     Object.assign(pod, curte === 'veche' ? DINCOLO : { x: 67, y: 190 });
     svg.querySelector('#semn-curte').innerHTML = PARTE[curte]; svg.querySelector('#curte-ferma').setAttribute('transform', `translate(${pod.x} ${pod.y})`); svg.querySelector('#tava-ferma').style.display = curte === 'veche' ? '' : 'none';
     A.priveste(de, spre, 1.5); A.L.lumineaza(x);
     urs.position.set(...(curte === 'veche' ? [-1.2, 0, 1.2] : [22.8, 0, 4.4]));
-    gsap.delayedCall(1.55, () => { facut.vede(curte); puse.forEach((o) => { o.visible = curte === 'veche'; }); trece = false; });
+    gsap.delayedCall(1.55, () => { facut.vede(curte); [...puse, ...(vehicul ? [vehicul] : [])].forEach((o) => { o.visible = curte === 'veche'; }); trece = false; });
   }
   const inCerc = (q, o) => Math.hypot(q.x - o.x, q.y - o.y) < o.r + 8;
   const dinTava = (q) => { const i = Math.floor((q.x - X(0)) / PAS + 0.5); return curte === 'veche' && q.y > Y - 62 && i >= 0 && i < DE_PUS.length ? DE_PUS[i] : null; };

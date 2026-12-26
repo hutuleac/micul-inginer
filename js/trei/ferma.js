@@ -14,7 +14,7 @@ import { ETAPE } from '../ferma.js';
 import { punctSvg } from '../atinge.js';
 
 // Animalele de care are nevoie runda nu fac poante în ea: s-ar mișca de sub mâna copilului. La ferma liberă, runda le are ea pe toate.
-const TOATE = ['vaca', 'porc', 'oaie', 'gaina', 'iepure'], OCUPATE = { 1: ['vaca'], 3: ['oaie'], 9: ['vaca', 'porc', 'gaina', 'iepure'], 10: ['vaca'], 11: ['gaina'], 13: TOATE, 15: ['vaca', 'oaie'], 19: ['porc'], 22: ['gaina'], 23: TOATE, [ETAPE.length]: TOATE };
+const TOATE = ['vaca', 'porc', 'oaie', 'gaina', 'iepure'], OCUPATE = { 1: ['vaca'], 3: ['oaie'], 9: ['vaca', 'porc', 'gaina', 'iepure'], 10: ['vaca'], 11: ['gaina'], 13: TOATE, 15: ['vaca', 'oaie'], 19: ['porc'], 22: ['gaina', 'vaca'], 23: TOATE, [ETAPE.length]: TOATE };
 const LANGA = 64; // cât de aproape de o piesă sau de un loc al rundei e tot atingerea rundei
 
 const puncte = (o, l = []) => { if (o && typeof o === 'object') { if (typeof o.x === 'number' && typeof o.y === 'number') l.push(o); Object.values(o).forEach((q) => puncte(q, l)); } return l; };

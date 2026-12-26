@@ -58,7 +58,7 @@ export function r22(A) {
     let bate = gsap.to(usa.foaie.rotation, { y: -0.5, duration: 0.35, repeat: -1, yoyo: true, ease: 'sine.inOut' });
     const ganduri = [-1, 1].map((k) => { const o = cutie(0.12, 0.26, 0.2, S.negru, [FATA.x + k * 0.98, FATA.y - 0.02, FATA.z - 0.04]); scena.add(o); return o; });
     return vedere(A, [[-5.2, 4.6, 9.4], [-5.4, 0.9, -2.6]], 1, () => alegePiesa(A, {
-      id: 'ferma-zavor', x: -5.2, z: 0.9, pas: 1.75, y0: 0.2, k: 0.8, cate: 1, gata, merge: (p) => ZAVOARE[p.fel] >= VANT, tavan: 3, perete: FATA.z + 0.1, sus: 0.5, peste: 0.4,
+      id: 'ferma-zavor', x: -5.1, z: 1.35, pas: 1.75, y0: 0.2, k: 0.8, cate: 1, gata, merge: (p) => ZAVOARE[p.fel] >= VANT, tavan: 3, perete: FATA.z + 0.1, sus: 0.5, peste: 0.4,
       piese: Object.keys(ZAVOARE).map((fel) => ({ fel, o: zavorul(fel), prins: [2.2, 1.6, 0.8, [0, 0.1, 0]] })),
       loc: () => ({ la: FATA.clone(), marime: [2, 0.24, 0.1], y: 0 }),
       pus(p) { bate.kill(); gsap.to(usa.foaie.rotation, { y: 0, duration: 0.15 }); sunet.lemn(); rafala(); gsap.delayedCall(0.4, () => gsap.fromTo(p.position, { z: FATA.z }, { z: FATA.z + 0.03, duration: 0.06, repeat: 9, yoyo: true })); gsap.delayedCall(1.1, () => { sunet.prinde(); A.bine(FATA.clone().add(V(0, 0.6, 0.6))); }); return 1.9; },
