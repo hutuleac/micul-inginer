@@ -4,6 +4,10 @@ Ce s-a schimbat în joc, cu cele mai noi sus. Între paranteze e commitul, pentr
 
 ## 27 decembrie 2026
 
+### Animalele de la fermă
+- Vaca, porcul, oaia, găina și iepurele arată acum ca animalele adevărate și se mișcă la fel: merg, pasc, dau din coadă și din urechi.
+- La ferma liberă, fiecare animal atins are poanta lui: vaca râgâie și se miră, porcul se trântește pe spate și se scutură, oaia strănută și i se umflă lâna, găina aleargă în cerc și lasă un ou, iepurele țâșnește și se ridică în două labe.
+
 ### Înapoi și acasă
 - Săgeata ← face un singur pas înapoi, la fel peste tot: din joc la runde, apoi la dosar sau la garaj, apoi acasă. Ea ține și locul butonului cu buline.
 - Căsuța duce direct acasă, din orice joc. Când săgeata duce tot acolo, căsuța nu mai apare.

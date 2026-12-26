@@ -39,6 +39,18 @@ Sunt sub [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) (domeniu 
 | basculanta.glb | [Dump truck](https://grab3d.com/kits/cozy-vehicles/) |
 | betoniera.glb | [Concrete mixer truck](https://grab3d.com/kits/cozy-vehicles/) |
 
+# De unde vin animalele de la fermă
+
+Sub [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), de pe Sketchfab. Le-am schimbat: mai puține triunghiuri, texturi mai mici, fără animațiile din fișier (le mișcă jocul).
+
+| Fișier | Model | Autor |
+|---|---|---|
+| vaca.glb | [Farm Cow Animated Dairy cattle](https://sketchfab.com/3d-models/farm-cow-animated-dairy-cattle-0e780cb5ab6d457198ded7d4e191a03e) | [Rukh3D](https://sketchfab.com/rukh3d) |
+| porc.glb | [Piglet](https://sketchfab.com/3d-models/piglet-8343f141936f4c799ed980a3c7c3ae27) | [grs](https://sketchfab.com/sgrosjean) |
+| oaie.glb | [Sheep](https://sketchfab.com/3d-models/sheep-08b05ae799d947f1a68c49b2d661eb53) | [kenchoo](https://sketchfab.com/kenchoo), după [Nz Inbred Sheep](https://skfb.ly/oMADr) de MightyGangsta13 (CC BY) |
+| gaina.glb | [Halva the Chicken](https://sketchfab.com/3d-models/halva-the-chicken-ab37ae9021dc4aa29c4cee9778646470) | [Pia Heugel](https://sketchfab.com/piaheugel) |
+| iepure.glb | [Rabbit Rigged](https://sketchfab.com/3d-models/rabbit-rigged-e7213589744d436b9d96e2dbb31198a5) | [FourthGreen](https://sketchfab.com/FourthGreen) |
+
 # De unde vine mobila
 
 Sub [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/), de la [Kenney](https://kenney.nl/), pachetul [Furniture Kit](https://opengameart.org/content/furniture-kit). Am pus culorile în vârfuri și am strâns piesele într-un singur fișier.

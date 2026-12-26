@@ -22,3 +22,16 @@ test('mobila: toate piesele cerute de casă sunt în fișier, cu autorul trecut 
   assert.ok(cerute.length > 5 && surse.includes('| mobila.glb |'));
   assert.ok(b.length < 200_000);
 });
+
+test('animalele: fiecare are oasele pe care le mișcă jocul, e ușor și are autorul trecut la surse', () => {
+  const cod = readFileSync(new URL('../js/trei/ferma-schelet.js', import.meta.url), 'utf8'), feluri = cod.slice(cod.indexOf('const FELURI'), cod.indexOf('const modele'));
+  for (const id of ['vaca', 'porc', 'oaie', 'gaina', 'iepure']) {
+    const b = readFileSync(new URL(`${id}.glb`, dosar)), j = JSON.parse(b.subarray(20, 20 + b.readUInt32LE(12))), oase = new Set(j.skins[0].joints.map((i) => j.nodes[i].name.replace(/\./g, '')));
+    const bucata = feluri.slice(feluri.indexOf(`  ${id}: {`), feluri.indexOf(']] },', feluri.indexOf(`  ${id}: {`))), cerute = [...bucata.matchAll(/\b([A-Za-z]\w*_\d+)\b/g)].map((m) => m[1]);
+    assert.ok(cerute.length >= 9, id);
+    for (const n of cerute) assert.ok(oase.has(n), `${id}: ${n}`);
+    assert.ok(b.length < 250_000 && !j.animations?.length, id);
+    assert.match(j.asset.extras.license, /^CC-BY-4\.0/);
+    assert.ok(surse.includes(`| ${id}.glb |`) && surse.includes(j.asset.extras.source), id);
+  }
+});

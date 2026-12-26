@@ -1,7 +1,7 @@
 // Jocul fără internet: pornește mereu din ce s-a salvat. La o publicare nouă, versiunea ei se descarcă
 // în fundal și intră la următoarea deschidere, întreagă: fișiere vechi și noi nu se amestecă.
 // VERSIUNE și FISIERE le scrie tools/offline.mjs; testele pică dacă rămân în urmă.
-const VERSIUNE = '96523f4fefdc';
+const VERSIUNE = 'e99f44686db4';
 const FISIERE = [
   './',
   'audio/replici.json',
@@ -170,6 +170,8 @@ const FISIERE = [
   'js/trei/ferma-construit.js',
   'js/trei/ferma-ingrijit.js',
   'js/trei/ferma-libera.js',
+  'js/trei/ferma-reactii.js',
+  'js/trei/ferma-schelet.js',
   'js/trei/ferma-straturi.js',
   'js/trei/ferma-utilaje.js',
   'js/trei/ferma.js',
@@ -231,15 +233,19 @@ const FISIERE = [
   'modele/cursier.glb',
   'modele/excavator.glb',
   'modele/g80.glb',
+  'modele/gaina.glb',
   'modele/gt3.glb',
+  'modele/iepure.glb',
   'modele/jeep.glb',
   'modele/lat.glb',
   'modele/mobila.glb',
   'modele/monstru.glb',
+  'modele/oaie.glb',
   'modele/otel.glb',
   'modele/p1.glb',
   'modele/politie.glb',
   'modele/pompieri.glb',
+  'modele/porc.glb',
   'modele/poze/berlina.webp',
   'modele/poze/otel.webp',
   'modele/poze/sport.webp',
@@ -247,6 +253,7 @@ const FISIERE = [
   'modele/testarossa.glb',
   'modele/tractare.glb',
   'modele/tricolor.glb',
+  'modele/vaca.glb',
   'modele/vision.glb',
   'poze/bloc.webp',
   'poze/casa.webp',
@@ -404,6 +411,9 @@ const FISIERE = [
   'sunete/prinde-7.m4a',
   'sunete/prinde-8.m4a',
   'sunete/racheta-1.m4a',
+  'sunete/ragait-1.m4a',
+  'sunete/ragait-2.m4a',
+  'sunete/ragait-3.m4a',
   'sunete/scartie-1.m4a',
   'sunete/scartie-2.m4a',
   'sunete/scartie-3.m4a',

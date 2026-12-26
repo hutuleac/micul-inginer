@@ -201,4 +201,7 @@ Din [FSD50K](https://zenodo.org/records/4060432), doar cele marcate CC0 de autor
 | gaina-3.m4a | freesound.org/s/536501 · RG2Cents · chicken clucking.mp3 |
 | iepure-1.m4a | freesound.org/s/482732 · davi-sh · A rabbit is eating a cucumber |
 | iepure-2.m4a | freesound.org/s/482732 · davi-sh · A rabbit is eating a cucumber |
+| ragait-1.m4a | freesound.org/s/517672 · danlucaz · Short Burp |
+| ragait-2.m4a | freesound.org/s/201722 · JakesterTV · Short Burp |
+| ragait-3.m4a | freesound.org/s/674087 · EverydayEldritch · Burp 2.wav |
 | bucla-motor.wav | freesound.org/s/386792 · RichieMcMullen · engine_idle_loop_2.wav |

@@ -8,6 +8,7 @@ import { dovleacul, suna, fermierul } from './ferma-ingrijit.js';
 import { copac } from './bloc-parc.js';
 import { LOC, fasieZ, FASIE, CAPAT, TREABA, dupaTreaba, DE_PUS, CEL_MULT, locBun, citita } from '../ferma.js';
 import { DE_PUS_MIC } from '../cerinte-ferma.js';
+import { poanta } from './ferma-reactii.js';
 import { MAI_DEPARTE } from '../desen.js';
 import { punctSvg } from '../atinge.js';
 import { arataMana } from '../mana.js';
@@ -44,7 +45,7 @@ export function r14(A) {
   const apare = (o) => gsap.fromTo(o.scale, { x: 0.01, y: 0.01, z: 0.01 }, { x: 1, y: 1, z: 1, duration: 0.45, ease: 'back.out(1.8)' });
   function lasa(o) { const p = locBun(o.position.x, o.position.z); o.acasa = { x: p.x, y: 0, z: p.z }; gsap.to(o.position, { ...o.acasa, duration: 0.3, ease: 'power2.in', onComplete: () => A.bucati.praf(o.position, { cat: 5, raza: 0.5, tare: 0.35 }) }); sunet.prinde(); salveaza(); }
   function scoate(o) { puse.splice(puse.indexOf(o), 1); sunet.pleosc(); gsap.to(o.scale, { x: 0.01, y: 0.01, z: 0.01, duration: 0.25, onComplete: () => A.sterge(o) }); salveaza(); }
-  const reactie = (o) => { const a = o.sus ? o : o.children[0]; if (a.mananca) { suna(o.fel); if (Math.random() < 0.5) a.sare(2); else a.mananca(2); } else { sunet.poc(); gsap.fromTo(o.rotation, { z: -0.07 }, { z: 0.07, duration: 0.1, repeat: 5, yoyo: true, onComplete: () => { o.rotation.z = 0; } }); } };
+  const reactie = (o) => { const a = o.sus ? o : o.children[0]; if (a.stare) { if (!poanta(A, a)) suna(a.fel); } else { sunet.poc(); gsap.fromTo(o.rotation, { z: -0.07 }, { z: 0.07, duration: 0.1, repeat: 5, yoyo: true, onComplete: () => { o.rotation.z = 0; } }); } };
 
   // ---- câmpul ---- Câte o treabă odată; celelalte așteaptă.
   function urmeaza() {
@@ -79,7 +80,7 @@ export function r14(A) {
   const CLADIRI = {
     grajd() { deschis = !deschis; sunet.scartie(); gsap.to(facut.usa.foaie.rotation, { y: deschis ? -1.9 : 0, duration: 0.5 }); if (deschis) gsap.delayedCall(0.4, sunet.vaca); },
     siloz() { sunet.clopot(); for (let i = 0; i < 18; i++) gsap.delayedCall(i * 0.03, () => A.bucati.arunca(S.galben, V(LOC.siloz.x, 4.6, LOC.siloz.z), V(LOC.siloz.x, 0, LOC.siloz.z + 1.6), { arc: 1.2, risipa: 1.6, durata: 0.8, marime: 0.5 })); },
-    cotet() { animale.gaina.mananca(2); animale.gaina.sare(2); sunet.gaina(); },
+    cotet() { reactie(animale.gaina); },
     sera() { sunet.clic(); facut.sera.children.at(-1).scale.y = 1; gsap.fromTo(facut.sera.children.at(-1).scale, { y: 1 }, { y: 1.25, duration: 0.25, repeat: 3, yoyo: true }); },
   };
   const cladirea = (e) => { for (const [k, h] of [['grajd', 1.6], ['siloz', 2.4], ['cotet', 1.1], ['sera', 1]]) { const o = LOC[k], p = L.peSol(e, -40, o.z + o.a / 2); if (Math.abs(p.x - o.x) < o.l / 2 && p.y > 0 && p.y < h * 2) return k; } return null; };
@@ -131,6 +132,6 @@ export function r14(A) {
     // Mâna arată pe rând tava și câmpul.
     arata() { if (Math.random() < 0.5 && incape()) arataMana({ x: X(1), y: Y }, L.peEcran(V(-1, 0.3, 5.8))); else arataMana(L.peEcran(V(LOC.camp.x, 0.4, fasieZ(1)))); },
     pas() { const i = stari.findIndex((_, k) => !coada.includes(k)); if (i >= 0) cere(i); else if (incape()) oriunde(DE_PUS[0]); },
-    proba: () => ({ liber: true, fasii: stari.map((s, i) => ({ s, ...L.peEcran(V(LOC.camp.x, 0.3, fasieZ(i))) })), coada: coada.length, tava: DE_PUS.map((f, i) => ({ id: f, x: X(i), y: Y })), puse: puse.map((p) => ({ fel: p.fel, ...L.peEcran(p) })), sageata: { x: SAGEATA.x, y: SAGEATA.y }, cer: { x: CER.x, y: CER.y } }),
+    proba: () => ({ liber: true, fasii: stari.map((s, i) => ({ s, ...L.peEcran(V(LOC.camp.x, 0.3, fasieZ(i))) })), coada: coada.length, tava: DE_PUS.map((f, i) => ({ id: f, x: X(i), y: Y })), puse: puse.map((p) => ({ fel: p.fel, ...L.peEcran(p) })), locuitori: Object.fromEntries(Object.entries(animale).map(([f, a]) => [f, L.peEcran(a)])), sageata: { x: SAGEATA.x, y: SAGEATA.y }, cer: { x: CER.x, y: CER.y } }),
   };
 }
