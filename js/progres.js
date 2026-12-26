@@ -1,12 +1,16 @@
 // Ce s-a jucat, separat pentru fiecare joc, doar pe acest dispozitiv: { [joc]: { facute: [runde], acum: runda | null } }.
 const CHEIE = 'cum-merge-runde';
 const incearca = (f) => { try { return f(); } catch { return null; } };
-// Jocuri refăcute, la care numerele rundelor vechi nu mai înseamnă nimic: progresul lor se ia de la capăt, o singură dată.
-const REFACUTE = ['curse'], MUTATE = 'cum-merge-mutari';
+// Runde renumerotate de o versiune nouă: fiecare schimbare se face o singură dată pe dispozitiv.
+const MUTATE = 'cum-merge-mutari', SCHIMBARI = {
+  curse: (unde) => stergeJoc('curse', unde), // joc refăcut: rundele vechi nu mai există
+  // Ferma liberă a trecut din runda 14 în runda 24 (numărate aici de la 0).
+  ferma: (unde) => { const r = (n) => (n === 13 ? 23 : n); scrie('ferma', (j) => ({ ...j, facute: j.facute.map(r), acum: r(j.acum) }), unde); },
+};
 export function muta(unde = globalThis.localStorage) {
-  const facute = incearca(() => JSON.parse(unde.getItem(MUTATE))), deja = Array.isArray(facute) ? facute : [], noi = REFACUTE.filter((j) => !deja.includes(j));
+  const facute = incearca(() => JSON.parse(unde.getItem(MUTATE))), deja = Array.isArray(facute) ? facute : [], noi = Object.keys(SCHIMBARI).filter((j) => !deja.includes(j));
   if (!noi.length) return;
-  noi.forEach((j) => { if (tot(unde)[j]) stergeJoc(j, unde); });
+  noi.forEach((j) => { if (tot(unde)[j]) incearca(() => SCHIMBARI[j](unde)); });
   incearca(() => unde.setItem(MUTATE, JSON.stringify([...deja, ...noi])));
 }
 const tot = (unde) => { const t = incearca(() => JSON.parse(unde.getItem(CHEIE))); return t && typeof t === 'object' ? t : {}; };

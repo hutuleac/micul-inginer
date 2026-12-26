@@ -8,7 +8,7 @@ test('clădirile, țarcul și câmpul nu se calcă și încap între gardul din 
   l.forEach(([n, a], i) => l.slice(i + 1).forEach(([m, b]) => assert.ok(Math.abs(a.x - b.x) >= (a.l + b.l) / 2 || Math.abs(a.z - b.z) >= (a.a + b.a) / 2, `${n} și ${m}`)));
 });
 test('câmpul trece prin arat, semănat, copt și miriște', () => {
-  assert.deepEqual(F.ETAPE.map((_, n) => F.campul(n)), [0, 0, 0, 0, 0, 1, 2, 3, 4, 4, 4, 4, 3, 3]);
+  assert.deepEqual(F.ETAPE.map((_, n) => F.campul(n)), [0, 0, 0, 0, 0, 1, 2, 3, 4, 4, 4, 4, ...Array(12).fill(3)]);
   for (let n = 4; n < 8; n++) assert.equal(F.campul(n + 1), F.campul(n) + 1);
 });
 test('fâșiile umplu câmpul', () => {
@@ -62,4 +62,58 @@ test('ferma salvată se citește și când datele sunt stricate', () => {
   assert.deepEqual(F.citita(null), { fasii: [3, 3, 3], puse: [] });
   assert.deepEqual(F.citita({ fasii: [1, 9, 'x'], puse: [{ fel: 'vaca', x: -1, z: 6 }, { fel: 'dragon', x: 0, z: 6 }, { fel: 'oaie', x: 4.4, z: 2 }, null] }), { fasii: [1, 3, 3], puse: [{ fel: 'vaca', x: -1, z: 6 }] });
   assert.equal(F.citita({ puse: Array(40).fill({ fel: 'oaie', x: 0, z: 6 }) }).puse.length, F.CEL_MULT);
+});
+
+// ---- pământul nou, rundele 14–23 ----
+test('ferma are 24 de runde, iar cea liberă e ultima', () => { assert.equal(F.ETAPE.length, 24); assert.equal(F.ETAPE.at(-1), 'libera'); });
+test('pe pământul nou nimic nu se calcă, totul e dincolo de pârâu și în fața drumului', () => {
+  const l = Object.entries(F.LOC2);
+  for (const [n, o] of l) assert.ok(o.x - o.l / 2 > F.PARAU.x + F.PARAU.l / 2 && o.z + o.a / 2 < F.DRUM_Z - 1, n);
+  l.forEach(([n, a], i) => l.slice(i + 1).forEach(([m, b]) => assert.ok(Math.abs(a.x - b.x) >= (a.l + b.l) / 2 - 1e-9 || Math.abs(a.z - b.z) >= (a.a + b.a) / 2 - 1e-9, `${n} și ${m}`)));
+  assert.ok(F.PARAU.x - F.PARAU.l / 2 > 11);
+});
+test('podul: o singură grindă ajunge pe celălalt mal și ține tractorul', () => {
+  const l = Object.keys(F.GRINZI);
+  assert.deepEqual(l.filter(F.ajunge), ['subtire', 'groasa']); assert.deepEqual(l.filter((g) => F.ajunge(g) && F.tine(g)), ['groasa']);
+  assert.equal(F.STALPI.map(F.faraSprijin).indexOf(Math.min(...F.STALPI.map(F.faraSprijin))), 1);
+  assert.equal(F.faraSprijin(0), 1.3);
+  assert.equal(F.inaltPod(0), 0.5); assert.equal(F.inaltPod(4), 0); assert.ok(Math.abs(F.inaltPod(-2.5) - 0.25) < 1e-9);
+});
+test('un singur dop e cât gaura', () => assert.deepEqual(Object.keys(F.DOPURI).filter((d) => F.DOPURI[d] === F.GAURA), ['bun']));
+test('niciun stăvilar nu udă stratul din dreptul lui, iar fiecare strat are unul', () => {
+  assert.deepEqual([0, 1, 2].map(F.stavilarul), [2, 0, 1]);
+  F.SANTURI.forEach((s, i) => assert.notEqual(s, i));
+});
+test('moara: în fiecare gol intră o singură roată', () => {
+  assert.deepEqual([0, 1, 2].map((i) => Math.round(F.intreAxe(i) * 100)), [112, 108, 92]);
+  assert.deepEqual(Object.keys(F.ROTI).map((r) => F.angrenaj(F.intreAxe(0), F.AX.sus, F.ROTI[r])), [-1, -1, 0]);
+  assert.deepEqual(['mica', 'mijlocie'].map((r) => F.angrenaj(F.intreAxe(1), F.ROTI.mare, F.ROTI[r])), [0, 1]);
+  assert.equal(F.angrenaj(F.intreAxe(2), F.ROTI.mica, F.AX.jos), 0);
+  assert.deepEqual([0.4, 0.72, 0.36, 0.56].map(F.dintii), [10, 18, 9, 14]);
+  assert.equal(F.invarte(1, 0.72, 0.36), -2); // roata de două ori mai mică se învârte de două ori mai repede, invers
+});
+test('pâinea iese rumenă doar la mijloc, iar focul arde doar cu lemne uscate', () => {
+  assert.deepEqual(F.LA_FOC.map(F.coace), ['arsa', 'rumena', 'cruda']);
+  assert.equal(Object.values(F.ALUAT).filter(Boolean).length, 3); assert.equal(Object.values(F.LEMNE).filter((l) => l === 'arde').length, 1);
+});
+test('sitele sortează merele doar de la gaura mică la cea mare', () => {
+  assert.deepEqual(F.MERE.map((m) => F.cade(m, F.SITE_BUNE)), [0, 1, 2, 1, 0, 2, 0, 1, 1]);
+  assert.ok(F.MERE.every((m) => F.cade(m, ['mare', 'mica', 'mijlocie']) === 0));
+});
+test('centrifuga stă liniștită doar cu ramele față în față', () => { assert.equal(F.dezechilibru([0, 2]), false); assert.equal(F.dezechilibru([0, 1]), true); assert.equal(F.dezechilibru([0, 3]), true); assert.equal(F.dezechilibru([0]), true); });
+test('la fiecare pas, un singur loc îndreaptă remorca', () => {
+  assert.deepEqual(F.REMORCA.map(F.drept), [1.1, -0.4, -0.75]);
+  for (const r of F.REMORCA) assert.equal(r.locuri.filter((x) => F.inclinare([...r.pusi, x]) === 0).length, 1);
+  assert.ok(Math.abs(F.inclinare([-1.1]) + 0.132) < 1e-9); assert.equal(F.inclinare([1.1, 1.1]), 0.16);
+});
+test('un singur petic oprește ploaia și un singur zăvor ține vântul', () => {
+  assert.deepEqual(Object.keys(F.PETICE).filter(F.nuPloua), ['bun']); assert.deepEqual(Object.keys(F.ZAVOARE).filter((z) => F.ZAVOARE[z] >= F.VANT), ['bara']);
+});
+test('la cântar, o singură greutate îl îndreaptă', () => {
+  assert.deepEqual(F.CANTAR.map((c) => F.GREUTATI.filter((g) => F.maiGreu(c, g) === 0)), [[2], [3]]);
+  assert.equal(F.maiGreu({ dovleac: 3, pus: 1 }, 3), 1); assert.equal(F.maiGreu({ dovleac: 3, pus: 1 }, 1), -1);
+});
+test('steagurile se repetă din trei în trei, iar cele care lipsesc au în stânga tot modelul', () => {
+  F.FANIOANE.forEach((c, i) => { if (i > 2) assert.equal(c, F.FANIOANE[i - 3]); });
+  F.LIPSA.forEach((i) => assert.ok(i >= 3));
 });

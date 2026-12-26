@@ -4,6 +4,12 @@ Ce s-a schimbat în joc, cu cele mai noi sus. Între paranteze e commitul, pentr
 
 ## 27 decembrie 2026
 
+### Ferma noastră
+- Zece runde noi (acum 24): podul peste pârâu, fântâna, grădina udată, moara, pâinea, livada, stupii, fânul, furtuna și sărbătoarea recoltei.
+- Tot ce se construiește rămâne: dincolo de pod crește o a doua curte.
+- La ferma liberă, un buton nou duce peste pod și înapoi. Acolo pompa, moara, cuptorul și celelalte răspund la atingere.
+- O alegere nepotrivită are urmări amuzante: grinda cade în apă, aluatul scuipă cizma afară, porcul mănâncă mărul.
+
 ### Curse
 - Jocul e refăcut de la capăt: acum copilul conduce. Camera e în spatele mașinii, iar mașina merge unde ține degetul.
 - 13 runde în locul celor 16 vechi, pe nouă piste: pajiște, dealuri, plajă, pistă de jucării cu looping, oraș noaptea, șantier, zăpadă, canion cu prăpastie și spațiu.

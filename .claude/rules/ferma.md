@@ -15,8 +15,9 @@ paths:
 | `js/trei/ferma-schelet.js`, `modele/{vaca,porc,oaie,gaina,iepure}.glb` | animalele mari: modelele, oasele mișcate din cod, `mergi`, `mananca`, `nu`, `sare` |
 | `js/trei/ferma-reactii.js` | `poanta(A, a)`: ce face un animal atins |
 | `js/trei/ferma-animale.js`, `js/trei/ferma-utilaje.js` | fabricile de animale, puiul din forme, pălăria; tractorul, combina, camionul, ce se leagă de tractor |
-| `js/trei/ferma-ajutor.js` | `alegePiesa`: o piesă bună din câteva, la un singur loc; `dupa`: o parte care începe mai târziu |
-| `js/trei/ferma-construit.js` (1–4), `ferma-camp.js` (5–8), `ferma-ingrijit.js` (9–13), `ferma-libera.js` (14) | rundele, din părți pentru `insira` |
+| `js/trei/ferma-curte.js` | formele de pe pământul nou, peste pod, și `curteaNoua(n)` |
+| `js/trei/ferma-ajutor.js` | părțile din care se compun rundele: `alegePiesa` (o piesă bună din câteva, la un singur loc), `unde` (o piesă, mai multe locuri), `numara` (lucruri atinse pe rând, cu cifra), `deCateOri` (același gest de câteva ori), `condu`; apoi `vedere` (mută camera, apoi începe), `aduce` (animalele care se văd în rundă), `arunca` |
+| `js/trei/ferma-construit.js` (1–4), `ferma-camp.js` (5–8), `ferma-ingrijit.js` (9–13), `ferma-parau.js` (14–16), `ferma-moara.js` (17–18), `ferma-livada.js` (19–21), `ferma-furtuna.js` (22–23), `ferma-libera.js` (24) | rundele, din părți pentru `insira` |
 | `js/cerinte-ferma.js` | cerințele desenate și semnele de peste scenă |
 
 - Ferma liberă e ultima rundă și trebuie să rămână ultima: progresul ține minte numărul rundei. O rundă nouă înaintea ei mută progresul copiilor.
@@ -30,3 +31,8 @@ paths:
 - Plantele nu fac umbră: altfel desenările cresc mult. Reper: sub 330.000 de triunghiuri și 430 de desenări, la ferma liberă plină (`CEL_MULT`).
 - `suna(fel)` dă glasul fiecărui animal. Iepurele nu are glas: se aude cum ronțăie. Un animal fără înregistrare ia pocnetul scurt, nu sunetul altuia.
 - La ferma liberă, atingerile se socotesc din punctul de pe ecran (`dinTava`, `inCerc`, `cladirea`), nu din elemente SVG. Ce se salvează trece prin `citita`, iar locurile prin `locBun`, deja rotunjite.
+- **Pământul nou** e centrat pe `CURTE_X`, dincolo de pârâu, și are camera lui. `facut.vede('veche' | 'noua' | 'tot')` ascunde curtea care nu se vede: împreună trec de bugetul de triunghiuri. La ferma liberă, butonul de pe margine trece dintr-o curte în alta, iar ce pune copilul stă doar în cea veche.
+- Ce se construiește în runda R apare în `fermaPana(n)` de la n = R. Runda 22 se joacă în curtea veche, iar peticul de pe acoperiș rămâne.
+- La `aduce`, animalele care nu sunt în listă se ascund. Cele aduse fac poante, dacă nu sunt în `OCUPATE`.
+- Piesele de jos trebuie să încapă pe ecran cu tot cu zona de atins: patru piese cer pas mic sau cameră mai departe. O piesă scăpată în afară nu dă eroare; se vede abia la proba cu degetul.
+- Moara se oprește mereu cu aripile pe diagonală (`stai`), altfel acoperă roțile dințate.

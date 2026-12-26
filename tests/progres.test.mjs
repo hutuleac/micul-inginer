@@ -126,3 +126,14 @@ test('un joc refăcut ia progresul de la capăt o singură dată; celelalte răm
   terminata('curse', 0, c); muta(c);
   assert.deepEqual(citeste('curse', 13, c).facute, [0]);
 });
+
+test('ferma liberă și-a schimbat numărul: progresul vine cu ea, o singură dată', () => {
+  const c = cutie();
+  terminata('ferma', 2, c); terminata('ferma', 13, c); tine('ferma', { camp: 1 }, c); inceputa('ferma', 13, c);
+  muta(c);
+  assert.deepEqual(citeste('ferma', 24, c), { facute: [2, 23], urmatoarea: 23 });
+  assert.deepEqual(tinut('ferma', c), { camp: 1 });
+  // Runda 14 de acum e alta: jucată după mutare, rămâne pe locul ei.
+  terminata('ferma', 13, c); muta(c);
+  assert.deepEqual(citeste('ferma', 24, c).facute, [2, 23, 13]);
+});

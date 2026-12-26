@@ -1,7 +1,7 @@
 // Jocul fără internet: pornește mereu din ce s-a salvat. La o publicare nouă, versiunea ei se descarcă
 // în fundal și intră la următoarea deschidere, întreagă: fișiere vechi și noi nu se amestecă.
 // VERSIUNE și FISIERE le scrie tools/offline.mjs; testele pică dacă rămân în urmă.
-const VERSIUNE = '30c2ddc4eada';
+const VERSIUNE = '9b50373b6f49';
 const FISIERE = [
   './',
   'audio/replici.json',
@@ -175,8 +175,13 @@ const FISIERE = [
   'js/trei/ferma-animale.js',
   'js/trei/ferma-camp.js',
   'js/trei/ferma-construit.js',
+  'js/trei/ferma-curte.js',
+  'js/trei/ferma-furtuna.js',
   'js/trei/ferma-ingrijit.js',
   'js/trei/ferma-libera.js',
+  'js/trei/ferma-livada.js',
+  'js/trei/ferma-moara.js',
+  'js/trei/ferma-parau.js',
   'js/trei/ferma-reactii.js',
   'js/trei/ferma-schelet.js',
   'js/trei/ferma-straturi.js',
