@@ -13,7 +13,7 @@ paths:
 | `js/trei/ferma.js`, `js/scene/ferma.js` | jocul, pe învelișul `santierul({ curat: true })`: iarbă peste tot, fără groapă și fără scule |
 | `js/trei/ferma-straturi.js` | formele și `fermaPana(n)`, ferma la începutul rundei `n`; `campulNou` ține fâșiile |
 | `js/trei/ferma-schelet.js`, `modele/{vaca,porc,oaie,gaina,iepure}.glb` | animalele mari: modelele, oasele mișcate din cod, `mergi`, `mananca`, `nu`, `sare` |
-| `js/trei/ferma-reactii.js` | `poanta(A, a)`: ce face un animal atins la ferma liberă |
+| `js/trei/ferma-reactii.js` | `poanta(A, a)`: ce face un animal atins |
 | `js/trei/ferma-animale.js`, `js/trei/ferma-utilaje.js` | fabricile de animale, puiul din forme, pălăria; tractorul, combina, camionul, ce se leagă de tractor |
 | `js/trei/ferma-ajutor.js` | `alegePiesa`: o piesă bună din câteva, la un singur loc; `dupa`: o parte care începe mai târziu |
 | `js/trei/ferma-construit.js` (1–4), `ferma-camp.js` (5–8), `ferma-ingrijit.js` (9–13), `ferma-libera.js` (14) | rundele, din părți pentru `insira` |
@@ -25,6 +25,7 @@ paths:
 - Piesele din față nu intră în pătratul butonului din colț (stânga jos): mută `x` sau camera.
 - Un gol, o ușă, o fâșie: mărimile sunt în `js/ferma.js`, iar testul spune care singură se potrivește.
 - **Oasele** se întorc doar prin `intoarce(nume, x, y, z)`, în axele animalului: axele lor din fișier diferă de la un model la altul, iar la porc numele stânga/dreapta sunt amestecate. Fiecare copie are scheletul ei (`copie`); `clone` singur le-ar mișca pe toate deodată. Modelele nu se trec prin `topeste`.
+- **Poantele din runde** (`joaca`, `js/trei/ferma.js`): răspund doar animalele fără treabă în rundă (`OCUPATE`). O atingere lângă o piesă sau un loc al rundei (`LANGA`) e a rundei, iar un gest care pleacă la drum i se dă ei. O rundă nouă care mișcă sau cere un animal îl trece în `OCUPATE`. Proba: `ferma-vii.mjs`.
 - O poantă mișcă doar `sus`, nu animalul: locul lui e cel salvat. Oul găinii e de joacă și dispare.
 - Plantele nu fac umbră: altfel desenările cresc mult. Reper: sub 330.000 de triunghiuri și 430 de desenări, la ferma liberă plină (`CEL_MULT`).
 - `suna(fel)` dă glasul fiecărui animal. Iepurele nu are glas: se aude cum ronțăie. Un animal fără înregistrare ia pocnetul scurt, nu sunetul altuia.

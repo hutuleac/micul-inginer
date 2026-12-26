@@ -5,6 +5,7 @@ Ce s-a schimbat în joc, cu cele mai noi sus. Între paranteze e commitul, pentr
 ## 27 decembrie 2026
 
 ### Animalele de la fermă
+- Poantele animalelor sunt și în rundele 1–12, nu doar la ferma liberă: un animal care nu are treabă în cerință răspunde când e atins, iar cerința merge mai departe.
 - Vaca, porcul, oaia, găina și iepurele arată acum ca animalele adevărate și se mișcă la fel: merg, pasc, dau din coadă și din urechi.
 - La ferma liberă, fiecare animal atins are poanta lui: vaca râgâie și se miră, porcul se trântește pe spate și se scutură, oaia strănută și i se umflă lâna, găina aleargă în cerc și lasă un ou, iepurele țâșnește și se ridică în două labe.
 

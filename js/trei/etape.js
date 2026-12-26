@@ -9,7 +9,7 @@ import { vopsesteAles, vopsesteTot } from './alese.js';
 
 // `pasi`: câte o funcție pe etapă; `gataPana(n)`: tot ce e construit înainte de ea; `adanc`: de câte ori e groapa mai adâncă decât la casă.
 // `curat: true`: iarbă peste tot, fără groapă și fără scule pe jos, ca la fermă. `plus(A)` adaugă ce are doar clădirea aceea; `liber(runda)` întoarce, la rundele cu stradă, unde pot sta iarba înaltă și pietrele: (z, x) => bool.
-export function santierul({ pasi, gataPana, adanc = 1, plus, zid = () => false, liber, curat = false }) {
+export function santierul({ pasi, gataPana, adanc = 1, plus, zid = () => false, liber, curat = false, joaca }) {
   return function porneste(svg, panza, { voce, gata, runda }) {
     const L = creeazaLumea(svg, panza, { departe: 260, umbre: 11, afara: true, podeaGoala: false }), { scena, ochi, tinta } = L;
     const sol = pamant();
@@ -55,17 +55,21 @@ export function santierul({ pasi, gataPana, adanc = 1, plus, zid = () => false, 
       A.bucati.cadru?.(s);
       L.deseneaza();
     }
-    let deget = null, de = null, miscat = false;
+    // `joaca(A, runda)`: ce răspunde la o atingere fără să țină de cerință. Dă, pentru un deget, urmarea lui sau null; dacă degetul pleacă la drum, gestul e al rundei.
+    const deJoaca = joaca?.(A, runda, () => etapa.proba?.());
+    let deget = null, de = null, miscat = false, atinsa = null, apasat = null;
     svg.onpointerdown = (e) => {
       indiciu.atins();
       // Un deget care doar se sprijină pe ecran lasă locul celui nou; unul care trage o piesă, nu.
       if (deget !== null) { if (miscat) return; etapa.sus({ type: 'pointercancel', pointerId: deget }); }
       deget = e.pointerId; de = { x: e.clientX, y: e.clientY }; miscat = false;
       svg.setPointerCapture(deget);
-      if (A.stare !== 'asteapta') etapa.jos(e);
+      atinsa = A.stare === 'asteapta' ? null : deJoaca?.(e) ?? null;
+      apasat = e;
+      if (A.stare !== 'asteapta' && !atinsa) etapa.jos(e);
     };
-    svg.onpointermove = (e) => { if (e.pointerId !== deget) return; miscat ||= Math.hypot(e.clientX - de.x, e.clientY - de.y) > 12; etapa.misca?.(e); };
-    svg.onpointerup = svg.onpointercancel = (e) => { if (e.pointerId !== deget) return; deget = null; etapa.sus(e); };
+    svg.onpointermove = (e) => { if (e.pointerId !== deget) return; miscat ||= Math.hypot(e.clientX - de.x, e.clientY - de.y) > 12; if (atinsa) { if (!miscat) return; atinsa = null; if (A.stare !== 'asteapta') etapa.jos(apasat); } etapa.misca?.(e); };
+    svg.onpointerup = svg.onpointercancel = (e) => { if (e.pointerId !== deget) return; deget = null; if (atinsa) { if (e.type === 'pointerup') atinsa(); atinsa = null; return; } etapa.sus(e); };
 
     etapa = pasi[runda](A);
     gsap.ticker.add(cadru);
@@ -73,7 +77,7 @@ export function santierul({ pasi, gataPana, adanc = 1, plus, zid = () => false, 
       pas() {
         if (A.stare === 'asteapta') return;
         // Ce ține degetul se lasă întâi jos: altfel aceeași piesă s-ar pune de două ori.
-        if (deget !== null) { const pointerId = deget; deget = null; etapa.sus({ type: 'pointercancel', pointerId, pas: true }); }
+        if (deget !== null) { const pointerId = deget; deget = atinsa = null; etapa.sus({ type: 'pointercancel', pointerId, pas: true }); }
         etapa.pas(A.stare);
       },
       opreste() {
@@ -84,7 +88,7 @@ export function santierul({ pasi, gataPana, adanc = 1, plus, zid = () => false, 
       },
       desenate: L.desenate,
       // Pentru probe automate.
-      stare: () => ({ stare: A.stare, ...etapa.proba() }),
+      stare: () => ({ stare: A.stare, ...etapa.proba(), ...(A.vii && { vii: A.vii().map((a) => ({ fel: a.fel, ocupat: !!a.ocupat, ...L.peEcran(a.position.clone().setY(a.inalt / 2)) })) }) }),
     };
   }
 }
