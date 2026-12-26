@@ -38,6 +38,8 @@ import masina from './scene/masina.js';
 import lift from './scene/lift.js';
 import { arataAcasa, arataDosar, DOSARE, dosarulLui } from './acasa.js';
 
+progres.muta();
+
 const SCENE = [roti, lift, cate, scade, remorca, perechi, ridica, statia, convoi, rampa, drum, robot, defect, motor, masina, desfa, curse, casa, bloc, ferma, forme, construiesc, blocul, oras, liber, semafor];
 const cereri = new URLSearchParams(location.search);
 // ?scena=cate&runda=3 pornește direct o rundă (la jocul cu garaj, &masina=otel&runda=3; fără `masina`, garajul); ?proba arată butoanele de salt (pe laptop apar mereu).

@@ -1,28 +1,34 @@
 ---
 paths:
-  - "js/curse.js"
+  - "js/{curse,circuit,desen-curse}.js"
   - "js/scene/curse.js"
-  - "js/trei/{curse,cursa,frana,nea,ajutor,turneu,foc,garaj,pista,panou,masini}.js"
+  - "js/trei/{cursa,cursa-lume,cursa-lucruri,cursa-masina,cupa,pista,masini}.js"
 ---
 
 # Curse
 
+Copilul conduce: camera e în spatele mașinii, care merge singură înainte; degetul ținut pe ecran o duce la stânga sau la dreapta. Nu există răspuns greșit, cronometru sau loc ultim.
+
 | Fișier | Rol |
 |---|---|
-| `js/curse.js` | cursele: cifrele mașinilor, mersul lor calculat, turația; fără DOM, testat |
-| `js/scene/curse.js`, `js/trei/curse.js` | jocul „Curse”; alege între `cursa.js` (cursele) și `frana.js` (runda cu frâna) |
-| `js/trei/nea.js`, `js/trei/ajutor.js`, `js/trei/turneu.js` | „Curse”: frâna pe zăpadă (runda 10); poliția sau pompierii (14); tabela turneului și cupa (16) |
-| `js/trei/foc.js` | casa care arde și jetul de apă de la drumul cu focul („Curse”, runda 8) |
-| `js/trei/garaj.js` | garajul din runda 8 de la „Curse”: paginile cu cel mult trei mașini, săgețile, tava cu cele două alese |
-| `js/trei/pista.js`, `js/trei/panou.js` | drumul, dealul, zăpada, steagurile, remorca; semaforul de start (`asaza(true)` îl pune sus, la deal, unde mașinile stau jos) și butoanele de la final |
+| `js/circuit.js` | un drum închis din puncte, cu dealuri și looping: poziția și direcția la orice metru (`peCircuit`); fără DOM |
+| `js/curse.js` | circuitele (`CIRCUITE`), ce e pe ele (`O`), rundele (`RUNDE`), garajul, cauciucurile și mersul cursei (`creeazaCursa`); fără DOM, testat |
+| `js/trei/cursa.js` | jocul: alegerea mașinii, semaforul, cursa cu camera ei, boxele, podiumul, poliția, focul, cursa liberă |
+| `js/trei/cursa-lume.js` | drumul, câmpul, decorul fiecărei lumi, tribuna, vremea |
+| `js/trei/cursa-lucruri.js` | ce e pe drum: fulgere, săgeți, rampe, cutii, animale |
+| `js/trei/cursa-masina.js`, `js/trei/cupa.js` | mașina așezată pe drum, cu roți, arcuri și flăcări; cupa |
+| `js/desen-curse.js` | cauciucurile și pistele, ca desene |
+| `js/trei/pista.js` | doar culorile, placa de drum și copacul, folosite de alte jocuri 3D |
 
-- O mașină nouă în garaj: fișierul, `MATERIALE` (`masini.js`), cifrele în `NOI`, `GARDA` și `GARAJ` (`js/curse.js`), culoarea în `CULORI` (`cursa.js`). Puterea și greutatea sunt cele publicate; ce e ales de noi se spune în comentariu.
-- Mașinile noi din 26 decembrie sunt vopsite de noi: desenul se proiectează de sus și din lateral pe un singur material (`tricolor`, `p1`, `cursier`), cu `handoffs/vopsea.mjs` și `handoffs/garaj2.mjs` (locale). Un scris poate fi și tăiat în tablă, nu doar desenat în textură: uită-te la fiecare mașină de aproape, din față și din spate.
-- Garajul aduce dinainte doar paginile vecine (`vecinele`, `js/trei/garaj.js`), nu toate mașinile.
-- În garaj, camioneta e versiunea cu două motoare (`dinGaraj`, `js/curse.js`); rundele 1–7 o păstrează pe cea cu trei (`pilotul`).
-- În noroi, rezultatul iese din garda la sol și din cauciucuri (`infundare`); cele de șosea țin și ele pe loc.
-- Drumul cu focul (`FOC`, `js/curse.js`; casa și jetul în `js/trei/foc.js`) nu stă în `DRUMURI`: apare doar cu pompierii, în locul dealului (`drumuriPentru`). Acolo câștigătorul nu e cel mai rapid (`castigatorul`), iar sărbătoarea vine când s-a stins focul.
-- Girofarurile sunt două materiale comune (`clipeste`, `masini.js`): o mașină nouă cu girofar le ia din `MATERIALE`. `durata` e infinită pentru cine nu ajunge; dacă nu ajunge nimeni, `castiga` e null și vine tractarea.
-- O cursă nouă e o linie în `RUNDE` sau `DRUMURI` (`js/curse.js`). Testele cer: sosiri care se deosebesc cu ochiul și câștigătoare diferite.
-- La „Curse”, o rundă cu mai multe curse are `etape` (`js/curse.js`): copilul alege la fiecare, iar cântecul vine doar după ultima. `remorca: 'toate'` pune remorcă la toate, `apoi: 'roata'` cere și roțile după mașină. La frâna pe zăpadă, după ciocnire camera se așază după locul în care a ajuns mașina; cu o deplasare fixă, mașina iese din cadru.
-- La curse, camera se mișcă odată cu prima mașină și doar își netezește poziția față de ea; netezită față de pistă, rămâne în urmă și taie mașina.
+- **O rundă nouă** e o linie în `RUNDE`; o pistă nouă, o linie în `CIRCUITE` și una în `O`, plus lumea ei în `cursa-lume.js` și desenul în `PISTE`. Testele cer: circuitul se închide, virajele sunt mai largi decât drumul, cursa se termină în 15–95 s oricum ar conduce copilul.
+- **Copilul nu e niciodată ultimul:** adversarii țin distanța din `GOLURI`. Cine ia fulgere și apasă turbo ajunge primul, cine doar se uită, al doilea (test).
+- **În spatele copilului, între 3 și 15 m, nu stă nicio mașină** (`creeazaCursa`): ar fi în fața camerei și ar acoperi tot. Ce ajunge totuși lângă cameră nu se desenează.
+- **Rampa:** săritura pornește de la capătul ei, iar până acolo mașina o urcă (`urca`, `lung` și `inalt` în `LUCRURI`, aceleași și la desen). Fără asta trece prin ea și dispare. Peste rampă, camera se ridică.
+- **Loopingul:** camera se ține de drum, iar privirea vine mai aproape, altfel mașina iese pe jos din cadru.
+- **Prăpastia** se trece mereu: puterea săriturii se socotește din viteză (`pestePrapastie`).
+- **La boxe**, cauciucul nepotrivit face mașina să patineze pe loc, apoi roțile se dau iar jos și rămân două variante. Când se schimbă înainte de start, poarta și vecinii se ascund: ar sta în fața mașinii.
+- Loviturile sunt vesele: cutiile zboară, animalele se feresc singure. Pe banane sau gheață mașina se învârte o dată și merge mai departe.
+- Progresul vechi al jocului (16 runde, altele) se șterge o singură dată (`muta`, `js/progres.js`).
+- Repere: cel mult circa 470.000 de triunghiuri și 250 de desenări, cu umbre. Ce e mărunt, lângă drum, nu face umbră.
+- Girofarurile sunt două materiale comune (`clipeste`, `masini.js`): o mașină nouă cu girofar le ia din `MATERIALE`. O mașină nouă în garaj: fișierul, `MATERIALE` și un loc în `GARAJ`.
+- Probe: `curse-gesturi.mjs <dosar>` (deget ținut, turbo, cauciuc greșit apoi bun, prăpastie, looping, foc, garaj). O cursă ține până la un minut și jumătate: la `haos3.mjs`, limita e cel puțin 110.

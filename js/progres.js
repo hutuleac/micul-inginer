@@ -1,6 +1,14 @@
 // Ce s-a jucat, separat pentru fiecare joc, doar pe acest dispozitiv: { [joc]: { facute: [runde], acum: runda | null } }.
 const CHEIE = 'cum-merge-runde';
 const incearca = (f) => { try { return f(); } catch { return null; } };
+// Jocuri refăcute, la care numerele rundelor vechi nu mai înseamnă nimic: progresul lor se ia de la capăt, o singură dată.
+const REFACUTE = ['curse'], MUTATE = 'cum-merge-mutari';
+export function muta(unde = globalThis.localStorage) {
+  const facute = incearca(() => JSON.parse(unde.getItem(MUTATE))), deja = Array.isArray(facute) ? facute : [], noi = REFACUTE.filter((j) => !deja.includes(j));
+  if (!noi.length) return;
+  noi.forEach((j) => { if (tot(unde)[j]) stergeJoc(j, unde); });
+  incearca(() => unde.setItem(MUTATE, JSON.stringify([...deja, ...noi])));
+}
 const tot = (unde) => { const t = incearca(() => JSON.parse(unde.getItem(CHEIE))); return t && typeof t === 'object' ? t : {}; };
 
 export function citeste(joc, total, unde = globalThis.localStorage) {

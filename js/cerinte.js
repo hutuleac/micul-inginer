@@ -8,6 +8,7 @@ import { roataSus, roataMoaleSus, perecheSus } from './desen-sus.js';
 import { bucata, nod, vehicul, peste, TRECERE, GARAJ, CASA, GARA, PORT, FAR, VACA, POD, PISICA, LUCRURI, OBSTACOLE, MUNTE, casuta } from './desen-drum.js';
 import { ROBOT, cartonas } from './desen-robot.js';
 import { directii } from './robot.js';
+import { ROATA } from './desen-curse.js';
 
 const FLACARA = '<path d="M-18 14Q-34 -12 -8 -24Q-10 -8 2 -14Q0 -36 14 -46Q36 -20 22 14Z" fill="#ff6a13"/><path d="M-8 14Q-16 -2 0 -10Q2 0 8 -4Q18 6 10 14Z" fill="#ffc42e"/>';
 import { convoiul } from './desen-convoi.js';
@@ -41,6 +42,9 @@ const numarate = (n) => Array.from({ length: n }, (_, i) => loc(-108 + ((i % 3) 
 
 const roti = `${ROTI}${sageata(-8)}${la(132, 20, 0.36, b.FARA_ROTI)}`;
 const drum = (tip, start, final) => `${la(-168, 0, 0.8, start)}${['drept', 'drept'].map((f, i) => la(-60 + i * 92, 6, 0.6, bucata(tip, f), 'balon-pleaca')).join('')}${la(166, 0, 0.8, final)}`;
+// „Curse”.
+const sosea = (alt = '') => `<path d="M-74 54L-22 -50H22L74 54Z" fill="#5b6268" stroke="#23404a" stroke-width="4"/><path d="M0 46V24M0 8V-8M0 -20V-32" stroke="#fff" stroke-width="6"/>${alt}`;
+const FULGER = '<path d="M6 -28L-18 5H-2L-7 28L18 -6H2Z" fill="#ffe14a" stroke="#23404a" stroke-width="4" stroke-linejoin="round"/>';
 // Cartonașe la rând → robotul → acasă; ordinea de aici nu e un răspuns.
 const robotel = (comenzi, final) => `${comenzi.map((c, i) => la(-184 + i * 62, 0, 0.54, cartonas(c, directii(comenzi, 0)[i]))).join('')}${sageata(-6)}${la(76, 0, 0.62, ROBOT, 'balon-pleaca')}${la(176, 0, 0.66, final)}`;
 const unde = (n) => `${numarate(n)}${sageata(28)}${la(142, 0, 1.1, LADA)}`;
@@ -298,32 +302,16 @@ export const CERINTE = {
   'desfa-tot': `${la(-124, 4, 0.8, b.MOTOR)}${sageata(-40)}${trei([b.FILTRU, b.dintata(24), b.SURUB], 44, 62, 0.7)}`,
   'desfa-intreg': `${trei([b.FILTRU, b.dintata(24), b.GARNITURA], -146, 62, 0.72)}${sageata(46)}${la(136, 4, 0.8, `${b.MOTOR}${golul(0, 3, 44, 44)}`)}`,
 
-  'curse-alege': masini(treiMasini),
-  'curse-maxim': masini(`${la(-130, 0, 0.9, `${la(-46, 0, 1, b.VITEZA)}${b.masina(b.ALBASTRA, 8)}`, 'balon-pleaca')}${la(8, 0, 0.9, `${la(-46, 0, 1, b.VITEZA)}${b.masina(b.GRI)}`, 'balon-pleaca')}`),
-  'curse-remorca': masini(`${la(-176, 0, 1, b.masina(b.GALBENA), 'balon-pleaca')}${la(0, 0, 1, `<path fill="#c98f4e" stroke="#23404a" stroke-width="4" d="M-108 -14H-58V12H-108Z"/><circle cx="-82" cy="16" r="10" fill="#2f3437"/><path stroke="#23404a" stroke-width="5" d="M-58 8H-44"/>${b.masina(b.GRI)}`, 'balon-pleaca')}`),
-  'curse-deal': `${treiMasini}${la(150, 0, 0.8, b.deal(6))}${la(190, -24, 0.5, b.FINIS)}`,
-  'curse-semafor': `${b.SEMAFOR}${deget(62, 10)}`,
-  'curse-foc': `${la(-120, 12, 0.75, CASA)}${la(-120, -18, 0.6, FLACARA, 'balon-sare')}${la(80, 0, 1, b.SEMAFOR)}${deget(142, 10)}`,
-  'curse-frana-incet': `${la(-110, 0, 1.1, b.masina(b.GALBENA), 'balon-pleaca')}${sageata(0)}${la(110, 0, 1.1, golul(0, 0, 100, 50))}`,
-  'curse-frana': `${la(-130, 0, 1, `${la(-46, 0, 1, b.VITEZA)}${b.masina(b.GALBENA, 8)}`, 'balon-pleaca')}${sageata(-42)}${STEAGURI.map((d, i) => la(34 + i * 62, 0, 1, d)).join('')}${deget(98, 10)}`,
-  'curse-zapada': `${trei([b.cauciuc('M-14 -18L0 -26L14 -18M-14 0L0 -8L14 0M-14 18L0 10L14 18'), b.cauciuc('M-8 -26V26M8 -26V26'), b.cauciuc('')], -176, 66, 1)}${sageata(26)}${la(134, 4, 1.2, b.masina(b.GALBENA))}<path stroke="#9fd8f2" stroke-width="10" stroke-linecap="round" d="M70 42H200"/>`,
-  'curse-avans': `${STEAGURI.map((d, i) => la(-196 + i * 58, 0, 0.9, d)).join('')}${deget(-124, 10)}${sageata(-8)}${la(74, -20, 0.75, b.masina(b.GRI))}${la(74, 26, 0.75, b.masina(b.GALBENA))}${la(150, 0, 1, b.FINIS)}`,
-  'curse-noroi': `${trei([b.MOV, '#1b2a4a', '#6f8f45'].map((c) => b.masina(c)), -178, 98, 0.9, 6)}${sageata(96)}${la(156, 4, 0.75, `${b.petic('normal')}<ellipse cx="0" cy="8" rx="66" ry="34" fill="#5b3d28"/>`)}`,
-  'curse-nea-uscat': `${la(-110, 0, 1.1, b.masina(b.GALBENA), 'balon-pleaca')}${sageata(0)}${la(110, 0, 1.1, golul(0, 0, 100, 50))}`,
-  'curse-nea': `${la(-160, 0, 0.9, `${b.masina(b.GALBENA)}<path stroke="#9fd8f2" stroke-width="10" stroke-linecap="round" d="M-60 32H60"/>`)}${STEAGURI.map((d, i) => la(-56 + i * 62, 0, 1, d)).join('')}${deget(8, 10)}${sageata(116)}${la(184, 0, 0.9, b.OM_DE_ZAPADA)}`,
-  'curse-remorci': `${[b.GALBENA, b.MOV, '#c9302a'].map((c, i) => la(-160 + i * 104, 0, 0.62, `<path fill="#c98f4e" stroke="#23404a" stroke-width="4" d="M-108 -14H-58V12H-108Z"/><circle cx="-82" cy="16" r="10" fill="#2f3437"/><path stroke="#23404a" stroke-width="5" d="M-58 8H-44"/>${b.masina(c)}`, 'balon-pleaca')).join('')}${la(150, 0, 0.8, b.deal(6))}${la(190, -24, 0.5, b.FINIS)}`,
-  'curse-scurt': `${douaMasini(b.ALBASTRA, '#1b2a4a')}<path stroke="#4d5459" stroke-width="16" stroke-linecap="round" d="M-24 0H60"/>${la(94, 0, 1, b.FINIS)}`,
-  'curse-lung': `${douaMasini(b.ALBASTRA, '#1b2a4a', -210)}<path stroke="#4d5459" stroke-width="16" stroke-linecap="round" d="M-84 0H170"/>${la(196, 0, 0.8, b.FINIS)}`,
-  'curse-avans-doi': `${STEAGURI.map((d, i) => la(-196 + i * 58, 0, 0.9, d)).join('')}${deget(-124, 10)}${sageata(-8)}${[b.GRI, '#6f8f45', '#ff7a00'].map((c, i) => la(74, -32 + i * 32, 0.6, b.masina(c))).join('')}${la(150, 0, 1, b.FINIS)}`,
-  'curse-cine-stinge': `${la(-140, 12, 0.75, CASA)}${la(-140, -18, 0.6, FLACARA, 'balon-sare')}${sageata(-56)}${CINE_AJUTA}`,
-  'curse-cine-prinde': `${la(-140, 0, 1, `${la(-46, 0, 1, b.VITEZA)}${b.masina(b.MOV, 8)}`, 'balon-pleaca')}${sageata(-56)}${CINE_AJUTA}`,
-  'curse-deal-nins': `${trei([b.MOV, b.GALBENA, b.GRI].map((c) => b.masina(c)), -178, 98, 0.9, 6)}${la(150, 0, 0.8, `${b.deal(6)}<path fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" d="M-84 40Q-40 38 0 4T74 -10"/>${[-50, 0, 44].map((x) => `<circle cx="${x}" cy="-34" r="6" fill="#9fd8f2"/>`).join('')}`)}`,
-  'curse-ce-roti': `${trei([b.cauciuc('M-14 -18L0 -26L14 -18M-14 0L0 -8L14 0M-14 18L0 10L14 18'), b.cauciuc('M-8 -26V26M8 -26V26'), b.cauciuc('')], -186, 66, 1)}${sageata(16)}${la(130, 0, 0.8, `${b.deal(6)}<path fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" d="M-84 40Q-40 38 0 4T74 -10"/>`)}${la(96, 8, 0.6, b.masina(b.GRI))}`,
-  'curse-turneu': `${douaMasini(b.GALBENA, b.MOV)}${sageata(0)}${golul(80, 0, 90, 56)}${la(180, 0, 0.9, b.CUPA)}`,
-  'curse-finala': `${douaMasini(b.MOV, '#2f9fb5')}${sageata(0)}${la(84, 0, 0.7, b.deal(6))}${la(180, 0, 0.9, b.CUPA)}`,
-  'curse-garaj': `${treiMasini}${deget(-70, 10)}${sageata(66)}${[116, 186].map((x) => golul(x, 0, 58, 34)).join('')}`,
-  'curse-drum-foc': `${trei([b.petic('normal'), `${b.petic('normal')}<ellipse cx="0" cy="8" rx="66" ry="34" fill="#5b3d28"/>`, `${la(0, 8, 0.9, CASA)}${la(0, -30, 1, FLACARA)}`], -180, 82, 0.42)}${sageata(56)}${la(142, 0, 1.1, b.masina(b.ALBASTRA))}`,
-  'curse-drum': `${trei([b.petic('normal'), `${b.petic('normal')}<ellipse cx="0" cy="8" rx="66" ry="34" fill="#5b3d28"/>`, la(0, 0, 1.2, b.deal(-10))], -180, 82, 0.42)}${sageata(56)}${la(142, 0, 1.1, b.masina(b.ALBASTRA))}`,
+  'curse-alege': `${la(-150, 0, 1, b.masina('#e2402f'))}${la(0, 0, 1, b.masina('#ffc42e'))}${la(150, 0, 1, b.masina('#2f7fc1'))}${deget(6, 22)}`,
+  'curse-condu': `${sosea()}<path d="M-104 34H104M-88 18L-106 34L-88 50M88 18L106 34L88 50" fill="none" stroke="#2f9e58" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>${la(0, 18, 1, `<g class="balon-pleaca">${b.masina('#e2402f')}</g>`)}`,
+  'curse-turbo': `${la(-120, 0, 1, FULGER)}${la(-70, 0, 1, FULGER)}${la(-20, 0, 1, FULGER)}${sageata(34)}${la(130, 0, 1.15, `<circle r="42" fill="#23404a"/>${FULGER}`, 'balon-sare')}`,
+  'curse-boxe': `${la(-90, 0, 0.72, ROATA('curse'))}${deget(-84, 26)}${sageata(0)}${la(110, 0, 1.2, b.masina('#e2402f'))}`,
+  'curse-roti': `${la(-160, 0, 0.6, ROATA('curse'))}${la(-70, 0, 0.6, ROATA('ploaie'))}${la(20, 0, 0.6, ROATA('iarna'))}${sageata(86)}${la(172, 0, 1, b.masina('#e2402f'))}`,
+  'curse-prinde': `${la(-120, 0, 1.1, b.masina('#1b2a4a'), 'balon-pleaca')}<path d="M-128 -30H-112" stroke="#e2402f" stroke-width="9" stroke-linecap="round"/>${sageata(-20)}${la(110, 0, 1.1, b.masina('#e2402f'))}${la(112, -34, 0.42, LUCRURI.cadou)}`,
+  'curse-foc': `${la(-120, 0, 1.2, b.masina('#e2402f'), 'balon-pleaca')}${sageata(-20)}${la(110, 4, 0.8, CASA)}${la(110, -34, 1, FLACARA)}`,
+  'curse-stinge': `${la(-70, 0, 1.3, FLACARA, 'balon-sare')}${deget(-62, 20)}${sageata(10)}${la(110, 0, 1, '<path d="M0 -34Q26 4 0 28Q-26 4 0 -34Z" fill="#3fb0d2" stroke="#23404a" stroke-width="4"/>')}`,
+  'curse-pista': `${[['#8fce62', -140], ['#f3dda4', 0], ['#e6f0f7', 140]].map(([k, x]) => `<g transform="translate(${x} 0)"><rect x="-54" y="-38" width="108" height="76" rx="14" fill="${k}" stroke="#23404a" stroke-width="4"/><path d="M-32 0Q-32 -22 -8 -20T20 -18T30 8T0 14T-32 0Z" fill="none" stroke="#5b6268" stroke-width="9"/></g>`).join('')}${deget(6, 26)}`,
+  'curse-iar': `${la(-80, 0, 1, '<circle r="40" fill="#fff" stroke="#23404a" stroke-width="4"/><path d="M17 -13A21 21 0 1 0 21 5M20 -26V-11H5" fill="none" stroke="#23404a" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>')}${la(80, 0, 1, '<circle r="40" fill="#2f9e58"/><path d="M-18 0H17M3 -15L18 0L3 15" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>')}`,
 
   'casa-sapa': `${la(-60, 0, 1, b.cupa(false), 'balon-pleaca')}${sageata(4)}${la(130, 0, 0.9, b.GROAPA)}`,
   'casa-incarca': `${la(-100, 4, 1, b.cupa(true), 'balon-pleaca')}${sageata(-22)}${la(100, 4, 1.1, b.BASCULANTA)}`,

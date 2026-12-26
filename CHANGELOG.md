@@ -4,6 +4,15 @@ Ce s-a schimbat în joc, cu cele mai noi sus. Între paranteze e commitul, pentr
 
 ## 27 decembrie 2026
 
+### Curse
+- Jocul e refăcut de la capăt: acum copilul conduce. Camera e în spatele mașinii, iar mașina merge unde ține degetul.
+- 13 runde în locul celor 16 vechi, pe nouă piste: pajiște, dealuri, plajă, pistă de jucării cu looping, oraș noaptea, șantier, zăpadă, canion cu prăpastie și spațiu.
+- Pe drum sunt fulgere care umplu butonul turbo, săgeți care împing, rampe, bălți, cutii și cuburi care zboară, animale care se feresc.
+- La ploaie și la zăpadă, mașina intră la boxe: roțile vechi jos, apoi se aleg cauciucurile potrivite.
+- Poliția prinde mașina roșie cu cadoul, pompierii ajung la casa care arde și o sting.
+- Podium cu cupă la sfârșit. Ultima rundă e liberă: orice mașină din garaj, pe orice pistă.
+- Rundele jucate la cursele vechi pornesc de la zero.
+
 ### Robotul șofer
 
 - Săgețile arată acum încotro merge robotul pe ecran și se întorc odată cu el, și la mers, și la viraje.

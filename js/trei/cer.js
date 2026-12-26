@@ -8,6 +8,11 @@ const VREME = {
   ploaie: { sus: '#5c7183', jos: '#a3b3bb', soare: '#dbe6ee', tare: 1.1, mediu: 0.55, umbra: '#56604f', plin: 0.4, nori: '#8d99a3' },
   frig: { sus: '#7fa3c4', jos: '#dde7ee', soare: '#e8efff', tare: 1.9, mediu: 0.6, umbra: '#8a93a0', plin: 0.4, nori: '#eef3f7' },
   amurg: { sus: '#2c3f78', jos: '#f0a070', soare: '#ff9a58', tare: 1.3, mediu: 0.3, umbra: '#4a4258', plin: 0.3, nori: '#e9a9a0' },
+  // Pentru „Curse”.
+  canion: { sus: '#4b8fd0', jos: '#f6dcb4', soare: '#ffd9a0', tare: 3.2, mediu: 0.7, umbra: '#a8653c', plin: 0.4, nori: '#fff3e0' },
+  camera: { sus: '#f7e3c0', jos: '#fff3dc', soare: '#fff0d2', tare: 2.6, mediu: 0.75, umbra: '#c79a62', plin: 0.5, nori: '#ffffff' },
+  oras: { sus: '#101a45', jos: '#5a4a9a', soare: '#a9b6ff', tare: 1.8, mediu: 0.62, umbra: '#4a5190', plin: 0.9, nori: '#5b5790' },
+  spatiu: { sus: '#0b0a2a', jos: '#3a1f6b', soare: '#dfe4ff', tare: 2, mediu: 0.42, umbra: '#40306f', plin: 0.6, nori: '#5b5790' },
   noapte: { sus: '#0d1738', jos: '#33497a', soare: '#8fa9e8', tare: 0.55, mediu: 0.16, umbra: '#1d2438', plin: 0.22, nori: '#47557f' },
 };
 const CULORI = ['sus', 'jos', 'soare', 'umbra', 'nori'], NUMERE = ['tare', 'mediu', 'plin'];
@@ -54,5 +59,5 @@ export function creeazaCerul({ scena, soare, plin }) {
     if (!durata) la(1); else gsap.to(k, { t: 1, duration: durata, ease: 'sine.inOut', onUpdate: () => la(k.t) });
   }
   vreme('zi');
-  return { vreme, cadru(timp) { grup.position.x = ((timp * 0.35 + 60) % 120) - 60; } };
+  return { vreme, bolta: cer, nori: grup, cadru(timp) { grup.position.x = ((timp * 0.35 + 60) % 120) - 60; } };
 }
