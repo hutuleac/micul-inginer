@@ -37,7 +37,7 @@ function semafor() {
   // Se vede și din mașină, și dinspre noi.
   const lampi = becuri.map((m, i) => grup(cilindru(0.2, 0.08, m, [0, 4.22 - i * 0.52, 0.25], 'z'), cilindru(0.2, 0.08, m, [-0.31, 4.22 - i * 0.52, 0], 'x')));
   const g = new T.Group(), s = grup(stalp, lampi);
-  s.position.set(0.7, 0, -6.1);
+  s.position.set(0.7, 0, 2.5); s.scale.setScalar(0.62); // pe dreapta: în stânga l-ar acoperi motorul; mai înalt, ar ieși din cadru
   g.add(s, plan(0.35, 3.4, F.alb, 0.1, 0.03, -0.1));
   return { g, pas(t, _, verde) { becuri.forEach((m, i) => { const e = verde ? i === 2 : i === 0; m.emissiveIntensity = e ? 1.7 : 0; m.color.set(e ? ['#ff2a1c', '#ffb31c', '#2fe05a'][i] : ['#4a1512', '#4a3a12', '#123f1d'][i]); }); } };
 }

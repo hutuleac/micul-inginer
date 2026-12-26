@@ -4,6 +4,14 @@ Ce s-a schimbat în joc, cu cele mai noi sus. Între paranteze e commitul, pentr
 
 ## 27 decembrie 2026
 
+### Mașina mea
+- Când accelerezi, mașina se vede din spate. Când frânează pentru un obstacol, camera urcă puțin, ca să se vadă ce stă pe drum. După ce se oprește, se vede iar din lateral.
+- Semnalizarea are două săgeți, stânga și dreapta, iar ambele părți se aprind. Ocolirea pornește de la săgeata stângă.
+- Luminile din spate stau exact pe stopurile fiecărei mașini.
+- Butoanele de sus sunt lipite de margine, iar vopseaua și schimbatul mașinii sunt mai mici, în stânga jos. Mașina și motorul se văd mai mari.
+- Schimbătorul arată ca unul adevărat de cutie automată: consolă cu ramă cromată și mâner de piele. E mai mic, în dreapta.
+- Semaforul stă pe partea dreaptă a drumului.
+
 ### Animalele de la fermă
 - Poantele animalelor sunt și în rundele 1–12, nu doar la ferma liberă: un animal care nu are treabă în cerință răspunde când e atins, iar cerința merge mai departe.
 - Vaca, porcul, oaia, găina și iepurele arată acum ca animalele adevărate și se mișcă la fel: merg, pasc, dau din coadă și din urechi.

@@ -64,8 +64,8 @@ function bec(g, color, locuri, raza, halo) {
 
 export function luminile(d) {
   const g = new T.Group(), doua = ([x, y, z]) => [[x, y, z], [x, y, -z]];
-  const far = bec(g, '#fff3cf', doua(d.far), 0.075, 1.5), stop = bec(g, '#ff1a0c', doua(d.stop), 0.075, 1.15), inapoi = bec(g, '#ffffff', doua([d.stop[0], d.stop[1] - 0.14, d.stop[2] - 0.12]), 0.055, 0.9);
-  const [dreapta, stanga] = [1, -1].map((k) => bec(g, '#ff9a0a', [d.semnal, [d.stop[0] + 0.04, d.stop[1] + 0.1, d.stop[2] + 0.06], [d.semnal[0] - 1.0, d.semnal[1] + 0.1, d.semnal[2] + 0.12]].map(([x, y, z]) => [x, y, k * z]), 0.06, 1.1));
+  const far = bec(g, '#fff3cf', doua(d.far), 0.075, 1.5), stop = bec(g, '#ff1a0c', doua(d.stop), 0.075, 1.15), inapoi = bec(g, '#ffffff', doua(d.inapoi), 0.055, 0.9);
+  const [dreapta, stanga] = [1, -1].map((k) => bec(g, '#ff9a0a', [d.semnal, d.semnalSpate, [d.semnal[0] - 1.0, d.semnal[1] + 0.1, d.semnal[2] + 0.12]].map(([x, y, z]) => [x, y, k * z]), 0.06, 1.1));
   const semnal = (cat, ochi, spreDreapta) => { dreapta(spreDreapta ? cat : 0, ochi); stanga(spreDreapta ? 0 : cat, ochi); };
   // Ce luminează farurile pe drum.
   const pe = stralucire('#ffe9b0', 11, 5.4), raze = [1, -1].map((s) => {

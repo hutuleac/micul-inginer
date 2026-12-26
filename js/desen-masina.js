@@ -4,7 +4,8 @@ import { cutie } from './desen-alegeri.js';
 const LINIE = 'fill="none" stroke="#23404a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"';
 export const SEMNE = {
   far: `<path d="M4 -20C-26 -20 -26 20 4 20Z" fill="#ffd54a" stroke="#23404a" stroke-width="6" stroke-linejoin="round"/><path ${LINIE} d="M14 -16L32 -20M14 0H34M14 16L32 20"/>`,
-  semnal: '<path d="M-7 -21L-35 0L-7 21ZM7 -21L35 0L7 21Z" fill="#ff9a1a" stroke="#23404a" stroke-width="6" stroke-linejoin="round"/>',
+  stanga: '<path d="M-34 0L-4 -27V-11H30V11H-4V27Z" fill="#ff9a1a" stroke="#23404a" stroke-width="6" stroke-linejoin="round"/>',
+  dreapta: '<path d="M34 0L4 -27V-11H-30V11H4V27Z" fill="#ff9a1a" stroke="#23404a" stroke-width="6" stroke-linejoin="round"/>',
   sterge: `<path d="M-34 6Q0 -32 34 6L22 24Q0 4 -22 24Z" fill="#bfe3f5" stroke="#23404a" stroke-width="6" stroke-linejoin="round"/><path ${LINIE} d="M0 24L18 -8"/><path fill="#2f7fe0" d="M-18 -34q7 9 0 13q-7 -4 0 -13M4 -40q7 9 0 13q-7 -4 0 -13"/>`,
   buson: '<path d="M-22 26V-20Q-22 -26 -16 -26H4Q10 -26 10 -20V26Z" fill="#d8322a" stroke="#23404a" stroke-width="6" stroke-linejoin="round"/><rect x="-13" y="-17" width="14" height="12" rx="2" fill="#fff"/><path fill="none" stroke="#23404a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" d="M10 2H18V16Q24 22 28 16V-8L18 -20"/>',
   claxon: `<path d="M-28 -8H-12L10 -24V24L-12 8H-28Z" fill="#ffd54a" stroke="#23404a" stroke-width="6" stroke-linejoin="round"/><path ${LINIE} d="M20 -12Q28 0 20 12"/>`,
@@ -13,11 +14,19 @@ export const SEMNE = {
 };
 export const semn = (fel, s = 1) => `<g transform="scale(${s})"><circle class="fata" r="40" fill="#fff" stroke="#23404a" stroke-width="5"/><g transform="scale(.82)">${SEMNE[fel]}</g></g>`;
 
-// Schimbătorul: P, R, N, D, ca la o mașină automată. Săgeata spune încotro merge.
-export const PAS_TREAPTA = 126;
+// Schimbătorul: P, R, N, D, ca la o mașină automată. Consolă cu ramă cromată, mâner din piele cu buton și burduf; litera treptei se aprinde.
+export const PAS_TREAPTA = 74;
 const PICTE = { P: '<rect x="-9" y="-9" width="18" height="18" rx="3" fill="currentColor"/>', R: '<path fill="currentColor" d="M-14 0L6 -12V12Z"/>', N: '<circle r="8" fill="none" stroke="currentColor" stroke-width="5"/>', D: '<path fill="currentColor" d="M14 0L-6 -12V12Z"/>' };
-export const maneta = (trepte) => `<rect x="-56" y="-62" width="112" height="${(trepte.length - 1) * PAS_TREAPTA + 124}" rx="50" fill="#1b2023" stroke="#4b555a" stroke-width="4"/><path stroke="#3a4347" stroke-width="14" stroke-linecap="round" d="M0 0V${(trepte.length - 1) * PAS_TREAPTA}"/>
-  <circle class="maneta-cap" r="47" fill="#ffd54a" stroke="#fff" stroke-width="5"/>${trepte.map((t, i) => `<g class="treapta" data-treapta="${t}" transform="translate(0 ${i * PAS_TREAPTA})" color="#dfe6e8"><text x="-13" dy=".35em" text-anchor="middle" font-size="46" font-weight="800" font-family="system-ui" fill="currentColor">${t}</text><g transform="translate(23 0) scale(.9)">${PICTE[t]}</g></g>`).join('')}`;
+const degrade = (id, culori, x2 = 0, y2 = 1) => `<linearGradient id="${id}" x2="${x2}" y2="${y2}">${culori.map((c, i) => `<stop offset="${i / (culori.length - 1)}" stop-color="${c}"/>`).join('')}</linearGradient>`;
+export function maneta(trepte) {
+  const h = (trepte.length - 1) * PAS_TREAPTA;
+  return `<defs>${degrade('crom', ['#f7fafb', '#8d989e', '#e4eaec', '#6d787e'], 1)}${degrade('consola', ['#343b3f', '#171b1d'])}${degrade('piele', ['#565e63', '#23282b', '#0f1213'])}</defs>
+  <rect x="-50" y="-46" width="100" height="${h + 92}" rx="24" fill="url(#crom)"/><rect x="-45" y="-41" width="90" height="${h + 82}" rx="19" fill="url(#consola)"/>
+  <rect x="2" y="-20" width="26" height="${h + 40}" rx="13" fill="#050607" stroke="url(#crom)" stroke-width="3"/>
+  ${trepte.map((t, i) => `<g class="treapta" data-treapta="${t}" transform="translate(0 ${i * PAS_TREAPTA})" color="#aab4b8"><text x="-27" dy=".35em" text-anchor="middle" font-size="30" font-weight="800" font-family="system-ui" fill="currentColor">${t}</text><g transform="translate(15 0) scale(.62)">${PICTE[t]}</g></g>`).join('')}
+  <g class="maneta-cap" pointer-events="none"><g transform="translate(15 0)"><ellipse cy="7" rx="30" ry="27" fill="#000" opacity=".35"/><ellipse cy="3" rx="27" ry="23" fill="#1c2022"/><ellipse cy="2" rx="21" ry="17" fill="none" stroke="#3b4347" stroke-width="3"/>
+    <rect x="-27" y="-22" width="54" height="36" rx="16" fill="url(#piele)" stroke="url(#crom)" stroke-width="3.5"/><path fill="none" stroke="#8b969b" stroke-width="1.6" stroke-dasharray="3.5 3" d="M-17 6H17"/><path fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".45" d="M-14 -15H10"/><rect x="-31" y="-11" width="9" height="15" rx="4" fill="url(#crom)"/></g></g>`;
+}
 
 export const MASINUTA = '<path d="M-70 14V-4Q-68 -14 -52 -16L-34 -40Q-30 -46 -20 -46H12Q20 -46 26 -40L44 -18Q68 -14 70 0V14Q70 20 62 20H-62Q-70 20 -70 14Z" fill="#ffcf00" stroke="#23404a" stroke-width="6" stroke-linejoin="round"/><path d="M-36 -18L-22 -36H-6V-18ZM4 -18V-36H12L28 -18Z" fill="#bfe3f5" stroke="#23404a" stroke-width="4" stroke-linejoin="round"/><g fill="#2b3a40" stroke="#23404a" stroke-width="4"><circle cx="-38" cy="20" r="16"/><circle cx="38" cy="20" r="16"/></g><g fill="#cfd8db"><circle cx="-38" cy="20" r="7"/><circle cx="38" cy="20" r="7"/></g>';
 export const MANETA_MICA = '<rect x="-24" y="-50" width="48" height="100" rx="22" fill="#1b2023"/><path stroke="#4b555a" stroke-width="8" stroke-linecap="round" d="M0 -26V26"/><path stroke="#ffd54a" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 11" d="M0 -22V8"/><circle cy="26" r="17" fill="#ffd54a" stroke="#fff" stroke-width="3"/><path fill="#23404a" d="M10 26L-5 17V35Z"/>';
