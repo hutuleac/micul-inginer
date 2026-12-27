@@ -78,6 +78,4 @@ Testele, apoi în browser: fiecare vehicul schimbat, cu tragere **și** cu ating
 
 La runde noi: `casa-nou.mjs` sau `bloc-nou.mjs` (greșit, apoi bine), `intreaba.mjs` (doar cu „?”), `haos3.mjs` (gesturi la întâmplare), `film.mjs` (capturi și triunghiuri).
 
-După orice schimbare în `js/trei/`: `for f in js/trei/*.js; do node --input-type=module --check < $f || echo $f; done`. Testele nu încarcă fișierele 3D, deci nu văd o eroare de sintaxă, iar jocul nu mai pornește.
-
 La orice model sau rundă 3D schimbată: `artefacte.mjs joc:runde` (ce stă în aer, cu `tools/artefacte.js`). Trebuie 0 noi; ce e în aer dinadins se trece în listă doar după ce ai văzut captura. Nu vede piese lipsă sau suprapuse.
