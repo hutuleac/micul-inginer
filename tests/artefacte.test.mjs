@@ -27,3 +27,15 @@ test('ce se sprijină pe ceva care plutește plutește și el, într-un singur g
   assert.equal(r.length, 1);
   assert.equal(r[0].bucati, 2);
 });
+
+test('pe un deal se stă pe teren, nu pe y = 0; ce e deasupra lui tot plutește', () => {
+  // O pantă lată: y = x / 10. Cuburile au fața de jos atinsă de ea într-un colț.
+  const teren = new Float32Array([0, 0, -50, 100, 10, -50, 100, 10, 50, 0, 0, -50, 100, 10, 50, 0, 0, 50]);
+  const piese = [{ t: cub(20, 2, 0), nume: 'pe deal' }, { t: cub(40, 4.6, 0), nume: 'aer' }];
+  assert.deepEqual(plutesc(piese, { teren: [teren] }).map((g) => g.nume), ['aer']);
+});
+
+test('ce e lat și mult deasupra (un nor, un acoperiș) nu ține nimic', () => {
+  const nor = new Float32Array([0, 20, -50, 100, 20, -50, 100, 20, 50]);
+  assert.equal(plutesc([{ t: cub(60, 5, -40), nume: 'aer' }], { teren: [nor] }).length, 1);
+});

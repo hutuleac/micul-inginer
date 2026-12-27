@@ -4,6 +4,10 @@ Ce s-a schimbat în joc, cu cele mai noi sus. Între paranteze e commitul, pentr
 
 ## 27 decembrie 2026
 
+### Casa și blocul: piese prinse la locul lor
+- Spătarul băncii din parc atinge scândurile și picioarele.
+- Merele din pomii casei stau pe coroană, nu în aer lângă ea.
+
 ### Ferma: iarbă și pământ cu relief
 - Lumina prinde asperitățile ierbii și ale pământului.
 
