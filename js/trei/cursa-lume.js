@@ -72,15 +72,15 @@ const COAJA = '#7a5230', P = {
   floare: (k) => [cil(0.05, 0.8, '#4d8f3a', [0, 0.4, 0], 0.05, 5), sfera(0.27, k, [0, 0.9, 0], [1, 0.6, 1], 7), sfera(0.12, '#ffd23c', [0, 1.04, 0], [1, 1, 1], 5)],
   balot: () => [cil(1.1, 1.7, '#e0b850', [0, 1.1, 0], 1.1, 14, [Math.PI / 2, 0, 0]), cil(0.6, 1.74, '#c99a38', [0, 1.1, 0], 0.6, 12, [Math.PI / 2, 0, 0])],
   hambar: () => [cub(9, 5, 7, '#c4402a', [0, 2.5, 0]), cub(6.4, 0.4, 7.8, '#6b7378', [-2.35, 6.3, 0], [0, 0, 0.62]), cub(6.4, 0.4, 7.8, '#6b7378', [2.35, 6.3, 0], [0, 0, -0.62]), cub(5.4, 2.2, 6.9, '#c4402a', [0, 5.6, 0]), cub(3, 3.6, 0.2, '#fff', [0, 1.8, 3.5]), cub(2.6, 3.2, 0.3, '#8d2c1c', [0, 1.7, 3.5])],
-  palmier: () => [[0, 1, 2, 3, 4].map((i) => cil(0.36 - i * 0.03, 1.5, i % 2 ? '#a77c4d' : '#956b3f', [i * i * 0.09, 0.7 + i * 1.35, 0], 0.28 - i * 0.02, 7, [0, 0, -i * 0.09])), [0, 1, 2, 3, 4, 5, 6].map((i) => { const a = i * 0.9; return { g: new T.SphereGeometry(1, 7, 5), k: i % 2 ? '#3f9b4c' : '#57b35a', loc: [1.5 + Math.cos(a) * 1.7, 6.7 - (i % 2) * 0.35, Math.sin(a) * 1.7], rot: [0, -a, -0.35], s: [1.9, 0.14, 0.45] }; }), sfera(0.3, '#6b4526', [1.3, 6.4, 0.35], [1, 1, 1], 7), sfera(0.3, '#6b4526', [1.7, 6.4, -0.3], [1, 1, 1], 7)],
-  umbrela: (k) => [cil(0.08, 3.4, '#f3f1ea', [0, 1.7, 0], 0.08, 6), con(2.2, 1.1, k, [0, 3.4, 0], 10), cub(2.6, 0.12, 1.1, '#ffffff', [1.8, 0.35, 1.2]), cub(1, 0.12, 1.1, '#ffffff', [3.3, 0.75, 1.2], [0, 0, 0.8])],
+  palmier: () => [[0, 1, 2, 3, 4].map((i) => cil(0.36 - i * 0.03, 1.5, i % 2 ? '#a77c4d' : '#956b3f', [i * i * 0.09, 0.7 + i * 1.35, 0], 0.28 - i * 0.02, 7, [0, 0, -i * 0.09])), [0, 1, 2, 3, 4, 5, 6].map((i) => { const a = i * 0.9; return { g: new T.SphereGeometry(1, 7, 5), k: i % 2 ? '#3f9b4c' : '#57b35a', loc: [1.5 + Math.cos(a) * 1.7, 6.2 - (i % 2) * 0.35, Math.sin(a) * 1.7], rot: [0, -a, -0.35], s: [1.9, 0.14, 0.45] }; }), sfera(0.3, '#6b4526', [1.3, 6.4, 0.35], [1, 1, 1], 7), sfera(0.3, '#6b4526', [1.7, 6.4, -0.3], [1, 1, 1], 7)],
+  umbrela: (k) => [cil(0.08, 3.4, '#f3f1ea', [0, 1.7, 0], 0.08, 6), con(2.2, 1.1, k, [0, 3.4, 0], 10), cub(2.6, 0.12, 1.1, '#ffffff', [1.8, 0.2, 1.2]), cub(1, 0.12, 1.1, '#ffffff', [3.3, 0.6, 1.2], [0, 0, 0.8])],
   castel: () => [cub(4, 1.6, 4, '#e8c67e', [0, 0.8, 0]), [[-1.8, -1.8], [1.8, -1.8], [-1.8, 1.8], [1.8, 1.8]].map(([x, z]) => [cil(0.85, 3, '#edd08e', [x, 1.5, z], 0.75, 10), con(1, 1.2, '#dcb766', [x, 3.6, z], 10)]), cil(1, 4.2, '#edd08e', [0, 2.1, 0], 0.9, 10), con(1.2, 1.4, '#dcb766', [0, 4.9, 0], 10), cil(0.05, 1.4, '#fff', [0, 6.2, 0], 0.05, 5), cub(0.9, 0.5, 0.05, '#e2402f', [0.45, 6.6, 0])],
   barca: () => [{ g: new T.SphereGeometry(1, 12, 8), k: '#ffffff', loc: [0, 0.2, 0], s: [3.4, 1, 1.3] }, cub(5, 0.3, 1.8, '#c4402a', [0, 0.8, 0]), cil(0.1, 6.5, '#8a6a45', [0.3, 4, 0], 0.1, 6), { g: new T.CylinderGeometry(0.01, 2.6, 5, 3), k: '#fff3e0', loc: [-0.9, 4, 0], rot: [0, 0, 0], s: [0.9, 1, 0.06] }],
   far: () => [0, 1, 2, 3].map((i) => cil(2.2 - i * 0.3, 3.4, i % 2 ? '#ffffff' : '#e2402f', [0, 1.7 + i * 3.4, 0], 1.9 - i * 0.3, 14)).concat([luce(cil(0.9, 1.5, '#fff2a8', [0, 14.4, 0], 0.9, 10)), con(1.5, 1.4, '#e2402f', [0, 15.9, 0], 12)]),
   creion: (k) => [cil(1.3, 16, k, [0, 8, 0], 1.3, 6), con(1.3, 3.2, '#f0cf9a', [0, 17.6, 0], 6), con(0.45, 1.1, k, [0, 18.7, 0], 6), cil(1.32, 1.2, '#c9d0d4', [0, 0.9, 0], 1.32, 10), cil(1.25, 1.4, '#f28da8', [0, 0.1, 0], 1.25, 10)],
   cuburi: (a, b, c) => [cub(6, 6, 6, a, [0, 3, 0]), cub(6.1, 3.6, 3.6, '#fff', [0, 3, 0]), cub(6.15, 2.6, 2.6, a, [0, 3, 0]), cub(5.4, 5.4, 5.4, b, [0.6, 8.7, 0.3], [0, 0.4, 0]), cub(4.6, 4.6, 4.6, c, [-0.4, 13.7, 0], [0, -0.3, 0])],
-  rata: () => [sfera(5, '#ffd02e', [0, 4.4, 0], [1.25, 0.85, 1], 18), sfera(3.1, '#ffd02e', [4.2, 10, 0], [1, 1, 1], 16), { g: new T.SphereGeometry(1, 10, 7), k: '#f27a1a', loc: [7.5, 9.6, 0], s: [1.5, 0.5, 1.3] }, [-1, 1].map((k) => [sfera(0.55, '#ffffff', [6.6, 11.1, k * 1.3], [1, 1, 1], 9), sfera(0.35, '#1f2427', [7, 11.2, k * 1.45], [1, 1, 1], 8), sfera(2.4, '#f5bd12', [-1, 5, k * 4.4], [1.4, 0.8, 0.35], 10)]), con(1.6, 3.4, '#ffd02e', [-6, 6.6, 0], 8, [0, 0, 0.9])],
-  carti: () => [cub(16, 2.4, 11, '#2f7fc1', [0, 1.2, 0]), cub(15.6, 1.8, 11.1, '#fffaf0', [0.4, 1.2, 0]), cub(14, 2.2, 10, '#c43d6b', [0.5, 3.6, 0], [0, 0.25, 0]), cub(13.7, 1.6, 10.1, '#fffaf0', [0.8, 3.6, 0], [0, 0.25, 0]), cub(12, 2, 9, '#2f9e58', [-0.4, 5.7, 0], [0, -0.2, 0])],
+  rata: () => [sfera(5, '#ffd02e', [0, 4.25, 0], [1.25, 0.85, 1], 18), sfera(3.1, '#ffd02e', [4.2, 10, 0], [1, 1, 1], 16), { g: new T.SphereGeometry(1, 10, 7), k: '#f27a1a', loc: [7.5, 9.6, 0], s: [1.5, 0.5, 1.3] }, [-1, 1].map((k) => [sfera(0.55, '#ffffff', [6.6, 11.1, k * 1.3], [1, 1, 1], 9), sfera(0.35, '#1f2427', [7, 11.2, k * 1.45], [1, 1, 1], 8), sfera(2.4, '#f5bd12', [-1, 5, k * 4.4], [1.4, 0.8, 0.35], 10)]), con(1.6, 3.4, '#ffd02e', [-6, 6.6, 0], 8, [0, 0, 0.9])],
+  carti: () => [cub(16, 2.4, 11, '#2f7fc1', [0, 1.2, 0]), cub(15.6, 1.8, 11.1, '#fffaf0', [0.4, 1.2, 0]), cub(14, 2.2, 10, '#c43d6b', [0.5, 3.5, 0], [0, 0.25, 0]), cub(13.7, 1.6, 10.1, '#fffaf0', [0.8, 3.5, 0], [0, 0.25, 0]), cub(12, 2, 9, '#2f9e58', [-0.4, 5.6, 0], [0, -0.2, 0])],
   bloc: (k, inalt, f) => [cub(12, inalt, 12, k, [0, inalt / 2, 0]), cub(12.6, 0.8, 12.6, '#23283f', [0, inalt, 0]), Array.from({ length: Math.floor(inalt / 3.4) - 1 }, (_, i) => [-4, -1.35, 1.35, 4].map((x, j) => ((i * 7 + j * 3 + f) % 5 < 3 ? [[x, 6.03, 0], [x, -6.03, 0], [6.03, x, 1], [-6.03, x, 1]].map(([a, b, l]) => luce(cub(l ? 0.1 : 1.5, 1.7, l ? 1.5 : 0.1, (i + j + f) % 4 ? '#ffe08a' : '#8fe3ff', [a, 3.4 + i * 3.4, b]))) : null)))],
   felinar: () => [cil(0.12, 6.4, '#2b3050', [0, 3.2, 0], 0.1, 6), cub(1.6, 0.12, 0.14, '#2b3050', [0.7, 6.4, 0]), luce(sfera(0.42, '#fff0b0', [1.4, 6.15, 0], [1, 0.8, 1], 8))],
   neon: (k, k2) => [cil(0.2, 6, '#2b3050', [-3, 3, 0], 0.2, 6), cil(0.2, 6, '#2b3050', [3, 3, 0], 0.2, 6), cub(9, 4.4, 0.4, '#1a1f3c', [0, 7.6, 0]), [[0, 9.7, 9, 0.22], [0, 5.5, 9, 0.22]].map(([x, y, l, h]) => luce(cub(l, h, 0.6, k, [x, y, 0]))), [-1, 1].map((s) => [luce(cub(1.1, 1.1, 0.6, k2, [s * 1.4, 7.1, 0])), luce(cub(3.4, 1, 0.6, k2, [0, 7.8, 0])), luce(cub(1.8, 0.8, 0.6, k2, [0, 8.5, 0]))])],
@@ -171,13 +171,18 @@ function terenul(c, f, circ) {
   g.setAttribute('position', new T.BufferAttribute(poz, 3)); g.setAttribute('color', new T.BufferAttribute(cul, 3)); g.setIndex(idx); g.computeVertexNormals();
   const o = new T.Mesh(g, new T.MeshStandardMaterial({ vertexColors: true, roughness: 1, metalness: 0 }));
   o.receiveShadow = true;
-  return { o, sub };
+  // `jos` e înălțimea plasei desenate: între vârfuri trece pe sub `sub`, iar ce stă după `sub` rămâne în aer.
+  const jos = (x, z) => {
+    const u = (x - x0) / D, v = (z - z0) / D, k = Math.floor(u), j = Math.floor(v), a = u - k, b = v - j, h = (k, j) => poz[(j * (nx + 1) + k) * 3 + 1];
+    return a + b <= 1 ? h(k, j) + a * (h(k + 1, j) - h(k, j)) + b * (h(k, j + 1) - h(k, j)) : h(k + 1, j + 1) + (1 - a) * (h(k, j + 1) - h(k + 1, j + 1)) + (1 - b) * (h(k + 1, j) - h(k + 1, j + 1));
+  };
+  return { o, sub, jos };
 }
 
 const PIELE = ['#f2c9a0', '#c98d5e', '#8a5a3a', '#ffdcb8'], HAINE = ['#e2402f', '#2f7fc1', '#ffc42e', '#2f9e58', '#8a55b8', '#ff8a3c', '#ffffff'];
 function tribuna() {
   const rand = zarul(5), g = new T.Group(), oameni = [], sar = [];
-  g.add(obiect([[0, 1, 2, 3].map((i) => cub(34, 1.1, 1.7, i % 2 ? '#dfe5e8' : '#c5ced3', [0, 0.55 + i * 1.1, -i * 1.7])), cub(36, 0.4, 9, '#e2402f', [0, 9.6, -3.4], [0.12, 0, 0]), [-17, 0, 17].map((x) => cil(0.2, 9.4, '#8b979d', [x, 4.7, -6.4], 0.2, 7))]));
+  g.add(obiect([[0, 1, 2, 3].map((i) => cub(34, 1.1, 1.7, i % 2 ? '#dfe5e8' : '#c5ced3', [0, 0.55 + i * 1.1, -i * 1.7])), cub(36, 0.4, 9, '#e2402f', [0, 9.6, -3.4], [0.12, 0, 0]), [-17, 0, 17].map((x) => cil(0.2, 9.85, '#8b979d', [x, 4.925, -6.4], 0.2, 7))]));
   for (let i = 0; i < 4; i++) for (let k = 0; k < 19; k++) if (rand() < 0.86) oameni.push([-16 + k * 1.78 + rand() * 0.4, 1.1 + i * 1.1, -i * 1.7]);
   const corp = new T.InstancedMesh(new T.CylinderGeometry(0.26, 0.4, 1, 7), new T.MeshStandardMaterial({ roughness: 0.9 }), oameni.length), cap = new T.InstancedMesh(new T.SphereGeometry(0.3, 9, 7), new T.MeshStandardMaterial({ roughness: 0.8 }), oameni.length);
   oameni.forEach((_, i) => { corp.setColorAt(i, C(HAINE[Math.floor(rand() * HAINE.length)])); cap.setColorAt(i, C(PIELE[Math.floor(rand() * PIELE.length)])); sar.push(rand() * 6); });
@@ -212,7 +217,8 @@ export function lumeaCursei(L, pe, { vreme } = {}) {
   g.add(banda(c, f, circ.prapastie));
   const cadreaza = (s, x) => { const q = c.v[Math.round(s / 2) % c.n], l = Math.hypot(q.r[0], q.r[2]); return { p: [q.p[0] + (q.r[0] / l) * x, q.p[1], q.p[2] + (q.r[2] / l) * x], a: Math.atan2(-q.t[2], q.t[0]) }; };
   let sub = () => ({ h: 0, d: 0 });
-  if (f.sol && !f.podea) { const t = terenul(c, f, circ); g.add(t.o); sub = t.sub; }
+  let jos;
+  if (f.sol && !f.podea) { const t = terenul(c, f, circ); g.add(t.o); sub = t.sub; jos = t.jos; }
   const departe = (x, z) => Math.sqrt(c.v.reduce((k, q) => Math.min(k, (q.p[0] - x) ** 2 + (q.p[2] - z) ** 2), 1e9));
   if (f.podea) {
     // Podeaua din camera copilului, în scânduri, și covorul.
@@ -238,16 +244,16 @@ export function lumeaCursei(L, pe, { vreme } = {}) {
     for (let k = 0; l.length < cate && k < cate * 14; k++) {
       const q = c.v[Math.floor(zar() * c.n)], x = (de + (pana - de) * zar() ** 1.6) * (zar() < 0.5 ? -1 : 1), z = Math.hypot(q.r[0], q.r[2]) || 1, px = q.p[0] + (q.r[0] / z) * x, pz = q.p[2] + (q.r[2] / z) * x;
       if (q.bucla || departe(px, pz) < de * 0.97 || (pz < 3 && pz > -40 && px > -45 && px < 65) || (f.mare && pz < -24)) continue;
-      const y = f.podea ? -1 : f.plutesc ? q.p[1] + (zar() - 0.55) * 34 : sub(px, pz).h - 0.15;
+      const y = f.podea ? -1 : f.plutesc ? q.p[1] + (zar() - 0.55) * 34 : (jos ? jos(px, pz) : sub(px, pz).h) - 0.15;
       if (circ.prapastie && y < q.p[1] - 5) continue;
       l.push([px, y, pz, zar() * 6.28, m0 + (m1 - m0) * zar()]);
     }
     g.add(serie(parti, l, de > 9.5)); // ce e mărunt, de lângă drum, nu face umbră
   }
-  if (circ.fond === 'oras') { const l = []; for (let i = 4; i < c.n; i += 12) for (const s of [-1, 1]) { const q = cadreaza(i * 2, s * (H + 2)); l.push([...q.p, q.a + (s > 0 ? Math.PI / 2 : -Math.PI / 2), 1]); } g.add(serie(P.felinar(), l, false)); }
+  if (circ.fond === 'oras') { const l = []; for (let i = 4; i < c.n; i += 12) for (const s of [-1, 1]) { const x = s * (H + 0.95), q = cadreaza(i * 2, x); l.push([q.p[0], q.p[1] + c.v[i].r[1] * x, q.p[2], q.a + (s > 0 ? Math.PI / 2 : -Math.PI / 2), 1]); } g.add(serie(P.felinar(), l, false)); }
   if (circ.fond === 'pajiste') { // mori de vânt
     for (const [i, x] of [[0.3, 34], [0.62, -30], [0.86, 36]]) {
-      const q = cadreaza(i * c.lung, x), m = obiect([cil(2.6, 11, '#fff6e6', [0, 5.5, 0], 1.7, 12), con(2.1, 2.4, '#c4402a', [0, 12.2, 0], 12), cub(1.4, 2.4, 0.2, '#6b4a2f', [0, 1.2, 2.5])]), e = obiect([[0, 1, 2, 3].map((k) => [cub(0.22, 6.4, 0.16, '#6b4a2f', [Math.sin(k * 1.571) * 3.2, Math.cos(k * 1.571) * 3.2, 0], [0, 0, -k * 1.571]), cub(1.3, 4.8, 0.08, '#ffffff', [Math.sin(k * 1.571) * 3.8 + Math.cos(k * 1.571) * 0.7, Math.cos(k * 1.571) * 3.8 - Math.sin(k * 1.571) * 0.7, 0], [0, 0, -k * 1.571])])]);
+      const q = cadreaza(i * c.lung, x), m = obiect([cil(2.6, 11, '#fff6e6', [0, 5.5, 0], 1.7, 12), con(2.1, 2.4, '#c4402a', [0, 12.2, 0], 12), cub(1.4, 2.4, 0.2, '#6b4a2f', [0, 1.2, 2.5]), cil(0.25, 1.4, '#6b4a2f', [0, 10.6, 1.9], 0.25, 8, [Math.PI / 2, 0, 0])]), e = obiect([[0, 1, 2, 3].map((k) => [cub(0.22, 6.4, 0.16, '#6b4a2f', [Math.sin(k * 1.571) * 3.2, Math.cos(k * 1.571) * 3.2, 0], [0, 0, -k * 1.571]), cub(1.3, 4.8, 0.08, '#ffffff', [Math.sin(k * 1.571) * 3.8 + Math.cos(k * 1.571) * 0.7, Math.cos(k * 1.571) * 3.8 - Math.sin(k * 1.571) * 0.7, 0], [0, 0, -k * 1.571])])]);
       e.position.set(0, 10.6, 2.6); m.add(e); m.position.set(q.p[0], sub(q.p[0], q.p[2]).h - 0.3, q.p[2]); m.rotation.y = q.a + (x > 0 ? Math.PI : 0) - 0.5; g.add(m);
       mobile.push((t) => { e.rotation.z = t * 0.9; });
     }
@@ -266,13 +272,15 @@ export function lumeaCursei(L, pe, { vreme } = {}) {
   }
   // Săgețile de la curbele strânse, pe partea dinafară.
   const semne = [];
-  for (let i = 0; i < c.n; i += 7) { const q = c.v[i]; if (Math.abs(q.cotit) > 1 / 46 && !q.bucla) { const s = -Math.sign(q.cotit), o = cadreaza(i * 2, s * (H + 2.3)); semne.push([...o.p, o.a - Math.PI / 2, s]); } }
+  for (let i = 0; i < c.n; i += 7) { const q = c.v[i]; if (Math.abs(q.cotit) > 1 / 46 && !q.bucla) { const s = -Math.sign(q.cotit), o = cadreaza(i * 2, s * (H + (f.plutesc ? 0.75 : 2.3))); semne.push([...o.p, o.a - Math.PI / 2, s]); } }
   for (const s of [-1, 1]) g.add(serie([cil(0.1, 2.2, '#5d666a', [0, 0.6, 0], 0.1, 6), cub(2.6, 1.7, 0.16, '#ffffff', [0, 2.2, 0]), cub(2.36, 1.46, 0.2, '#e2402f', [0, 2.2, 0]), [-1, 1].map((k) => cub(1.05, 0.34, 0.26, '#ffffff', [0, 2.2 + k * 0.33, 0], [0, 0, k * s * 0.72]))], semne.filter((q) => q[4] === s).map((q) => q.slice(0, 4))));
   // Poarta de start și tribuna, pe stânga, cu fața la drum.
-  const poarta = obiect([[-1, 1].map((s) => [cil(0.35, 8, '#e2402f', [0, 3.6, s * (H + 1.6)], 0.35, 10), sfera(0.5, '#ffd23c', [0, 7.8, s * (H + 1.6)])]), Array.from({ length: 28 }, (_, i) => cub(0.5, 0.95, 0.95, (i + (i % 2 ? 0 : 0) + Math.floor(i / 14)) % 2 ? '#ffffff' : '#1c2023', [0, 6.4 + Math.floor(i / 14) * 0.95, -6.2 + (i % 14) * 0.955]))]);
   const p0 = cadreaza(0, 0), tr = tribuna(), pt = cadreaza(12, -H - 5.5);
+  // În camera copilului pista e sus: poarta și tribuna au nevoie de ceva sub ele, până la podea.
+  const sub0 = f.podea ? p0.p[1] + 1 : 0, poarta = obiect([[-1, 1].map((s) => [cil(0.35, 8 + sub0, '#e2402f', [0, 3.6 - sub0 / 2, s * (H + 1.6)], 0.35, 10), sfera(0.5, '#ffd23c', [0, 7.8, s * (H + 1.6)])]), Array.from({ length: 28 }, (_, i) => cub(0.5, 0.95, 0.95, (i + (i % 2 ? 0 : 0) + Math.floor(i / 14)) % 2 ? '#ffffff' : '#1c2023', [0, 6.4 + Math.floor(i / 14) * 0.95, -6.2 + (i % 14) * 0.955]))]);
+  if (f.podea && pt.p[1] > 0.6) { const h = pt.p[1] - 0.6; tr.g.add(obiect([cub(36, h, 7.5, f.picior, [0, -0.8 - h / 2, -2.9])])); } // sub pod, până la podea
   poarta.position.set(...p0.p); poarta.rotation.y = p0.a;
-  tr.g.position.set(pt.p[0], pt.p[1] - (f.plutesc ? 0.8 : 1.6), pt.p[2]); tr.g.rotation.y = pt.a;
+  tr.g.position.set(pt.p[0], pt.p[1] - (f.plutesc ? 0.8 : 1.7), pt.p[2]); tr.g.rotation.y = pt.a;
   if (f.plutesc) { const pod = obiect([cub(38, 0.8, 11, f.borduri[0], [0, -0.4, -3])]); tr.g.add(pod); }
   g.add(poarta, tr.g);
   const vr = vreme && vremea(vreme);

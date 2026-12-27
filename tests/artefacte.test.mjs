@@ -39,3 +39,9 @@ test('ce e lat și mult deasupra (un nor, un acoperiș) nu ține nimic', () => {
   const nor = new Float32Array([0, 20, -50, 100, 20, -50, 100, 20, 50]);
   assert.equal(plutesc([{ t: cub(60, 5, -40), nume: 'aer' }], { teren: [nor] }).length, 1);
 });
+
+test('unde terenul coboară sub zero, hotărăște golul până la el, nu y = 0', () => {
+  const vale = new Float32Array([0, -2, -50, 100, -2, -50, 100, -2, 50]);
+  const piese = [{ t: cub(60, -2, -40), nume: 'jos' }, { t: cub(80, -0.5, -40), nume: 'aer' }];
+  assert.deepEqual(plutesc(piese, { teren: [vale] }).map((g) => g.nume), ['aer']);
+});

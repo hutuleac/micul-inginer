@@ -95,7 +95,7 @@ function grupuri(lista, { pas = PAS, pamant = PAMANT, firimitura = 0.03, teren =
   const doua = (v) => Math.round(v * 100) / 100;
   const deasupra = sprijin(teren);
   const golul = (plase) => { let m = Infinity; for (const t of plase) for (let i = 0; i < t.length && m > pamant; i += 3) m = Math.min(m, deasupra(t[i], t[i + 1], t[i + 2])); return m; };
-  return [...grupe.values()].filter((g) => g.min[1] > pamant && g.max.some((v, k) => v - g.min[k] >= firimitura)).map((g) => [g, golul(g.plase)]).filter(([, peste]) => peste > pamant).map(([g, peste]) => ({
+  return [...grupe.values()].filter((g) => g.max.some((v, k) => v - g.min[k] >= firimitura)).map((g) => [g, golul(g.plase)]).filter(([g, peste]) => (peste === Infinity ? g.min[1] : peste) > pamant).map(([g, peste]) => ({
     peste: peste === Infinity ? null : doua(peste),
     loc: g.min.map((v, k) => doua((v + g.max[k]) / 2)), marime: g.min.map((v, k) => doua(g.max[k] - v)), gol: doua(g.min[1]), bucati: g.bucati, nume: [...g.nume].slice(0, 3).join(' '),
   }));

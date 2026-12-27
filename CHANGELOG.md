@@ -4,6 +4,12 @@ Ce s-a schimbat în joc, cu cele mai noi sus. Între paranteze e commitul, pentr
 
 ## 27 decembrie 2026
 
+### Curse: decorul nu mai stă în aer
+- Palmierii au frunzele prinse de trunchi, iar morile de vânt au ax până la elice.
+- Stâlpii de iluminat din oraș și copacii de pe dealuri ating pământul.
+- În camera copilului, poarta, tribuna și săgețile au ceva sub ele; cărțile stau una pe alta, iar rața, pe podea.
+- Acoperișul tribunei stă pe stâlpi.
+
 ### Casa și blocul: piese prinse la locul lor
 - Spătarul băncii din parc atinge scândurile și picioarele.
 - Merele din pomii casei stau pe coroană, nu în aer lângă ea.
