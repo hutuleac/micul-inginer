@@ -15,6 +15,7 @@ Ce s-a schimbat în joc, cu cele mai noi sus. Între paranteze e commitul, pentr
 - „Continuă șirul”: piesa se încearcă la golul unde o lași, iar o piesă ținută în mână nu se mai pune de două ori.
 - „Construiește drumul”: „încă o dată” nu mai strică un drum lung pentru un singur lucru rămas pe hartă.
 - „Mașina mea”: la semnalizare, camera rămâne în spate cât clipesc luminile. Obstacolul se vede mereu, și cu ștergătoarele pornite.
+- Ferma: moara are toate cele patru aripi, iar baloții de deasupra stau pe ceilalți, nu în aer. Florile vizitate de albină se micșorează, iar borcanele primesc capac doar când sunt pline.
 - „Curse”: adversarii se ocolesc între ei și lovesc și ei cutiile și conurile. O palmă pe ecran nu mai ia volanul. Cauciucul ales se vede pe roți. Stelele din spațiu nu mai rămân pe alte piste.
 
 ### Ferma noastră

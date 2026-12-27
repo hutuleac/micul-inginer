@@ -115,6 +115,8 @@ export const dezechilibru = (locuri) => Math.hypot(locuri.reduce((s, i) => s + M
 
 // ---- 21. fânul ---- Remorca are roțile la mijloc: se înclină spre partea cu mai mult.
 export const REMORCA = [{ pusi: [-1.1], locuri: [-0.35, 0.4, 1.1] }, { pusi: [-1.1, 1.1, 0.4], locuri: [-1.1, -0.4, 1.1] }, { pusi: [-1.1, 1.1, 0.4, -0.4, 0.75], locuri: [-0.75, 0, 0.75] }];
+// Pe ce rând vine un balot pus la `x`: deasupra celui mai de sus pe care se sprijină.
+export const rand = (pusi, x) => pusi.reduce((sus, q, i) => (Math.abs(q - x) < 0.5 ? Math.max(sus, 1 + rand(pusi.slice(0, i), q)) : sus), 0);
 export const inclinare = (baloti) => { const s = Math.round(baloti.reduce((a, b) => a + b, 0) * 100) / 100; return Math.max(-0.16, Math.min(0.16, s * 0.12)); };
 export const drept = (r) => r.locuri.find((x) => inclinare([...r.pusi, x]) === 0);
 

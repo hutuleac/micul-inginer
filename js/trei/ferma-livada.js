@@ -6,8 +6,8 @@ import { tractor } from './ferma-utilaje.js';
 import { rotunjit } from './unelte.js';
 import { pleaca } from './ferma-camp.js';
 import { fermierul, suna } from './ferma-ingrijit.js';
-import { CM, POMI, pomul, marul, lada, sita, sortare, SITA_X, Y_SITA, INCLIN, stupii, URDINIS, floareMare, albinuta, roiul, rama, centrifuga, CENTRIFUGA, locRama, borcanul, VAPSEA, balot, BALOT, platforma, rand as randul } from './ferma-curte.js';
-import { LOC2, SCUTURI, SITE_BUNE, SITE, MERE, cade, FLORI_CU_NECTAR, dezechilibru, REMORCA, inclinare, drept } from '../ferma.js';
+import { CM, POMI, pomul, marul, lada, sita, sortare, SITA_X, Y_SITA, INCLIN, stupii, URDINIS, floareMare, albinuta, roiul, rama, centrifuga, CENTRIFUGA, locRama, borcanul, VAPSEA, balot, BALOT, platforma } from './ferma-curte.js';
+import { LOC2, SCUTURI, SITE_BUNE, SITE, MERE, cade, FLORI_CU_NECTAR, dezechilibru, REMORCA, rand as randul, inclinare, drept } from '../ferma.js';
 import { amesteca } from '../logica.js';
 import * as sunet from '../sunet.js';
 
@@ -107,7 +107,7 @@ export function r20(A) {
     const zboara = (o, apoi) => { const la = o.position.clone().add(V(-0.05, 1.05, 0.15)); b.rotation.y = Math.atan2(-(la.z - b.position.z), la.x - b.position.x); return arunca(b, la, 0.55, 0.5, apoi); };
     return numara(A, {
       id: 'ferma-nectar', lucruri: F.filter((o) => o.deschisa), rele: F.filter((o) => !o.deschisa), peRand: true, cifra: V(x - 1.6, 2.35, z + 0.5), raza: 75,
-      duce(o, n) { zboara(o, () => { sunet.pleosc(); gsap.fromTo(o.rotation, { z: -0.12 }, { z: 0.12, duration: 0.1, repeat: 3, yoyo: true, onComplete: () => { o.rotation.z = 0; } }); gsap.delayedCall(0.35, () => { b.rotation.y = Math.PI / 2; arunca(b, V(x - 1.6, 1.35, z + 0.65), 0.5, 0.5, () => { umple(n / FLORI_CU_NECTAR); sunet.prinde(); }); }); }); return 1.6; },
+      duce(o, n) { zboara(o, () => { sunet.pleosc(); gsap.to(o.scale, { x: o.scale.x * 0.7, y: o.scale.y * 0.7, z: o.scale.z * 0.7, duration: 0.4 }); /* golită: se vede care au rămas */ gsap.fromTo(o.rotation, { z: -0.12 }, { z: 0.12, duration: 0.1, repeat: 3, yoyo: true, onComplete: () => { o.rotation.z = 0; } }); gsap.delayedCall(0.35, () => { b.rotation.y = Math.PI / 2; arunca(b, V(x - 1.6, 1.35, z + 0.65), 0.5, 0.5, () => { umple(n / FLORI_CU_NECTAR); sunet.prinde(); }); }); }); return 1.6; },
       gresit(o) { zboara(o, () => { sunet.boing(); gsap.fromTo(b.position, { y: '+=0.02' }, { y: '-=0.18', duration: 0.1, repeat: 3, yoyo: true }); gsap.fromTo(o.rotation, { z: -0.15 }, { z: 0.15, duration: 0.09, repeat: 5, yoyo: true, onComplete: () => { o.rotation.z = 0; } }); A.voce.spune('ferma-boboc', false); gsap.delayedCall(0.6, () => { sunet.hihi(); arunca(b, ACASA_B, 0.5, 0.4); }); }); return 1.8; },
       gata() { F.forEach((o) => gsap.to(o.scale, { x: 0.01, y: 0.01, z: 0.01, duration: 0.3, onComplete: () => A.sterge(o) })); arunca(b, ACASA_B, 0.5, 0.4, () => { b.visible = false; }); gata(); },
     });

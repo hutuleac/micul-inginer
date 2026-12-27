@@ -117,3 +117,10 @@ test('steagurile se repetă din trei în trei, iar cele care lipsesc au în stâ
   F.FANIOANE.forEach((c, i) => { if (i > 2) assert.equal(c, F.FANIOANE[i - 3]); });
   F.LIPSA.forEach((i) => assert.ok(i >= 3));
 });
+
+test('baloții de deasupra stau pe rândul al doilea, nu în aer', () => {
+  assert.equal(F.rand([], 0), 0);
+  assert.equal(F.rand([-1.1, 1.1, 0.4, -0.4], 0.75), 1); // pe doi baloți deodată
+  assert.equal(F.rand([-1.1, 1.1, 0.4, -0.4, 0.75], -0.75), 1);
+  assert.equal(F.rand([0, 0], 0), 2);
+});

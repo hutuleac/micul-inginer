@@ -17,10 +17,10 @@ export function r17(A) {
   // `v`: cât de repede bate vântul în aripi; `legat`: câte roți se învârt după ele.
   const vant = { v: 0, u: 0, sare: 0 };
   A.L.lumineaza(x);
-  A.priveste([x + 0.2, 4.9, 11], [x + 0.15, 2.65, -3.6]);
+  A.priveste([x + 0.2, 5.1, 11.9], [x + 0.15, 2.95, -3.6]);
   aduce(A, { iepure: [21.2, -1.9, 0.8], oaie: [21.6, -3.9, 0.8] });
   scena.add(tot, m, roti[0], roti[3], piatra);
-  [2, 3].forEach((i) => { const a = aripa(); a.rotation.z = PALETE[i] - Math.PI / 2; m.add(a); });
+  [2, 3].forEach((i) => { const a = aripa(); a.rotation.z = PALETE[i]; m.add(a); });
   const sufla = (la, cat = 10) => { for (let i = 0; i < cat; i++) gsap.delayedCall(i * 0.12, () => A.bucati.praf(V(la.x - 2.6, la.y + Math.random() * 2 - 1, la.z + 0.4), { cat: 2, raza: 0.3, marime: 0.5, culoare: '#ffffff', tare: 0.55, sus: 0, iute: 0, durata: 1.1, spre: V(9, 0, 0) })); };
   // Morișca se oprește mereu cu aripile pe diagonală, ca să se vadă roțile dințate.
   const stai = () => { gsap.killTweensOf(vant); vant.v = 0; gsap.to(vant, { u: Math.ceil((vant.u + 0.25) / (Math.PI / 2)) * (Math.PI / 2) + 0.33, duration: 1, ease: 'power2.out' }); };

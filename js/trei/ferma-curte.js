@@ -5,7 +5,7 @@ import { seVopseste } from './alese.js';
 import { remorca } from './ferma-utilaje.js';
 import { planta } from './casa-gradina.js';
 import { copac } from './bloc-parc.js';
-import { PARAU, LOC2, DRUM_Z, GRINZI, PE_POD, PUNTE, GAURA, DOPURI, SANTURI, AXE, ROTI, AX, DINTE, dintii, invarte, intreAxe, ROTI_BUNE, REMORCA, drept, FANIOANE, SITE, SITE_BUNE } from '../ferma.js';
+import { PARAU, LOC2, DRUM_Z, GRINZI, PE_POD, PUNTE, GAURA, DOPURI, SANTURI, AXE, ROTI, AX, DINTE, dintii, invarte, intreAxe, ROTI_BUNE, REMORCA, rand, drept, FANIOANE, SITE, SITE_BUNE } from '../ferma.js';
 
 const V = (x, y, z) => new T.Vector3(x, y, z), mat = (c, r = 0.8, plus) => new T.MeshStandardMaterial({ color: c, roughness: r, metalness: 0, ...plus });
 const mal = detaliu(mat('#8a6a48', 1), 'pamant', 0.6, 1), apaM = mat('#4aa9df', 0.12), spuma = mat('#d9f1fb', 0.5), caramida = detaliu(mat('#b5573a', 0.85), 'beton', 0.9, 1.6), alb = detaliu(mat('#f1ead9', 0.9), 'tencuiala', 0.7, 1.4), panza = mat('#fbf6e8', 0.9, { side: 2 }), intuneric = mat('#1d1410', 1), paie = detaliu(mat('#dcb65c', 1), 'iarba', 1.2, 1), miere = mat('#f0a31c', 0.18, { emissive: '#7a3f00', emissiveIntensity: 0.35 }), ceara = mat('#e8b54a', 0.6), albina = mat('#ffc928', 0.6), brazda = detaliu(mat('#5f3c23', 1), 'pamant', 0.6, 1), coaja = mat('#c98a45', 0.75), vapsea = ['#d8382a', '#2f74b8', '#f0c02c'].map((c) => mat(c, 0.55));
@@ -180,7 +180,8 @@ export function cuptorul() {
   const arc = sir(13, (i) => { const u = (i / 12) * Math.PI; return cutie(0.34, 0.26, 0.24, i % 2 ? caramida : S.tigla2, [Math.cos(u) * (R * 1.5 - 0.04), Y_VATRA + 0.03 + Math.sin(u) * (R - 0.02), 0.62], [0, 0, Math.atan2(Math.sin(u) * 1.5, Math.cos(u))]); });
   return grup(topeste(grup(cutie(3.1, Y_VATRA - 0.06, 1.7, caramida, [0, (Y_VATRA - 0.06) / 2, 0]), cutie(3.3, 0.1, 2, S.piatra2, [0, Y_VATRA - 0.03, 0.05]), bolta(R - 0.1, intuneric, -0.5, -0.45), bolta(R, caramida, -0.95, -0.5), sir(7, (i) => { const u = ((i + 0.5) / 7) * Math.PI; return cutie(0.72, 0.12, 1.15, alb, [Math.cos(u) * R * 1.52, Y_VATRA + Math.sin(u) * (R + 0.02), 0], [0, 0, Math.atan2(Math.sin(u) * 1.5, Math.cos(u)) + Math.PI / 2]); }), arc, cutie(0.5, 1.2, 0.5, caramida, [-0.75, 2.2, -0.55]), cutie(0.6, 0.12, 0.6, S.piatra2, [-0.75, 2.82, -0.55]), cutie(1, 0.5, 0.12, intuneric, [0, 0.4, 0.86]))));
 }
-export const painea = (m = coaja) => { const p = grup(topeste(grup(bila(0.3, m, [0, 0.14, 0], [1.05, 0.62, 0.8]), sir(3, (i) => cutie(0.05, 0.03, 0.3, alb, [-0.14 + i * 0.14, 0.315 - Math.abs(i - 1) * 0.03, 0], [0, 0.4, 0]))))); return p; };
+const crestatura = mat('#e3b878', 0.9);
+export const painea = (m = coaja) => { const p = grup(topeste(grup(bila(0.3, m, [0, 0.14, 0], [1.05, 0.62, 0.8]), sir(3, (i) => cutie(0.035, 0.02, 0.26, crestatura, [-0.14 + i * 0.14, 0.315 - Math.abs(i - 1) * 0.03, 0], [0, 0.4, 0]))))); return p; };
 export const BRUTARIE = V(LOC2.cuptor.x, 0, LOC2.cuptor.z);
 export function brutaria() {
   const f = flacari(), l = grup(lemnele()), p = [0.05, 0.75].map((x) => { const q = painea(); q.position.set(x, Y_VATRA + 0.02, 0.25); return q; });
@@ -236,7 +237,7 @@ export function centrifuga() {
   g.position.copy(CENTRIFUGA);
   return Object.assign(g, { cos, manivela, miere: miereJos });
 }
-export const borcanul = (plin = 1) => { const b = topeste(grup(cilindru(0.2, 0.42, geamul, [0, 0.22, 0], 'y', 0.2, 20), cilindru(0.17, 0.05, S.toc, [0, 0.46, 0], 'y', 0.17, 18), cilindru(0.18, 0.02, geamul, [0, 0.02, 0], 'y', 0.18, 18))), m = cilindru(0.165, 0.36, miere, [0, 0.2, 0], 'y', 0.165, 18); m.castShadow = false; const g = grup(b, m), pune = (k) => { m.visible = k > 0.02; m.scale.y = Math.max(0.02, k); m.position.y = 0.03 + 0.18 * k; }; pune(plin); return Object.assign(g, { plin: pune }); };
+export const borcanul = (plin = 1) => { const b = topeste(grup(cilindru(0.2, 0.42, geamul, [0, 0.22, 0], 'y', 0.2, 20), cilindru(0.18, 0.02, geamul, [0, 0.02, 0], 'y', 0.18, 18))), m = cilindru(0.165, 0.36, miere, [0, 0.2, 0], 'y', 0.165, 18); m.castShadow = false; const capac = cilindru(0.17, 0.05, S.toc, [0, 0.46, 0], 'y', 0.17, 18), g = grup(b, m, capac), pune = (k) => { m.visible = k > 0.02; capac.visible = k > 0.98; m.scale.y = Math.max(0.02, k); m.position.y = 0.03 + 0.18 * k; }; pune(plin); return Object.assign(g, { plin: pune }); };
 export const mierea = () => { const g = topeste(grup(cutie(1.5, 0.08, 0.5, S.scandura, [0, 0.46, 0]), [-1, 1].map((k) => cutie(0.1, 0.44, 0.44, S.scandura2, [k * 0.6, 0.22, 0])), sir(4, (i) => [cilindru(0.15, 0.36, miere, [-0.54 + i * 0.36, 0.69, 0], 'y', 0.15, 16), cilindru(0.155, 0.06, vapsea[i % 3], [-0.54 + i * 0.36, 0.9, 0], 'y', 0.155, 16)]))); g.position.set(LOC2.stupi.x + 1.65, 0, LOC2.stupi.z + 0.6); return g; };
 
 // ---- 21. fânul ---- Balotul e lung de-a lungul remorcii; al doilea rând stă peste primul.
@@ -249,7 +250,6 @@ export function platforma() {
   pat.position.y = Y_PAT - 0.23;
   return Object.assign(grup(...r, topeste(grup(cilindru(0.07, 1.3, S.negru, [0, 0.34, 0], 'z', 0.07, 10), cutie(0.2, 0.16, 0.6, S.tabla, [0, 0.46, 0]))), pat), { pat, roti: r });
 }
-export const rand = (pusi, x) => pusi.filter((q) => Math.abs(q - x) < 0.5).length; // pe ce rând vine un balot pus la `x`
 export const TOTI_BALOTII = [...REMORCA.at(-1).pusi, drept(REMORCA.at(-1))];
 export function remorcaPlina() {
   const p = platforma(), pusi = [];
@@ -260,7 +260,7 @@ export function remorcaPlina() {
 
 // ---- 23. sărbătoarea ---- Cântarul cu două talere, lada cu mere și steagurile.
 export function cantarul() {
-  const taler = () => topeste(grup(cilindru(0.52, 0.05, S.alama, [0, -0.72, 0], 'y', 0.6, 26), sir(3, (i) => { const u = i * 2.094 + 0.5; return cilindru(0.012, 0.92, S.negru, [Math.cos(u) * 0.27, -0.34, Math.sin(u) * 0.27], 'y', 0.012, 5); }))), parghie = grup(topeste(grup(cutie(2.9, 0.1, 0.12, S.alama, [0, 0, 0]), bila(0.12, S.rosu, [0, 0, 0]), cutie(0.05, 0.42, 0.04, S.rosu, [0, -0.24, 0.12])))), t = [-1, 1].map((k) => { const o = grup(taler()); o.position.set(k * 1.4, 0, 0); parghie.add(o); return o; });
+  const taler = () => topeste(grup(cilindru(0.52, 0.05, S.alama, [0, -0.72, 0], 'y', 0.6, 26), sir(3, (i) => { const u = i * 2.094 + 0.5; return cilindru(0.012, 0.92, S.negru, [Math.cos(u) * 0.27, -0.34, Math.sin(u) * 0.27], 'y', 0.012, 5); }))), parghie = grup(topeste(grup(cutie(2.9, 0.1, 0.12, S.negru, [0, 0, 0]), bila(0.12, S.rosu, [0, 0, 0]), cutie(0.05, 0.42, 0.04, S.rosu, [0, -0.24, 0.12])))), t = [-1, 1].map((k) => { const o = grup(taler()); o.position.set(k * 1.4, 0, 0); parghie.add(o); return o; });
   parghie.position.y = 1.95;
   const g = grup(topeste(grup(cutie(1.3, 0.12, 0.8, S.scandura2, [0, 0.06, 0]), cilindru(0.08, 1.9, S.scandura2, [0, 1, 0], 'y', 0.06, 12), corp(new T.TorusGeometry(0.34, 0.02, 6, 20, 1.4), S.negru, [0, 1.95, 0.08], [0, 0, -Math.PI / 2 - 0.7]))), parghie);
   // `k`: −1…1, spre ce parte e mai greu (1 = dreapta coboară). Talerele rămân drepte.
