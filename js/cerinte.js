@@ -5,7 +5,7 @@ import { INTERSECTIE, cladire as dinOras } from './desen-oras.js';
 import { PIETONI, vehicul as masinaSemafor } from './desen-semafor.js';
 import { desenRoata } from './scene/roti.js';
 import { roataSus, roataMoaleSus, perecheSus } from './desen-sus.js';
-import { bucata, nod, vehicul, peste, TRECERE, GARAJ, CASA, GARA, PORT, FAR, VACA, POD, PISICA, LUCRURI, OBSTACOLE, MUNTE, casuta } from './desen-drum.js';
+import { bucata, nod, vehicul, peste, TRECERE, GARAJ, CASA, GARA, PORT, FAR, VAPOR, VACA, POD, PISICA, LUCRURI, OBSTACOLE, MUNTE, casuta } from './desen-drum.js';
 import { ROBOT, cartonas } from './desen-robot.js';
 import { directii } from './robot.js';
 import { ROATA } from './desen-curse.js';
@@ -132,6 +132,8 @@ const ALES_ZAR = CUBUL('#fff', '<g fill="#23404a"><circle cx="-14" cy="-14" r="6
 const alegi = (fel, ce) => { const v = FELURI[fel]; return `${[0, 1, 2].map((i) => la(-190 + i * 82, 0, 0.62, varianta(fel, v[i]))).join('')}${deget(-104, 14)}${sageata(46)}${la(156, 6, 0.85, ce, 'balon-sare')}`; };
 const CASUTA = (sus, zid) => `<g stroke="#23404a" stroke-width="4" stroke-linejoin="round"><path fill="${zid}" d="M-42 -4H42V46H-42Z"/><path fill="${sus}" d="M-58 -2L0 -46L58 -2Z"/><path fill="#fff" d="M-12 46V14H12V46Z"/></g>`;
 const CAP_URS = '<circle class="blana" cx="-34" cy="-6" r="15"/><circle class="blana" cx="34" cy="-6" r="15"/><ellipse class="blana" cy="22" rx="46" ry="38"/><ellipse class="bot" cy="34" rx="22" ry="16"/><circle class="ochi" cx="-16" cy="14" r="5"/><circle class="ochi" cx="16" cy="14" r="5"/><ellipse class="ochi" cy="27" rx="8" ry="6"/>';
+const TRACTOR_MIC = '<g stroke="#23404a" stroke-width="4" stroke-linejoin="round"><path fill="#a9dcf3" d="M-34 -42H4V-6H-34Z"/><path fill="#3c8f3a" d="M-42 -8H4V-16H48V18H-42Z"/><circle cx="-24" cy="22" r="24" fill="#23404a"/><circle cx="-24" cy="22" r="11" fill="#ffc42e"/><circle cx="36" cy="30" r="15" fill="#23404a"/><circle cx="36" cy="30" r="6" fill="#ffc42e"/></g>';
+const MOARA_MICA = `<g stroke="#23404a" stroke-width="4" stroke-linejoin="round"><path fill="#f1ead9" d="M-20 50L-13 -10H13L20 50Z"/><path fill="#b0482b" d="M-17 -10L0 -32L17 -10Z"/>${[0, 90, 180, 270].map((u) => `<path fill="#fff" transform="rotate(${u + 30} 0 -8)" d="M4 -14H46V-2H4Z"/>`).join('')}</g>`;
 export const CERINTE = {
   'ales-masina': alegi('masina', MASINUTA),
   'ales-camion': alegi('camion', convoiul('camion:#8d989d').replace(/^/, '<g transform="translate(0 34)">') + '</g>'),
@@ -139,6 +141,12 @@ export const CERINTE = {
   'ales-tren': alegi('tren', vehicul('sina')[0]),
   'ales-lift': alegi('lift', `<g transform="scale(.62)">${blocMic()}</g>`),
   'ales-garaj': alegi('garaj', GARAJ),
+  'ales-robot': alegi('robot', ROBOT),
+  'ales-vapor': alegi('vapor', `<g transform="scale(.7)">${VAPOR}</g>`),
+  'ales-racheta': alegi('racheta', dinSir('racheta:0')),
+  'ales-grajd': alegi('grajd', CASUTA('#8d989d', '#a93326')),
+  'ales-tractor': alegi('tractor', TRACTOR_MIC),
+  'ales-moara': alegi('moara', MOARA_MICA),
   'ales-acoperis': alegi('acoperis', CASUTA('#b0482b', '#8d989d')),
   'ales-usa': alegi('usa', b.USA_PLINA),
   'ales-flori': alegi('flori', [-34, 0, 34].map((x, i) => `<path stroke="#3f7a34" stroke-width="6" d="M${x} 44V${i === 1 ? 0 : 12}"/><g transform="translate(${x} ${i === 1 ? -8 : 6}) scale(.55)">${varianta('abtibild', { id: 'floare' })}</g>`).join('')),

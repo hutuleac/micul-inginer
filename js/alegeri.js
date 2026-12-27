@@ -12,8 +12,13 @@ export const FELURI = {
   tren: culori('tren', ['']),
   lift: culori('lift', ['']),
   garaj: culori('garaj', ['']),
+  robot: culori('robot', ['', '-lucire']),
+  vapor: culori('vapor', ['']),
+  racheta: culori('racheta', ['']),
   // La casă și la bloc: culoarea ajunge pe materiale, în `js/trei/alese.js`.
   acoperis: culori('acoperis', []), usa: culori('usa', []), flori: culori('flori', []), gard: culori('gard', []), joaca: culori('joaca', []),
+  // La fermă: la fel.
+  grajd: culori('grajd', []), tractor: culori('tractor', []), moara: culori('moara', []),
   palarie: ['sapca', 'coroana', 'casca', 'caciula', 'joben', 'floare'].map((id) => ({ id })),
   abtibild: ['stea', 'inima', 'fulger', 'floare', 'curcubeu', 'flacara'].map((id) => ({ id })),
   coada: ['steag', 'zmeu', 'panglici', 'clopot', 'felinar', 'fanion'].map((id) => ({ id })),
@@ -23,14 +28,14 @@ export const REPLICI_ALES = Object.keys(FELURI).map((f) => `ales-${f}`);
 // Ce se alege în fiecare joc, pe rând, din trei în trei runde. La cele văzute de sus hotărăște vehiculul (`felulDeSus`).
 const JOCURI = {
   roti: ['masina', 'palarie', 'abtibild'], defect: ['palarie', 'abtibild', 'masina'], rampa: ['garaj'], statia: ['autobuz', 'palarie'],
-  lift: ['lift'], convoi: ['coada'], drum: ['sus'], cate: ['sus'], scade: ['sus'], remorca: ['sus'], perechi: ['sus'],
+  lift: ['lift'], robot: ['robot'], ridica: ['camion', 'palarie'], convoi: ['coada'], drum: ['sus'], cate: ['sus'], scade: ['sus'], remorca: ['sus'], perechi: ['sus'],
 };
 export function ceSeAlege(joc, runda) {
   const l = JOCURI[joc];
   return l && runda % 3 === 1 ? l[((runda - 1) / 3) % l.length] : null;
 }
 // Platformele n-au ce vopsi: le ia un cap tractor.
-export const felulDeSus = (vehicul) => (/^masina/.test(vehicul) ? 'masina' : /^camion/.test(vehicul) ? 'camion' : /^autobuz/.test(vehicul) ? 'autobuz' : /^(tren|locomotiva)/.test(vehicul) ? 'tren' : null);
+export const felulDeSus = (vehicul) => (/^masina/.test(vehicul) ? 'masina' : /^camion/.test(vehicul) ? 'camion' : /^autobuz/.test(vehicul) ? 'autobuz' : /^(tren|locomotiva)/.test(vehicul) ? 'tren' : /^vapor/.test(vehicul) ? 'vapor' : null);
 
 export function alese(unde = globalThis.localStorage) { try { return JSON.parse(unde.getItem(CHEIE)) ?? {}; } catch { return {}; } }
 export function tine(fel, id, unde = globalThis.localStorage) { try { unde.setItem(CHEIE, JSON.stringify({ ...alese(unde), [fel]: id })); } catch { /* fără memorie, ține cât e deschis jocul */ } }

@@ -10,6 +10,8 @@ import { piese, apar } from './atinge.js';
 import { creeazaIndiciu } from './indiciu.js';
 import { arataMana, arataUna, ascundeMana } from './mana.js';
 import * as sunet from './sunet.js';
+import { deAles } from './alegere.js';
+import { PE_CAP } from './desen-alegeri.js';
 import { raspunsBun, rundaGata } from './sarbatoare.js';
 
 const RITM = 0.36, RITM_GRUP = 0.5, PETE = ['#ffd84d', '#5fbcf0', '#ffb0d3', '#b5ec9f'];
@@ -153,7 +155,19 @@ export function pornesteSir(svg, { voce, gata }, r) {
     gsap.to('#tava', { autoAlpha: 0, duration: 0.3 });
     dupa(0.35, () => dupa(canta(false, 0.75) + 0.2, () => { raspunsBun(); dupa(0.5, incheie); }));
   }
+  // De plăcere, înainte de final: o pălărie pentru pisică sau hipopotam, culoarea rachetelor.
+  const DE_ALES = { colier: ['palarie', [566, 126], 1], rachete: ['racheta', [566, 300]], fructe: ['palarie', [98, 268], 0.95] };
+  function palaria(la, s) {
+    const g = $('#gazda'), m = g.getCTM().inverse().multiply($('#mobil').parentNode.getCTM()), p = new DOMPoint(...la).matrixTransform(m);
+    $('#palaria')?.remove();
+    g.insertAdjacentHTML('beforeend', `<g id="palaria" transform="translate(${p.x} ${p.y}) scale(${(s * m.a).toFixed(3)}) translate(18 190)">${PE_CAP}</g>`);
+    gsap.from('#palaria', { opacity: 0, duration: 0.2 });
+  }
   function incheie() {
+    const a = DE_ALES[r.lume];
+    if (a) deAles(svg, { fel: a[0], tinta: { x: a[1][0], y: a[1][1] }, pus: () => { if (a[0] === 'palarie') palaria(a[1], a[2]); } }, final); else final();
+  }
+  function final() {
     stare = 'pleaca';
     rundaGata(svg, gata);
     voce.spune('convoi-intreg', false);

@@ -13,6 +13,7 @@ import * as sunet from '../sunet.js';
 import { glas } from '../glas.js';
 import { raspunsBun } from '../sarbatoare.js';
 import { deAles } from '../alegere.js';
+import * as text from '../text.js';
 
 const L = 140, LAT = 1133, BARA = 656; // căsuța, lățimea ecranului, unde începe bara de jos
 const GARAJUL = 0.6; // câtă căsuță ocupă garajul, în stânga hărții
@@ -24,6 +25,7 @@ const FELURI = ['stanga', 'drept', 'dreapta'];
 const PAS_VAGON = 86;
 const OSII = { strada: 34.5, sina: 25, apa: 26 }; // de la mijlocul vehiculului la fiecare osie
 const LA_OBSTACOL = 118; // vehiculul oprește cu botul în fața lui
+const DE_REFACUT = 8; // atâtea bucăți se scot cel mult la „încă o dată”
 const LA_SOSEA = 62; // vaporul oprește cu botul înaintea podului
 const PE_APA = ['rate', 'broasca', 'bustean', 'cutii']; // ce poate pluti în calea vaporului
 const VITEZA = 260, ACCELERATIE = 420; // pe ecran, pe secundă
@@ -331,12 +333,16 @@ export default {
 
     const ascundeTavile = () => gsap.to([...lista.map((p) => p.el), '#tavile'], { autoAlpha: 0, duration: 0.25 });
 
+    let ales = false;
     function terminat() {
       ascundeTavile();
       const u = undeDuce(harta, puse);
       $('#capat-final').innerHTML = la(harta.final.c, harta.final.l, iesire((u.dir + 2) % 4));
       raspunsBun();
-      gsap.delayedCall(0.6, conduci);
+      // Culoarea se alege înainte de plecare, o dată pe rundă.
+      const aAles = ales;
+      ales = true;
+      gsap.delayedCall(0.6, () => (aAles ? conduci() : deAles(svg, { vehicul: eTren ? 'tren' : eApa ? 'vapor' : 'masina', tinta: peEcran(mijloc(harta.start.c, harta.start.l)) }, conduci)));
     }
 
     // Pisica așteaptă lângă drum. Mașina oprește, ea sare înăuntru și coboară la destinație.
@@ -530,6 +536,7 @@ export default {
       gsap.killTweensOf(poz, 'd');
       alLui.claxon();
       voce.spune('drum-gata', false);
+      text.cere(null); // „Pornim!” nu mai e adevărat
       gsap.fromTo('#tinta', { scale: 1, transformOrigin: '50% 100%' }, { scale: 1.18, duration: 0.2, repeat: 5, yoyo: true });
       const p = mijloc(harta.final.c, harta.final.l);
       if (harta.pisica) gsap.fromTo('#pisica', { x: p.x - 40, y: p.y - 30, scale: 0.4, autoAlpha: 1 }, { x: p.x - 86, y: p.y + 20, scale: 1, duration: 0.6, ease: 'bounce.out', onComplete: cheama });
@@ -542,11 +549,11 @@ export default {
       const uitate = [...lucruri.filter((q) => !q.luat), ...casute.filter((o) => !o.dus)].map((q) => q.el);
       if (uitate.length) gsap.to(uitate, { y: '-=26', duration: 0.25, delay: 1.2, repeat: 7, yoyo: true, ease: 'power1.out' });
       raspunsBun();
-      gsap.delayedCall(1.4, () => deAles(svg, { vehicul: eTren ? 'tren' : eApa ? 'vapor' : 'masina', tinta: peEcran(p) }, () => {
+      gsap.delayedCall(1.4, () => {
         gsap.to('#alegeri', { autoAlpha: 1, duration: 0.3 });
         stare = 'alege';
         indiciu.asteapta();
-      }));
+      });
     }
 
     function inca() {
@@ -564,7 +571,9 @@ export default {
           puneLucrurile();
           if (!uitat) { conduci(); return; }
           // A rămas ceva pe hartă: drumul se redeschide de unde se mai poate ajunge la el.
-          puse = uitat.casuta ? scurteaza(harta, puse, caleCuLivrare(uitat, uitat.casuta)) : scurteaza({ ...harta, pisica: { c: uitat.c, l: uitat.l } }, puse);
+          const ramas = uitat.casuta ? scurteaza(harta, puse, caleCuLivrare(uitat, uitat.casuta)) : scurteaza({ ...harta, pisica: { c: uitat.c, l: uitat.l } }, puse);
+          if (puse.length - ramas.length > DE_REFACUT) { conduci(); return; } // un drum lung nu se strică pentru un singur lucru: se vede încă o dată
+          puse = ramas;
           $('#capat-final').innerHTML = '';
           gsap.to('#tavile', { autoAlpha: 1, duration: 0.2 });
           cere();

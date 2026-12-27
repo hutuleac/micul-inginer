@@ -1,8 +1,10 @@
 // Tractorul, combina, camionul și ce se leagă de tractor. Botul spre +x, roțile pe y = 0; `mergi(x)` le rostogolește.
+import { seVopseste } from './alese.js';
 import { S, T, grup, cutie, cilindru, corp, sir, topeste } from './santier.js';
 import { rotunjit, M, teava } from './unelte.js';
 
 const verde = new T.MeshStandardMaterial({ color: '#3c8f3a', roughness: 0.4, metalness: 0 }), rosu = new T.MeshStandardMaterial({ color: '#cf3527', roughness: 0.4, metalness: 0 }), galben = S.galben, cauciuc = S.negru, sticla = S.sticla;
+seVopseste('tractor', verde);
 function roata(r, lat, x, z, janta = galben) {
   const g = topeste(grup(cilindru(r, lat, cauciuc, [0, 0, 0], 'z', r, 28), cilindru(r * 0.6, lat + 0.03, janta, [0, 0, 0], 'z', r * 0.6, 20), cilindru(r * 0.18, lat + 0.07, cauciuc, [0, 0, 0], 'z', r * 0.18, 12),
     sir(14, (i) => { const u = (i / 14) * 6.283; return cutie(r * 0.16, r * 0.1, lat + 0.02, cauciuc, [Math.cos(u) * r, Math.sin(u) * r, 0], [0, 0, u + Math.PI / 2]); }), sir(5, (i) => { const u = (i / 5) * 6.283; return cutie(r * 0.14, r * 0.14, lat + 0.05, cauciuc, [Math.cos(u) * r * 0.4, Math.sin(u) * r * 0.4, 0], [0, 0, u]); })));

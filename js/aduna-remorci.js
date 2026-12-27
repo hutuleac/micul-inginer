@@ -1,4 +1,5 @@
 // „Remorca”, rundele 11–16: `leaga` (alegi remorca potrivită) și `compara` (care tren are mai multe roți, și cu câte).
+import { deAles } from './alegere.js';
 import { OPTIUNI, OISTE, remorca, tren, rotile, pePerechi, cunoscute } from './trenuri.js';
 import { cuRoti, remorcaCuRoti, roataSus } from './desen-sus.js';
 import { asazaVehiculul, salta, intraVehiculul, pleaca, altul, CX, CY, LAZI, LADA_Y, REPLICI_PLECARE } from './atelier.js';
@@ -184,11 +185,13 @@ export function compara(svg, { voce, gata, date }) {
       gsap.from(el, { autoAlpha: 0, duration: 0.3 });
     });
     suna(12);
-    J.bravo(gata);
-    J.spune('remorca-tren-gata');
-    [mare, 1 - mare].forEach((i, k) => ruleaza(lista[i].tren, 1700, { duration: 2, delay: 2 + k * 0.7, ease: 'power2.in' }));
-    dupa(2, sunet.camion);
-    dupa(4.3, gata);
+    dupa(0.9, () => deAles(svg, { vehicul: 'camion' }, () => {
+      J.bravo(gata);
+      J.spune('remorca-tren-gata');
+      [mare, 1 - mare].forEach((i, k) => ruleaza(lista[i].tren, 1700, { duration: 2, delay: 2 + k * 0.7, ease: 'power2.in' }));
+      dupa(2, sunet.camion);
+      dupa(4.3, gata);
+    }));
   }
 
   return { indiciu: J.indiciu, pas: () => { if (J.stare === 'care') alege(lista[mare]); else if (J.stare === 'cate') lazi.alege(cate); } };

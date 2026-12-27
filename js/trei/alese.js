@@ -12,6 +12,9 @@ const PE = {
 };
 const DINTAI = new Map(Object.values(PE).flatMap((f) => f('#ffffff')).map(([m]) => [m, m.color.clone()]));
 
+// Materialele altui joc 3D (ferma) se adaugă din fișierul lui, ca să nu se încarce peste tot.
+export function seVopseste(fel, m) { PE[fel] = (c) => [[m, new T.Color(c)]]; DINTAI.set(m, m.color.clone()); }
+
 export const vopsesteAles = (fel, c, durata = 0) => PE[fel]?.(c).forEach(([m, q]) => { if (durata) gsap.to(m.color, { r: q.r, g: q.g, b: q.b, duration: durata }); else m.color.copy(q); });
 // Materialele sunt comune tuturor rundelor: la pornire revin la ale lor, apoi iau ce e ales.
 export function vopsesteTot() {

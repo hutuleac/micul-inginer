@@ -1,6 +1,7 @@
 // Pământul nou, de peste pârâu: formele rundelor 14–23 și `curteaNoua(n)`, cum arată curtea la începutul rundei `n`. Fiecare formă stă cu originea la locul ei din `LOC2`.
 import { T, S, grup, cutie, cilindru, corp, bila, sir, topeste, intins } from './santier.js';
 import { detaliu } from './materiale.js';
+import { seVopseste } from './alese.js';
 import { remorca } from './ferma-utilaje.js';
 import { planta } from './casa-gradina.js';
 import { copac } from './bloc-parc.js';
@@ -8,6 +9,7 @@ import { PARAU, LOC2, DRUM_Z, GRINZI, PE_POD, PUNTE, GAURA, DOPURI, SANTURI, AXE
 
 const V = (x, y, z) => new T.Vector3(x, y, z), mat = (c, r = 0.8, plus) => new T.MeshStandardMaterial({ color: c, roughness: r, metalness: 0, ...plus });
 const mal = detaliu(mat('#8a6a48', 1), 'pamant', 0.6, 1), apaM = mat('#4aa9df', 0.12), spuma = mat('#d9f1fb', 0.5), caramida = detaliu(mat('#b5573a', 0.85), 'beton', 0.9, 1.6), alb = detaliu(mat('#f1ead9', 0.9), 'tencuiala', 0.7, 1.4), panza = mat('#fbf6e8', 0.9, { side: 2 }), intuneric = mat('#1d1410', 1), paie = detaliu(mat('#dcb65c', 1), 'iarba', 1.2, 1), miere = mat('#f0a31c', 0.18, { emissive: '#7a3f00', emissiveIntensity: 0.35 }), ceara = mat('#e8b54a', 0.6), albina = mat('#ffc928', 0.6), brazda = detaliu(mat('#5f3c23', 1), 'pamant', 0.6, 1), coaja = mat('#c98a45', 0.75), vapsea = ['#d8382a', '#2f74b8', '#f0c02c'].map((c) => mat(c, 0.55));
+seVopseste('moara', panza);
 export const CM = { apaM, miere, paie, intuneric, coaja, panza, ceara };
 export const VAPSEA = { rosu: vapsea[0], albastru: vapsea[1], galben: vapsea[2] };
 const la = (o, l) => { o.position.set(l.x, 0, l.z); return o; };

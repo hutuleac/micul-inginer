@@ -1,7 +1,7 @@
 // Rundele 1–4 ale fermei: grajdul cu ușa lui, silozul, gardul țarcului, sera.
 import { grup } from './santier.js';
 import { insira } from './bloc-banc.js';
-import { alegePiesa, V } from './ferma-ajutor.js';
+import { alegePiesa, deAlesAici, V } from './ferma-ajutor.js';
 import { PIESA_GRAJD, H_GRAJD, LA_USA, golUsa, usa, piesaSiloz, Y_SILOZ, tarcul, troaca, scanduri, Z_TARC, scheletSera, husa, straturiSera, planteSera, animalul, ACASA } from './ferma-straturi.js';
 import { LOC, GRAJD, SILOZ, USI, GOLURI, potrivire, HUSE, cresc } from '../ferma.js';
 import { amesteca } from '../logica.js';
@@ -69,7 +69,7 @@ const usaVacii = (A) => (gata) => {
 export function r1(A) {
   A.L.lumineaza(-4);
   A.priveste([-5, 6.4, 17.5], [-5.4, 1.9, -2]);
-  return insira(A, [grajdul(A), usaVacii(A)], () => A.bravo(BRAVO, 3));
+  return insira(A, [grajdul(A), usaVacii(A), deAlesAici(A, 'grajd', V(LOC.grajd.x, 1.6, LOC.grajd.z + 1.9))], () => A.bravo(BRAVO, 3));
 }
 
 // ---- 2. silozul ---- Cel mai lat stă jos; altfel turnul se clatină și alunecă.

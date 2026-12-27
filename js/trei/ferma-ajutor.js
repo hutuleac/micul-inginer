@@ -176,5 +176,7 @@ export const aduce = (A, cine) => { const { animale, gainile } = A.facut; gainil
 export const vedere = (A, [de, spre], t, f) => { A.priveste(de, spre, t); return dupa(t, f); };
 // Zboară în arc de unde e până la `la`; întoarce durata.
 export const arunca = (o, la, t = 0.7, inalt = 1.2, apoi) => { const a = o.position.clone(), u = { t: 0 }; gsap.killTweensOf(o.position); gsap.to(u, { t: 1, duration: t, ease: 'sine.inOut', onUpdate() { o.position.lerpVectors(a, la, u.t); o.position.y += inalt * 4 * u.t * (1 - u.t); }, onComplete: apoi }); return t; };
+// O parte de ales, de plăcere: culoarea a ceva ce rămâne la fermă.
+export const deAlesAici = (A, fel, loc) => (gata) => { A.alege(fel, loc, gata); return PRIVIM; };
 // O parte la care copilul doar se uită.
 export const PRIVIM = { cadru() {}, jos() {}, misca() {}, sus() {}, arata() {}, pas() {}, proba: () => ({}) };

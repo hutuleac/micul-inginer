@@ -3,11 +3,13 @@ import { T, S, FLORI, grup, cutie, cilindru, corp, bila, sir, topeste, intins } 
 import { detaliu } from './materiale.js';
 import { ANIMALE, gaina, o as rotund } from './ferma-animale.js';
 import { planta } from './casa-gradina.js';
+import { seVopseste } from './alese.js';
 import { curteaNoua } from './ferma-curte.js';
 import { LOC, DRUM_Z, PLANTE, FASIE, fasieZ, CAPAT, GOLURI, USI, campul, PETICE } from '../ferma.js';
 
 const V = (x, y, z) => new T.Vector3(x, y, z), mat = (c, r = 0.9, plus) => new T.MeshStandardMaterial({ color: c, roughness: r, metalness: 0, ...plus });
 const rosu = detaliu(mat('#a93326', 0.8), 'beton', 0.8, 1.2), brazda = detaliu(mat('#5f3c23', 1), 'pamant', 0.6, 1), drumPamant = detaliu(mat('#a98258', 1), 'pamant', 0.5, 0.9), umbra = mat('#2b1c14', 1), plasaM = mat('#4f9a4a', 0.8, { transparent: true, opacity: 0.55, side: 2 }), sticlaM = mat('#c9ecfa', 0.05, { transparent: true, opacity: 0.32, side: 2 });
+seVopseste('grajd', rosu);
 const la = (g, l, y = 0) => { g.position.set(l.x, y, l.z); return g; };
 
 // ---- grajdul ---- Fața e spre +z; `H` până la streașină, `V_` până în vârf.

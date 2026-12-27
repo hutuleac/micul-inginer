@@ -1,7 +1,7 @@
 // Rundele 14–16 ale fermei: podul peste pârâu, fântâna cu pompă, grădina udată prin șanțuri.
 import { S, T, grup, cutie, corp } from './santier.js';
 import { insira, strat, insigna } from './bloc-banc.js';
-import { alegePiesa, unde, deCateOri, alegeUna, numara, condu, aduce, vedere, arunca, PRIVIM, V } from './ferma-ajutor.js';
+import { alegePiesa, deAlesAici, unde, deCateOri, alegeUna, numara, condu, aduce, vedere, arunca, PRIVIM, V } from './ferma-ajutor.js';
 import { tractor } from './ferma-utilaje.js';
 import { cuUnealta, pleaca } from './ferma-camp.js';
 import { suna } from './ferma-ingrijit.js';
@@ -78,7 +78,7 @@ export function r14(A) {
     gsap.delayedCall(0.1, () => { p.visible = true; [jos, ...grinzi].forEach((o) => { o.visible = false; }); });
     return condu(A, { id: 'ferma-trece', v, x0: MAL_STANG, x1: 17.4, z: DRUM_Z, iute: 3.4, pune: (x) => pePod(v, x), gata });
   };
-  return insira(A, [grinzile, sprijinul, puntea, trecem], () => { glas('tractor').claxon(); A.bine(V(16.8, 1.9, DRUM_Z + 0.5)); Object.values(A.facut.animale).filter((a) => a.visible).forEach((a) => { suna(a.fel); a.sare(2); }); A.bravo(BRAVO, 3); });
+  return insira(A, [grinzile, sprijinul, puntea, deAlesAici(A, 'tractor', V(MAL_STANG, 1.3, DRUM_Z)), trecem], () => { glas('tractor').claxon(); A.bine(V(16.8, 1.9, DRUM_Z + 0.5)); Object.values(A.facut.animale).filter((a) => a.visible).forEach((a) => { suna(a.fel); a.sare(2); }); A.bravo(BRAVO, 3); });
 }
 
 // ---- 15. fântâna ----

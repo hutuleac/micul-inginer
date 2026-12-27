@@ -24,7 +24,7 @@ export const camion = (v) => `<g id="sasiu-lateral">
     <rect class="sasiu" x="-404" y="-118" width="660" height="26" rx="8"/>
     <rect class="punte" x="-410" y="${-PODIUM}" width="640" height="26" rx="6"/>
     <rect class="stop" x="-414" y="-112" width="12" height="26" rx="4"/>
-    <path fill="${v.culoare}" d="M244 -72 V-310 Q244 -332 266 -332 H362 Q386 -332 394 -308 L424 -214 Q430 -200 430 -180 V-52 H404 A76 76 0 0 0 256 -72Z"/>
+    <path style="fill:var(--camion,${v.culoare})" d="M244 -72 V-310 Q244 -332 266 -332 H362 Q386 -332 394 -308 L424 -214 Q430 -200 430 -180 V-52 H404 A76 76 0 0 0 256 -72Z"/>
     <path class="geam" d="M290 -304 H352 Q364 -304 368 -292 L394 -212 H290Z"/>
     <clipPath id="geam-cabina"><path d="M290 -304 H352 Q364 -304 368 -292 L394 -212 H290Z"/></clipPath>
     <g clip-path="url(#geam-cabina)"><g transform="translate(342 -146) scale(.62)">${URS}</g></g>

@@ -1,4 +1,5 @@
 // „Osia care se ridică”: camionul gol ține o osie în aer. Câte roți mai ating drumul?
+import { deAles } from '../alegere.js';
 import { variante } from '../logica.js';
 import { RIDICABILE, celMaiAproape } from '../vehicule.js';
 import { FUNDAL, MANA, DRUM } from '../desen.js';
@@ -199,10 +200,10 @@ export default {
         if (ascuns) {
           sunet.scartie();
           gsap.to('#rulou', { y: -RULOU, duration: 1, ease: 'power2.inOut' });
-          dupa(1.2, () => numara(ridicate, () => { rundaGata(svg, gata); spune(raspunsul); dupa(2.3, iesire); }, -RAZA - SUS));
+          dupa(1.2, () => numara(ridicate, () => vopsim(() => { rundaGata(svg, gata); spune(raspunsul); dupa(2.3, iesire); }), -RAZA - SUS));
           return;
         }
-        numara(peDrum, () => { rundaGata(svg, gata); if (!incarca) gsap.to(poz, { lasat: '-=16', duration: 0.15, repeat: 3, yoyo: true, ease: 'power2.out', onUpdate: aseaza }); spune(raspunsul); dupa(2.3, iesire); });
+        numara(peDrum, () => vopsim(() => { rundaGata(svg, gata); if (!incarca) gsap.to(poz, { lasat: '-=16', duration: 0.15, repeat: 3, yoyo: true, ease: 'power2.out', onUpdate: aseaza }); spune(raspunsul); dupa(2.3, iesire); }));
         return;
       }
       if (ascuns) {
@@ -220,6 +221,7 @@ export default {
       dupa(2.4, () => numara(peDrum, () => cere('alege', 'ridica-unde')));
     }
 
+    const vopsim = (apoi) => dupa(0.5, () => { $('#cifre').replaceChildren(); deAles(svg, { tinta: { x: 840, y: 330 } }, apoi); });
     function iesire() {
       stare = 'pleaca';
       $('#cifre').replaceChildren();

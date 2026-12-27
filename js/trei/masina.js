@@ -1,4 +1,5 @@
 // „Mașina mea”: jocul. Mașina stă în cadru și drumul fuge; motorul ei, tăiat, merge odată cu ea, mic, în colțul din stânga; la atingere crește.
+import * as text from '../text.js';
 import * as T from '../../lib/three.min.js';
 import { creeazaLumea } from './lume.js';
 import { boxerul } from './boxer.js';
@@ -174,7 +175,7 @@ export function porneste(svg, panza, { voce }) {
     car.position.z = 0; car.rotation.set(0, 0, 0);
     pana = urmeaza();
   }
-  const elibereaza = (id) => { m.vaca = null; ob.liber = true; if (cerut === id) { cerut = null; voce.taci(); } };
+  const elibereaza = (id) => { m.vaca = null; ob.liber = true; if (cerut === id) { cerut = null; voce.taci(); text.cere(null); } };
   const cerinta = () => (ob.cum === 'ocoleste' ? 'masina-ocol' : ob.fel === 'vaca' ? 'masina-vaca' : 'masina-animal');
 
   // ---- privitul din toate părțile ----
@@ -233,7 +234,7 @@ export function porneste(svg, panza, { voce }) {
     if (ob?.cum === 'ocoleste' && ob.ocolit) return;
     const ocolim = parte < 0 && ob?.cum === 'ocoleste' && ob.x < 34;
     semnal = ocolim || semnal !== parte ? parte : 0; clipa = 0; aprins = false;
-    if (ocolim) { ob.ocolit = true; sunet.clic(); elibereaza('masina-ocol'); } else if (semnal && cadrul === 'tot' && !inMers) { intoarce(); cadrul = 'mers'; pePrivire = 4; } // din spate se văd ambele părți
+    if (ocolim) { ob.ocolit = true; sunet.clic(); elibereaza('masina-ocol'); } else if (semnal && !inMers && (cadrul === 'tot' || (cadrul === 'mers' && pePrivire > 0))) { if (cadrul === 'tot') intoarce(); cadrul = 'mers'; pePrivire = 5.4; } // din spate se văd ambele părți
   }
   const comanda = {
     far() { farul = !farul; sunet.clic(); if (farul) gata('masina-noapte'); },
@@ -356,7 +357,7 @@ export function porneste(svg, panza, { voce }) {
     const merge = m.treapta === 'D' && (inMers ? m.v > 60 : m.v > 150 && pedala > 0.2);
     opritDe = merge ? 0 : opritDe + s;
     if (merge ? !inMers : inMers && opritDe > 0.7) { inMers = merge; intoarce(); }
-    const c = CADRE[pePrivire > 0 ? cadrul : inFata ? (cutie.max.y > 2 && ob.cum !== 'ocoleste' ? 'pesteCabina' : 'drum') : inMers && cadrul === 'tot' ? 'mers' : cadrul];
+    const c = CADRE[inFata ? (cutie.max.y > 2 && ob.cum !== 'ocoleste' ? 'pesteCabina' : 'drum') : pePrivire > 0 ? cadrul : inMers && cadrul === 'tot' ? 'mers' : cadrul];
     if (acasa && !rotEu) { const la = Math.round(rot.x / (2 * Math.PI)) * 2 * Math.PI; if (Math.abs(apropie(rot, la, 3, s) - la) < 0.002) { rot.x = rot.v = 0; acasa = false; } }
     for (const x of Object.keys(k)) apropie(k[x], c[x], 3, s);
     apropie(lung, L0, 4, s);

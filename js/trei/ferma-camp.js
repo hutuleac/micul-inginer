@@ -2,7 +2,7 @@
 import { S, T, grup, cilindru, corp, topeste, cutie, bila } from './santier.js';
 import { insira, strat, insigna } from './bloc-banc.js';
 import { asaza } from './bloc-parc.js';
-import { alegePiesa, dupa, V } from './ferma-ajutor.js';
+import { alegePiesa, deAlesAici, dupa, V } from './ferma-ajutor.js';
 import { tractor, combina, UNELTE, remorca } from './ferma-utilaje.js';
 import { oPlanta } from './ferma-straturi.js';
 import { LOC, PLANTE, fasieZ, CAPAT, FASIE, inainteaza, ASPERSOR, RAZA, udate } from '../ferma.js';
@@ -85,7 +85,7 @@ export function r5(A) {
   A.L.lumineaza(4);
   A.priveste(...VEDE_CAMPUL);
   const { parti, v } = ara(A);
-  return insira(A, parti, () => { pleaca(A, v, 'tractor'); A.bravo(BRAVO, 3); });
+  return insira(A, [deAlesAici(A, 'tractor', v.position.clone().add(V(0, 1.2, 0))), ...parti], () => { pleaca(A, v, 'tractor'); A.bravo(BRAVO, 3); });
 }
 
 // ---- 6. semănatul ---- Semnul fâșiei spune ce să crească; pe sac se vede sămânța.

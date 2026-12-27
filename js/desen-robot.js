@@ -3,7 +3,7 @@ import { LUCRURI } from './desen-drum.js';
 
 const LINIE = 'stroke="#23404a" stroke-width="5" stroke-linejoin="round"';
 export const ROBOT = `<g ${LINIE}><rect x="-44" y="-52" width="36" height="16" rx="7" fill="#23404a"/><rect x="10" y="-52" width="30" height="16" rx="7" fill="#23404a"/><rect x="-44" y="36" width="36" height="16" rx="7" fill="#23404a"/><rect x="10" y="36" width="30" height="16" rx="7" fill="#23404a"/>
-  <rect x="-50" y="-40" width="98" height="80" rx="24" fill="#ff8a3c"/><rect x="-40" y="-26" width="44" height="52" rx="12" fill="#ffd9b8"/></g>
+  <rect x="-50" y="-40" width="98" height="80" rx="24" style="fill:var(--robot,#ff8a3c)"/><rect x="-40" y="-26" width="44" height="52" rx="12" style="fill:var(--robot-lucire,#ffd9b8)"/></g>
   <g class="ochi-robot"><circle cx="30" cy="-19" r="15" fill="#fff" ${LINIE}/><circle cx="30" cy="19" r="15" fill="#fff" ${LINIE}/><circle cx="36" cy="-19" r="6" fill="#23404a"/><circle cx="36" cy="19" r="6" fill="#23404a"/></g>
   <path stroke="#23404a" stroke-width="5" stroke-linecap="round" d="M-18 0H-34"/><circle cx="-18" r="8" fill="#e2402f" ${LINIE}/>`;
 

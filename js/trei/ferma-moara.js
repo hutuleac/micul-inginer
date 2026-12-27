@@ -1,7 +1,7 @@
 // Rundele 17–18 ale fermei: moara de vânt cu roțile ei dințate, apoi pâinea din cuptor.
 import { S, T, grup, cilindru, cutie, corp, bila, sir, topeste } from './santier.js';
 import { insira } from './bloc-banc.js';
-import { alegePiesa, unde, deCateOri, numara, aduce, vedere, arunca, V } from './ferma-ajutor.js';
+import { alegePiesa, deAlesAici, unde, deCateOri, numara, aduce, vedere, arunca, V } from './ferma-ajutor.js';
 import { fermierul } from './ferma-ingrijit.js';
 import { CM, turnul, morisca, aripa, PALETE, roataNr, roataDintata, ROATA_M, piatraMorii, invarteRotile, LA_AX, cuptorul, lemnele, flacari, painea, FOC_X, Y_VATRA } from './ferma-curte.js';
 import { LOC2, AX, ROTI, ROTI_BUNE, angrenaj, intreAxe, SACI, ALUAT, LEMNE, LA_FOC, coace } from '../ferma.js';
@@ -83,7 +83,7 @@ export function r17(A) {
       return 2.6;
     } });
   };
-  const rand = insira(A, [aripile, rotile, (gata) => vedere(A, [[x + 0.3, 4.2, 8.6], [x + 0.3, 2.3, -3.6]], 0.8, () => macinam(gata))], () => { sunet.clopot(); A.bravo(BRAVO, 3); });
+  const rand = insira(A, [aripile, deAlesAici(A, 'moara', LA_AX(0)), rotile, (gata) => vedere(A, [[x + 0.3, 4.2, 8.6], [x + 0.3, 2.3, -3.6]], 0.8, () => macinam(gata))], () => { sunet.clopot(); A.bravo(BRAVO, 3); });
   return { ...rand, cadru(s, t) {
     rand.cadru(s, t);
     vant.u += vant.v * s;

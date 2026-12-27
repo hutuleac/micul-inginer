@@ -10,6 +10,7 @@ import { jucarie } from '../viu.js';
 import { glas } from '../glas.js';
 import * as sunet from '../sunet.js';
 import { rundaGata, DURATA } from '../sarbatoare.js';
+import { deAles } from '../alegere.js';
 
 const L = 140, MIJLOC = 566, HARTA = { y: 236, lat: 1080, inalt: 404 };
 const SIR = { y: 524, pas: 130 }, TAVA = { y: 664, pas: 134 }, PLEACA = { x: 1046, y: 664 };
@@ -54,6 +55,7 @@ export default {
     const poz = { x: 0, y: 0, r: 0 };
     let program = [], stare = 'asteapta', tinut = null, urma = [], mers = null;
     gsap.set(['#mana', '#umbra', '#stropi circle'], { autoAlpha: 0 });
+    gsap.set('#umbra', { svgOrigin: '0 0' }); // o singură dată: pusă iar, după o rotire, GSAP mută umbra din loc
 
     const asaza = () => robot.setAttribute('transform', `translate(${poz.x} ${poz.y}) rotate(${poz.r})`);
     // Totul la loc, ca la începutul rundei; comenzile rămân.
@@ -100,7 +102,7 @@ export default {
       svg.querySelectorAll('.loc-comanda').forEach((el, i) => { el.style.visibility = i < program.length ? 'hidden' : ''; });
       // La început se vede dinainte unde ar ajunge.
       const { s } = ruleaza(h, program), p = mijloc(s.c, s.l);
-      if (h.umbra && program.length && stare === 'pune') gsap.set('#umbra', { ...p, rotation: s.dir * 90, svgOrigin: '0 0', autoAlpha: 0.38 }); else gsap.set('#umbra', { autoAlpha: 0 });
+      if (h.umbra && program.length && stare === 'pune') gsap.set('#umbra', { ...p, rotation: s.dir * 90, autoAlpha: 0.38 }); else gsap.set('#umbra', { autoAlpha: 0 });
     }
     const loculPentru = (x, cate) => Array.from({ length: cate }, (_, i) => incap(i).x).filter((q) => q < x).length;
     function schimba(p, nou) {
@@ -253,11 +255,15 @@ export default {
     this.stare = () => ({ stare, program, tinut });
 
     laStart();
-    apar(lista);
-    stare = 'pune';
-    deseneaza();
-    cerinta();
-    indiciu.asteapta();
+    gsap.set(lista.map((p) => p.el), { autoAlpha: 0 });
+    // Se alege înainte de program: robotul merge toată runda în culoarea lui.
+    deAles(svg, { tinta: peEcran(h.start.c, h.start.l) }, () => {
+      apar(lista);
+      stare = 'pune';
+      deseneaza();
+      cerinta();
+      indiciu.asteapta();
+    });
   },
 
   opreste() { indiciu?.opreste(); },
