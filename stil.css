@@ -99,6 +99,8 @@ body:not(.strans) #meniu, .strans:not(.deschis) :is(#repeta, #ajutor, #runde, #i
 #proba button { width: 56px; height: 56px; padding: 14px; border-radius: 50%; background: #fff; cursor: pointer; }
 #proba svg { fill: none; stroke: #5b6468; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
 .deschis #proba { display: none; }
+body:has(#b-schimba) #proba { left: calc(var(--stanga) + var(--m) + 4px); bottom: calc(var(--jos) + 8px); } /* la „Mașina mea”, deasupra meniului stau altă mașină și vopseaua */
+.deschis :is(#b-schimba, #b-vopsea) { visibility: hidden; }
 
 #roteste { position: absolute; z-index: 2; inset: 0; display: none; place-items: center; background: #f6efe2; }
 #roteste svg { width: 60vmin; animation: roteste 2.4s ease-in-out infinite; }

@@ -2,6 +2,13 @@
 
 Ce s-a schimbat în joc, cu cele mai noi sus. Între paranteze e commitul, pentru detalii: `git show <cod>`.
 
+## 28 decembrie 2026
+
+### Mașina mea: mai puțin fum, colțul din stânga mai ordonat
+- Fumul din țeavă și de la frâne abia se mai vede.
+- Vopseaua și „altă mașină” stau în linie cu meniul, deasupra lui, la distanțe egale, pe orice ecran. Cât e deschis meniul, se ascund.
+- Motorul tăiat stă mai în colț, ca să rămână loc pentru drum.
+
 ## 27 decembrie 2026
 
 ### Cum merge motorul?: turbina pufnește

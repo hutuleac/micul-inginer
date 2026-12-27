@@ -38,13 +38,13 @@ const CADRE = {
 // Motorul e prins de cameră. `mic` și `mare`: locul (în pixelii scenei), mărimea și mijlocul lui; `rot`: cum e întors, ca să se vadă pistoanele.
 const Z_MOTOR = -4, PE_UNITATE = 347;
 const MOTOARE = {
-  sase: { rot: [0.3, 0.55, 0], mic: { x: 200, y: 124, s: 0.21, c: [0, 0.5] }, mare: { x: 336, y: 292, s: 0.35, c: [0, 0.5] } },
-  camion: { rot: [0.34, 0.68, 0], mic: { x: 200, y: 128, s: 0.22, c: [0, 0.5] }, mare: { x: 336, y: 292, s: 0.36, c: [0, 0.5] } },
-  v8: { rot: [0.3, 0.5, 0], mic: { x: 190, y: 124, s: 0.24, c: [0, 0.5] }, mare: { x: 336, y: 292, s: 0.39, c: [0, 0.5] } },
-  boxer: { rot: [0.82, 1.18, 0], mic: { x: 190, y: 124, s: 0.23, c: [0, 0] }, mare: { x: 336, y: 288, s: 0.39, c: [0, 0] } },
+  sase: { rot: [0.3, 0.55, 0], mic: { x: 186, y: 119, s: 0.21, c: [0, 0.5] }, mare: { x: 336, y: 292, s: 0.35, c: [0, 0.5] } },
+  camion: { rot: [0.34, 0.68, 0], mic: { x: 186, y: 121, s: 0.22, c: [0, 0.5] }, mare: { x: 336, y: 292, s: 0.36, c: [0, 0.5] } },
+  v8: { rot: [0.3, 0.5, 0], mic: { x: 178, y: 110, s: 0.24, c: [0, 0.5] }, mare: { x: 336, y: 292, s: 0.39, c: [0, 0.5] } },
+  boxer: { rot: [0.82, 1.18, 0], mic: { x: 178, y: 100, s: 0.23, c: [0, 0] }, mare: { x: 336, y: 288, s: 0.39, c: [0, 0] } },
 };
 const MARE_STA = 10; // secunde cât rămâne mare
-const MANETA = { x: 1092, y: 404, s: 0.76 }, PAS = PAS_TREAPTA * MANETA.s, SCHIMBA = { x: 46, y: 546 }, VOPSEA = { x: 46, y: 458 }, MIC = 0.68; // `MIC`: cât de mici stau butoanele
+const MANETA = { x: 1092, y: 404, s: 0.76 }, PAS = PAS_TREAPTA * MANETA.s, SCHIMBA = { x: 48, y: 604 }, VOPSEA = { x: 48, y: 516 }, RAND = 88, MIC = 0.68; // `MIC`: cât de mici stau butoanele
 // Vopseaua fiecărei mașini. Tricolorul are desenul în textură (`remap`): vopsit, primește un material simplu.
 const ALE_EI = { berlina: MAT.vopseaGalbena, bronco: MAT.vopseaTurcoaz, lat: MAT.vopseaPortocalie, balena: MAT.vopseaRosie }, eVopsea = (fel, m) => (fel === 'tricolor' ? m.name === 'remap' : !!ALE_EI[fel] && m === ALE_EI[fel]);
 // Butoanele stau mici și discrete pe un rând, sus; claxonul, pe bord. Cresc și bat când e nevoie de ele.
@@ -74,11 +74,22 @@ export function porneste(svg, panza, { voce }) {
     mot.g.visible = true;
   }
   masa.add(sprijin, bord.g, lampa);
+  // Marginea adevărată a ecranului, în unitățile desenului: vopseaua și altă mașină stau în linie cu meniul, deasupra lui, iar motorul, în colț.
+  const marginea = { l: 0, i: 0, x: 0, y: 0 };
+  function laMargine() {
+    const r = document.getElementById('meniu').getBoundingClientRect(), c = svg.getScreenCTM();
+    if (!r.width || !c) return;
+    Object.assign(marginea, { l: innerWidth, i: innerHeight, x: Math.min(0, -c.e / c.a), y: Math.min(0, -c.f / c.d) });
+    const x = (r.x + r.width / 2 - c.e) / c.a, y = (r.y + r.height / 2 - c.f) / c.d;
+    [['schimba', SCHIMBA], ['vopsea', VOPSEA]].forEach(([f, loc], i) => { Object.assign(loc, { x, y: y - RAND * (i + 1) }); $(`#b-${f}`).parentNode.setAttribute('transform', `translate(${loc.x} ${loc.y})`); });
+  }
   function asazaMotorul(s) {
     vreaMare = Math.max(0, vreaMare - s);
     mare += ((vreaMare ? 1 : 0) - mare) * Math.min(1, s * 6);
     if (mare < 0.002) mare = 0;
-    const { mic, mare: M2 } = MOTOARE[felMotor], k = mare, am = (a, b) => a + (b - a) * k, marime = am(mic.s, M2.s), tremur = 0.0035 * (cut.n / LIMITA);
+    if (innerWidth !== marginea.l || innerHeight !== marginea.i) laMargine();
+    const { mare: M2 } = MOTOARE[felMotor], mic = { ...MOTOARE[felMotor].mic }, k = mare, am = (a, b) => a + (b - a) * k, marime = am(mic.s, M2.s), tremur = 0.0035 * (cut.n / LIMITA);
+    mic.x += marginea.x; mic.y += marginea.y;
     const x = (am(mic.x, M2.x) - 566.5) / PE_UNITATE, y = (372 - am(mic.y, M2.y)) / PE_UNITATE;
     sprijin.position.set(x + tremur * Math.sin(timpul * 67), y + tremur * Math.sin(timpul * 79), Z_MOTOR);
     sprijin.scale.setScalar(marime);
@@ -361,11 +372,11 @@ export function porneste(svg, panza, { voce }) {
   const loc = new T.Vector3(), spre = new T.Vector3();
   function iesFumul(s, vx) {
     const M = m.M, des = Math.min(1, M.gaze * 1.8 * Math.sqrt(d.fum));
-    fumat += s * (M.stare === 'pornit' ? 8 + 95 * M.gaze * d.fum : M.stare === 'demaror' && M.n > 450 ? 40 : 0);
+    fumat += s * (M.stare === 'pornit' ? 4 + 14 * M.gaze * d.fum : M.stare === 'demaror' && M.n > 450 ? 10 : 0); // abia se vede, cerut de părinte
     car.localToWorld(loc.set(...d.teava));
-    for (; fumat > 1; fumat--) fum.pune(loc, { cat: 1, raza: 0.05, marime: (0.5 + 0.8 * des) * d.fum, culoare: des > 0.45 ? '#55585b' : des > 0.2 ? '#9a9da0' : '#d3d6d8', tare: 0.5 + 0.25 * des, sus: 0.5, iute: 0.06 + 0.16 * Math.random(), durata: 1.6, spre: spre.set(-(0.5 + 1.3 * des) * (0.6 + 0.6 * Math.random()) - vx * 0.3, 0.1 + 0.5 * des * Math.random(), 0.12) });
+    for (; fumat > 1; fumat--) fum.pune(loc, { cat: 1, raza: 0.05, marime: 0.3 + 0.2 * des, culoare: des > 0.2 ? '#9a9da0' : '#d3d6d8', tare: 0.28, sus: 0.3, iute: 0.06 + 0.16 * Math.random(), durata: 0.9, spre: spre.set(-(0.5 + 1.3 * des) * (0.6 + 0.6 * Math.random()) - vx * 0.3, 0.1 + 0.5 * des * Math.random(), 0.12) });
     // Discurile încinse scot fum cât freacă.
-    if (m.frana > 0.5 && m.v > 1200 && Math.random() < s * 40) { const r = roti[Math.floor(Math.random() * roti.length)]; r.getWorldPosition(loc); loc.z = Math.abs(loc.z) + 0.15; fum.pune(loc, { cat: 1, raza: 0.1, marime: 0.5, culoare: '#d5d8da', tare: 0.35, sus: 0.6, iute: 0.15, durata: 1, spre: spre.set(-vx * 0.5, 0, 0) }); }
+    if (m.frana > 0.5 && m.v > 1200 && Math.random() < s * 8) { const r = roti[Math.floor(Math.random() * roti.length)]; r.getWorldPosition(loc); loc.z = Math.abs(loc.z) + 0.15; fum.pune(loc, { cat: 1, raza: 0.1, marime: 0.3, culoare: '#d5d8da', tare: 0.25, sus: 0.6, iute: 0.15, durata: 1, spre: spre.set(-vx * 0.5, 0, 0) }); }
     fum.cadru(s);
   }
   function camera(s) {
