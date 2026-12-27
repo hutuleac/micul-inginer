@@ -1,7 +1,7 @@
 // Jocul fără internet: pornește mereu din ce s-a salvat. La o publicare nouă, versiunea ei se descarcă
 // în fundal și intră la următoarea deschidere, întreagă: fișiere vechi și noi nu se amestecă.
 // VERSIUNE și FISIERE le scrie tools/offline.mjs; testele pică dacă rămân în urmă.
-const VERSIUNE = '9b50373b6f49';
+const VERSIUNE = '4948fa5eac62';
 const FISIERE = [
   './',
   'audio/replici.json',

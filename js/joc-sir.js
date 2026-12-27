@@ -15,11 +15,12 @@ import { raspunsBun, rundaGata } from './sarbatoare.js';
 const RITM = 0.36, RITM_GRUP = 0.5, PETE = ['#ffd84d', '#5fbcf0', '#ffb0d3', '#b5ec9f'];
 
 export function pornesteSir(svg, { voce, gata }, r) {
+  const ordine = [...r.lipsa]; // golurile, în ordinea în care se umplu
   const lume = LUMI[r.lume], x = loculSir(r), [golL, golH, golY] = lume.gol, n = r.sir.length, sir = [...r.sir];
   svg.innerHTML = `${lume.fundal}<g id="mobil">${lume.spate}<g id="pete"></g><g id="goluri"></g><g id="piese"></g>${lume.fata}</g><g pointer-events="none">${lume.peste ?? ''}</g><g id="tava"></g>${MANA}`;
   const $ = (s) => svg.querySelector(s), dupa = (s, f) => gsap.delayedCall(s, f);
   const locuri = sir.map(() => null);
-  let stare = 'asteapta', tava = [], gol = 0, sageata = null; // asteapta → (cauta) → alege → pleaca; la șirul lui: compune ⇄ gata
+  let stare = 'asteapta', tava = [], gol = 0, sageata = null, pasi = 0; // asteapta → (cauta) → alege → pleaca; la șirul lui: compune ⇄ gata
 
   gsap.set('#mana', { autoAlpha: 0 });
   svg.querySelectorAll('.perdea').forEach((el) => gsap.set(el, { x: el.dataset.semn * 640 }));
@@ -112,22 +113,37 @@ export function pornesteSir(svg, { voce, gata }, r) {
     $('#tava').querySelectorAll('.ata, .clesti').forEach((e) => e.remove()); // pe cartonaș nu atârnă
     tava = [...$('#tava').children].map((el, i) => ({ el, v: el.dataset.fel, acasa: { x: LAZI[i], y: LADA_Y } }));
     apar(tava);
-    piese(svg, tava, { activ: () => stare === 'alege' || stare === 'compune' || stare === 'gata', ridica: sunet.ia, laTinta: ({ y }) => y < 560, pus: (p) => (r.liber ? adauga(p) : pune(p)) });
+    piese(svg, tava, { activ: () => stare === 'alege' || stare === 'compune' || stare === 'gata', ridica: ia, laTinta: ({ y }) => y < 560, pus: (p, unde) => (p.luat !== pasi ? acasa(p) : r.liber ? adauga(p) : pune(p, unde)) });
   }
   // Din cartonaș iese piesa adevărată; cartonașul se întoarce pe tavă.
   function scoate(p, i, apoi) {
     const o = creeaza(p.v, { x: gsap.getProperty(p.el, 'x'), y: gsap.getProperty(p.el, 'y') + lume.jos, s: lume.mare });
     locuri[i] = o;
-    gsap.to(p.el, { ...p.acasa, scale: 1, duration: 0.3, overwrite: true });
+    gsap.killTweensOf(p.el, 'x,y,scale'); // nu și apariția cartonașului
+    gsap.to(p.el, { ...p.acasa, scale: 1, duration: 0.3 });
     muta(o, { ...x(i), s: 1 }, { duration: 0.45, ease: 'power2.inOut', onComplete() { sunet.prinde(); apoi?.(); } });
     return o;
   }
 
+  // O piesă ținută cât „?” a făcut pasul nu se mai pune încă o dată.
+  function ia(p) { p.luat = pasi; sunet.ia(); }
+  const acasa = (p) => gsap.to(p.el, { ...p.acasa, duration: 0.45, ease: 'back.out(1.3)' });
+
   // ---- 2. alegi ce lipsește ----
-  function pune(p) {
+  function pune(p, unde) {
     sta();
-    const i = r.lipsa[gol];
+    if (unde) laGolulLui(unde);
+    const i = ordine[gol];
     scoate(p, i, () => (p.v === sir[i] ? bine(i) : hopa(i, p)));
+  }
+  // Lăsată pe alt loc gol, piesa se încearcă acolo: golul acela trece primul la rând.
+  function laGolulLui(q) {
+    const cat = ordine.map((i, k) => (k < gol ? Infinity : Math.hypot(q.x - x(i).x, q.y - x(i).y - golY))), k = cat.indexOf(Math.min(...cat));
+    if (k === gol || cat[k] > golH) return;
+    ordine.splice(gol, 0, ...ordine.splice(k, 1));
+    const g = $('#goluri').children;
+    g[gol].before(g[k]);
+    arataGolul();
   }
   function bine(i) {
     gsap.killTweensOf($('#goluri').children[gol]);
@@ -222,6 +238,7 @@ export function pornesteSir(svg, { voce, gata }, r) {
   function deLaCapat() {
     locuri.forEach((o, i) => { muta(o, { x: x(i).x + 200, y: -200 }, { duration: 0.6, delay: i * 0.03, ease: 'power1.in', onComplete: () => o.el.remove() }); locuri[i] = null; });
     gol = 0;
+    gsap.killTweensOf(sageata.el);
     gsap.to(sageata.el, { autoAlpha: 0, duration: 0.2 });
     sunet.ciripit();
   }
@@ -244,7 +261,8 @@ export function pornesteSir(svg, { voce, gata }, r) {
     opreste: () => indiciu.opreste(),
     // Pentru probe și „?”: face singur pasul la care e jocul.
     pas() {
-      if (stare === 'alege') pune(tava.find((p) => p.v === sir[r.lipsa[gol]]));
+      pasi++;
+      if (stare === 'alege') pune(tava.find((p) => p.v === sir[ordine[gol]]));
       else if (stare === 'cauta') scoateDinSir(cautate[r.intrus.loc]);
       else if (stare === 'compune') adauga(tava[Math.floor(Math.random() * 3)]);
       else if (stare === 'gata') pleaca();

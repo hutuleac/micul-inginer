@@ -38,7 +38,7 @@ export default {
     const $ = (s) => svg.querySelector(s), dupa = (s, f) => gsap.delayedCall(s, f);
     const spune = (id) => voce.spune(id, false); // reacție, nu cerință
     const locuri = sir.map(() => null); // vehiculul de pe fiecare loc
-    let stare = 'asteapta', tava = [], gol = 0; // asteapta → alege → pleaca; gol: al câtelea loc liber e la rând
+    let stare = 'asteapta', tava = [], gol = 0, pasi = 0; // asteapta → alege → pleaca; gol: al câtelea loc liber e la rând
 
     gsap.set('#mana', { autoAlpha: 0 });
     indiciu = creeazaIndiciu({ repeta: voce.repeta, ascunde: ascundeMana, arata: () => { const p = tava[Math.floor(Math.random() * tava.length)]; arataMana(p.acasa, { x: x(cer.lipsa[gol]), y: JOS - 30 }); } });
@@ -90,7 +90,7 @@ export default {
       $('#tava').innerHTML = amesteca(cer.tava).map((v) => `<g class="piesa" data-fel="${v}"><rect class="atins" x="-104" y="-84" width="208" height="172"/><rect fill="#fff" stroke="#b3ab99" stroke-width="5" x="-100" y="-80" width="200" height="160" rx="26"/><g transform="translate(0 58) scale(${MARE})">${convoiul(v)}</g></g>`).join('');
       tava = [...$('#tava').children].map((el, i) => ({ el, v: el.dataset.fel, acasa: { x: LAZI[i], y: LADA_Y } }));
       apar(tava);
-      piese(svg, tava, { activ: () => stare === 'alege', ridica: sunet.ia, laTinta: ({ y }) => y < 560, pus: pune });
+      piese(svg, tava, { activ: () => stare === 'alege', ridica: (p) => { p.luat = pasi; sunet.ia(); }, laTinta: ({ y }) => y < 560, pus: (p) => (p.luat === pasi ? pune(p) : gsap.to(p.el, { ...p.acasa, duration: 0.45, ease: 'back.out(1.3)' })) });
     }
 
     // ---- 2. alegi cine urmează ----
@@ -100,7 +100,8 @@ export default {
       // Din cartonaș iese vehiculul adevărat și intră în convoi; cartonașul se întoarce pe tavă.
       const o = vehicul(p.v, { x: gsap.getProperty(p.el, 'x'), y: gsap.getProperty(p.el, 'y') + 58, s: MARE });
       locuri[i] = o;
-      gsap.to(p.el, { ...p.acasa, scale: 1, duration: 0.3, overwrite: true });
+      gsap.killTweensOf(p.el, 'x,y,scale'); // nu și apariția cartonașului
+      gsap.to(p.el, { ...p.acasa, scale: 1, duration: 0.3 });
       muta(o, { x: x(i), y: JOS, s: 1 }, { duration: 0.5, ease: 'power2.inOut', onComplete() { sunet.prinde(); if (bun) bine(i); else hopa(i); } });
     }
     function bine(i) {
@@ -151,7 +152,7 @@ export default {
     }
 
     // Pentru probe și „?”: face singur pasul la care e jocul.
-    this.pas = () => { if (stare === 'alege') pune(tava.find((p) => p.v === sir[cer.lipsa[gol]])); };
+    this.pas = () => { pasi++; if (stare === 'alege') pune(tava.find((p) => p.v === sir[cer.lipsa[gol]])); };
     incepe();
   },
 

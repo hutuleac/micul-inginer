@@ -66,7 +66,7 @@ test('rundele noi: ce lipsește, scris de mână', () => {
   assert.equal(convoi.runde, 26);
   assert.deepEqual(RUNDE_NOI.map((r) => (r.liber ? 'liber' : r.lipsa.map((i) => r.sir[i]).join(' '))), [
     'segment:galben:mic', 'margea:stea:galben', 'turn:5 turn:6', 'margea:stea:galben margea:inima:rosu', 'racheta:270', 'papusa:4', 'cabina:rosu:urs cabina:albastru:pisica',
-    'pantaloni:albastru rochie:rosu', 'lampion:rotund:galben lampion:casa:rosu', 'petic:cerc:galben petic:inima:albastru', 'banana', 'broasca', 'bomboana:patrat:galben', 'liber',
+    'pantaloni:albastru rochie:rosu', 'lampion:rotund:galben lampion:casa:rosu', 'petic:cerc:galben petic:inima:albastru', 'banana', 'broasca', 'bomboana:cerc:galben', 'liber',
   ]);
 });
 
@@ -83,7 +83,7 @@ test('rundele noi: din trei variante, una singură respectă regula', () => {
 
 test('intrusul: un singur loc și o singură piesă repară șirul', () => {
   const cu = RUNDE_NOI.filter((r) => r.intrus);
-  assert.deepEqual(cu.map((r) => r.intrus.loc), [4, 4]);
+  assert.deepEqual(cu.map((r) => r.intrus.loc), [4, 5]);
   for (const r of cu) {
     const stricat = inceput(r), feluri = [...new Set([...r.sir, ...r.tava])];
     assert.ok(!REGULI[r.lume](stricat), r.lume);

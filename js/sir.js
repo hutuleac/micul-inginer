@@ -24,7 +24,7 @@ export const RUNDE_NOI = [
   // Între banane, tot mai multe mere: unul, două, trei.
   { lume: 'fructe', cere: 'convoi-piesa', sir: [MAR, BANANA, MAR, MAR, BANANA, MAR, MAR, MAR, BANANA], lipsa: [8], tava: [MAR, BANANA, STRUGURE], grupe: [[0, 1], [2, 3, 4], [5, 6, 7, 8]] },
   { lume: 'cor', cere: 'convoi-gol', sir: ['pisica', 'broasca', 'urs', 'pisica', 'broasca', 'urs', 'pisica', 'broasca'], intrus: { loc: 4, pus: 'urs' }, lipsa: [4], tava: ['pisica', 'broasca', 'urs'], grupe: [[0, 1, 2], [3, 4, 5], [6, 7]] },
-  { lume: 'cutie', cere: 'convoi-gol', sir: ['roz', 'galben', 'verde'].flatMap((c) => ['inima', 'patrat', 'cerc'].map((f) => bomboana(c, f))), intrus: { loc: 4, pus: bomboana('roz', 'patrat') }, lipsa: [4], tava: [bomboana('galben', 'patrat'), bomboana('roz', 'patrat'), bomboana('galben', 'cerc')], grupe: CAROURI, odata: true },
+  { lume: 'cutie', cere: 'convoi-gol', sir: ['roz', 'galben', 'verde'].flatMap((c) => ['inima', 'patrat', 'cerc'].map((f) => bomboana(c, f))), intrus: { loc: 5, pus: bomboana('roz', 'cerc') }, lipsa: [5], tava: [bomboana('galben', 'cerc'), bomboana('roz', 'cerc'), bomboana('galben', 'patrat')], grupe: CAROURI, odata: true },
   // Fără răspuns: copilul alege primele trei, iar șirul le repetă.
   { lume: 'pasari', cere: 'convoi-compune', liber: true, sir: Array(9).fill(null), lipsa: [0, 1, 2], tava: ['vrabie', 'bufnita', 'papagal'], grupe: TREI },
 ];
