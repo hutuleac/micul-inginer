@@ -66,7 +66,7 @@ export const deAles = (cere) => [cere, ...{ ploaie: ['curse', 'iarna'], iarna: [
 const V0 = 27, LIM = JUMATATE - 1.3, G = 15;
 export const ENERGIE = 3; // atâtea fulgere umplu turbo
 // Unde stau adversarii față de copil la start, la mijloc și la sfârșit. Cine conduce cu adevărat (turbo, săgeți) îi depășește; cine doar se uită ajunge al doilea. Ultimul nu e niciodată copilul.
-const GOLURI = [[11, 13, 6], [6, 6, -17], [16, 5, -27]], LA_START = [[13, 2.8], [6.5, -2.8], [0, -2.8]];
+const GOLURI = [[12, 14, 6], [6, 7, -17], [18, -20, -27]], LA_START = [[13, 2.8], [6.5, -2.8], [0, -2.8]];
 const pas3 = ([a, b, c], u) => (u < 0.5 ? a + (b - a) * u * 2 : b + (c - b) * (u - 0.5) * 2);
 const FAPTE = 3; // atâtea lucruri bune îl trec în față și pe primul adversar
 
@@ -117,6 +117,22 @@ export function creeazaCursa(R, pe = R.pe) {
     else if (ZBOARA.includes(q.fel)) { eu.incet = Math.max(eu.incet, 0.3); zice('lovit', { i: q.i, din: q.fel, spre: Math.sign(-d) || 1, v: eu.v }); }
   }
 
+  // Două mașini lipite se depărtează lin; lângă margine se dă la o parte cealaltă.
+  function departe(a, b, spre, cat, dt) {
+    const lipsa = Math.min(cat - Math.abs(a.x - b.x), 9 * dt);
+    if (lipsa <= 0) return;
+    const x = Math.max(-LIM, Math.min(LIM, a.x + spre * lipsa)), rest = lipsa - Math.abs(x - a.x);
+    a.x = x;
+    b.x = Math.max(-LIM, Math.min(LIM, b.x - spre * rest));
+  }
+  // Un adversar care dă peste ceva îl aruncă și el.
+  function loveste(o, q, s) {
+    const cheia = `${Math.floor(s / lung)}|${q.i}`, d = o.x - q.x;
+    if (Math.abs(d) > LUCRURI[q.fel].lat || luate.has(cheia)) return;
+    luate.set(cheia, true);
+    zice(q.fel === 'epave' ? 'zdrobitDeEi' : 'lovitDeEi', { i: q.i, spre: Math.sign(-d) || 1, v: o.v });
+  }
+
   // Un pas de timp. `tinta`: spre ce loc din lățimea drumului trage degetul (null = rămâne unde e).
   function pas(dt, tinta = null) {
     veste = [];
@@ -163,17 +179,27 @@ export function creeazaCursa(R, pe = R.pe) {
       o.vx = Math.max(-5, Math.min(5, ((o.tinta ?? o.x) - o.x) * 2));
       o.x += o.vx * dt;
       o.s += o.v * dt;
-      for (const { q } of trecute(inainte, o.s)) if (q.fel === 'prag') sari(o, pestePrapastie(o)); else if (q.fel === 'rampa' && Math.abs(o.x - q.x) < LUCRURI.rampa.lat) sari(o, 7);
+      for (const { q } of trecute(inainte, o.s)) {
+        if (q.fel === 'prag') sari(o, pestePrapastie(o));
+        else if (q.fel === 'rampa' && Math.abs(o.x - q.x) < LUCRURI.rampa.lat) sari(o, 7);
+        else if ((ZBOARA.includes(q.fel) || q.fel === 'epave') && o.h < 1.1) loveste(o, q, inainte);
+      }
       zbor(o, dt);
       // Bară la bară: se împing ușor în lateral.
       const ds = o.s - eu.s, dx = o.x - eu.x;
       if (o.fel !== 'hot' && Math.abs(ds) < 4 && Math.abs(dx) < 2 && Math.abs(o.h - eu.h) < 1) {
         const spreEl = dx >= 0 ? 1 : -1;
-        o.x = Math.max(-LIM, Math.min(LIM, eu.x + spreEl * 2)); o.vx = spreEl * 4;
-        if (Math.abs(o.x - eu.x) < 1.9) eu.x = o.x - spreEl * 1.95;
-        if (!(o.atins > t)) { o.atins = t + 0.9; zice('ciocnit', { i, spre: spreEl }); }
+        departe(o, eu, spreEl, 2, dt); o.vx = spreEl * 4;
+        if (!(o.atins > t)) { o.atins = t + 2.5; zice('ciocnit', { i, spre: spreEl }); }
       }
     });
+    // Nici ei nu trec unul prin altul: se dau în lături, iar cel din spate ridică piciorul.
+    rivali.forEach((a, i) => rivali.slice(i + 1).forEach((b) => {
+      const ds = a.s - b.s, dx = a.x - b.x;
+      if (Math.abs(ds) > 5 || Math.abs(dx) > 2.2 || Math.abs(a.h - b.h) > 1) return;
+      departe(a, b, dx >= 0 ? 1 : -1, 2.2, dt);
+      (ds < 0 ? a : b).v *= 1 - Math.min(0.5, dt * 1.6);
+    }));
     const hot = rivali.find((o) => o.fel === 'hot');
     if (hot && ((hot.s - eu.s < 7.5 && u() > 0.5) || u() >= 0.97)) { gata = true; zice('prins'); }
     else if (eu.s >= total) { gata = true; zice('sosit', { loc: locul() }); }

@@ -11,6 +11,7 @@ const PROFILE = {
   noroi: ['#8d673f', NOROI, [-46, -16, 14, 44].map((y, i) => `<path d="M${i % 2 ? -44 : -14} ${y}H${i % 2 ? 14 : 44}" stroke="#5b666d" stroke-width="17"/>`).join('')],
 };
 // Cauciucul văzut din față, cu desenul lui și cu semnul vremii pentru care e făcut.
+export const culoareaRotii = (fel) => PROFILE[fel][0];
 export const ROATA = (fel) => { const [k, semn, d] = PROFILE[fel]; return `<g transform="translate(-22 0)"><rect x="-46" y="-68" width="92" height="136" rx="26" fill="#1c2327" ${LINIE} stroke-width="5"/>${d}</g><g transform="translate(46 -40) scale(1.05)"><circle r="31" fill="${k}" ${LINIE} stroke-width="4"/>${semn}</g>`; };
 
 const LUME = {

@@ -17,7 +17,7 @@ import { arataMana, ascundeMana } from '../mana.js';
 import { MAI_DEPARTE } from '../desen.js';
 import * as sunet from '../sunet.js';
 import { glas } from '../glas.js';
-import { ROATA, PISTE } from '../desen-curse.js';
+import { ROATA, PISTE, culoareaRotii } from '../desen-curse.js';
 import { rundaGata } from '../sarbatoare.js';
 
 const TURBO = { x: 1034, y: 640 }, HARTA = { x: 1010, y: 92 }, PRIVIRE = 50, CUM = { ploaie: 'ploaie', iarna: 'ninge', noroi: null, curse: null };
@@ -45,7 +45,7 @@ export function porneste(svg, panza, { voce, gata, runda }) {
 
   // ---- lumea și mașinile ----
   function construieste(pe, vreme) {
-    if (W) { arunca(W.grup); scena.children.filter((o) => o.isPoints).forEach(arunca); }
+    if (W) { arunca(W.grup); [...scena.children, ...L.cerul.bolta.children].filter((o) => o.isPoints).forEach(arunca); } // și stelele, prinse de cer
     W = lumeaCursei(L, pe, { vreme });
     fum = creeazaPraful(scena, 260, { fum: true });
   }
@@ -146,6 +146,7 @@ export function porneste(svg, panza, { voce, gata, runda }) {
   }
   const becuri = ['#ff3b30', '#ffc42e', '#34e06a'];
   function semaforul() {
+    FACE.zis = false; laCondus = null;
     stare = 'start';
     // Camera vine din lateral până în spatele mașinii.
     const din = { p: V(peCircuit(W.c, 6, K.eu.x + 6.5, 2.2).p), l: V(peCircuit(W.c, 0, K.eu.x, 0.8).p) }, k = { a: 0 };
@@ -201,15 +202,17 @@ export function porneste(svg, panza, { voce, gata, runda }) {
     gsap.set('#fulger-mare', { opacity: plin ? 1 : 0.45 });
     if (plin) gsap.fromTo('#turbo > g', { scale: 1, svgOrigin: '0 0' }, { scale: 1.14, duration: 0.32, repeat: -1, yoyo: true, ease: 'sine.inOut' }); else gsap.set('#turbo > g', { scale: 1, svgOrigin: '0 0' });
   }
+  let laCondus = null;
   function turbo() {
     if (stare !== 'cursa') return;
     if (!K.turbo()) { sunet.cioc(); gsap.fromTo('#turbo > g', { rotation: -7, svgOrigin: '0 0' }, { rotation: 7, duration: 0.07, repeat: 3, yoyo: true, onComplete: () => gsap.set('#turbo > g', { rotation: 0 }) }); return; }
     atins = true;
     energia(); sunet.racheta(); scutura = 0.6; indiciu.atins();
+    laCondus?.(); laCondus = null; // „Turbo e plin” nu mai e adevărat
   }
   const LOVIT = { con: sunet.poc, cutii: sunet.lemn, fan: sunet.buf, cuburi: sunet.lemn, cauciucuri: sunet.boing, om: sunet.pleosc, bolovan: sunet.buf, minge: sunet.boing };
   const FACE = {
-    fulger(e) { lucruri.ia(e.i); sunet.prinde(); sunet.ton([523, 659, 784][Math.max(0, K.eu.energie - 1)]); energia(); if (K.eu.energie >= ENERGIE && !FACE.zis) { FACE.zis = true; voce.spune('curse-turbo'); } },
+    fulger(e) { lucruri.ia(e.i); sunet.prinde(); sunet.ton([523, 659, 784][Math.max(0, K.eu.energie - 1)]); energia(); if (K.eu.energie >= ENERGIE && !FACE.zis) { FACE.zis = true; laCondus = voce.trecator('curse-turbo'); } },
     sageti() { sunet.sus(); },
     salt() { sunet.sus(); },
     aterizat() { sunet.buf(); eu.apasa(0.2); scutura = 0.35; for (const x of [-0.9, 0.9]) pufai(inSpate(eu, x), { cat: 8, culoare: culoareaPrafului(), marime: 1.3, raza: 0.6 }); },
@@ -221,6 +224,8 @@ export function porneste(svg, panza, { voce, gata, runda }) {
     ciocnit() { sunet.boing(); scutura = Math.max(scutura, 0.15); },
     fugit() { sunet.claxon(); },
   };
+  FACE.lovitDeEi = (e) => lucruri.zboara(e.i, e.spre, e.v);
+  FACE.zdrobitDeEi = (e) => lucruri.turteste(e.i);
   const invarte = { r: 0 };
   function deseneazaHarta() {
     const v = W.c.v, xs = v.map((q) => q.p[0]), zs = v.map((q) => q.p[2]), x0 = Math.min(...xs), z0 = Math.min(...zs), k = Math.min(178 / (Math.max(...xs) - x0), 104 / (Math.max(...zs) - z0)), mx = (Math.max(...xs) + x0) / 2, mz = (Math.max(...zs) + z0) / 2;
@@ -250,7 +255,7 @@ export function porneste(svg, panza, { voce, gata, runda }) {
   }
   function asazaMasinile(dt) {
     eu.pune(W.c, K.eu, dt, { rotire: invarte.r, turbo: K.eu.turbo > 0, t });
-    altii.forEach((m, i) => { m.pune(W.c, K.rivali[i], dt, { t }); m.tot.visible = m.tot.position.distanceTo(camera.p) > 5.2; }); // lipită de cameră, ar acoperi tot
+    altii.forEach((m, i) => { m.pune(W.c, K.rivali[i], dt, { t }); m.tot.visible = !m.ascuns && m.tot.position.distanceTo(camera.p) > 5.2; }); // lipită de cameră, ar acoperi tot
   }
 
   // ---- 4. boxele: ursul mecanic, roțile date jos, cauciucul potrivit cu vremea ----
@@ -304,6 +309,7 @@ export function porneste(svg, panza, { voce, gata, runda }) {
     const bun = p.fel === R.roti.cere, e = p.el, tl = gsap.timeline();
     const c = loculRotii(boxa.roti[0] ?? { o: eu.in1 });
     tl.to(e, { x: c.x, y: c.y, scale: 0.35, duration: 0.35, ease: 'power2.in' }).set(e, { autoAlpha: 0 });
+    eu.incalta(culoareaRotii(p.fel));
     boxa.roti.forEach((r, i) => dupa(0.4 + i * 0.35, () => { r.o.visible = true; sunet.pistol(); gsap.from(r.o.scale, { x: 0.2, y: 0.2, z: 0.2, duration: 0.3, ease: 'back.out(2)' }); }));
     dupa(1.3, () => { gsap.to(eu.in1.position, { y: 0, duration: 0.25, ease: 'power2.in' }); sunet.buf(); });
     if (bun) { gsap.to(tava.filter((q) => q !== p).map((q) => q.el), { autoAlpha: 0, duration: 0.3 }); dupa(1.7, () => { sunet.bravo(); sare(boxa.urs); }); dupa(2.7, iesDinBoxe); return; }
@@ -329,6 +335,8 @@ export function porneste(svg, panza, { voce, gata, runda }) {
     K.eu.tinta = K.eu.x; spre = null;
     if (R.roti.dupa === 0) { W.poarta.visible = true; altii.forEach((m) => { m.tot.visible = true; }); if (R.aluneca) R.aluneca = 'putin'; semaforul(); return; }
     K.rivali.forEach((o, i) => { o.s = K.eu.s + 12 - i * 8; o.v = 0; o.x = [-2.6, 0, -2.6][i]; });
+    boxa.urs.removeFromParent();
+    asazaMasinile(0); // se mută cât camera încă se uită din lateral
     const p0 = camera.p.clone(), l0 = camera.l.clone(), k = { a: 0 };
     xOchi = K.eu.x * 0.42;
     stare = 'iese';
@@ -407,7 +415,7 @@ export function porneste(svg, panza, { voce, gata, runda }) {
       gsap.to(p, { keyframes: [{ y: loc.y + 4, duration: 0.45, ease: 'power2.out' }, { y: loc.y, duration: 0.45, ease: 'power2.in' }], onUpdate: () => c.position.copy(p), onComplete() { sunet.prinde(); eu.apasa(); glas('politie').claxon(); m.apasa(); sunet.hihi(); } });
       dupa(1.3, final);
     } });
-    const s = o.s + 21, d = V(peCircuit(W.c, s + 13, -9, 4.4).p), l = V(peCircuit(W.c, s, 0, 0.8).p);
+    const s = o.s + 21, d = V(peCircuit(W.c, s + 13, -5, 3.6).p), l = V(peCircuit(W.c, s, 0, 0.8).p);
     gsap.to(camera.p, { x: d.x, y: d.y, z: d.z, duration: 1.5, ease: 'power2.inOut' }); gsap.to(camera.l, { x: l.x, y: l.y, z: l.z, duration: 1.3, ease: 'power2.inOut' });
     camera.u.set(0, 1, 0); gsap.to({}, { duration: 1.5, onUpdate() { privire += (44 - privire) * 0.08; } });
   }
@@ -423,7 +431,7 @@ export function porneste(svg, panza, { voce, gata, runda }) {
   function laFoc() {
     const o = K.eu, s1 = K.total + 19;
     sunet.scrasnet();
-    altii.forEach((m) => { m.tot.visible = false; });
+    altii.forEach((m) => { m.ascuns = true; });
     gsap.to(o, { s: s1, x: 2.6, h: 0, duration: 2, ease: 'power2.out', onUpdate() { o.v = 6; o.vx = 0; o.turbo = 0; asazaMasinile(1 / 60); }, onComplete: () => cere('foc', 'curse-stinge') });
     const d = V(peCircuit(W.c, 13, -9, 6.2).p), l = V(peCircuit(W.c, 24, 7, 3.2).p);
     gsap.to(camera.p, { x: d.x, y: d.y, z: d.z, duration: 1.9, ease: 'power2.inOut' }); gsap.to(camera.l, { x: l.x, y: l.y, z: l.z, duration: 1.7, ease: 'power2.inOut' });
@@ -478,21 +486,31 @@ export function porneste(svg, panza, { voce, gata, runda }) {
 
   // ---- degetele: ultimul pus conduce ----
   const peTurbo = (p) => Math.abs(p.x - TURBO.x) < 78 && Math.abs(p.y - TURBO.y) < 78;
+  // Când pleacă degetul care conducea, conduce iar cel rămas pe ecran (o palmă atinsă în treacăt nu ia volanul).
+  const degete = new Map();
+  let miscat = 0;
+  function ridicat(id) {
+    degete.delete(id);
+    if (id !== deget) return false;
+    deget = [...degete.keys()].at(-1) ?? null;
+    if (deget !== null && stare === 'cursa') spre = lateral(degete.get(deget));
+    return true;
+  }
   function asculta() {
     svg.onpointerdown = (e) => {
       const p = punctSvg(svg, e.clientX, e.clientY);
       if (stare === 'cursa' && peTurbo(p)) { turbo(); return; }
       deget = e.pointerId;
+      degete.set(deget, p.x);
       if (stare === 'cursa') { atins = true; pilot = 0; spre = lateral(p.x); indiciu.atins(); return; }
       indiciu.atins();
       if (stare === 'foc') stinge(L.ceAtinge(e, arde(), 150));
       if (stare === 'start') { sunet.vruum(0.5); eu.apasa(0.06); pufai(inSpate(eu), { cat: 4, culoare: '#dfe6e8', marime: 0.8 }); }
     };
-    svg.onpointermove = (e) => { if (e.pointerId !== deget) return; if (stare === 'cursa') spre = lateral(punctSvg(svg, e.clientX, e.clientY).x); else if (stare === 'foc' && !casa.tinta) stinge(L.ceAtinge(e, arde(), 90)); };
-    svg.onpointercancel = (e) => { if (e.pointerId === deget) deget = null; };
+    svg.onpointermove = (e) => { if (degete.has(e.pointerId)) degete.set(e.pointerId, punctSvg(svg, e.clientX, e.clientY).x); if (e.pointerId !== deget) return; if (stare === 'cursa') { spre = lateral(degete.get(deget)); if (t - miscat > 3) { miscat = t; indiciu.atins(); } } else if (stare === 'foc' && !casa.tinta) stinge(L.ceAtinge(e, arde(), 90)); };
+    svg.onpointercancel = (e) => ridicat(e.pointerId);
     svg.onpointerup = (e) => {
-      if (e.pointerId !== deget) return;
-      deget = null;
+      if (!ridicat(e.pointerId)) return;
       if (e.target.closest?.('[data-pagina],[data-pista],[data-iar]')) return;
       if (stare === 'alege') { const o = L.ceAtinge(e, alese.map((m) => m.tot), 130); if (o) alegeMasina(alese.find((m) => m.tot === o)); } else if (stare === 'roti') { const l = boxa.roti.filter((r) => !r.scoasa), p = punctSvg(svg, e.clientX, e.clientY), a = l.map((r) => ({ r, d: Math.hypot(loculRotii(r).x - p.x, loculRotii(r).y - p.y) })).sort((x, y) => x.d - y.d)[0]; if (a?.d < 110) scoateRoata(a.r); }
     };

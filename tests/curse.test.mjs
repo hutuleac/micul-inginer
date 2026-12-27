@@ -93,3 +93,17 @@ test('garajul: cel mult trei mașini pe pagină, fiecare o singură dată', () =
   assert.ok(GARAJ.every((p) => p.length <= 3));
   assert.equal(new Set(GARAJ.flat()).size, GARAJ.flat().length);
 });
+
+test('adversarii nu merg unul prin altul', () => {
+  for (const R of curse.filter((q) => q.rivali.length)) for (const cum of ['deloc', 'bine']) {
+    const k = creeazaCursa(R);
+    let peste = 0, pasi = 0;
+    for (let t = 0; !k.gata && t < 200; t += DT) {
+      k.pas(DT, CUM[cum](k, t));
+      pasi++;
+      // O mașină are cam 4,4 m lungime și 1,9 m lățime.
+      if (k.rivali.some((a, i) => k.rivali.slice(i + 1).some((b) => Math.abs(a.s - b.s) < 4 && Math.abs(a.x - b.x) < 1.7 && Math.abs(a.h - b.h) < 1))) peste++;
+    }
+    assert.ok(peste / pasi < 0.03, `${R.id} ${cum}: ${((100 * peste) / pasi).toFixed(1)}% din timp`);
+  }
+});
