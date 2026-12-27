@@ -4,6 +4,9 @@ Ce s-a schimbat în joc, cu cele mai noi sus. Între paranteze e commitul, pentr
 
 ## 27 decembrie 2026
 
+### Ferma: iarbă și pământ cu relief
+- Lumina prinde asperitățile ierbii și ale pământului.
+
 ### Ferma: nimic nu mai stă în aer
 - Talerele cântarului atârnă de braț, în lanțuri.
 - În centrifugă, ramele stau pe spițe, iar inelul de sus e prins de cel de jos.

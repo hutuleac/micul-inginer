@@ -1,6 +1,5 @@
 // „Ferma noastră”: fiecare rundă e o treabă de la fermă. Ce s-a făcut înainte e deja la locul lui.
 import { santierul } from './etape.js';
-import { relief } from './materiale.js';
 import { fermaPana } from './ferma-straturi.js';
 import { r1, r2, r3, r4 } from './ferma-construit.js';
 import { r5, r6, r7, r8 } from './ferma-camp.js';
@@ -16,8 +15,6 @@ import { punctSvg } from '../atinge.js';
 
 // Animalele de care are nevoie runda nu fac poante în ea: s-ar mișca de sub mâna copilului. La ferma liberă, runda le are ea pe toate.
 const TOATE = ['vaca', 'porc', 'oaie', 'gaina', 'iepure'], OCUPATE = { 1: ['vaca'], 3: ['oaie'], 9: ['vaca', 'porc', 'gaina', 'iepure'], 10: ['vaca'], 11: ['gaina'], 13: TOATE, 15: ['vaca', 'oaie'], 19: ['porc'], 22: ['gaina', 'vaca'], 23: TOATE, [ETAPE.length]: TOATE };
-const cerut = new URLSearchParams(location.search).get('relief'); // '' = fără număr
-relief.tare = cerut === null ? 0 : Math.min(10, +cerut || 3);
 const LANGA = 64; // cât de aproape de o piesă sau de un loc al rundei e tot atingerea rundei
 
 const puncte = (o, l = []) => { if (o && typeof o === 'object') { if (typeof o.x === 'number' && typeof o.y === 'number') l.push(o); Object.values(o).forEach((q) => puncte(q, l)); } return l; };

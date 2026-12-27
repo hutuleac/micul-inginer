@@ -11,10 +11,8 @@ const MIJLOC = '0.627'; // cenușiul din textură care nu schimbă nimic
 const VARF = '#include <common>\nvarying vec3 vLoc; varying vec3 vFata;', ASAZA = '#include <begin_vertex>\nvLoc = position; vFata = normal;';
 const DIN_TREI = `float din3(sampler2D t, float s) { vec3 w = pow(abs(normalize(vFata)), vec3(4.)); w /= w.x + w.y + w.z; return texture2D(t, vLoc.zy * s).r * w.x + texture2D(t, vLoc.xz * s).r * w.y + texture2D(t, vLoc.xy * s).r * w.z; }`;
 
-// Probă de relief (`?relief` sau `?relief=4`, numai la fermă): textura cenușie mai și ridică suprafața, deci lumina prinde asperitățile.
-// `inalt` e înălțimea în metri, scrisă în shader. Se hotărăște înainte de prima desenare.
-export const relief = { tare: 0 };
-const RIDICA = (inalt) => `{ float h = (${inalt}) * ${relief.tare.toFixed(2)}; vec3 sx = dFdx(-vViewPosition), sy = dFdy(-vViewPosition), r1 = cross(sy, normal), r2 = cross(normal, sx); float d = dot(sx, r1);
+// Relief: textura cenușie mai și ridică suprafața, deci lumina prinde asperitățile. `inalt` e înălțimea în metri, scrisă în shader.
+const RIDICA = (inalt) => `{ float h = ${inalt}; vec3 sx = dFdx(-vViewPosition), sy = dFdy(-vViewPosition), r1 = cross(sy, normal), r2 = cross(normal, sx); float d = dot(sx, r1);
 normal = normalize(abs(d) * normal - sign(d) * (dFdx(h) * r1 + dFdy(h) * r2)); }`;
 
 function pe(m, cheie, uniforme, cap, culoare, varf = '', inalt = '') {
@@ -22,9 +20,9 @@ function pe(m, cheie, uniforme, cap, culoare, varf = '', inalt = '') {
     Object.assign(s.uniforms, uniforme);
     s.vertexShader = s.vertexShader.replace('#include <common>', `${VARF}\nuniform float uTimp;`).replace('#include <begin_vertex>', `${ASAZA}\n${varf}`);
     s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>\nvarying vec3 vLoc; varying vec3 vFata;\n${cap}`).replace('#include <color_fragment>', `#include <color_fragment>\n${culoare}`);
-    if (relief.tare && inalt) s.fragmentShader = s.fragmentShader.replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>\n${RIDICA(inalt)}`);
+    if (inalt) s.fragmentShader = s.fragmentShader.replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>\n${RIDICA(inalt)}`);
   };
-  m.customProgramCacheKey = () => (relief.tare && inalt ? `${cheie}-relief${relief.tare}` : cheie);
+  m.customProgramCacheKey = () => (inalt ? `${cheie}-relief` : cheie);
   // Copia unui material ține minte și detaliul.
   m.clone = () => pe(new T.MeshStandardMaterial().copy(m), cheie, uniforme, cap, culoare, varf, inalt);
   return m;
@@ -35,7 +33,7 @@ export function maiViu(m) {
   m.onBeforeCompile = (s) => { s.fragmentShader = s.fragmentShader.replace('#include <map_fragment>', '#include <map_fragment>\ndiffuseColor.rgb = max(vec3(0.), mix(vec3(dot(diffuseColor.rgb, vec3(.3, .59, .11))), diffuseColor.rgb, 1.55)) * .94;'); };
   m.customProgramCacheKey = () => 'viu';
 }
-export const detaliu = (m, fel, scara, tare) => pe(m, 'detaliu', { uTimp: ceas, tDet: tex[fel], uScara: { value: scara }, uTare: { value: tare } }, `uniform sampler2D tDet; uniform float uScara, uTare;\n${DIN_TREI}`, `diffuseColor.rgb *= max(0.2, 1. + (din3(tDet, uScara) / ${MIJLOC} - 1.) * uTare);`, '', 'din3(tDet, uScara) * uTare * .045');
+export const detaliu = (m, fel, scara, tare) => pe(m, 'detaliu', { uTimp: ceas, tDet: tex[fel], uScara: { value: scara }, uTare: { value: tare } }, `uniform sampler2D tDet; uniform float uScara, uTare;\n${DIN_TREI}`, `diffuseColor.rgb *= max(0.2, 1. + (din3(tDet, uScara) / ${MIJLOC} - 1.) * uTare);`);
 
 // Plasa de fațadă: carouri albastre peste un strat subțire de adeziv.
 export const carouri = (color) => pe(new T.MeshStandardMaterial({ color, roughness: 0.95, metalness: 0 }), 'carouri', { uTimp: ceas, tDet: tex.tencuiala }, `uniform sampler2D tDet;\n${DIN_TREI}`,
@@ -48,7 +46,7 @@ export const frunzis = (color) => pe(new T.MeshStandardMaterial({ color, roughne
 
 // Terenul: pământ în jurul șantierului, iarbă în rest, cu margine neregulată. `iarba` (0…1) o aduce până la casă; `casa` (0…1) e umbra de la baza ei.
 export const camp = { iarba: { value: 0 }, casa: { value: 0 } };
-export const terenul = () => pe(new T.MeshStandardMaterial({ color: '#ffffff', roughness: 1, metalness: 0 }), 'teren', { uTimp: ceas, tP: tex.pamant, tI: tex.iarba, uIarba: camp.iarba, uCasa: camp.casa },
+export const terenul = (relief = false) => pe(new T.MeshStandardMaterial({ color: '#ffffff', roughness: 1, metalness: 0 }), 'teren', { uTimp: ceas, tP: tex.pamant, tI: tex.iarba, uIarba: camp.iarba, uCasa: camp.casa },
   `uniform sampler2D tP, tI; uniform float uIarba, uCasa;
 float cutia(vec2 p, vec2 b, float r) { vec2 q = abs(p) - b + r; return length(max(q, 0.)) + min(max(q.x, q.y), 0.) - r; }`,
   `vec2 p = vLoc.xz; float jos = texture2D(tP, p * .11).r, mare = texture2D(tI, p * .035).r, mic = texture2D(tI, p * .42).r, val = sin(p.x * .7 + p.y * .4) * .5 + sin(p.y * .9 - p.x * .3) * .5;
@@ -62,4 +60,4 @@ float raza = uIarba * 15.;
 float g = max(smoothstep(-.35, .35, d), smoothstep(-.4, .4, raza - 15. - d + (mic - .6) * 2.));
 vec3 c = mix(sol, verde, clamp(g, 0., 1.));
 c *= 1. - uCasa * .34 * (1. - smoothstep(-.2, 2.2, cutia(p, vec2(3.65, 2.65), .1)));
-diffuseColor.rgb = c;`, '', '(texture2D(tI, vLoc.xz * .42).r * .07 + texture2D(tI, vLoc.xz * 1.1).r * .05 + texture2D(tP, vLoc.xz * .55).r * .05)');
+diffuseColor.rgb = c;`, '', relief ? '(texture2D(tI, vLoc.xz * .42).r * .21 + texture2D(tI, vLoc.xz * 1.1).r * .15 + texture2D(tP, vLoc.xz * .55).r * .15)' : '');
