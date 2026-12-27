@@ -29,6 +29,8 @@ const SEMNE_DRUM = {
   curba: `<path ${L} stroke-width="10" d="M-10 24V6Q-10 -8 4 -10H12"/><path ${N} d="M10 -26L32 -10L10 6Z"/>`,
   deal: `<path ${N} d="M-36 22Q-18 20 -8 0Q0 -16 8 0Q18 20 36 22Z"/><path ${L} stroke-width="5" d="M-20 -8L-6 -24M20 -8L6 -24"/>`,
   pod: `<path ${L} stroke-width="8" d="M-32 0H32M-22 0V-13M0 0V-13M22 0V-13M-32 -13H32"/><path fill="none" stroke="#2f7fe0" stroke-width="6" stroke-linecap="round" d="M-26 20Q-19 12 -12 20T2 20T16 20T28 18"/>`,
+  cuie: `<g ${N}><path d="M-26 -24L-8 -30L-6 -24L-14 -20L-6 16L-10 18L-20 -18L-27 -17Z"/><path d="M8 -28H26V-21H20L17 18H14L12 -21H8Z"/></g><path ${L} stroke-width="6" d="M-30 25H30"/>`,
+  noroi: `<g fill="#7a5230" stroke="#23404a" stroke-width="4"><ellipse cy="18" rx="36" ry="11"/><path d="M-22 0Q-32 -10 -26 -18Q-16 -12 -22 0ZM24 0Q34 -10 28 -18Q18 -12 24 0ZM0 -4Q-9 -18 1 -30Q11 -18 0 -4Z"/></g>`,
   tunel: `<path ${N} d="M-32 24V2Q-32 -28 0 -28T32 2V24H19V4Q19 -14 0 -14T-19 4V24Z"/>`,
 };
 export const indicator = (fel, spre = 1) => `<path d="M0 -78L82 62Q84 72 74 72H-74Q-84 72 -82 62Z" fill="#fff" stroke="#d8322a" stroke-width="15" stroke-linejoin="round"/><g transform="translate(0 28)${fel === 'curba' && spre < 0 ? ' scale(-1 1)' : ''}">${SEMNE_DRUM[fel]}</g>`;

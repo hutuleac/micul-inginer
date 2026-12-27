@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { creeazaMasina, creeazaCutia, stergator, sterge, MASINI, OBSTACOLE, BANDA, creeazaObstacolele, creeazaVremea, creeazaCalea, trecere, lungimeaTrecerii, sePoateTrece, PE_SECUNDA, ANUNT, SE_VEDE } from '../js/masina.js';
+import { creeazaMasina, creeazaCutia, stergator, sterge, MASINI, OBSTACOLE, DEFECTE, creeazaDrumul, BANDA, creeazaObstacolele, creeazaVremea, creeazaCalea, trecere, lungimeaTrecerii, sePoateTrece, PE_SECUNDA, ANUNT, SE_VEDE } from '../js/masina.js';
 import { LIMITA } from '../js/turatie.js';
 
 const mers = (m, secunde, gaz = 0, frana = 0, vezi = () => {}) => { for (let t = 0; t < secunde; t += 1 / 60) { m.pas(1 / 60, gaz, frana); vezi(m); } };
@@ -116,6 +116,23 @@ test('obstacolele: vaca întâi, apoi toate, amestecate, niciodată două de ace
     ordini.add(l.slice(0, 5).map((o) => o.fel).join());
   }
   assert.ok(ordini.size > 25);
+});
+
+test('defectele: rare, întâi pana, toate cinci pe rând, fiecare cu cauza lui pe drum', () => {
+  for (let j = 0; j < 40; j++) {
+    const urmatorul = creeazaDrumul(), l = Array.from({ length: 120 }, urmatorul), unde = l.flatMap((o, i) => (o.defect ? [i] : [])), fel = unde.map((i) => l[i].defect);
+    assert.equal(unde[0], 4);
+    assert.equal(fel[0], 'pana');
+    unde.slice(1).forEach((x, i) => { const cat = x - unde[i]; assert.ok(cat >= 6 && cat <= 8, `${cat}`); assert.notEqual(fel[i + 1], fel[i]); });
+    assert.equal(new Set(fel.slice(0, 5)).size, 5);
+    for (const i of unde) { assert.equal(l[i].fel, DEFECTE.find((d) => d.fel === l[i].defect).peste); assert.ok(l[i].dupa > SE_VEDE && l[i].semn !== null); }
+  }
+});
+
+test('cuiele se pot ocoli din mers, de pe orice bandă', () => {
+  const cuie = { cum: 'fereste', fel: 'cuie', banda: 0, x: 40, lung: 2.2 };
+  assert.ok(sePoateTrece(1, cuie, 4.4));
+  assert.ok(lungimeaTrecerii(12, 40) < 40);
 });
 
 test('se oprește și mai departe, cât să aibă loc să ocolească', () => {

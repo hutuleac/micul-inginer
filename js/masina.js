@@ -29,6 +29,8 @@ export const OBSTACOLE = [
   { fel: 'curba', cum: 'incet', bine: 10, lung: 60, semn: 'curba' }, { fel: 'deal', cum: 'incet', bine: 10, lung: 90, semn: 'deal' }, { fel: 'pod', cum: 'incet', bine: 8, lung: 14, semn: 'pod' },
   { fel: 'tunel', cum: 'faruri', lung: 90, semn: 'tunel' }, { fel: 'balta', cum: 'peste', lung: 2.6 },
 ];
+// Capcane: se pot ocoli din mers, pe cealaltă bandă; mașina nu se oprește din cauza lor. Călcate, strică ceva.
+export const CAPCANE = [{ fel: 'cuie', cum: 'fereste', lung: 2.2, semn: 'cuie' }, { fel: 'noroi', cum: 'fereste', lung: 3.4, semn: 'noroi' }];
 export const SE_VEDE = 120; // la câți metri în față apare
 export const ANUNT = 95; // de aici îl vestește indicatorul și mașina începe să încetinească ușor
 // Urmează mereu altceva, în altă ordine: toate o dată, amestecate, fără două la fel de rezolvat la rând. Întâi vaca, pe care o știe.
@@ -42,6 +44,24 @@ export function creeazaObstacolele(zar = Math.random) {
       sac.splice(sac.indexOf(ultim), 1);
     }
     return { ...ultim, spre: zar() < 0.5 ? -1 : 1, dupa: SE_VEDE + 5 + 55 * zar() }; // `dupa`: peste câți metri e; `spre`: încotro face curba (-1: stânga)
+  };
+}
+
+// Defectele vin rar, pe rând, fiecare cu o cauză care se vede: `peste` e ce apare pe drum înaintea lui. Nu sunt o pedeapsă pentru viteză.
+export const DEFECTE = [{ fel: 'pana', peste: 'cuie' }, { fel: 'murdar', peste: 'noroi' }, { fel: 'incins', peste: 'deal' }, { fel: 'baterie', peste: 'semafor' }, { fel: 'bec', peste: 'balta' }];
+export const deFel = (fel) => [...OBSTACOLE, ...CAPCANE].find((o) => o.fel === fel);
+export function creeazaDrumul(zar = Math.random) {
+  const urmatorul = creeazaObstacolele(zar);
+  let pana = 4, sac = [], ultim = null; // `pana`: câte obstacole obișnuite mai sunt până la primul
+  return () => {
+    const o = urmatorul();
+    if (pana-- > 0) return o;
+    pana = 5 + Math.floor(3 * zar());
+    if (!ultim) { ultim = DEFECTE[0]; sac = DEFECTE.slice(1); } else {
+      if (!sac.length) sac = DEFECTE.filter((d) => d !== ultim);
+      ultim = sac.splice(Math.floor(zar() * sac.length), 1)[0];
+    }
+    return { ...deFel(ultim.peste), spre: o.spre, dupa: o.dupa, defect: ultim.fel };
   };
 }
 

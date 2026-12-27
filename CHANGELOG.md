@@ -4,6 +4,15 @@ Ce s-a schimbat în joc, cu cele mai noi sus. Între paranteze e commitul, pentr
 
 ## 28 decembrie 2026
 
+### Mașina mea: cinci reparații la drum
+- Din când în când se strică ceva: mașina oprește singură, camera se apropie și copilul repară, trăgând sau atingând.
+- **Pană**, dacă trece peste cuie: scoate cuiul, pune peticul, umflă roata cu pompa.
+- **Motor încins**, după un deal: scoate bușonul, toarnă apă până scade termometrul, pune bușonul la loc. La Porsche se toarnă ulei: motorul lor e răcit cu aer și ulei.
+- **Baterie descărcată**, la semafor: leagă cablul roșu la roșu și pe cel negru la negru, apoi START. Pus greșit, scoate scântei.
+- **Parbriz murdar**, dacă trece prin noroi: freacă cu buretele, apoi clătește.
+- **Bec ars**, noaptea: scoate becul vechi și pune unul nou.
+- Cuiele și noroiul se pot ocoli pe cealaltă bandă; atunci nu se strică nimic.
+
 ### Mașina mea: mai puțin fum, colțul din stânga mai ordonat
 - Fumul din țeavă și de la frâne abia se mai vede.
 - Vopseaua și „altă mașină” stau în linie cu meniul, deasupra lui, la distanțe egale, pe orice ecran. Cât e deschis meniul, se ascund.

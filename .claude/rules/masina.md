@@ -2,7 +2,7 @@
 paths:
   - "js/{masina,desen-masina}.js"
   - "js/scene/masina.js"
-  - "js/trei/{masina,masina-piese,masina-drum,masina-cale,motoare-masini,boxer}.js"
+  - "js/trei/{masina,masina-piese,masina-drum,masina-cale,masina-reparatii,motoare-masini,boxer}.js"
 ---
 
 # Mașina mea
@@ -12,6 +12,7 @@ paths:
 | `js/masina.js` | mașinile (`MASINI`: ritm, ton, locul luminilor, bușonului, țevii și parbrizului pe model), schimbătorul, mersul, cutia, frâna, benzina, obstacolele (`OBSTACOLE`, ordinea), banda (`trecere`, `sePoateTrece`), forma drumului (`creeazaCalea`), vremea, ștergătorul; fără DOM, testat |
 | `js/scene/masina.js`, `js/trei/masina.js` | scena; jocul: comenzile, camera (`CADRE`), alimentarea, sunetele, ce arată „?” (`urmatorul`) |
 | `js/trei/masina-cale.js` | asfaltul, iarba, gardul și copacii, așezate pe forma drumului; `drum.loc` și `drum.aseaza` pun orice altceva pe el |
+| `js/trei/masina-reparatii.js` | uneltele și pașii reparațiilor (`duce`, `toarna`, `pompeaza`, `freaca`), roata moale; ce pași are fiecare defect e în `ATELIER`, iar camera în `VEDERI` (`js/trei/masina.js`) |
 | `js/trei/masina-piese.js` | luminile, ploaia și stropii, vaca, pompa |
 | `js/trei/masina-drum.js` | obstacolele desenate, ce apare pe câmp (`CAMP`), curcubeul |
 | `js/trei/motoare-masini.js`, `js/trei/boxer.js` | motoarele tăiate: șase în linie, V8, respectiv boxerul |
@@ -34,6 +35,8 @@ paths:
 - **Camera** își schimbă singură cadrul (`camera`, `CADRE`): `tot` din lateral cât stă, `mers` din spate cât merge în `D`, `drum` din spate și mai de sus cât e un obstacol în față (`inFata`), `pesteCabina` la fel, la o mașină înaltă care oprește aproape de obstacol (autopompa), `tunel` sub boltă. Bolta se vede doar pe dinăuntru, iar dealul de deasupra se ascunde cât camera e sub el. La fiecare trecere, `intoarce()` aduce înapoi unghiul rotit cu degetul. Un obstacol nou se verifică din spate: stânga sus o acoperă motorul, iar ce e înalt și pe dreapta trece prin fața camerei (de aceea semaforul, bariera din dreapta, indicatoarele și săgețile curbei se strâng lângă cameră).
 - **Semnalizarea** (`semnal`: -1 stânga, 1 dreapta, 0 stins) schimbă banda, dacă cealaltă e liberă; altfel doar clipește. Apăsată pe loc, arată mașina din spate 4 secunde. Locul becurilor din spate e măsurat pe model (`stop`, `semnalSpate`, `inapoi` în `MASINI`).
 - Butoanele (`BUTOANE`) stau mereu la vedere, mici: săgeata stângă, ștergătoarele, benzina (inelul = cât e în rezervor), farurile și săgeata dreaptă, lipite de marginea de sus, în dreapta balonului cu cerința; claxonul, pe bord. Cresc și bat când e nevoie de ele, sunt galbene cât sunt pornite și merg oricând; semnalizarea fără motiv se stinge singură după 5 secunde. Cerut de părinte, zonele de atins sunt mai mici decât regula de 128: 86 × 128 sus, 128 × 88 la vopsea și la altă mașină, 132 × 74 pe treaptă la schimbător.
+- **Defectele** (`DEFECTE`, `creeazaDrumul`): primul e pana, al cincilea lucru de pe drum, apoi câte unul la 6–8. Fiecare vine după cauza lui (`peste`), nu ca pedeapsă pentru viteză. Cuiele și noroiul sunt în `CAPCANE` (`cum: 'fereste'`): mașina nu oprește, iar ocolite nu strică nimic.
+- **Reparația** (`rep`): `merge` → `opreste` → `apropie` → `lucru` → (`start`, la baterie) → `pleaca`. Cât ține, vremea stă pe loc, iar maneta, benzina, vopseaua și altă mașină nu răspund. Uneltele sunt prinse de cameră, în pixelii scenei; locul de pe mașină vine din `L.peEcran`, deci merge la orice mașină fără măsurători noi. Capota nu se deschide (modelele n-au): motorul tăiat ține locul. Un pas terminat nu mai răspunde la atingere cât unealta se întoarce, altfel mișcarea i se oprește și pasul rămâne blocat. Probe: `masina-repara.mjs`, `masina-repara-haos.mjs`.
 - **Colțul din stânga** (`laMargine`): vopseaua și „altă mașină” se așază după locul real al meniului (`#meniu`, HTML), la `RAND` unul de altul, iar motorul mic, la marginea reală a ecranului; se refac la schimbarea ferestrei. Butonul de probă › stă aici în dreapta meniului. Proba: `masina-colt.mjs`.
 - Fumul din țeavă e dinadins abia vizibil, cerut de părinte.
 - **Vopseaua** (`alegeVopsea`): tava comună (`deAles`), sus, cu jocul mergând mai departe; ținută minte pe mașină (`vopsea-<fel>`). Culoarea originală e în `MASINI` (`vopsea`), materialul în `ALE_EI`. Se schimbă un material nou, doar pe mașina de aici: cele din `M` sunt și ale mașinilor de la `curse`. Proba: `masina-vopsea.mjs`.

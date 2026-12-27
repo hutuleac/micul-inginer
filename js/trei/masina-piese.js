@@ -32,7 +32,7 @@ function bec(g, color, locuri, raza, halo) {
 
 export function luminile(d) {
   const g = new T.Group(), doua = ([x, y, z]) => [[x, y, z], [x, y, -z]];
-  const far = bec(g, '#fff3cf', doua(d.far), 0.075, 1.5), stop = bec(g, '#ff1a0c', doua(d.stop), 0.075, 1.15), inapoi = bec(g, '#ffffff', doua(d.inapoi), 0.055, 0.9);
+  const [farD, farS] = doua(d.far).map((l) => bec(g, '#fff3cf', [l], 0.075, 1.5)), stop = bec(g, '#ff1a0c', doua(d.stop), 0.075, 1.15), inapoi = bec(g, '#ffffff', doua(d.inapoi), 0.055, 0.9);
   const [dreapta, stanga] = [1, -1].map((k) => bec(g, '#ff9a0a', [d.semnal, d.semnalSpate, [d.semnal[0] - 1.0, d.semnal[1] + 0.1, d.semnal[2] + 0.12]].map(([x, y, z]) => [x, y, k * z]), 0.06, 1.1));
   const semnal = (cat, ochi, spreDreapta) => { dreapta(spreDreapta ? cat : 0, ochi); stanga(spreDreapta ? 0 : cat, ochi); };
   // Ce luminează farurile pe drum.
@@ -45,7 +45,9 @@ export function luminile(d) {
   const lampa = new T.PointLight('#ffe9b8', 0, 16, 1.4);
   lampa.position.set(d.far[0] + 3, 1.5, 0.4);
   g.add(pe, ...raze, lampa);
-  return { g, far(cat, noapte, ochi) { far(cat, ochi); pe.material.opacity = 0.62 * cat * noapte; raze.forEach((r) => { r.material.opacity = 0.09 * cat * noapte; }); lampa.intensity = 16 * cat * noapte; }, stop, inapoi, semnal };
+  // `ars`: farul dinspre noi nu mai merge. `avarii`: semnalizează pe ambele părți.
+  const avarii = (cat, ochi) => { dreapta(cat, ochi); stanga(cat, ochi); };
+  return { g, avarii, far(cat, noapte, ochi, ars = false) { farD(ars ? 0 : cat, ochi); farS(cat, ochi); pe.material.opacity = (ars ? 0.3 : 0.62) * cat * noapte; raze.forEach((r, i) => { r.material.opacity = i || !ars ? 0.09 * cat * noapte : 0; }); lampa.intensity = 16 * cat * noapte; }, stop, inapoi, semnal };
 }
 
 // Vaca de pe drum: stă cu botul spre noi, dă din coadă, apoi fuge pe câmp.
@@ -104,9 +106,18 @@ export function ploaia(scena, d, tabla) {
     return { rotor, z: k * l };
   });
   tabla.add(perla);
+  // Noroiul de pe geam: `noroi` se freacă și devine spumă, apoi spuma se clătește.
+  const pete = stropi.filter((_, i) => i % 2 === 0).map((p, i) => ({ p: p.p.clone().addScaledVector(afara, 0.004 + 0.0004 * (i % 7)), mare: 0.055 + 0.045 * ((i * 0.77) % 1), cat: 0, spuma: 0 }));
+  const doua = [['#5b3d24', 0.9, 1], ['#f7fbff', 0.5, 0.92]].map(([color, roughness, opacity]) => { const o = new T.InstancedMesh(new T.SphereGeometry(1, 12, 8), new T.MeshStandardMaterial({ color, roughness, metalness: 0, transparent: opacity < 1, opacity }), pete.length); o.frustumCulled = false; o.visible = false; tabla.add(o); return o; });
+  function arataNoroiul() {
+    pete.forEach((p, i) => [p.cat, p.spuma].forEach((c, j) => { const r = p.mare * Math.sqrt(c); m.compose(p.p, inclinat, V(0.0001 + r * (j ? 0.35 : 0.12), 0.0001 + r, 0.0001 + r * (1 + 0.3 * (i % 3 - 1)))); doua[j].setMatrixAt(i, m); }));
+    doua.forEach((o, j) => { o.visible = pete.some((p) => (j ? p.spuma : p.cat) > 0); o.instanceMatrix.needsUpdate = true; });
+  }
   let ud = 0, t = 0, a = stergator(0);
   return {
     pleaca() { scena.remove(dungi); },
+    pete, arataNoroiul,
+    murdareste() { pete.forEach((p) => { p.cat = 1; p.spuma = 0; }); arataNoroiul(); },
     get uzi() { return stropi.filter((p) => p.cat > 0.3).length; },
     pas(s, ploua, sterg) {
       dungi.visible = ploua;
