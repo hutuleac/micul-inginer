@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { creeazaMasina, creeazaCutia, stergator, sterge, MASINI, OBSTACOLE, BANDA, creeazaObstacolele, creeazaVremea, ocolire } from '../js/masina.js';
+import { creeazaMasina, creeazaCutia, stergator, sterge, MASINI, OBSTACOLE, BANDA, creeazaObstacolele, creeazaVremea, creeazaCalea, trecere, lungimeaTrecerii, sePoateTrece, PE_SECUNDA, ANUNT, SE_VEDE } from '../js/masina.js';
 import { LIMITA } from '../js/turatie.js';
 
 const mers = (m, secunde, gaz = 0, frana = 0, vezi = () => {}) => { for (let t = 0; t < secunde; t += 1 / 60) { m.pas(1 / 60, gaz, frana); vezi(m); } };
@@ -26,6 +26,14 @@ for (const date of MASINI) test(`${date.fel}: în mers urcă prin trepte, fără
   assert.ok(c.n < sus, `${c.n} ${sus}`);
   mers(m, 6, 0, 1, cu(0));
   assert.equal(c.viteza, 1);
+});
+
+test('cu pedala ținută lângă un obstacol, apoi la drum: acul nu sare în roșu', () => {
+  const m = pornita(), c = creeazaCutia();
+  m.schimba('D'); mers(m, 8, 1); m.vaca = 20; mers(m, 12, 1, 0, (q) => c.pas(1 / 60, q.M, q.v, 1, true));
+  assert.equal(m.v, 0);
+  m.vaca = null;
+  mers(m, 6, 1, 0, (q) => { c.pas(1 / 60, q.M, q.v, 1, true); assert.ok(c.n < 5500, `${c.n}`); });
 });
 
 test('cutia: piciorul ridicat în plină accelerație schimbă în sus', () => {
@@ -104,7 +112,7 @@ test('obstacolele: vaca întâi, apoi toate, amestecate, niciodată două de ace
     const urmatorul = creeazaObstacolele(), l = Array.from({ length: 40 }, urmatorul);
     assert.equal(l[0].fel, 'vaca');
     assert.equal(new Set(l.slice(0, OBSTACOLE.length).map((o) => o.fel)).size, OBSTACOLE.length);
-    l.forEach((o, i) => { assert.ok(o.dupa >= 45 && o.dupa <= 115); if (i) assert.notEqual(o.fel, l[i - 1].fel); });
+    l.forEach((o, i) => { assert.ok(o.dupa > SE_VEDE && o.dupa <= SE_VEDE + 60); if (i) assert.notEqual(o.fel, l[i - 1].fel); });
     ordini.add(l.slice(0, 5).map((o) => o.fel).join());
   }
   assert.ok(ordini.size > 25);
@@ -119,21 +127,74 @@ test('se oprește și mai departe, cât să aibă loc să ocolească', () => {
   assert.ok(m.vaca > 11.5 && m.vaca < 12.4, `${m.vaca}`);
 });
 
-test('ocolirea nu atinge obstacolul și nici nu iese de pe drum', () => {
-  // mașina e un dreptunghi care se rotește după cum virează; obstacolul stă în banda ei, lat de 2 m
-  for (const [lungime, lat] of [[4.4, 0.98], [6.8, 1.25]]) for (const { lung } of OBSTACOLE.filter((o) => o.cum === 'ocoleste')) {
-    assert.ok(Math.abs(ocolire(12, lung, lungime)) < 1e-9 && Math.abs(ocolire(-lung - lungime - 12, lung, lungime)) < 1e-9);
-    for (let x = 12; x > -lung - lungime - 12; x -= 0.05) {
-      const z = ocolire(x, lung, lungime), u = Math.atan((ocolire(x + 0.01, lung, lungime) - ocolire(x - 0.01, lung, lungime)) / 0.02);
-      assert.ok(z <= 1e-9 && z >= -BANDA - 1e-9 && Math.abs(u) < 0.5);
-      const xo = x + lungime / 2; // obstacolul, față de mijlocul mașinii
-      for (let i = -1; i <= 1; i += 0.05) for (const j of [-1, 1]) {
-        const a = i * lungime / 2, b = j * lat, px = a * Math.cos(u) + b * Math.sin(u), pz = z - a * Math.sin(u) + b * Math.cos(u);
-        assert.ok(!(px > xo && px < xo + lung && pz > -1), `atinge la ${x}`);
-        assert.ok(pz > -5.6, `iese la ${x}: ${pz}`);
+test('trecerea pe cealaltă bandă nu atinge obstacolul și nu iese de pe drum, din orice parte și de la orice distanță', () => {
+  // mașina e un dreptunghi care se rotește după cum virează; obstacolul stă în banda ei, lat de 2 m. Asfaltul ține de la -5,8 la 1,8; colțul caroseriei poate trece cu 5 cm, roțile nu
+  for (const [lungime, lat] of [[4.4, 0.98], [6.8, 1.25]]) for (const din of [0, 1]) for (const v of [0, 10, 22]) for (const x0 of [11.6, 12, 20, 60]) for (const { lung } of OBSTACOLE.filter((o) => o.cum === 'ocoleste')) {
+    const cat = lungimeaTrecerii(v, x0), z = (x) => trecere(din, 1 - din, (x0 - x) / cat), zo = -BANDA * din;
+    assert.ok(Math.abs(z(x0) - zo) < 1e-9);
+    for (let x = x0; x > -lung - lungime - 3; x -= 0.05) {
+      const u = -Math.atan((z(x - 0.01) - z(x + 0.01)) / 0.02), xo = x + lungime / 2;
+      assert.ok(Math.abs(u) < 0.52, `virează prea tare: ${u}`);
+      for (let i = -1; i <= 1; i += 0.1) for (const j of [-1, 1]) {
+        const a = (i * lungime) / 2, b = j * lat, px = a * Math.cos(u) + b * Math.sin(u), pz = z(x) - a * Math.sin(u) + b * Math.cos(u);
+        assert.ok(!(px > xo && px < xo + lung && Math.abs(pz - zo) < 1), `atinge la ${x} (${lungime} ${din} ${v} ${x0})`);
+        assert.ok(pz > -5.85 && pz < 1.85, `iese la ${x}: ${pz}`);
       }
     }
   }
+});
+
+test('nu trece pe banda ocupată și nici pe pod sau în tunel', () => {
+  const con = { cum: 'ocoleste', fel: 'conuri', banda: 1, x: 40, lung: 3 };
+  assert.ok(!sePoateTrece(1, con, 4.4) && sePoateTrece(0, con, 4.4));
+  assert.ok(sePoateTrece(1, { ...con, x: -12 }, 4.4) && sePoateTrece(1, null, 4.4));
+  assert.ok(!sePoateTrece(1, { cum: 'incet', fel: 'pod', x: 5, lung: 14 }, 4.4) && sePoateTrece(1, { cum: 'incet', fel: 'pod', x: 60, lung: 14 }, 4.4));
+});
+
+for (const date of MASINI) test(`${date.fel}: vestită din timp, cine frânează după două secunde oprește singur, lin; cine nu, tot nu atinge`, () => {
+  const plina = () => { const m = pornita(date); m.schimba('D'); mers(m, 20, 1); Object.assign(m, { vaca: ANUNT, loc: 2 }); return m; };
+  const m = plina(), iute = m.v * PE_SECUNDA;
+  mers(m, 2, 1);
+  assert.ok(m.ajuta && m.v * PE_SECUNDA < iute - 2, 'a început singură, ușor');
+  assert.ok(m.vaca > 40, `mai are loc: ${m.vaca}`);
+  mers(m, 4, 0, 0.6);
+  assert.ok(m.v === 0 && m.vaca > 10, `a oprit copilul: ${m.vaca}`);
+  const n = plina(); let tare = 0;
+  mers(n, 25, 1, 0, () => { assert.ok(n.vaca > 1.5); if (n.frana > 0.5 && n.v > 200) tare = Math.max(tare, n.vaca); });
+  assert.ok(n.v === 0 && tare > 0 && tare < 14, `frâna tare abia lângă obstacol: ${tare}`);
+});
+
+test('unde trebuie mers încet, mașina ajută puțin, dar restul îl face copilul', () => {
+  const plina = () => { const m = pornita(); m.schimba('D'); mers(m, 20, 1); m.incet = { x: ANUNT, v: 8 }; return m; };
+  const m = plina();
+  while (m.incet.x > 0) mers(m, 1 / 60, 1);
+  assert.ok(m.v * PE_SECUNDA > 10.5 && m.v * PE_SECUNDA < 13, `fără el, prea repede: ${m.v * PE_SECUNDA}`);
+  const n = plina();
+  while (n.incet.x > 0) mers(n, 1 / 60, 0.2, n.v * PE_SECUNDA > 7.5 ? 0.4 : 0);
+  assert.ok(n.v * PE_SECUNDA < 8.2, `${n.v * PE_SECUNDA}`);
+});
+
+test('la vale mașina prinde viteză, la deal pierde', () => {
+  const cu = (panta) => { const m = pornita(); m.schimba('D'); mers(m, 6, 0.6); m.panta = panta; mers(m, 3, 0); return m.v; };
+  assert.ok(cu(-0.1) > cu(0) && cu(0) > cu(0.1));
+});
+
+test('forma drumului: lină, dreaptă la mașină; după curbă și deal, iar dreaptă și la loc', () => {
+  const c = creeazaCalea(), h = 0.01;
+  c.pune({ fel: 'curba', spre: -1, lung: 60 }, 100); c.pune({ fel: 'deal', lung: 90 }, 220);
+  for (let s = 0; s < 400; s += 7) {
+    assert.deepEqual(Object.values(c.fata(s, 0)).map((v) => Math.abs(v)), [0, 0, 0]);
+    assert.ok(Math.abs(c.fata(s, h).z) < 1e-4);
+    for (const x of [-10, 30, 90]) {
+      const [a, b] = [c.fata(s, x - h), c.fata(s, x + h)], e = c.fata(s, x);
+      assert.ok(Math.abs((b.z - a.z) / (2 * h) - e.t) < 1e-5, 'direcția e panta drumului văzut de sus');
+      assert.ok(Math.abs((b.y - a.y) / (2 * h) - c.panta(s + x)) < 1e-4);
+    }
+  }
+  assert.ok(c.fata(90, 80).z < -5, 'curba la stânga duce spre stânga');
+  assert.ok(Math.abs(c.fata(220, 45).y - 3) < 1e-9 && Math.abs(c.fata(220, 90).y) < 1e-9);
+  assert.ok(Math.abs(c.fata(170, 40).z) < 1e-9);
+  const inainte = c.fata(300, 50); c.curata(400); assert.deepEqual(c.fata(400, 50), { z: 0, y: 0, t: 0 }); assert.ok(inainte);
 });
 
 test('vremea: vine doar cu motorul pornit; cu ștergătoarele sau farurile pornite trece repede, altfel trece și singură', () => {

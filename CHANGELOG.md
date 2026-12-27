@@ -4,6 +4,13 @@ Ce s-a schimbat în joc, cu cele mai noi sus. Între paranteze e commitul, pentr
 
 ## 27 decembrie 2026
 
+### Mașina mea: drum cu curbe, dealuri și surprize, vestite din timp
+- Ce urmează pe drum e vestit de departe: un indicator mare cu desen, unul pe margine și un cerc galben pe frână. Mașina încetinește puțin singură; restul frânării e treaba copilului. Dacă frânează el la timp, se aude „bravo”. Dacă nu, mașina tot nu lovește nimic.
+- Drumul are sens unic, cu două benzi. După ce ocolește, mașina rămâne pe banda unde a trecut, iar obstacolele apar pe ambele: din stânga se iese cu semnalizare la dreapta. Pe drum liber, săgețile schimbă banda oricând.
+- Nou pe drum: curbe, dealuri, gropi, pietriș, pod de lemn peste râu, tunel unde se cer farurile și trecere cu barieră, pe unde trece trenul.
+- Luate prea repede, pragul și gropile o fac să sară, scândurile podului saltă, din pietriș sar pietre, iar în curbă derapează puțin; apoi merge mai departe.
+- În tunel, luminile farurilor trezesc liliecii.
+
 ### Mașina mea: roți drepte, cutie de viteze, schimbător mai mic
 - Roțile nu mai bat: la Porsche-ul portocaliu, cele din față erau virate cu 20°, iar la BMW toate patru stăteau înclinate. Îndreptate și la „Curse”.
 - În mers, mașina schimbă singură vitezele: acul urcă, cade și urcă iar, fără să se mai lovească de roșu.

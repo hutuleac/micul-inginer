@@ -1,42 +1,10 @@
-// Ce stă în jurul mașinii din „Mașina mea”: drumul care fuge pe lângă ea, luminile, ploaia de pe parbriz, vaca și pompa de benzină.
+// Ce stă în jurul mașinii din „Mașina mea”: luminile, ploaia de pe parbriz, vaca și pompa de benzină.
 import * as T from '../../lib/three.min.js';
 import { M, corp, cutie, rotunjit, cilindru, bila, teava, grup, sir, topeste } from './unelte.js';
-import { F, plan, copac } from './pista.js';
+import { F } from './pista.js';
 import { stergator, sterge } from '../masina.js';
 
 const V = (x, y, z) => new T.Vector3(x, y, z);
-const TREAPTA = 60; // drumul se repetă la fiecare 60 m, deci poate curge la nesfârșit
-
-export function drumul() {
-  let k = 7;
-  const zar = () => (k = (k * 16807) % 2147483647) / 2147483647;
-  const copaci = sir(12, (i) => [i * 5 + zar() * 3, -9 - zar() * 16, 3.4 + zar() * 2.6, zar() < 0.5 ? F.frunze : F.frunze2]);
-  const mic = topeste(grup(sir(4, (t) => {
-    const x = (t - 2) * TREAPTA;
-    return [
-      sir(10, (i) => plan(2.4, 0.16, F.alb, x + i * 6 + 1.2, 0.022, -2.1)),
-    ];
-  })));
-  // Gardul și copacii, pe fiecare parte a drumului; cei dintre noi și mașină nu se văd.
-  const margine = topeste(grup(sir(4, (t) => {
-    const x = (t - 2) * TREAPTA;
-    return [
-      sir(12, (i) => [cutie(0.12, 0.9, 0.12, F.alb, [x + i * 5, 0.45, -5.6]), cutie(5, 0.09, 0.05, F.alb, [x + i * 5 + 2.5, 0.72, -5.6]), cutie(5, 0.09, 0.05, F.alb, [x + i * 5 + 2.5, 0.42, -5.6])]),
-      copaci.map(([a, z, h, m]) => copac(x + a, z, h, m)),
-    ];
-  })));
-  mic.traverse((o) => { o.castShadow = false; });
-  margine.traverse((o) => { o.castShadow = false; });
-  const oglinda = margine.clone();
-  oglinda.rotation.y = Math.PI; oglinda.position.z = -4;
-  const g = grup(plan(340, 300, F.iarba, 0, -0.02, 0), plan(340, 7.6, F.asfalt, 0, 0.01, -2), [-5.6, 1.62].map((z) => plan(340, 0.14, F.alb, 0, 0.02, z)), mic, margine, oglinda);
-  return { g, pune(d, ochi = 12) {
-    mic.position.x = margine.position.x = -(((d % TREAPTA) + TREAPTA) % TREAPTA);
-    oglinda.position.x = mic.position.x + TREAPTA - 5;
-    margine.visible = ochi > -5; oglinda.visible = ochi < 1;
-  } };
-}
-
 let pata = null;
 function textura() {
   if (pata) return pata;

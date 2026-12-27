@@ -16,16 +16,21 @@ export const MASINI = [
 export const TREPTE = ['P', 'R', 'N', 'D'];
 export const PE_SECUNDA = 24 / LIMITA; // din turația roții în metri pe secundă: circa 85 km/h la capăt
 const RAPORT = { D: 1, R: 3.2 }; // înapoi, roata merge de trei ori mai încet
+const USOR = 12; // m/s: până aici încetinește mașina singură, din timp
 const PLIN = 90, RALANTI = 420; // secunde cu un plin: cu pedala la podea, respectiv pe loc
 const LOC_GOL = 2; // la câți metri de vacă se oprește
 
-// Ce apare pe drum. `cum`: se alungă cu claxonul, se ocolește (cu semnalizare), se așteaptă sau se trece peste el. `loc`: la câți metri se oprește mașina; `lung`: cât ține obstacolul.
+// Ce apare pe drum. `cum`: se alungă cu claxonul, se ocolește (cu semnalizare), se așteaptă, cere mers încet (`bine`: metri pe secundă), cere farurile sau se trece pur și simplu peste el. `loc`: la câți metri se oprește mașina; `lung`: cât ține. `semn`: ce arată indicatorul.
 export const OBSTACOLE = [
-  { fel: 'vaca', cum: 'claxon', loc: 2, lung: 2 }, { fel: 'oi', cum: 'claxon', loc: 2, lung: 2 }, { fel: 'rate', cum: 'claxon', loc: 2, lung: 1.5 },
-  { fel: 'conuri', cum: 'ocoleste', loc: 12, lung: 3.4 }, { fel: 'bustean', cum: 'ocoleste', loc: 12, lung: 1 }, { fel: 'baloti', cum: 'ocoleste', loc: 12, lung: 2.4 },
-  { fel: 'semafor', cum: 'asteapta', loc: 2.5, lung: 0.4 }, { fel: 'urs', cum: 'asteapta', loc: 2.5, lung: 2.4 },
-  { fel: 'balta', cum: 'peste', lung: 2.6 }, { fel: 'prag', cum: 'peste', lung: 0.7 },
+  { fel: 'vaca', cum: 'claxon', loc: 2, lung: 2, semn: 'animale' }, { fel: 'oi', cum: 'claxon', loc: 2, lung: 2, semn: 'animale' }, { fel: 'rate', cum: 'claxon', loc: 2, lung: 1.5, semn: 'animale' },
+  { fel: 'conuri', cum: 'ocoleste', loc: 12, lung: 3.4, semn: 'ocol' }, { fel: 'bustean', cum: 'ocoleste', loc: 12, lung: 1, semn: 'ocol' }, { fel: 'baloti', cum: 'ocoleste', loc: 12, lung: 2.4, semn: 'ocol' },
+  { fel: 'semafor', cum: 'asteapta', loc: 2.5, lung: 0.4, semn: 'semafor' }, { fel: 'urs', cum: 'asteapta', loc: 2.5, lung: 2.4, semn: 'trecere' }, { fel: 'tren', cum: 'asteapta', loc: 2.5, lung: 8, semn: 'tren' },
+  { fel: 'prag', cum: 'incet', bine: 7, lung: 0.7, semn: 'prag' }, { fel: 'groapa', cum: 'incet', bine: 7, lung: 7, semn: 'groapa' }, { fel: 'pietris', cum: 'incet', bine: 8, lung: 16, semn: 'pietris' },
+  { fel: 'curba', cum: 'incet', bine: 10, lung: 60, semn: 'curba' }, { fel: 'deal', cum: 'incet', bine: 10, lung: 90, semn: 'deal' }, { fel: 'pod', cum: 'incet', bine: 8, lung: 14, semn: 'pod' },
+  { fel: 'tunel', cum: 'faruri', lung: 90, semn: 'tunel' }, { fel: 'balta', cum: 'peste', lung: 2.6 },
 ];
+export const SE_VEDE = 120; // la câți metri în față apare
+export const ANUNT = 95; // de aici îl vestește indicatorul și mașina începe să încetinească ușor
 // Urmează mereu altceva, în altă ordine: toate o dată, amestecate, fără două la fel de rezolvat la rând. Întâi vaca, pe care o știe.
 export function creeazaObstacolele(zar = Math.random) {
   let sac = [], ultim = null;
@@ -36,13 +41,42 @@ export function creeazaObstacolele(zar = Math.random) {
       ultim = din[Math.floor(zar() * din.length)];
       sac.splice(sac.indexOf(ultim), 1);
     }
-    return { ...ultim, dupa: 45 + 70 * zar() }; // câți metri de drum liber sunt până la el
+    return { ...ultim, spre: zar() < 0.5 ? -1 : 1, dupa: SE_VEDE + 5 + 55 * zar() }; // `dupa`: peste câți metri e; `spre`: încotro face curba (-1: stânga)
   };
 }
-// Ocolirea: cât se mută mașina spre cealaltă bandă, după câți metri sunt de la botul ei până la obstacol (`x`, negativ după ce l-a ajuns).
+
+// Banda: 0 e cea din dreapta, 1 cea din stânga. Drumul are un singur sens, deci mașina rămâne unde a trecut.
 export const BANDA = 3.3;
 const lin = (t) => { const k = Math.min(1, Math.max(0, t)); return k * k * (3 - 2 * k); };
-export const ocolire = (x, lung, masina) => -BANDA * (x > 0 ? lin((11.5 - x) / 10.5) : lin((x + lung + masina + 11.5) / 10.5));
+// Trecerea pe cealaltă bandă începe pe loc și ține atâția metri; cu un obstacol la `x` metri, se termină înainte de el.
+export const lungimeaTrecerii = (v, x = Infinity) => Math.max(9.5, Math.min(x - 1.2, 11 + v * 1.3));
+export const trecere = (din, la, u) => -BANDA * (din + (la - din) * lin(u));
+// Ce bandă e liberă? Doar obstacolele de ocolit țin de o bandă.
+export const sePoateTrece = (la, ob, lungime) => !(ob?.cum === 'ocoleste' && ob.banda === la && ob.x > -ob.lung - lungime - 1.5) && !(['pod', 'tunel', 'tren'].includes(ob?.fel) && ob.x < 14 && ob.x > -ob.lung - lungime);
+
+// Forma drumului: `s` e distanța mersă. Curbele și dealurile intră și ies lin; mașina e mereu la zero, cu drumul drept în fața botului.
+const urca = (u) => (u <= 0 ? 0 : u >= 1 ? 1 : u - Math.sin(2 * Math.PI * u) / (2 * Math.PI)); // cât din unghi s-a făcut
+const urcat = (u) => (u <= 0 ? 0 : u >= 1 ? u - 0.5 : (u * u) / 2 + (Math.cos(2 * Math.PI * u) - 1) / (4 * Math.PI ** 2)); // și suma lui
+const UNGHI = 0.75, DEAL = 3, RAU = 1.9; // curba (radiani), dealul și malul râului (metri)
+export function creeazaCalea() {
+  const l = [], cat = (s, o) => (s - o.s) / o.lung, suma = (f) => l.reduce((t, o) => t + f(o), 0);
+  const unghi = (s) => suma((o) => (o.fel === 'curba' ? o.spre * UNGHI * urca(cat(s, o)) : 0)), lat = (s) => suma((o) => (o.fel === 'curba' ? o.spre * UNGHI * o.lung * urcat(cat(s, o)) : 0));
+  const inUnda = (s, o) => { const u = cat(s, o); return u > 0 && u < 1 ? u : 0; };
+  const sus = (s) => suma((o) => (o.fel === 'deal' ? (DEAL * (1 - Math.cos(2 * Math.PI * inUnda(s, o)))) / 2 : 0));
+  const c = {
+    pune(o, s) { if (['curba', 'deal', 'pod', 'tunel', 'tren'].includes(o.fel)) l.push({ fel: o.fel, spre: o.spre, lung: o.lung, s }); },
+    curata(s) { for (let i = l.length - 1; i >= 0; i--) if (l[i].s + l[i].lung < s - 90) l.splice(i, 1); },
+    panta: (s) => suma((o) => (o.fel === 'deal' ? ((DEAL * Math.PI) / o.lung) * Math.sin(2 * Math.PI * inUnda(s, o)) : 0)),
+    curbura: (s) => suma((o) => (o.fel === 'curba' ? ((o.spre * UNGHI) / o.lung) * (1 - Math.cos(2 * Math.PI * inUnda(s, o))) : 0)),
+    // Drumul la `x` metri în fața mașinii: cât e mai la dreapta (z), mai sus (y) și încotro merge (`t`).
+    fata: (s, x) => ({ z: lat(s + x) - lat(s) - unghi(s) * x, y: sus(s + x) - sus(s), t: unghi(s + x) - unghi(s) }),
+    // Malul coboară sub pod.
+    rau: (s) => suma((o) => { if (o.fel !== 'pod') return 0; return RAU * lin((s - o.s) / 2.5) * lin((o.s + o.lung - s) / 2.5); }),
+    // Gardul, copacii și casele lipsesc unde e pod, tunel sau cale ferată.
+    liber: (s, marja = 0) => !l.some((o) => ['pod', 'tunel', 'tren'].includes(o.fel) && s > o.s - marja && s < o.s + o.lung + marja),
+  };
+  return c;
+}
 
 // Vremea se schimbă singură, cât merge motorul. Ploaia și noaptea țin până sunt pornite ștergătoarele sau farurile și încă puțin; oricum trec.
 export function creeazaVremea(zar = Math.random) {
@@ -75,7 +109,7 @@ export function creeazaCutia() {
       }
       // La plecare, cutia patinează puțin: motorul urcă înaintea roții.
       const patina = c.viteza === 1 ? Math.max(0, Math.min(M.n, 3200) - v * VITEZE[0]) * 0.6 : 0;
-      c.n += (Math.max(Math.min(M.n, RALANTI_N), v * VITEZE[c.viteza - 1] + patina) - c.n) * Math.min(1, s * 11);
+      c.n += (Math.min(5300, Math.max(Math.min(M.n, RALANTI_N), v * VITEZE[c.viteza - 1] + patina)) - c.n) * Math.min(1, s * 11);
       return c;
     } };
   return c;
@@ -86,6 +120,8 @@ export function creeazaMasina({ ritm = 1 } = {}) {
   const m = {
     M, treapta: 'P', vrea: 'P', v: 0, drum: 0, benzina: 0.6, cald: 0, frana: 0,
     vaca: null, loc: LOC_GOL, // câți metri mai sunt până la ce stă în drum și la câți se oprește mașina
+    incet: null, // { x, v }: peste câți metri trebuie mers încet și cât de încet
+    panta: 0, ajuta: false, // `ajuta`: mașina a început singură să încetinească, ușor
     // Din mers, cutia nu trece înapoi sau în parcare: întâi se oprește mașina, apoi intră treapta.
     schimba(t) { m.vrea = t; if (t === 'N') m.treapta = t; },
     // Un motor cu cutie automată pornește doar în parcare sau la liber.
@@ -102,10 +138,13 @@ export function creeazaMasina({ ritm = 1 } = {}) {
       const potrivit = m.v < 40 || (m.vrea === 'D' && m.sens > 0) || (m.vrea === 'R' && m.sens < 0);
       if (potrivit) { m.treapta = m.vrea; if (RAPORT[m.vrea] && m.sens !== (m.vrea === 'R' ? -1 : 1)) m.v = 0; } else frana = Math.max(frana, 0.8);
     }
-    // Mașina are grijă de vacă și singură: frânează cât trebuie ca să se oprească înaintea ei.
-    if (m.vaca !== null && m.sens > 0 && m.v > 0) {
-      const iute = m.v * PE_SECUNDA, loc = m.vaca - m.loc;
-      if (loc <= 0 || iute * iute > 2 * 6 * loc) frana = 1;
+    // Întâi încetinește ușor, din timp: partea grea a frânării e a copilului. Dacă el nu frânează, mașina se oprește singură, tare, abia lângă obstacol.
+    m.ajuta = false;
+    const iute = m.v * PE_SECUNDA, blocat = m.vaca !== null && m.sens > 0;
+    if (iute > 0 && m.sens > 0) {
+      const x = blocat ? m.vaca - m.loc : m.incet?.x, bun = blocat ? USOR : (m.incet?.v ?? 0) * 1.45;
+      if (x < ANUNT && iute > bun) { m.ajuta = true; frana = Math.max(frana, 0.21); }
+      if (blocat && (x <= 0 || iute * iute > 2 * 6.5 * x)) frana = 1;
     }
     m.frana = frana;
     if (frana > 0.1) gaz = 0;
@@ -115,11 +154,13 @@ export function creeazaMasina({ ritm = 1 } = {}) {
     const trage = r && M.stare === 'pornit' && !oprit ? 1.5 * Math.max(0, M.n - m.v * r) * (M.n / LIMITA) ** 1.5 : 0;
     M.pas(h * ritm, gaz, (trage * 0.45) / ritm);
     const freaca = 3200 * frana * h + (m.treapta === 'P' ? 6000 * h : 0), inainte = m.v;
-    m.v = Math.max(0, m.v + ((trage * ritm) / (r ?? 1) - 60 - 0.05 * m.v) * h - freaca);
+    const deal = m.v > 30 ? (9.8 * m.panta * m.sens) / PE_SECUNDA : 0; // la deal o trage înapoi, la vale o împinge
+    m.v = Math.max(0, m.v + ((trage * ritm) / (r ?? 1) - 60 - 0.05 * m.v - deal) * h - freaca);
     m.cald = Math.min(1, Math.max(0, m.cald + (frana ? (Math.min(freaca, inainte) * (inainte / LIMITA)) / 1900 : 0) - 0.12 * m.cald * h));
     const dx = m.sens * m.v * PE_SECUNDA * h;
     m.drum += dx;
     if (m.vaca !== null) m.vaca -= dx;
+    if (m.incet) m.incet.x -= dx;
     if (M.stare === 'pornit') m.benzina = Math.max(0, m.benzina - h * (1 / RALANTI + M.gaze / PLIN));
     if (!m.benzina) M.lipsa = 'benzina';
   }

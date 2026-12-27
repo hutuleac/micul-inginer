@@ -14,6 +14,25 @@ export const SEMNE = {
 };
 export const semn = (fel, s = 1) => `<g transform="scale(${s})"><circle class="fata" r="40" fill="#fff" stroke="#23404a" stroke-width="5"/><g transform="scale(.82)">${SEMNE[fel]}</g></g>`;
 
+// Indicatorul care vestește ce urmează: triunghi cu margine roșie, ca pe drum. `spre`: încotro face curba.
+const N = 'fill="#23404a"', L = 'fill="none" stroke="#23404a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"';
+const SEMNE_DRUM = {
+  atentie: `<path ${N} d="M-8 -32H8L5 6H-5Z"/><circle cy="20" r="7" ${N}/>`,
+  animale: `<path ${N} d="M-26 0Q-26 -10 -14 -10H12L20 -20L32 -14L30 -6L22 -4V22H15V8H-14V22H-21V4Z"/><path ${L} stroke-width="4" d="M-25 -6Q-32 0 -29 10"/>`,
+  ocol: '<path fill="#f08a1c" d="M-20 22H20V15H12L4 -24H-4L-12 15H-20Z"/><path fill="#fff" d="M-6 -6H6L9 6H-9Z"/>',
+  semafor: `<rect x="-13" y="-30" width="26" height="56" rx="8" ${N}/><circle cy="-19" r="7.5" fill="#ff3b2c"/><circle cy="-2" r="7.5" fill="#ffb31c"/><circle cy="15" r="7.5" fill="#35c35a"/>`,
+  trecere: `<circle cx="0" cy="-24" r="8" ${N}/><path ${L} d="M0 -12V4L-9 20M0 4L10 20M-13 -2L0 -9L13 -1"/>`,
+  tren: `<path ${N} d="M-28 16V-8H-6V-22H16V-8H24V16Z"/><circle cx="-17" cy="19" r="7" ${N}/><circle cx="2" cy="19" r="7" ${N}/><circle cx="18" cy="19" r="7" ${N}/><rect x="0" y="-16" width="10" height="9" fill="#fff"/><path ${L} stroke-width="6" d="M-20 -10V-20"/>`,
+  prag: `<path ${N} d="M-34 20Q-24 20 -17 6Q0 -20 17 6Q24 20 34 20Z"/>`,
+  groapa: `<path ${N} d="M-36 2H-20Q-15 22 0 22T20 2H36V12H27Q18 32 0 32T-27 12H-36Z"/>`,
+  pietris: `<path ${L} stroke-width="6" d="M-30 22H30"/><g ${N}><circle cx="-16" cy="10" r="7"/><circle cx="3" cy="12" r="6"/><circle cx="19" cy="9" r="8"/><circle cx="-6" cy="-6" r="6"/><circle cx="10" cy="-12" r="5"/></g>`,
+  curba: `<path ${L} stroke-width="10" d="M-10 24V6Q-10 -8 4 -10H12"/><path ${N} d="M10 -26L32 -10L10 6Z"/>`,
+  deal: `<path ${N} d="M-36 22Q-18 20 -8 0Q0 -16 8 0Q18 20 36 22Z"/><path ${L} stroke-width="5" d="M-20 -8L-6 -24M20 -8L6 -24"/>`,
+  pod: `<path ${L} stroke-width="8" d="M-32 0H32M-22 0V-13M0 0V-13M22 0V-13M-32 -13H32"/><path fill="none" stroke="#2f7fe0" stroke-width="6" stroke-linecap="round" d="M-26 20Q-19 12 -12 20T2 20T16 20T28 18"/>`,
+  tunel: `<path ${N} d="M-32 24V2Q-32 -28 0 -28T32 2V24H19V4Q19 -14 0 -14T-19 4V24Z"/>`,
+};
+export const indicator = (fel, spre = 1) => `<path d="M0 -78L82 62Q84 72 74 72H-74Q-84 72 -82 62Z" fill="#fff" stroke="#d8322a" stroke-width="15" stroke-linejoin="round"/><g transform="translate(0 28)${fel === 'curba' && spre < 0 ? ' scale(-1 1)' : ''}">${SEMNE_DRUM[fel]}</g>`;
+
 // Schimbătorul: P, R, N, D, ca la o mașină automată. Consolă cu ramă cromată, mâner din piele cu buton și burduf; litera treptei se aprinde.
 export const PAS_TREAPTA = 74;
 const PICTE = { P: '<rect x="-9" y="-9" width="18" height="18" rx="3" fill="currentColor"/>', R: '<path fill="currentColor" d="M-14 0L6 -12V12Z"/>', N: '<circle r="8" fill="none" stroke="currentColor" stroke-width="5"/>', D: '<path fill="currentColor" d="M14 0L-6 -12V12Z"/>' };
