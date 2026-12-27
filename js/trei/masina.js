@@ -252,7 +252,7 @@ export function porneste(svg, panza, { voce }) {
     sunet.clic(); atins('start');
     gsap.timeline().to({}, { duration: 0.09, onUpdate() { apasat = this.progress(); } }).to({}, { duration: 0.16, onUpdate() { apasat = 1 - this.progress(); } });
     if (alim || (rep && rep.faza !== 'start')) { if (rep?.fel === 'baterie') sunet.nuPorneste(); return; }
-    if (m.M.stare === 'oprit') m.start(); else m.M.opreste();
+    if (m.M.stare === 'oprit') m.start(); else if (m.M.stare === 'pornit') m.M.opreste(); // cât se învârte demarorul, încă o apăsare nu-l oprește
   }
   function schimba(t) {
     if (alim || rep || t === m.vrea) return;
@@ -276,7 +276,7 @@ export function porneste(svg, panza, { voce }) {
   // Semnalizarea spune încotro trecem; mașina schimbă banda abia după ea.
   function semnalizeaza(parte) {
     if (trec) return;
-    const trecem = (ob?.cum === 'ocoleste' && ob.x > 0 && ob.banda === banda ? m.treapta === 'D' : inMers) && treci(parte < 0 ? 1 : 0);
+    const trecem = !rep && (ob?.cum === 'ocoleste' && ob.x > 0 && ob.banda === banda ? m.treapta === 'D' : inMers) && treci(parte < 0 ? 1 : 0);
     semnal = trecem || semnal !== parte ? parte : 0; clipa = 0; aprins = false;
     if (trecem) sunet.clic(); else if (semnal && !inMers && (cadrul === 'tot' || (cadrul === 'mers' && pePrivire > 0))) { if (cadrul === 'tot') intoarce(); cadrul = 'mers'; pePrivire = 5.4; } // din spate se văd ambele părți
   }
@@ -441,7 +441,8 @@ export function porneste(svg, panza, { voce }) {
     if (!rep) return;
     rep.t += s;
     // Întâi se simte că nu mai merge bine, apoi mașina oprește singură.
-    if (rep.faza === 'merge' && rep.t > { pana: 1.5, incins: 1.2 }[rep.fel] || rep.faza === 'merge' && !['pana', 'incins'].includes(rep.fel) && rep.t > 0.7) { rep.faza = 'opreste'; ridica(); lasaFrana(); if (m.vrea !== 'P') m.schimba('P'); indiciu.opreste(); }
+    // Dacă trece pe cealaltă bandă, termină întâi.
+    if (rep.faza === 'merge' && rep.t > ({ pana: 1.5, incins: 1.2 }[rep.fel] ?? 0.7) && (!trec || m.v < 300 || rep.t > 5)) { rep.faza = 'opreste'; ridica(); lasaFrana(); if (m.vrea !== 'P') m.schimba('P'); indiciu.opreste(); }
     if (rep.faza === 'opreste' && m.v === 0 && !trec) {
       rep.faza = 'apropie'; rep.t = 0;
       intoarce(); cadrul = 'tot'; pePrivire = 0;
@@ -613,7 +614,7 @@ export function porneste(svg, panza, { voce }) {
       if (ob.fel === 'urs' && ob.x < 17) { ob.cat = Math.min(1, ob.cat + s / 5); if (ob.cat > 0.93 && !ob.liber) elibereaza(null); }
       if (ob.cum === 'fereste') feresteTe(iute);
       if (ob.defect === 'incins' && ob.x < -ob.lung * 0.35) { caldura = Math.min(1, caldura + s / 2.5); if (ob.x < -ob.lung) { delete ob.defect; caldura = 1; strica('incins'); } }
-      if (ob.defect === 'baterie' && m.v === 0 && ob.t > 1.4) { delete ob.defect; strica('baterie'); }
+      if (ob.defect === 'baterie' && m.v === 0 && ob.t > 1.4 && m.M.stare === 'pornit' && m.benzina > 0.02) { delete ob.defect; strica('baterie'); }
       if (ob.fel === 'tren') treceTrenul(s);
       if (ob.cum === 'peste' || ob.cum === 'incet') trecePeste(s, iute);
       if (ob.fel === 'tunel') {
@@ -642,7 +643,7 @@ export function porneste(svg, panza, { voce }) {
   }
   // Cuiele și noroiul: ocolite, un „bravo”; călcate, roata se dezumflă sau geamul se murdărește.
   function feresteTe(iute) {
-    if (ob.banda === banda && !trec && ob.x < 75 && ob.x > 20) cere('masina-cuie');
+    if (ob.banda === banda && !trec && ob.x < 75 && ob.x > 6 && cerut !== 'masina-cuie') cere('masina-cuie');
     const x = ob.x + ob.lung * 0.5;
     if (x > 0 || ob.trecut) return;
     ob.trecut = true; m.incet = null; gata('masina-cuie');
@@ -698,7 +699,7 @@ export function porneste(svg, panza, { voce }) {
   function asazaMasina(s, dx) {
     const iute = m.v * PE_SECUNDA, zi = peBanda(), osii = [Math.max(...roti.map((q) => q.position.x)), Math.min(...roti.map((q) => q.position.x))];
     if (trec) {
-      trec.u += Math.max(0, dx) / trec.cat;
+      trec.u += Math.max(0, dx) / trec.cat + (rep && rep.faza !== 'merge' && m.v === 0 ? s * 1.2 : 0); // oprită la mijloc, n-ar mai ajunge pe bandă și reparația n-ar începe
       if (trec.u >= 1) { trec = null; semnal = 0; }
     }
     m.panta = cale.panta(m.drum);

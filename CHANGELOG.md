@@ -12,6 +12,7 @@ Ce s-a schimbat în joc, cu cele mai noi sus. Între paranteze e commitul, pentr
 - **Parbriz murdar**, dacă trece prin noroi: freacă cu buretele, apoi clătește.
 - **Bec ars**, noaptea: scoate becul vechi și pune unul nou.
 - Cuiele și noroiul se pot ocoli pe cealaltă bandă; atunci nu se strică nimic.
+- START apăsat de mai multe ori la rând pornește motorul; înainte, a doua apăsare îl oprea la loc.
 
 ### Mașina mea: mai puțin fum, colțul din stânga mai ordonat
 - Fumul din țeavă și de la frâne abia se mai vede.
