@@ -63,7 +63,7 @@ export function tarcul() {
   for (const g of [...GOLURI, { x: x1, l: 0 }]) { if (g.x - din > 0.05) inFata.push(bucata(din, Z_TARC, g.x - din, 0)); din = g.x + g.l; }
   return topeste(grup(bucata(x0, z0, l, 0), bucata(x0, z0, a, -Math.PI / 2), bucata(x1, z0, a, -Math.PI / 2), inFata, sir(5, (i) => stalp(x0 + (l * i) / 4, z0)), sir(3, (i) => [stalp(x0, z0 + (a * (i + 1)) / 3), stalp(x1, z0 + (a * (i + 1)) / 3)]), GOLURI.flatMap((g) => [stalp(g.x, Z_TARC), stalp(g.x + g.l, Z_TARC)])));
 }
-export const troaca = () => { const g = topeste(grup(cutie(1.5, 0.12, 0.6, S.scandura2, [0, 0.16, 0]), [-1, 1].map((k) => [cutie(1.5, 0.34, 0.07, S.scandura, [0, 0.3, k * 0.3], [k * 0.25, 0, 0]), cutie(0.07, 0.34, 0.6, S.scandura, [k * 0.72, 0.3, 0])]), cutie(1.35, 0.03, 0.46, S.apa, [0, 0.36, 0]))); g.position.set(LOC.tarc.x - 1.7, 0, LOC.tarc.z - 1.8); return g; };
+export const troaca = () => { const g = topeste(grup(cutie(1.5, 0.12, 0.6, S.scandura2, [0, 0.16, 0]), [-1, 1].map((k) => [cutie(1.5, 0.34, 0.07, S.scandura, [0, 0.3, k * 0.3], [k * 0.25, 0, 0]), cutie(0.07, 0.34, 0.6, S.scandura, [k * 0.72, 0.3, 0])]), cutie(1.35, 0.03, 0.46, S.apa, [0, 0.36, 0]), [-1, 1].map((k) => cutie(0.1, 0.12, 0.5, S.scandura2, [k * 0.55, 0.05, 0])))); g.position.set(LOC.tarc.x - 1.7, 0, LOC.tarc.z - 1.8); return g; };
 
 // ---- sera ----
 const { l: SL, a: SA } = LOC.sera, HS = 1.1, RSERA = SA / 2;

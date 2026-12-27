@@ -40,3 +40,4 @@ paths:
 - Metalul turnat, periat și lacul sunt în `M` (`unelte.js`), cu granulație calculată, fără fișiere.
 - Mașinile sunt modele CC BY, fără sigle, autocolante și plăcuțe cu text. Un model nou: bot spre +x, roți pe y = 0, câte un nod pe roată cu `extras.roata` = raza, autorul în `SURSE.md`. Culorile se schimbă în `MATERIALE`, după numele materialului.
 - Nu simplifica tabla unei mașini care are două straturi (lac și ornamente): se străpung și apar pete.
+- **Rapier, de luat în seamă în viitor** (hotărât pe 27 decembrie 2026), acolo unde ceva chiar se prăbușește sau se rostogolește liber: lăzi, baloți, stive dărâmate. Nu pentru cursă sau mecanisme: urmarea lor trebuie să fie previzibilă și fără blocaje. `rapier3d-compat` ar adăuga cam 2,2 MB (816 KB comprimat; cifre neoficiale) la ce se ține offline; neîncercat aici și pe iPad. MuJoCo nu: e de robotică, pachetul are 13 MB.

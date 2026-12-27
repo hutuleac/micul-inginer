@@ -1,5 +1,6 @@
 // Pământul nou, de peste pârâu: formele rundelor 14–23 și `curteaNoua(n)`, cum arată curtea la începutul rundei `n`. Fiecare formă stă cu originea la locul ei din `LOC2`.
 import { T, S, grup, cutie, cilindru, corp, bila, sir, topeste, intins } from './santier.js';
+import { teava as fir } from './unelte.js';
 import { detaliu } from './materiale.js';
 import { seVopseste } from './alese.js';
 import { remorca } from './ferma-utilaje.js';
@@ -134,7 +135,7 @@ export function aripa(fel = 'buna') {
   return g;
 }
 export function turnul() {
-  const g = topeste(grup(cilindru(1.62, 4.7, alb, [0, 2.35, 0], 'y', 1.18, 10), cilindru(1.72, 0.35, S.piatra2, [0, 0.17, 0], 'y', 1.68, 10), corp(new T.CylinderGeometry(0.05, 1.42, 1.15, 10), S.tigla, [0, 5.25, 0]), cilindru(0.09, 0.9, S.negru, [0, AXE[0][1], 1.75], 'z', 0.09, 12), AXE.slice(1).map(([x, y]) => cilindru(0.07, 0.75, S.negru, [x, y, 1.45], 'z', 0.07, 12)),
+  const g = topeste(grup(cilindru(1.62, 4.7, alb, [0, 2.35, 0], 'y', 1.18, 10), cilindru(1.72, 0.35, S.piatra2, [0, 0.17, 0], 'y', 1.68, 10), corp(new T.CylinderGeometry(0.05, 1.42, 1.15, 10), S.tigla, [0, 5.25, 0]), cilindru(0.09, 1.15, S.negru, [0, AXE[0][1], 1.62], 'z', 0.09, 12), AXE.slice(1).map(([x, y]) => cilindru(0.07, 0.75, S.negru, [x, y, 1.45], 'z', 0.07, 12)),
     cutie(1, 0.7, 0.6, S.scandura2, [0.1, 0.6, 1.62]), [-0.36, 0.56].map((x) => cutie(0.1, 1.1, 0.5, S.scandura2, [x, 1.2, 1.5])), cutie(0.36, 0.12, 0.5, S.scandura, [0.1, 0.42, 2.02], [0.5, 0, 0])));
   return la(g, LOC2.moara);
 }
@@ -227,9 +228,9 @@ export const albinuta = () => { const b = grup(topeste(grup(bila(0.12, albina, [
 export const rama = (plina = true) => topeste(grup(cutie(0.72, 0.07, 0.1, S.scandura2, [0, 0.5, 0]), cutie(0.6, 0.06, 0.08, S.scandura2, [0, 0.03, 0]), [-1, 1].map((k) => cutie(0.06, 0.5, 0.08, S.scandura2, [k * 0.3, 0.26, 0])), cutie(0.55, 0.42, 0.05, plina ? miere : ceara, [0, 0.27, 0]), sir(8, (i) => cilindru(0.05, 0.012, ceara, [-0.2 + (i % 4) * 0.135, 0.17 + Math.floor(i / 4) * 0.18, 0.03], 'z', 0.05, 6))));
 const geamul = mat('#dff1f7', 0.06, { transparent: true, opacity: 0.2, metalness: 0 });
 export const CENTRIFUGA = V(28.2, 0, 1.6), R_COS = 0.62;
-export const locRama = (i) => V(Math.cos((i * Math.PI) / 2) * R_COS, 0.62, -Math.sin((i * Math.PI) / 2) * R_COS);
+export const locRama = (i) => V(Math.cos((i * Math.PI) / 2) * R_COS, 0.44, -Math.sin((i * Math.PI) / 2) * R_COS);
 export function centrifuga() {
-  const cos = grup(topeste(grup(cilindru(0.045, 1.35, S.tabla, [0, 0.95, 0], 'y', 0.045, 10), [0.45, 1.25].map((y) => corp(new T.TorusGeometry(0.85, 0.025, 6, 30), S.tabla, [0, y, 0], [Math.PI / 2, 0, 0])), sir(4, (i) => [cutie(1.7, 0.035, 0.035, S.tabla, [0, 0.45, 0], [0, (i * Math.PI) / 4, 0])]))));
+  const cos = grup(topeste(grup(cilindru(0.045, 1.35, S.tabla, [0, 0.95, 0], 'y', 0.045, 10), [0.45, 1.25].map((y) => corp(new T.TorusGeometry(0.85, 0.025, 6, 30), S.tabla, [0, y, 0], [Math.PI / 2, 0, 0])), sir(4, (i) => { const u = ((i + 0.5) * Math.PI) / 2; return [cutie(1.7, 0.035, 0.035, S.tabla, [0, 0.45, 0], [0, (i * Math.PI) / 4, 0]), cilindru(0.02, 0.8, S.tabla, [Math.cos(u) * 0.85, 0.85, Math.sin(u) * 0.85], 'y', 0.02, 6)]; }))));
   const manivela = grup(topeste(grup(cilindru(0.04, 0.3, S.negru, [0, 0, 0.1], 'z', 0.04, 8), cutie(0.08, 0.5, 0.06, S.rosu, [0, 0.22, 0.26]), cilindru(0.055, 0.24, S.negru, [0, 0.44, 0.38], 'z', 0.055, 10)))), miereJos = cilindru(0.92, 0.03, miere, [0, 0.34, 0], 'y', 0.92, 30);
   manivela.position.set(0, 0.62, 1.0); miereJos.visible = false; miereJos.castShadow = false;
   const tabla = new T.MeshStandardMaterial({ color: '#c3ccd0', roughness: 0.35, metalness: 0.5, side: 2, transparent: true, opacity: 0.38 });
@@ -260,7 +261,7 @@ export function remorcaPlina() {
 
 // ---- 23. sărbătoarea ---- Cântarul cu două talere, lada cu mere și steagurile.
 export function cantarul() {
-  const taler = () => topeste(grup(cilindru(0.52, 0.05, S.alama, [0, -0.72, 0], 'y', 0.6, 26), sir(3, (i) => { const u = i * 2.094 + 0.5; return cilindru(0.012, 0.92, S.negru, [Math.cos(u) * 0.27, -0.34, Math.sin(u) * 0.27], 'y', 0.012, 5); }))), parghie = grup(topeste(grup(cutie(2.9, 0.1, 0.12, S.negru, [0, 0, 0]), bila(0.12, S.rosu, [0, 0, 0]), cutie(0.05, 0.42, 0.04, S.rosu, [0, -0.24, 0.12])))), t = [-1, 1].map((k) => { const o = grup(taler()); o.position.set(k * 1.4, 0, 0); parghie.add(o); return o; });
+  const taler = () => topeste(grup(cilindru(0.52, 0.05, S.alama, [0, -0.72, 0], 'y', 0.6, 26), sir(3, (i) => { const u = i * 2.094 + 0.5; return fir([[Math.cos(u) * 0.46, -0.71, Math.sin(u) * 0.46], [0, 0, 0]], 0.012, S.negru, 1, 5); }))), parghie = grup(topeste(grup(cutie(2.9, 0.1, 0.12, S.negru, [0, 0, 0]), bila(0.12, S.rosu, [0, 0, 0]), cutie(0.05, 0.42, 0.04, S.rosu, [0, -0.24, 0.12])))), t = [-1, 1].map((k) => { const o = grup(taler()); o.position.set(k * 1.4, 0, 0); parghie.add(o); return o; });
   parghie.position.y = 1.95;
   const g = grup(topeste(grup(cutie(1.3, 0.12, 0.8, S.scandura2, [0, 0.06, 0]), cilindru(0.08, 1.9, S.scandura2, [0, 1, 0], 'y', 0.06, 12), corp(new T.TorusGeometry(0.34, 0.02, 6, 20, 1.4), S.negru, [0, 1.95, 0.08], [0, 0, -Math.PI / 2 - 0.7]))), parghie);
   // `k`: −1…1, spre ce parte e mai greu (1 = dreapta coboară). Talerele rămân drepte.

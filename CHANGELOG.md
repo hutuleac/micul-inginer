@@ -4,6 +4,12 @@ Ce s-a schimbat în joc, cu cele mai noi sus. Între paranteze e commitul, pentr
 
 ## 27 decembrie 2026
 
+### Ferma: nimic nu mai stă în aer
+- Talerele cântarului atârnă de braț, în lanțuri.
+- În centrifugă, ramele stau pe spițe, iar inelul de sus e prins de cel de jos.
+- Roțile și aripile morii ating turnul.
+- Troaca de la țarc are picioare, iar cârligul tractorului e prins de el.
+
 ### Curse: fiecare cursă cu treaba ei
 - Pajiște: puii de pe drum sar pe mașină și merg cu ea până la cloșcă, la podium.
 - Dealuri: drumul se desparte. Copilul alege tunelul, unde se aprinde un curcubeu, sau trambulina cu baloane.

@@ -77,3 +77,5 @@ Regulile fiecărui joc, cu fișierele, capcanele și măsurile lui, sunt în `.c
 Testele, apoi în browser: fiecare vehicul schimbat, cu tragere **și** cu atingere, cu răspuns corect **și** greșit, până la scena următoare, fără erori în consolă. Uită-te la capturi: o piesă poate fi la locul ei și totuși nedesenată. Probele gata scrise (gesturi la întâmplare, piesă ținută, deget sprijinit) sunt local, în `handoffs/probe/jocuri/CITESTE.md`. Emularea nu înlocuiește iPad-ul real.
 
 La runde noi: `casa-nou.mjs` sau `bloc-nou.mjs` (greșit, apoi bine), `intreaba.mjs` (doar cu „?”), `haos3.mjs` (gesturi la întâmplare), `film.mjs` (capturi și triunghiuri).
+
+La orice model sau rundă 3D schimbată: `artefacte.mjs joc:runde` (ce stă în aer, cu `tools/artefacte.js`). Trebuie 0 noi; ce e în aer dinadins se trece în listă doar după ce ai văzut captura. Nu vede piese lipsă sau suprapuse.
