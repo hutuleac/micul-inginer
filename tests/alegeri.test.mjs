@@ -26,7 +26,7 @@ test('pălăria și abțibildul ales chiar se văd', () => {
 });
 
 test('de sus: se vopsește ce are caroserie; platforma nu', () => {
-  assert.deepEqual(['masina', 'camion-1-2', 'autobuz-3', 'platforma-3', 'tren'].map(felulDeSus), ['masina', 'camion', 'autobuz', null, 'tren']);
+  assert.deepEqual(['masina', 'camion-1-2', 'autobuz-3', 'platforma-3', 'tren', 'vapor'].map(felulDeSus), ['masina', 'camion', 'autobuz', null, 'tren', 'vapor']);
   assert.ok(VEHICULE.some((v) => felulDeSus(v.id) === 'camion'));
 });
 

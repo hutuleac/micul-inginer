@@ -32,3 +32,6 @@ Copilul conduce: camera e în spatele mașinii, care merge singură înainte; de
 - Repere: cel mult circa 470.000 de triunghiuri și 250 de desenări, cu umbre. Ce e mărunt, lângă drum, nu face umbră.
 - Girofarurile sunt două materiale comune (`clipeste`, `masini.js`): o mașină nouă cu girofar le ia din `MATERIALE`. O mașină nouă în garaj: fișierul, `MATERIALE` și un loc în `GARAJ`.
 - Probe: `curse-gesturi.mjs <dosar>` (deget ținut, turbo, cauciuc greșit apoi bun, prăpastie, looping, foc, garaj). O cursă ține până la un minut și jumătate: la `haos3.mjs`, limita e cel puțin 110.
+- **Adversarii nu trec unul prin altul** (`departe`, `js/curse.js`; test: sub 3% din timp). Lovesc și ei lucrurile (`lovitDeEi`, `zdrobitDeEi`), fără sunet și fără zguduit.
+- **Volanul e al degetului care ține** (`degete`, `ridicat`): când pleacă ultimul pus, conduce iar cel rămas.
+- **O mașină ascunsă la final** primește `m.ascuns`; `asazaMasinile` rescrie `visible` la fiecare cadru. Ce se prinde de `L.cerul.bolta` se scoate în `construieste`.

@@ -18,3 +18,4 @@ paths:
 - **Umbra** (`umbra: true`, primele șase runde) arată unde ar ajunge programul. Apoi dispare, ca planul să se facă în minte.
 - În `pasi`, `i` e cartonașul, iar `care` e vaca sau lucrul atins.
 - Proba: `handoffs/probe/jocuri/robot.mjs` (gesturi clare) și `haos3.mjs robot:1-20`.
+- **Culoarea se alege la începutul rundei**, înainte de program. `svgOrigin` la `#umbra` se pune o singură dată: repus după o rotire, GSAP o mută din loc.

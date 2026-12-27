@@ -4,6 +4,19 @@ Ce s-a schimbat în joc, cu cele mai noi sus. Între paranteze e commitul, pentr
 
 ## 27 decembrie 2026
 
+### Alege una, în mai multe jocuri
+- Copilul alege acum și culoarea robotului, a vaporului, a rachetelor, a camionului la „Ridică osiile” și a trenurilor de la „Remorca”.
+- La fermă alege culoarea grajdului, a tractorului și a aripilor morii. Rămâne așa în toate rundele.
+- Pisica cu colier și hipopotamul primesc o pălărie.
+- La „Construiește drumul”, culoarea se alege înainte de plecare, nu la sosire.
+
+### Corecturi
+- Robotul: umbra care arată unde ajunge programul stă la locul ei și după viraje.
+- „Continuă șirul”: piesa se încearcă la golul unde o lași, iar o piesă ținută în mână nu se mai pune de două ori.
+- „Construiește drumul”: „încă o dată” nu mai strică un drum lung pentru un singur lucru rămas pe hartă.
+- „Mașina mea”: la semnalizare, camera rămâne în spate cât clipesc luminile. Obstacolul se vede mereu, și cu ștergătoarele pornite.
+- „Curse”: adversarii se ocolesc între ei și lovesc și ei cutiile și conurile. O palmă pe ecran nu mai ia volanul. Cauciucul ales se vede pe roți. Stelele din spațiu nu mai rămân pe alte piste.
+
 ### Ferma noastră
 - Zece runde noi (acum 24): podul peste pârâu, fântâna, grădina udată, moara, pâinea, livada, stupii, fânul, furtuna și sărbătoarea recoltei.
 - Tot ce se construiește rămâne: dincolo de pod crește o a doua curte.

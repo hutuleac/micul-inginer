@@ -23,3 +23,4 @@ La „Continuă șirul”, de la runda 13:
 - La fructe e un singur gol: cu două, merge și un șir care se repetă din trei în trei.
 - Aici nu se cheamă `deAles`: nu e niciun vehicul de care să agăți ceva.
 - Planșa: rundele 13–26 se fotografiază întregi (`DECUPAJ`, 0, 0, 1116, 744), cu tava ascunsă, mai puțin la 26.
+- **La șirurile noi**, `DE_ALES` (`js/joc-sir.js`) spune ce se alege la final, pe lumi: pălăria la `colier` și `fructe`, culoarea la `rachete`.

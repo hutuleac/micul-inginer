@@ -36,3 +36,4 @@ paths:
 - La `aduce`, animalele care nu sunt în listă se ascund. Cele aduse fac poante, dacă nu sunt în `OCUPATE`.
 - Piesele de jos trebuie să încapă pe ecran cu tot cu zona de atins: patru piese cer pas mic sau cameră mai departe. O piesă scăpată în afară nu dă eroare; se vede abia la proba cu degetul.
 - Moara se oprește mereu cu aripile pe diagonală (`stai`), altfel acoperă roțile dințate.
+- **Alegerile de culoare:** `deAlesAici(A, fel, loc)` (`js/trei/ferma-ajutor.js`) e o parte din `insira`: grajdul în runda 1, tractorul în 5 și 14, moara în 17. Materialul se leagă cu `seVopseste(fel, material)` (`js/trei/alese.js`), din fișierul fermei, ca `alese.js` să nu încarce ferma peste tot.
