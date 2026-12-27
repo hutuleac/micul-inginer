@@ -8,8 +8,6 @@ const VREME = {
   ploaie: { sus: '#5c7183', jos: '#a3b3bb', soare: '#dbe6ee', tare: 1.1, mediu: 0.55, umbra: '#56604f', plin: 0.4, nori: '#8d99a3' },
   frig: { sus: '#7fa3c4', jos: '#dde7ee', soare: '#e8efff', tare: 1.9, mediu: 0.6, umbra: '#8a93a0', plin: 0.4, nori: '#eef3f7' },
   amurg: { sus: '#2c3f78', jos: '#f0a070', soare: '#ff9a58', tare: 1.3, mediu: 0.3, umbra: '#4a4258', plin: 0.3, nori: '#e9a9a0' },
-  // Sub boltă, la „Mașina mea”: afară rămâne zi, doar lumina nu mai ajunge.
-  tunel: { sus: '#3f94d8', jos: '#cfe8f3', soare: '#ffe3b5', tare: 0.12, mediu: 0.1, umbra: '#26231d', plin: 0.1, nori: '#ffffff' },
   // Pentru „Curse”.
   canion: { sus: '#4b8fd0', jos: '#f6dcb4', soare: '#ffd9a0', tare: 3.2, mediu: 0.7, umbra: '#a8653c', plin: 0.4, nori: '#fff3e0' },
   camera: { sus: '#f7e3c0', jos: '#fff3dc', soare: '#fff0d2', tare: 2.6, mediu: 0.75, umbra: '#c79a62', plin: 0.5, nori: '#ffffff' },
@@ -54,8 +52,9 @@ export function creeazaCerul({ scena, soare, plin }) {
     plin.groundColor.copy(acum.umbra); plin.color.copy(acum.jos); plin.intensity = acum.plin;
     scena.environmentIntensity = acum.mediu;
   }
-  function vreme(id, durata = 0) {
-    const v = VREME[id], din = { ...acum }, k = { t: 0 };
+  // `bolta`: într-un tunel; cerul de la capăt rămâne, dar lumina lui nu mai ajunge.
+  function vreme(id, durata = 0, bolta = false) {
+    const v = bolta ? { ...VREME[id], tare: 0.12, mediu: 0.1, umbra: '#26231d', plin: 0.1 } : VREME[id], din = { ...acum }, k = { t: 0 };
     CULORI.forEach((c) => { din[c] = acum[c]?.clone(); });
     const la = (t) => { CULORI.forEach((c) => { acum[c] = din[c] ? din[c].clone().lerp(C(v[c]), t) : C(v[c]); }); NUMERE.forEach((c) => { acum[c] = din[c] === undefined ? v[c] : din[c] + (v[c] - din[c]) * t; }); pune(); };
     if (!durata) la(1); else gsap.to(k, { t: 1, duration: durata, ease: 'sine.inOut', onUpdate: () => la(k.t) });

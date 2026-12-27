@@ -10,6 +10,8 @@ Ce s-a schimbat în joc, cu cele mai noi sus. Între paranteze e commitul, pentr
 - Nou pe drum: curbe, dealuri, gropi, pietriș, pod de lemn peste râu, tunel unde se cer farurile și trecere cu barieră, pe unde trece trenul.
 - Luate prea repede, pragul și gropile o fac să sară, scândurile podului saltă, din pietriș sar pietre, iar în curbă derapează puțin; apoi merge mai departe.
 - În tunel, luminile farurilor trezesc liliecii.
+- Când copilul frânează singur, cauciucurile nu mai scârțâie; se aud doar dacă mașina frânează ea, în ultima clipă, sau derapează.
+- Lângă animale nu se schimbă banda: ele se alungă cu claxonul.
 
 ### Mașina mea: roți drepte, cutie de viteze, schimbător mai mic
 - Roțile nu mai bat: la Porsche-ul portocaliu, cele din față erau virate cu 20°, iar la BMW toate patru stăteau înclinate. Îndreptate și la „Curse”.

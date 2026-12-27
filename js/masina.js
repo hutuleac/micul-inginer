@@ -51,8 +51,8 @@ const lin = (t) => { const k = Math.min(1, Math.max(0, t)); return k * k * (3 - 
 // Trecerea pe cealaltă bandă începe pe loc și ține atâția metri; cu un obstacol la `x` metri, se termină înainte de el.
 export const lungimeaTrecerii = (v, x = Infinity) => Math.max(9.5, Math.min(x - 1.2, 11 + v * 1.3));
 export const trecere = (din, la, u) => -BANDA * (din + (la - din) * lin(u));
-// Ce bandă e liberă? Doar obstacolele de ocolit țin de o bandă.
-export const sePoateTrece = (la, ob, lungime) => !(ob?.cum === 'ocoleste' && ob.banda === la && ob.x > -ob.lung - lungime - 1.5) && !(['pod', 'tunel', 'tren'].includes(ob?.fel) && ob.x < 14 && ob.x > -ob.lung - lungime);
+// Ce bandă e liberă? Doar obstacolele de ocolit țin de o bandă; animalele se alungă, nu se ocolesc.
+export const sePoateTrece = (la, ob, lungime) => !(ob?.cum === 'claxon' && !ob.fuge) && !(ob?.cum === 'ocoleste' && ob.banda === la && ob.x > -ob.lung - lungime - 1.5) && !(['pod', 'tunel', 'tren'].includes(ob?.fel) && ob.x < 14 && ob.x > -ob.lung - lungime);
 
 // Forma drumului: `s` e distanța mersă. Curbele și dealurile intră și ies lin; mașina e mereu la zero, cu drumul drept în fața botului.
 const urca = (u) => (u <= 0 ? 0 : u >= 1 ? 1 : u - Math.sin(2 * Math.PI * u) / (2 * Math.PI)); // cât din unghi s-a făcut
@@ -64,8 +64,8 @@ export function creeazaCalea() {
   const inUnda = (s, o) => { const u = cat(s, o); return u > 0 && u < 1 ? u : 0; };
   const sus = (s) => suma((o) => (o.fel === 'deal' ? (DEAL * (1 - Math.cos(2 * Math.PI * inUnda(s, o)))) / 2 : 0));
   const c = {
-    pune(o, s) { if (['curba', 'deal', 'pod', 'tunel', 'tren'].includes(o.fel)) l.push({ fel: o.fel, spre: o.spre, lung: o.lung, s }); },
-    curata(s) { for (let i = l.length - 1; i >= 0; i--) if (l[i].s + l[i].lung < s - 90) l.splice(i, 1); },
+    // O singură formă odată: cea nouă ia locul celei dinainte, trecută sau abandonată (altă mașină, mers înapoi).
+    pune(o, s) { l.length = 0; if (['curba', 'deal', 'pod', 'tunel', 'tren'].includes(o.fel)) l.push({ fel: o.fel, spre: o.spre, lung: o.lung, s }); },
     panta: (s) => suma((o) => (o.fel === 'deal' ? ((DEAL * Math.PI) / o.lung) * Math.sin(2 * Math.PI * inUnda(s, o)) : 0)),
     curbura: (s) => suma((o) => (o.fel === 'curba' ? ((o.spre * UNGHI) / o.lung) * (1 - Math.cos(2 * Math.PI * inUnda(s, o))) : 0)),
     // Drumul la `x` metri în fața mașinii: cât e mai la dreapta (z), mai sus (y) și încotro merge (`t`).

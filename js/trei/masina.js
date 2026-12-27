@@ -163,9 +163,9 @@ export function porneste(svg, panza, { voce }) {
   const nas = () => cutie.max.x, lungime = () => cutie.max.x - cutie.min.x;
   const urmeaza = creeazaObstacolele(), facute = {}, camp = campul(scena, drum, (x) => cale.liber(m.drum + x, 6)), curcubeu = curcubeul(scena), vreme = creeazaVremea(), stalp = indicatorul();
   scena.add(stalp);
-  let ob = null, pana = null, dupaPloaie = 0, cerDinainte = 'zi', vremeDinainte = 'zi', inTunel = false, treaz = 0;
+  let ob = null, pana = null, dupaPloaie = 0, cerDinainte = 'zifalse', vremeDinainte = 'zi', inTunel = false, treaz = 0;
   // Ce urmează se știe dinainte: curba, dealul sau râul lui se văd deja în depărtare.
-  function planifica(date = urmeaza(), dupa = date.dupa) { pana = { ...date, la: m.drum + dupa }; cale.curata(m.drum); cale.pune(pana, pana.la + nas()); }
+  function planifica(date = urmeaza(), dupa = date.dupa) { pana = { ...date, la: m.drum + dupa }; cale.pune(pana, pana.la + nas()); }
   planifica();
   const sta = () => ob && m.vaca !== null && m.v === 0 && m.treapta === 'D' && m.vaca <= m.loc + 0.5; // mașina așteaptă din cauza lui
   function aparObstacol(date) {
@@ -353,7 +353,7 @@ export function porneste(svg, panza, { voce }) {
     const iute = m.v / LIMITA;
     if (iute > 0.03) sunet.bucla('rulare', iute * 0.7);
     if (m.frana > 0.2 && iute > 0.02) sunet.bucla('placute', m.frana * (0.2 + iute * 0.7));
-    if (m.frana > 0.6 && iute > 0.45 && !scartait) { sunet.scrasnet(); scartait = true; }
+    if (m.frana > 0.6 && !peFrana && !alim && iute > 0.45 && !scartait) { sunet.scrasnet(); scartait = true; }
     if (m.frana < 0.1) scartait = false;
     if (vreme.fel === 'ploaie' && !inTunel) sunet.bucla('apa', 0.02);
     if (girofar > 0) sunet.bucla('sirena', 0.5 + 0.5 * Math.sin(timpul * 4));
@@ -565,8 +565,8 @@ export function porneste(svg, panza, { voce }) {
       if (acum === 'zi') { if (vremeDinainte === 'ploaie') dupaPloaie = 14; gata(`masina-${vremeDinainte}`); farul = sterg = false; } else if (acum === 'ploaie' ? !sterg : !farul) cere(acum === 'ploaie' ? 'masina-ploaie' : 'masina-noapte', true);
       vremeDinainte = acum;
     }
-    const cer = inTunel ? 'tunel' : acum;
-    if (cer !== cerDinainte) { L.cerul.vreme(cer, cer === 'tunel' || cerDinainte === 'tunel' ? 0.6 : 1.6); cerDinainte = cer; }
+    const cer = acum + inTunel; // sub boltă se întunecă, dar la capăt se vede vremea de afară
+    if (cer !== cerDinainte) { L.cerul.vreme(acum, cer.endsWith('true') || cerDinainte.endsWith('true') ? 0.6 : 1.6, inTunel); cerDinainte = cer; }
     dupaPloaie = Math.max(0, dupaPloaie - s);
     curcubeu.arata(acum === 'zi' ? Math.min(1, dupaPloaie / 3, (14 - dupaPloaie) / 2) : 0);
   }
@@ -661,8 +661,8 @@ export function porneste(svg, panza, { voce }) {
     },
     desenate: L.desenate,
     // Pentru probe automate.
-    stare: () => ({ stare: 'joc', masina: d.fel, motor: m.M.stare, n: Math.round(cut.n), viteza: cut.viteza, treapta: m.treapta, vrea: m.vrea, v: Math.round(m.v), sens: m.sens, drum: m.drum, benzina: m.benzina, frana: m.frana, vaca: m.vaca, farul, sterg, semnal, alim, vreme: vreme.fel, rot: rot.x, z: car.position.z, banda, trec: !!trec, ajuta: m.ajuta, inTunel, salt: salt.y, abate: abate.x, y: car.position.y, ob: ob && { fel: ob.fel, x: ob.x, banda: ob.banda, spre: ob.spre, liber: ob.liber, fuge: ob.fuge, iute: ob.iute, singur: ob.singur, laudat: !!ob.laudat, cat: ob.cat }, vestire: el.vestire.style.display !== 'none', deFranat: deFranat(), semne: Object.keys(marimi).filter((f) => marimi[f] > 0.5), uzi: plo.uzi, cerut, mare, motorul: felMotor, urmatorul: urmatorul(), puncte: { ...puncte, schimba: SCHIMBA, ...Object.fromEntries(TREPTE.map((t) => [t, unde(t)])) } }),
+    stare: () => ({ stare: 'joc', masina: d.fel, motor: m.M.stare, n: Math.round(cut.n), viteza: cut.viteza, treapta: m.treapta, vrea: m.vrea, v: Math.round(m.v), sens: m.sens, drum: m.drum, benzina: m.benzina, frana: m.frana, vaca: m.vaca, farul, sterg, semnal, alim, vreme: vreme.fel, rot: rot.x, z: car.position.z, banda, urmeaza: pana.fel, sant: [...Array(24)].some((_, i) => cale.rau(m.drum + i * 5 - 20) > 0.5), trec: !!trec, ajuta: m.ajuta, inTunel, salt: salt.y, abate: abate.x, y: car.position.y, ob: ob && { fel: ob.fel, x: ob.x, banda: ob.banda, spre: ob.spre, liber: ob.liber, fuge: ob.fuge, iute: ob.iute, singur: ob.singur, laudat: !!ob.laudat, cat: ob.cat }, vestire: el.vestire.style.display !== 'none', deFranat: deFranat(), semne: Object.keys(marimi).filter((f) => marimi[f] > 0.5), uzi: plo.uzi, cerut, mare, motorul: felMotor, urmatorul: urmatorul(), puncte: { ...puncte, schimba: SCHIMBA, ...Object.fromEntries(TREPTE.map((t) => [t, unde(t)])) } }),
     // Doar la probe: sare peste minute de mers.
-    proba: (x) => { if ('benzina' in x) m.benzina = x.benzina; if (x.banda !== undefined) { banda = x.banda; trec = null; } if (x.ob) { cale.curata(1e9); scoateObstacolul(); cale.curata(1e9); planifica({ ...OBSTACOLE.find((o) => o.fel === x.ob), spre: x.spre ?? 1 }, x.la ?? SE_VEDE); } if (x.vreme) Object.assign(vreme, { fel: x.vreme, t: 0, bine: 0 }); },
+    proba: (x) => { if ('benzina' in x) m.benzina = x.benzina; if (x.banda !== undefined) { banda = x.banda; trec = null; } if (x.ob) { scoateObstacolul(); planifica({ ...OBSTACOLE.find((o) => o.fel === x.ob), spre: x.spre ?? 1 }, x.la ?? SE_VEDE); } if (x.vreme) Object.assign(vreme, { fel: x.vreme, t: 0, bine: 0 }); },
   };
 }

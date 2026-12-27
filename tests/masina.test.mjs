@@ -180,21 +180,36 @@ test('la vale mașina prinde viteză, la deal pierde', () => {
 });
 
 test('forma drumului: lină, dreaptă la mașină; după curbă și deal, iar dreaptă și la loc', () => {
-  const c = creeazaCalea(), h = 0.01;
-  c.pune({ fel: 'curba', spre: -1, lung: 60 }, 100); c.pune({ fel: 'deal', lung: 90 }, 220);
-  for (let s = 0; s < 400; s += 7) {
-    assert.deepEqual(Object.values(c.fata(s, 0)).map((v) => Math.abs(v)), [0, 0, 0]);
-    assert.ok(Math.abs(c.fata(s, h).z) < 1e-4);
-    for (const x of [-10, 30, 90]) {
-      const [a, b] = [c.fata(s, x - h), c.fata(s, x + h)], e = c.fata(s, x);
-      assert.ok(Math.abs((b.z - a.z) / (2 * h) - e.t) < 1e-5, 'direcția e panta drumului văzut de sus');
-      assert.ok(Math.abs((b.y - a.y) / (2 * h) - c.panta(s + x)) < 1e-4);
+  const h = 0.01;
+  for (const [o, s0] of [[{ fel: 'curba', spre: -1, lung: 60 }, 100], [{ fel: 'deal', lung: 90 }, 220]]) {
+    const c = creeazaCalea();
+    c.pune(o, s0);
+    for (let s = 0; s < 400; s += 7) {
+      assert.deepEqual(Object.values(c.fata(s, 0)).map((v) => Math.abs(v)), [0, 0, 0]);
+      assert.ok(Math.abs(c.fata(s, h).z) < 1e-4);
+      for (const x of [-10, 30, 90]) {
+        const [a, b] = [c.fata(s, x - h), c.fata(s, x + h)], e = c.fata(s, x);
+        assert.ok(Math.abs((b.z - a.z) / (2 * h) - e.t) < 1e-5, 'direcția e panta drumului văzut de sus');
+        assert.ok(Math.abs((b.y - a.y) / (2 * h) - c.panta(s + x)) < 1e-4);
+      }
     }
+    if (o.fel === 'curba') { assert.ok(c.fata(90, 80).z < -5, 'curba la stânga duce spre stânga'); assert.ok(Math.abs(c.fata(170, 40).z) < 1e-9); } else assert.ok(Math.abs(c.fata(220, 45).y - 3) < 1e-9 && Math.abs(c.fata(220, 90).y) < 1e-9);
   }
-  assert.ok(c.fata(90, 80).z < -5, 'curba la stânga duce spre stânga');
-  assert.ok(Math.abs(c.fata(220, 45).y - 3) < 1e-9 && Math.abs(c.fata(220, 90).y) < 1e-9);
-  assert.ok(Math.abs(c.fata(170, 40).z) < 1e-9);
-  const inainte = c.fata(300, 50); c.curata(400); assert.deepEqual(c.fata(400, 50), { z: 0, y: 0, t: 0 }); assert.ok(inainte);
+});
+
+test('un obstacol nou ia locul formei celui abandonat: niciun râu fără pod, nicio curbă uitată', () => {
+  const c = creeazaCalea();
+  c.pune({ fel: 'pod', lung: 14 }, 80);
+  assert.ok(c.rau(87) > 1.5 && !c.liber(87));
+  c.pune({ fel: 'curba', spre: 1, lung: 60 }, 150); // a schimbat mașina înainte de pod
+  assert.ok(c.rau(87) === 0 && c.liber(87) && c.fata(0, 230).z > 5);
+  c.pune({ fel: 'vaca', lung: 2 }, 200);
+  assert.ok(Math.abs(c.fata(0, 230).z) === 0);
+});
+
+test('lângă animale nu se schimbă banda: ele se alungă cu claxonul', () => {
+  const vaca = { cum: 'claxon', fel: 'vaca', banda: 0, x: 20, lung: 2 };
+  assert.ok(!sePoateTrece(1, vaca, 4.4) && sePoateTrece(1, { ...vaca, fuge: true }, 4.4));
 });
 
 test('vremea: vine doar cu motorul pornit; cu ștergătoarele sau farurile pornite trece repede, altfel trece și singură', () => {
