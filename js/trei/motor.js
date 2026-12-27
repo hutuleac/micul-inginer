@@ -123,7 +123,7 @@ export function porneste(svg, panza, { voce, gata, runda }) {
 
   // ---- pedala: cât ții, cât tragi în jos ----
   const calca = (v) => { lasaFrana(); joacaFrana?.kill(); joaca?.kill(); joaca = null; tras = v; tinut = true; };
-  const ridicaPiciorul = () => { if (tinut && M.turbo > 0.45) sunet.aer(); tinut = false; tras = null; };
+  const ridicaPiciorul = () => { if (tinut && M.turbo > 0.25) sunet.turbo(M.turbo); tinut = false; tras = null; };
   function apasareScurta() { calca(0.9); joaca = gsap.delayedCall(E?.tap ?? 1.5, ridicaPiciorul); }
   let y0 = 0, t0 = 0;
   gest(svg, $('#b-pedala'), {
@@ -165,7 +165,7 @@ export function porneste(svg, panza, { voce, gata, runda }) {
   function sunete(s, nVechi) {
     if (M.stare === 'demaror') { sunet.bucla('demaror', 0.35 + 0.3 * Math.sin(timpul * 21)); if (M.n > 450 && nVechi <= 450) sunet.pufait(); }
     if (M.stare === 'pornit') sunet.bucla('motor', Math.max(0, Math.min(1, (M.n - 700) / (LIMITA - 700))));
-    if (M.turbo > 0.12) { sunet.bucla('turbina', M.turbo); sunet.bucla('aspira', M.gaze * 1.4); }
+    if (M.turbo > 0.12) { if (tinut) sunet.bucla('turbina', M.turbo); sunet.bucla('aspira', M.gaze * 1.4); }
     if (M.taie && !taiatInainte) { sunet.poc(); flacara = 1; }
     taiatInainte = M.taie;
     if (cuFrana) {

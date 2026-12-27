@@ -4,6 +4,9 @@ Ce s-a schimbat în joc, cu cele mai noi sus. Între paranteze e commitul, pentr
 
 ## 27 decembrie 2026
 
+### Cum merge motorul?: turbina pufnește
+- Când ridici piciorul de pe pedală, nu se mai aude scârțâitul: turbina pufnește ușor, ca la „Mașina mea”.
+
 ### Mașina mea: drum cu curbe, dealuri și surprize, vestite din timp
 - Ce urmează pe drum e vestit de departe: un indicator mare cu desen, unul pe margine și un cerc galben pe frână. Mașina încetinește puțin singură; restul frânării e treaba copilului. Dacă frânează el la timp, se aude „bravo”. Dacă nu, mașina tot nu lovește nimic.
 - Drumul are sens unic, cu două benzi. După ce ocolește, mașina rămâne pe banda unde a trecut, iar obstacolele apar pe ambele: din stânga se iese cu semnalizare la dreapta. Pe drum liber, săgețile schimbă banda oricând.
