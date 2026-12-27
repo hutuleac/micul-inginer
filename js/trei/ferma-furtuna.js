@@ -40,7 +40,7 @@ export function r22(A) {
     },
   });
   const cautam = (gata) => vedere(A, [[-0.6, 7.4, 15.8], [-0.4, 1, -1.2]], 1, () => {
-    const pui = ASCUNSI.slice(0, PUI).map(([x, z], i) => { const g = grup(puisorul()), p = g.children[0]; p.scale.setScalar(1.9); g.position.set(x, 0, z); g.rotation.y = 0.5 - i * 0.2; g.add(cutie(0.8, 0.9, 0.6, S.loc, [0, 0.4, 0])); g.children[1].visible = false; g.pui = p; scena.add(g); gsap.from(g.scale, { x: 0.01, y: 0.01, z: 0.01, duration: 0.3, delay: i * 0.1 }); gsap.to(p.sus.position, { y: 0.14, duration: 0.16, repeat: -1, yoyo: true, repeatDelay: 0.5 + i * 0.17 }); return g; });
+    const pui = ASCUNSI.slice(0, PUI).map(([x, z], i) => { const g = grup(puisorul()), p = g.children[0]; p.scale.setScalar(1.9); g.position.set(x, 0, z); g.rotation.y = 0.5 - i * 0.2; g.add(cutie(0.8, 0.9, 0.6, S.loc, [0, 0.4, 0])); g.children[1].visible = false; g.pui = p; scena.add(g); gsap.from(g.scale, { x: 0.01, y: 0.01, z: 0.01, duration: 0.3, delay: i * 0.1 }); gsap.to(p.sus.position, { keyframes: [{ y: 0.14, duration: 0.16 }, { y: 0, duration: 0.16 }], repeat: -1, repeatDelay: 0.5 + i * 0.17 }); return g; });
     fulger();
     return numara(A, { id: 'ferma-pui-cauta', lucruri: pui, cifra: V(LOC.cotet.x + 1.6, 2.7, LOC.cotet.z + 1), gata, duce(g, n) {
       const p = g.pui; gsap.killTweensOf(p.sus.position); p.sus.position.y = 0;

@@ -53,7 +53,7 @@ export function r19(A) {
   // Drumul unui măr: se rostogolește până la sita `i` și cade prin ea. Întoarce cât durează.
   function ruleaza(m, i, apoi) {
     const sus = peJgheab(-2.75).add(V(0, 0.2 + m.r, 0)), t1 = 0.45, q = SITA_X[i], t2 = 0.35 + (q + 2.75) * 0.2, k = inLada[i]++, u = { q: -2.75 };
-    arunca(m, sus, t1, 0.7, () => { sunet.poc(); gsap.to(u, { q, duration: t2, ease: 'power1.in', onUpdate() { const p = peJgheab(u.q); m.position.set(p.x, p.y + m.r + 0.04, p.z); m.rotation.z = -(u.q + 2.75) / m.r; }, onComplete() { gsap.to(m.position, { x: LA_SORTAT.x + q - 0.3 + (k % 3) * 0.3, z: LA_SORTAT.z + (k % 2 ? 0.14 : -0.12), y: 0.12 + m.r + Math.floor(k / 3) * 0.2, duration: 0.3, ease: 'power2.in', onComplete: () => { sunet.buf(); apoi?.(); } }); } }); });
+    arunca(m, sus, t1, 0.7, () => { sunet.poc(); gsap.to(u, { q, duration: t2, ease: 'power1.in', onUpdate() { const p = peJgheab(u.q); m.position.set(p.x, p.y + m.r + 0.04, p.z); m.rotation.z = -(u.q + 2.75) / m.r; }, onComplete() { gsap.to(m.position, { x: LA_SORTAT.x + q - 0.3 + (k % 3) * 0.3, z: LA_SORTAT.z + (k % 2 ? 0.14 : -0.12), y: 0.08 + m.r + Math.floor(k / 3) * 0.2, duration: 0.3, ease: 'power2.in', onComplete: () => { sunet.buf(); apoi?.(); } }); } }); });
     return t1 + t2 + 0.35;
   }
   const VEDE_MASA = [[31.7, 4.1, 10], [31.7, 0.85, 0.9]];

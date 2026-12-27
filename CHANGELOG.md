@@ -9,6 +9,7 @@ Ce s-a schimbat în joc, cu cele mai noi sus. Între paranteze e commitul, pentr
 - În centrifugă, ramele stau pe spițe, iar inelul de sus e prins de cel de jos.
 - Roțile și aripile morii ating turnul.
 - Troaca de la țarc are picioare, iar cârligul tractorului e prins de el.
+- Merele sortate ajung pe fundul lăzii, iar puii din furtună nu mai rămân atârnați în aer între sărituri.
 
 ### Curse: fiecare cursă cu treaba ei
 - Pajiște: puii de pe drum sar pe mașină și merg cu ea până la cloșcă, la podium.
