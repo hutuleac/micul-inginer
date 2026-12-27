@@ -11,7 +11,7 @@ paths:
 |---|---|
 | `js/scene/motor.js` | „Cum merge motorul?”: runda 9 e dealul desenat (`DEALUL`), restul până la 14 sunt 3D |
 | `js/motor-calcule.js`, `js/trei/motor-ingrijire.js`, `js/trei/motor-cutie.js` | rundele 10–14: ordinea scânteilor, temperatura, uleiul și cutia de viteze (fără DOM, testat); scânteile, răcirea, uleiul și cele trei defecte (10–12, 14); treptele (13) |
-| `js/turatie.js` | motorul turbo: demaror, ralanti, pedală, limitator, turbină, came; roata trasă de motor și frâna ei; fără DOM, testat |
+| `js/turatie.js` | motorul turbo: demaror, ralanti, pedală, limitator, turbină, came (`lin`, fără limitator, e pentru „Mașina mea”); roata trasă de motor și frâna ei; fără DOM, testat |
 | `js/trei/motor.js`, `js/trei/motor-piese.js`, `js/trei/motor-roata.js` | rundele 3D, cu roata și frâna din runda 3: jocul, sunetul, camera; motorul secționat, bordul cu START, turometru și pedală |
 | `js/trei/motor-runde.js`, `js/trei/motor-tava.js`, `js/trei/motor-curge.js` | rundele 4–8 (aer, benzină, turbină, încetinitor, nu pornește); tava cu piese care se trag sau se ating; bobițele de aer, gaze și benzină din țevi |
 | `js/motor-deal.js` | runda 9 din `motor`, desenată: roata dințată la deal |

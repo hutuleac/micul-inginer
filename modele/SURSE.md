@@ -27,7 +27,7 @@ Toate sunt sub licența [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/
 | ccx.glb | [2007 Koenigsegg CCX (No Roof)](https://sketchfab.com/3d-models/2007-koenigsegg-ccx-no-roof-423b64e085974b97b5cfd5a87d9dcce3) | [_Sheep19](https://sketchfab.com/shobhit190401) |
 | countach.glb | [1989 Lamborghini Countach](https://sketchfab.com/3d-models/1989-lamborghini-countach-525b7214f99247758f6532e4e8f79605) | [SINNIK](https://sketchfab.com/sinnik) |
 
-La ultimele nouă n-am păstrat nicio textură din fișierele autorilor: culorile sunt din joc, iar dungile și numerele de pe `tricolor`, `p1` și `cursier` sunt desenate de noi.
+La ultimele nouă n-am păstrat nicio textură din fișierele autorilor: culorile sunt din joc, iar dungile și numerele de pe `tricolor`, `p1` și `cursier` sunt desenate de noi. La `berlina`, `lat`, `tricolor` și `p1` am îndreptat și roțile, care stăteau înclinate pe ax.
 
 # De unde vin utilajele
 

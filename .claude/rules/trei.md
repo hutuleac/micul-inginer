@@ -30,7 +30,7 @@ paths:
 - Pe un obiect three.js nu pune `id`: e doar de citit și scena nu mai pornește. Folosește alt nume (`fel`, `camera`).
 - Când un vehicul frânează, se încarcă sau e lovit, se mișcă doar caroseria (`sasiu` la utilaje, nodul `caroserie` la mașini), pe `arc`. Nu turti și nu înclina tot vehiculul: s-ar mișca și roțile.
 - Un material de șantier se face cu `detaliu(...)`: textura se așază după poziție, deci nu cere coordonate, iar `clone()` o păstrează. Culoarea o dă materialul.
-- Vremea se schimbă doar prin `L.cerul.vreme(id, durata)`, nu prin `scena.background`: ține împreună cerul, soarele, ceața și umbrele. Doar scenele cu `afara: true` au cer.
+- Vremea se schimbă doar prin `L.cerul.vreme(id, durata, bolta)` (`bolta`: într-un tunel se stinge lumina, dar cerul de la capăt rămâne), nu prin `scena.background`: ține împreună cerul, soarele, ceața și umbrele. Doar scenele cu `afara: true` au cer.
 - O piesă care apare sau cade folosește `vino` și `cade` (`miscari.js`), nu un tween propriu.
 - `scena3d({ modele })` spune ce modele încarcă jocul; fără el, cele trei mașini.
 - Pânza stă în spatele SVG-ului; mâna și butoanele rămân în SVG. Fără 3D pe dispozitiv, jocul se întoarce acasă.
