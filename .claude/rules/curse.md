@@ -17,7 +17,8 @@ Copilul conduce: camera e în spatele mașinii, care merge singură înainte; de
 | `js/trei/cursa-lume.js` | drumul, câmpul, decorul fiecărei lumi, tribuna, vremea |
 | `js/trei/cursa-lucruri.js` | ce e pe drum: fulgere, săgeți, rampe, cutii, animale |
 | `js/trei/cursa-masina.js`, `js/trei/cupa.js` | mașina așezată pe drum, cu roți, arcuri și flăcări; cupa |
-| `js/desen-curse.js` | cauciucurile și pistele, ca desene |
+| `js/trei/cursa-teluri.js` | țelurile: puii, animalele cu înghețată, rablele, inelele, răscrucea cu tunel; ce duce mașina pe ea |
+| `js/desen-curse.js` | cauciucurile, pistele și țelurile (`TEL`), ca desene |
 | `js/trei/pista.js` | doar culorile, placa de drum și copacul, folosite de alte jocuri 3D |
 
 - **O rundă nouă** e o linie în `RUNDE`; o pistă nouă, o linie în `CIRCUITE` și una în `O`, plus lumea ei în `cursa-lume.js` și desenul în `PISTE`. Testele cer: circuitul se închide, virajele sunt mai largi decât drumul, cursa se termină în 15–95 s oricum ar conduce copilul.
@@ -35,3 +36,8 @@ Copilul conduce: camera e în spatele mașinii, care merge singură înainte; de
 - **Adversarii nu trec unul prin altul** (`departe`, `js/curse.js`; test: sub 3% din timp). Lovesc și ei lucrurile (`lovitDeEi`, `zdrobitDeEi`), fără sunet și fără zguduit.
 - **Volanul e al degetului care ține** (`degete`, `ridicat`): când pleacă ultimul pus, conduce iar cel rămas.
 - **O mașină ascunsă la final** primește `m.ascuns`; `asazaMasinile` rescrie `visible` la fiecare cadru. Ce se prinde de `L.cerul.bolta` se scoate în `construieste`.
+- **Țelul unei curse** e o linie în `TELURI` (`js/curse.js`), pe `id`-ul rundei: `fel` și locurile. Un fel nou cere: `LUCRURI` cu `tel: true`, forma în `creeazaTelul`, desenul în `TEL`, replica și cerința `curse-<fel>`. Cursa liberă ia țelul rundei cu aceeași pistă (`R.tel`).
+- **Ce e strâns rămâne strâns** (cheia `tel|i`), restul așteaptă turul următor; nu se cere nimic și nu se pierde nimic. Un țel stă la cel puțin 12 m de orice alt lucru (test).
+- **Răscrucea:** de la `TUNEL.alege` metri înainte, fiecare mașină rămâne pe partea ei (`laRascruce`); altfel ar trece prin perete. În tunel, camera coboară și stă drept în spatele mașinii.
+- **Înghețata pleacă cu 15 m înainte de animal**, ca bucuria lui să se vadă înainte să treacă mașina de el.
+- **La rampă, `eu.h` crește cât urcă:** ce se sare „pe dedesubt” se verifică cu `eu.aer && eu.h > 1.1`, altfel rampa însăși nu mai aruncă mașina (test).

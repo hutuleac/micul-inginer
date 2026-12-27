@@ -2,6 +2,8 @@
 import * as T from '../../lib/three.min.js';
 import { obiect, cil, cub, sfera, con, tor, luce, FORME } from './cursa-lume.js';
 import { obstacolul } from './masina-drum.js';
+import { creeazaTelul } from './cursa-teluri.js';
+import * as sunet from '../sunet.js';
 import { LUCRURI, CIRCUITE } from '../curse.js';
 import { peCircuit } from '../circuit.js';
 
@@ -38,11 +40,13 @@ export function peDrum(o, c, s, x, h = 0) {
 }
 
 export function creeazaLucrurile(cursa, pe, parinte) {
+  let nTel = 0;
   const { c, lung } = cursa, toate = cursa.lucruri.map((q) => {
     const g = new T.Group();
     peDrum(g, c, q.s, q.x);
     const o = { q, g, bucati: [], viu: null, plecat: 0 };
-    if (LUCRURI[q.fel].viu) { o.viu = obstacolul(VII[q.fel]); o.viu.g.visible = true; o.viu.g.scale.setScalar(1.5); o.viu.g.position.x = -0.5; g.add(o.viu.g); o.fuge = 0; o.parte = q.i % 2 ? 1 : -1; } else {
+    if (LUCRURI[q.fel].tel) o.tel = creeazaTelul(q, g, c, nTel++, { peDrum, panta, sunet, cursa });
+    else if (LUCRURI[q.fel].viu) { o.viu = obstacolul(VII[q.fel]); o.viu.g.visible = true; o.viu.g.scale.setScalar(1.5); o.viu.g.position.x = -0.5; g.add(o.viu.g); o.fuge = 0; o.parte = q.i % 2 ? 1 : -1; } else {
       for (const p of MULTE[q.fel] ?? [[0, 0, 0]]) { const b = obiect(FORMA[q.fel]()); b.position.set(...p); b.userData.loc = p; g.add(b); o.bucati.push(b); }
       if (q.fel === 'fulger') o.bucati[0].position.y = o.bucati[0].userData.loc[1] = 1.5;
     }
@@ -70,6 +74,7 @@ export function creeazaLucrurile(cursa, pe, parinte) {
       const s = ((cursa.eu.s % lung) + lung) % lung;
       for (const o of toate) {
         const d = ((o.q.s - s) % lung + lung) % lung;
+        if (o.tel) { o.tel.cadru(d > lung / 2 ? lung - d : -d, t, dt); continue; }
         // Departe în spate: totul e la loc pentru turul următor.
         if (o.plecat && d > lung * 0.3 && d < lung * 0.8) { o.plecat = 0; pune(o); }
         if (o.q.fel === 'fulger' && !o.plecat) { o.bucati[0].rotation.y = t * 2.6 + o.q.i; o.bucati[0].position.y = 1.5 + Math.sin(t * 3 + o.q.i) * 0.15; }

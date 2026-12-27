@@ -4,6 +4,16 @@ Ce s-a schimbat în joc, cu cele mai noi sus. Între paranteze e commitul, pentr
 
 ## 27 decembrie 2026
 
+### Curse: fiecare cursă cu treaba ei
+- Pajiște: puii de pe drum sar pe mașină și merg cu ea până la cloșcă, la podium.
+- Dealuri: drumul se desparte. Copilul alege tunelul, unde se aprinde un curcubeu, sau trambulina cu baloane.
+- Plajă: mașina duce șase înghețate, iar animalele de pe margine le așteaptă.
+- Șantier: șase mașini vechi de turtit, fiecare cu o săgeată deasupra.
+- Spațiu: șase inele colorate; două se prind doar din săritură. După fiecare, dâra mașinii are o culoare în plus.
+- Ce a rămas pe drum în primul tur se poate strânge în al doilea. La podium numărăm împreună.
+- Aceleași lucruri apar și în cursa liberă, pe pistele acestea.
+- Corectat: de pe rampe mașina sare din nou.
+
 ### Alege una, în mai multe jocuri
 - Copilul alege acum și culoarea robotului, a vaporului, a rachetelor, a camionului la „Ridică osiile” și a trenurilor de la „Remorca”.
 - La fermă alege culoarea grajdului, a tractorului și a aripilor morii. Rămâne așa în toate rundele.

@@ -8,7 +8,7 @@ import { roataSus, roataMoaleSus, perecheSus } from './desen-sus.js';
 import { bucata, nod, vehicul, peste, TRECERE, GARAJ, CASA, GARA, PORT, FAR, VAPOR, VACA, POD, PISICA, LUCRURI, OBSTACOLE, MUNTE, casuta } from './desen-drum.js';
 import { ROBOT, cartonas } from './desen-robot.js';
 import { directii } from './robot.js';
-import { ROATA } from './desen-curse.js';
+import { ROATA, TEL } from './desen-curse.js';
 
 const FLACARA = '<path d="M-18 14Q-34 -12 -8 -24Q-10 -8 2 -14Q0 -36 14 -46Q36 -20 22 14Z" fill="#ff6a13"/><path d="M-8 14Q-16 -2 0 -10Q2 0 8 -4Q18 6 10 14Z" fill="#ffc42e"/>';
 import { convoiul } from './desen-convoi.js';
@@ -326,6 +326,11 @@ export const CERINTE = {
 
   'curse-alege': `${la(-150, 0, 1, b.masina('#e2402f'))}${la(0, 0, 1, b.masina('#ffc42e'))}${la(150, 0, 1, b.masina('#2f7fc1'))}${deget(6, 22)}`,
   'curse-condu': `${sosea()}<path d="M-104 34H104M-88 18L-106 34L-88 50M88 18L106 34L88 50" fill="none" stroke="#2f9e58" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>${la(0, 18, 1, `<g class="balon-pleaca">${b.masina('#e2402f')}</g>`)}`,
+  'curse-pui': `${la(-120, 0, 1.15, b.masina('#e2402f'), 'balon-pleaca')}${sageata(-20)}${la(80, 6, 1.7, TEL.pui)}${la(160, 6, 1.7, TEL.pui)}`,
+  'curse-rascruce': `${la(0, 10, 1.1, b.masina('#e2402f'))}<path d="M-60 8H-84M-84 8L-74 -1M-84 8L-74 17M60 8H84M84 8L74 -1M84 8L74 17" fill="none" stroke="#2f9e58" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>${la(-146, 0, 2, TEL.tunel)}${la(146, 0, 2, TEL.salt)}`,
+  'curse-inghetata': `${la(-120, 8, 1.1, b.masina('#e2402f'), 'balon-pleaca')}${la(-122, -30, 1, TEL.inghetata)}${sageata(-20)}${la(110, 0, 0.72, CAP_URS)}`,
+  'curse-rabla': `${la(-120, 0, 1.2, b.masina('#2f9e58'), 'balon-pleaca')}${sageata(-20)}${la(110, 4, 2, TEL.rabla)}`,
+  'curse-inel': `${la(-130, 0, 1.1, b.masina('#e2402f'), 'balon-pleaca')}${sageata(-30)}${la(60, 0, 1.8, TEL.inel)}${la(150, 0, 1.8, TEL.inel)}`,
   'curse-turbo': `${la(-120, 0, 1, FULGER)}${la(-70, 0, 1, FULGER)}${la(-20, 0, 1, FULGER)}${sageata(34)}${la(130, 0, 1.15, `<circle r="42" fill="#23404a"/>${FULGER}`, 'balon-sare')}`,
   'curse-boxe': `${la(-90, 0, 0.72, ROATA('curse'))}${deget(-84, 26)}${sageata(0)}${la(110, 0, 1.2, b.masina('#e2402f'))}`,
   'curse-roti': `${la(-160, 0, 0.6, ROATA('curse'))}${la(-70, 0, 0.6, ROATA('ploaie'))}${la(20, 0, 0.6, ROATA('iarna'))}${sageata(86)}${la(172, 0, 1, b.masina('#e2402f'))}`,

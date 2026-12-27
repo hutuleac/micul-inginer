@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { CIRCUITE, circuit, lucrurile, LUCRURI, GARAJ, RUNDE, ROTI, deAles, creeazaCursa } from '../js/curse.js';
+import { TELURI, TUNEL, CIRCUITE, circuit, lucrurile, LUCRURI, GARAJ, RUNDE, ROTI, deAles, creeazaCursa } from '../js/curse.js';
 import { JUMATATE, peCircuit } from '../js/circuit.js';
 
 const DT = 1 / 60, departe = (a, b) => Math.hypot(...a.map((q, i) => q - b[i]));
@@ -105,5 +105,57 @@ test('adversarii nu merg unul prin altul', () => {
       if (k.rivali.some((a, i) => k.rivali.slice(i + 1).some((b) => Math.abs(a.s - b.s) < 4 && Math.abs(a.x - b.x) < 1.7 && Math.abs(a.h - b.h) < 1))) peste++;
     }
     assert.ok(peste / pasi < 0.03, `${R.id} ${cum}: ${((100 * peste) / pasi).toFixed(1)}% din timp`);
+  }
+});
+
+const cuTel = curse.filter((R) => TELURI[R.id]);
+test('cinci curse au fiecare altceva de făcut, iar cine conduce spre ele le strânge pe toate', () => {
+  assert.deepEqual(cuTel.map((R) => TELURI[R.id].fel), ['pui', 'rascruce', 'inghetata', 'rabla', 'inel']);
+  for (const R of cuTel) {
+    const { k } = joaca(R, 'bine');
+    assert.equal(k.stranse.length, k.cateTel, R.id);
+    assert.equal(k.cateTel, R.id === 'rampe' ? 4 : 6, R.id);
+  }
+});
+
+test('ce nu e strâns în primul tur așteaptă în al doilea, iar ce e strâns nu se mai numără', () => {
+  const R = RUNDE.find((q) => q.id === 'prima'), k = creeazaCursa(R), luati = [[], []];
+  for (let t = 0; !k.gata && t < 200; t += DT) {
+    const tur = Math.floor(k.eu.s / k.lung);
+    for (const e of k.pas(DT, tur ? k.sfat() : 4.2)) if (e.fel === 'strans') luati[Math.min(1, tur)].push(e.i);
+  }
+  assert.ok(luati[0].length < 6 && luati[1].length > 0);
+  assert.equal(new Set(luati.flat()).size, 6);
+  assert.equal(luati.flat().length, 6);
+});
+
+test('la răscruce nicio mașină nu trece prin peretele tunelului', () => {
+  const R = RUNDE.find((q) => q.id === 'rampe');
+  for (const cum in CUM) {
+    const k = creeazaCursa(R), q = k.lucruri.filter((l) => l.fel === 'rascruce');
+    for (let t = 0; !k.gata && t < 200; t += DT) {
+      k.pas(DT, CUM[cum](k, t));
+      for (const o of [k.eu, ...k.rivali]) if (q.some((l) => { const d = (o.s % k.lung) - l.s; return d > -TUNEL.la && d < TUNEL.cat - TUNEL.la; })) assert.ok(Math.abs(o.x) >= 1.9, `${cum}: x=${o.x}`);
+    }
+    assert.equal(k.stranse.length, 4);
+  }
+});
+
+test('țelurile stau departe de ce e deja pe drum', () => {
+  for (const R of cuTel) {
+    const l = lucrurile(R.pe, TELURI[R.id]);
+    for (const q of l.filter((o) => LUCRURI[o.fel].tel && !o.h)) for (const o of l) if (o !== q) assert.ok(Math.abs(o.s - q.s) > (q.fel === 'rascruce' ? 22 : 12), `${R.id}: ${q.fel} lângă ${o.fel} la ${q.s.toFixed(0)}`);
+  }
+});
+
+test('de pe fiecare rampă mașina sare', () => {
+  for (const id of ['rampe', 'plaja', 'uriase', 'spatiu']) {
+    const k = creeazaCursa(RUNDE.find((q) => q.id === id)), r = k.lucruri.filter((q) => q.fel === 'rampa');
+    for (let t = 0; !k.gata && t < 200; t += DT) {
+      const s = k.eu.s % k.lung, q = r.find((l) => l.s - s > 0 && l.s - s < 40);
+      k.pas(DT, q ? q.x : 0);
+      const d = r.map((l) => (k.eu.s % k.lung) - l.s).find((x) => x > 8 && x < 10);
+      if (d) assert.ok(k.eu.aer && k.eu.h > 1.5, `${id}: ${k.eu.h.toFixed(1)} m`);
+    }
   }
 });

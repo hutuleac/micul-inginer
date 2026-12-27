@@ -3,11 +3,12 @@ import { creeazaLumea } from './lume.js';
 import { lumeaCursei, obiect, cil, cub, sfera, con, luce } from './cursa-lume.js';
 import { creeazaLucrurile, peDrum } from './cursa-lucruri.js';
 import { creeazaMasina } from './cursa-masina.js';
+import { creeazaIncarcatura, closca, CURCUBEU } from './cursa-teluri.js';
 import { incarcaMasinile, clipeste } from './masini.js';
 import { creeazaPraful } from './particule.js';
 import { cupa } from './cupa.js';
 import { ursul } from './casa-urs.js';
-import { RUNDE, GARAJ, CIRCUITE, ENERGIE, deAles, circuit, creeazaCursa } from '../curse.js';
+import { RUNDE, TELURI, TUNEL, GARAJ, CIRCUITE, ENERGIE, deAles, circuit, creeazaCursa } from '../curse.js';
 import { peCircuit, JUMATATE } from '../circuit.js';
 import { creeazaCalitatea } from '../calitate.js';
 import { amesteca } from '../logica.js';
@@ -17,7 +18,7 @@ import { arataMana, ascundeMana } from '../mana.js';
 import { MAI_DEPARTE } from '../desen.js';
 import * as sunet from '../sunet.js';
 import { glas } from '../glas.js';
-import { ROATA, PISTE, culoareaRotii } from '../desen-curse.js';
+import { ROATA, PISTE, culoareaRotii, TEL } from '../desen-curse.js';
 import { rundaGata } from '../sarbatoare.js';
 
 const TURBO = { x: 1034, y: 640 }, HARTA = { x: 1010, y: 92 }, PRIVIRE = 50, CUM = { ploaie: 'ploaie', iarna: 'ninge', noroi: null, curse: null };
@@ -34,6 +35,7 @@ export function porneste(svg, panza, { voce, gata, runda }) {
 
   svg.querySelector('#mana').insertAdjacentHTML('beforebegin', `<g id="iuteala" pointer-events="none" opacity="0"></g><g id="stropi-ecran" pointer-events="none"></g>
     <g id="harta-cursei" pointer-events="none"></g>
+    <g id="teluri" pointer-events="none"></g>
     <g id="turbo" role="button" aria-label="Turbo" transform="translate(${TURBO.x} ${TURBO.y})"><rect class="atins" x="-76" y="-76" width="152" height="152"/><g><circle r="62" fill="#23404a" fill-opacity=".72" stroke="#fff" stroke-width="5"/><g id="segmente"></g><path id="fulger-mare" d="M8 -38L-24 6H-3L-9 38L24 -8H3Z" fill="#ffe14a" ${LINIE} stroke-width="5"/></g></g>
     <g id="masini-pagini"></g><g id="cauciucuri"></g><g id="piste"></g><g id="final-cursa"></g>`);
   const $ = (s) => svg.querySelector(s);
@@ -50,9 +52,10 @@ export function porneste(svg, panza, { voce, gata, runda }) {
     fum = creeazaPraful(scena, 260, { fum: true });
   }
   function goleste() {
+    duce?.sterge(); duce = null; $('#teluri').innerHTML = '';
     altii.forEach((m) => m.sterge()); altii = [];
     decor.forEach(arunca); decor = [];
-    lucruri?.toate.forEach((o) => { gsap.killTweensOf(o.bucati.flatMap((b) => [b.position, b.rotation, b.scale])); arunca(o.g); });
+    lucruri?.toate.forEach((o) => { gsap.killTweensOf(o.bucati.flatMap((b) => [b.position, b.rotation, b.scale])); arunca(o.g); o.tel?.arunca?.(); });
     lucruri = null;
   }
   const masinaDin = (id) => { const m = creeazaMasina(id, MARI[id] ?? 1); m.g.traverse((o) => { o.userData.comun = true; }); scena.add(m.tot); return m; };
@@ -120,12 +123,13 @@ export function porneste(svg, panza, { voce, gata, runda }) {
     gsap.to('#piste', { autoAlpha: 0, duration: 0.3 });
     const model = RUNDE.find((q) => q.pe === id);
     R = { ...R, pe: id, ales: true, tururi: 2, aluneca: id === 'zapada', vreme: id === 'zapada' ? 'ninge' : undefined, rivali: RUNDE.at(-1).rivali.map((q) => (q === eu.id ? 'vision' : q)) };
-    if (model) R.model = model.id;
+    if (model) { R.model = model.id; if (TELURI[model.id]) R.tel = model.id; }
     dupa(0.35, () => { construieste(id, R.vreme); pregateste(); });
   }
 
   // ---- 2. la start ----
   function pregateste() {
+    mama = null;
     stare = 'asteapta'; atins = false; boxaFacuta = false; pilot = 0; spre = null; rotire = 0;
     const rivali = R.gonesc ? [R.gonesc] : R.foc ? ['g80', 'bronco', 'cursier', 'countach', 'vision'] : R.rivali;
     incarcaMasinile(rivali).then(() => {
@@ -140,7 +144,7 @@ export function porneste(svg, panza, { voce, gata, runda }) {
       altii.forEach((m, i) => m.pune(W.c, K.rivali[i], 0));
       eu.pune(W.c, K.eu, 0);
       if (R.foc) puneCasa();
-      deseneazaHarta(); energia();
+      deseneazaHarta(); energia(); deseneazaTelurile();
       if (R.roti?.dupa === 0) boxe(); else semaforul();
     }).catch((e) => { console.warn('Adversarii nu se încarcă:', e); if (!incheiat) { R = { ...R, rivali: [], gonesc: null }; pregateste(); } });
   }
@@ -169,20 +173,25 @@ export function porneste(svg, panza, { voce, gata, runda }) {
     [eu, ...altii].forEach((m) => { for (const x of [-0.8, 0.8]) pufai(inSpate(m, x), { cat: 7, culoare: culoareaPrafului(), marime: 1.1, raza: 0.4 }); });
     gsap.to('#final-cursa', { autoAlpha: 0, duration: 0.4, delay: 0.7 });
     gsap.to(['#turbo', '#harta-cursei'], { autoAlpha: 1, duration: 0.4 });
-    cere('cursa', R.gonesc ? 'curse-prinde' : R.foc ? 'curse-foc' : 'curse-condu');
+    cere('cursa', R.gonesc ? 'curse-prinde' : R.foc ? 'curse-foc' : K.tel ? `curse-${K.tel.fel}` : 'curse-condu');
   }
   const culoareaPrafului = () => ({ noroi: '#8d673f', zapada: '#ffffff', plaja: '#ecd59c', canion: '#d99a66', spatiu: '#b79dff' })[CIRCUITE[R.pe].fond] ?? '#e8e8e4';
 
   // ---- 3. cursa ----
   // Camera stă în spatele mașinii și se ține de drum, deci și în looping.
+  let tunel = 0;
   function urmareste(dt) {
     const o = K.eu, inLoop = peCircuit(W.c, o.s + 4).bucla ? 1 : 0;
     cerc += (inLoop - cerc) * Math.min(1, dt * 4);
     const inainte = 7.5 - dep * 0.3 - cerc * 8;
-    zbor += ((o.aer || K.lucruri.some((l) => ['rampa', 'prag'].includes(l.fel) && (l.s - o.s % K.lung + K.lung) % K.lung < 9) ? 1 : 0) - zbor) * Math.min(1, dt * 7); // peste o rampă camera se ridică, altfel buza ei ascunde mașina
+    zbor += ((o.aer || K.lucruri.some((l) => (['rampa', 'prag'].includes(l.fel) || (l.fel === 'rascruce' && o.x > 0)) && (l.s - o.s % K.lung + K.lung) % K.lung < 9) ? 1 : 0) - zbor) * Math.min(1, dt * 7); // peste o rampă camera se ridică, altfel buza ei ascunde mașina
     dep += ((o.turbo ? 1 : 0) - dep) * Math.min(1, dt * 2.4);
     xOchi += (o.x * (0.42 + cerc * 0.4) - xOchi) * Math.min(1, dt * 5);
-    const mare = Math.max(1, eu.cutia.max.y / 2.1), d = peCircuit(W.c, o.s - (8.6 + dep * (1.6 - cerc)) * mare, xOchi, 3.5 * mare + o.h * 0.45 + zbor * 2.4), l = peCircuit(W.c, o.s + inainte, xOchi * 1.15, 0.9 + o.h * 0.6);
+    // Prin tunel, camera coboară și stă chiar în spatele mașinii, altfel ar trece prin perete.
+    const inTunel = o.parte === -1 || K.lucruri.some((l) => l.fel === 'rascruce' && o.x < 0 && (o.s % K.lung) - l.s > 0 && (o.s % K.lung) - l.s < TUNEL.cat - TUNEL.la + 12) ? 1 : 0;
+    tunel += (inTunel - tunel) * Math.min(1, dt * (inTunel ? 5 : 3));
+    const mare = Math.max(1, eu.cutia.max.y / 2.1), sus = 3.5 * mare + o.h * 0.45 + zbor * 2.4 * (1 - tunel), xo = xOchi + (Math.max(-3.5, Math.min(-2.3, o.x)) - xOchi) * tunel;
+    const d = peCircuit(W.c, o.s - (8.6 + dep * (1.6 - cerc)) * (mare + (1 - mare) * tunel) + tunel * 1.4, xo, sus + (2.55 - sus) * tunel), l = peCircuit(W.c, o.s + inainte, xo * (1.15 - 0.15 * tunel), 0.9 + o.h * 0.6);
     camera.p.set(...d.p); camera.l.set(...l.p);
     camera.u.lerp(V(d.u), d.bucla || camera.u.y < 0.96 ? 1 : 0.2).normalize();
     if (scutura > 0) { scutura -= dt; const k = scutura * 0.5; camera.p.x += (Math.random() - 0.5) * k; camera.p.y += (Math.random() - 0.5) * k; }
@@ -226,6 +235,47 @@ export function porneste(svg, panza, { voce, gata, runda }) {
   };
   FACE.lovitDeEi = (e) => lucruri.zboara(e.i, e.spre, e.v);
   FACE.zdrobitDeEi = (e) => lucruri.turteste(e.i);
+  // ---- țelul cursei: ce e de strâns, pe rândul de sus ----
+  const SCARA = [523, 587, 659, 784, 880, 1047];
+  function deseneazaTelurile() {
+    const f = K.tel?.fel;
+    $('#teluri').innerHTML = f ? `<g>${Array.from({ length: K.cateTel }, (_, i) => `<g transform="translate(${44 + i * 57} 46)"><g data-tel="${i}"><circle r="26" fill="#23404a" fill-opacity=".5" stroke="#fff" stroke-width="3" stroke-dasharray="7 6"/><g opacity=".4">${TEL[f]}</g></g></g>`).join('')}</g>` : '';
+    gsap.fromTo('#teluri', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.4 });
+    if (f === 'pui' || f === 'inghetata') duce = creeazaIncarcatura(eu, f, K.cateTel);
+  }
+  function umpleTel(n, ce) {
+    const g = $(`[data-tel="${n - 1}"]`);
+    if (!g) return;
+    g.innerHTML = `<circle r="26" fill="#fff" stroke="#2f9e58" stroke-width="5"/>${ce === 'inel' ? TEL.inel.replace('#c77dff', CURCUBEU[(n - 1) % 6]) : TEL[ce]}`;
+    gsap.fromTo(g, { scale: 0.4, svgOrigin: '0 0' }, { scale: 1, duration: 0.5, ease: 'back.out(3)' });
+  }
+  FACE.strans = ({ i, ce, n }) => {
+    const o = lucruri.toate[i].tel;
+    o.strans();
+    indiciu.atins();
+    if (ce !== 'tunel') sunet.ton(SCARA[(n - 1) % 6]);
+    if (ce === 'pui') { sunet.ciripit(); duce.urca(o.piesa, () => sunet.buf()); }
+    if (ce === 'inghetata') { sunet.sus(); duce.da(n - 1, o.piesa, scena, () => { o.ajunge(); sunet.hihi(); }); }
+    if (ce === 'rabla') { sunet.scrasnet(); sunet.poc(); scutura = 0.6; pufai(inSpate(eu), { cat: 12, culoare: '#9a8a78', marime: 1.4, raza: 1.4, sus: 1.5 }); }
+    if (ce === 'salt') { sunet.sus(); sunet.racheta(); }
+    umpleTel(n, ce);
+  };
+  // La sfârșit numărăm împreună ce s-a strâns.
+  function numaraTelurile() {
+    const n = K.stranse.length;
+    if (!n) return 0;
+    svg.querySelectorAll('[data-tel]').forEach((g, i) => { if (i >= n) gsap.to(g, { opacity: 0, duration: 0.3 }); });
+    gsap.to('#teluri > g', { x: 600 - (44 + ((n - 1) * 57) / 2) * 1.6, y: 556, scale: 1.6, duration: 0.6, ease: 'power2.inOut' });
+    for (let i = 0; i < n; i++) dupa(0.8 + i * 0.45, () => {
+      const g = $(`[data-tel="${i}"]`);
+      if (!g) return;
+      g.insertAdjacentHTML('beforeend', `<g transform="translate(0 46)"><circle r="17" fill="#ffd23c" stroke="#23404a" stroke-width="3"/><text y="8" text-anchor="middle" font-family="system-ui, sans-serif" font-size="23" font-weight="800" fill="#23404a">${i + 1}</text></g>`);
+      gsap.fromTo(g, { y: 0 }, { y: -20, duration: 0.16, repeat: 1, yoyo: true, ease: 'power2.out' });
+      sunet.ton(SCARA[i % 6]); voce.spune(`nr-${i + 1}`, false); duce?.sare(i); mama?.();
+    });
+    return 0.8 + n * 0.45;
+  }
+  let duce = null, mama = null;
   const invarte = { r: 0 };
   function deseneazaHarta() {
     const v = W.c.v, xs = v.map((q) => q.p[0]), zs = v.map((q) => q.p[2]), x0 = Math.min(...xs), z0 = Math.min(...zs), k = Math.min(178 / (Math.max(...xs) - x0), 104 / (Math.max(...zs) - z0)), mx = (Math.max(...xs) + x0) / 2, mz = (Math.max(...zs) + z0) / 2;
@@ -249,6 +299,7 @@ export function porneste(svg, panza, { voce, gata, runda }) {
     if (K.eu.v > 2) { sunet.bucla('motor', Math.min(1, 0.2 + 0.45 * v), 0.9 + 0.25 * v); sunet.bucla('rulare', Math.min(1, v * 0.5)); }
     if (R.gonesc || R.foc) sunet.bucla('sirena', t % 1.1 < 0.55 ? 0.55 : 0.95);
     if (K.eu.turbo || (Math.random() < dt * 14 && !K.eu.aer && ['noroi', 'zapada', 'plaja', 'canion'].includes(CIRCUITE[R.pe].fond))) pufai(inSpate(eu, (Math.random() - 0.5) * 1.6), { cat: 1, culoare: K.eu.turbo ? '#fff0c0' : culoareaPrafului(), marime: 1.2, raza: 0.3, sus: 1 });
+    if (K.tel?.fel === 'inel' && K.stranse.length && Math.random() < dt * 60) pufai(inSpate(eu, (Math.random() - 0.5) * 1.8), { cat: 1, culoare: CURCUBEU[Math.floor(Math.random() * K.stranse.length)], marime: 2.2, raza: 0.25, sus: 0.6 }); // dâra are câte o culoare de fiecare inel
     asazaMasinile(dt);
     if (K.gata) { stare = 'asteapta'; indiciu.opreste(); ascundeMana(); gsap.to(['#turbo', '#harta-cursei'], { autoAlpha: 0, duration: 0.4 }); if (R.gonesc) prins(); else if (R.foc) laFoc(); else sosire(); return; }
     if (R.roti?.dupa > 0 && !boxaFacuta && K.eu.s >= R.roti.dupa * K.lung - 26) { stare = 'asteapta'; indiciu.opreste(); ascundeMana(); gsap.to(['#turbo', '#harta-cursei'], { autoAlpha: 0, duration: 0.3 }); opresteLaBoxe(); }
@@ -371,12 +422,14 @@ export function porneste(svg, panza, { voce, gata, runda }) {
     cadreaza();
     gsap.to(k, { a: 1, duration: 5, ease: 'sine.inOut', onUpdate: cadreaza });
     const cu = cupa(); cu.scale.setScalar(loc === 1 ? 0.95 : 0.7); scena.add(cu); decor.push(cu);
-    const xm = X[Math.min(2, loc - 1)], sus = peCircuit(c, s, xm, INALT[Math.min(2, loc - 1)] + eu.cutia.max.y + 0.15).p, mare = eu.tot.position.y;
+    const xm = X[Math.min(2, loc - 1)], sus = peCircuit(c, s, xm, INALT[Math.min(2, loc - 1)] + eu.cutia.max.y + (K.tel?.fel === 'pui' && K.stranse.length ? 1 : 0.15)).p, mare = eu.tot.position.y;
     gsap.fromTo(cu.position, { x: sus[0], y: sus[1] + 9, z: sus[2] }, { y: sus[1], duration: 1, delay: 0.3, ease: 'bounce.out', onStart: () => sunet.jos() });
     gsap.to(cu.rotation, { y: 6.28, duration: 5, ease: 'none' });
     dupa(1.2, () => { glas(eu.id).claxon(); gsap.to(eu.tot.position, { y: mare + 0.5, duration: 0.2, repeat: 5, yoyo: true, ease: 'power2.out' }); });
     ordine.slice(0, 3).forEach((m, i) => { if (m !== eu) dupa(1.9 + i * 0.35, () => { glas(m.id).claxon(); m.apasa(0.12); }); });
-    dupa(1.4, final);
+    // Cloșca își așteaptă puii lângă podium.
+    if (K.tel?.fel === 'pui') { const m = closca(); m.scale.setScalar(0.8); peDrum(m, c, s + 3.4, 5.4); m.rotateY(Math.PI + 0.9); scena.add(m); decor.push(m); const y = m.position.y; mama = () => { gsap.fromTo(m.position, { y }, { y: y + 0.5, duration: 0.14, repeat: 1, yoyo: true }); }; dupa(0.7, sunet.gaina); }
+    dupa(Math.max(1.4, 0.3 + numaraTelurile()), final);
   }
   function final() {
     voce.spune('curse-gata', false);

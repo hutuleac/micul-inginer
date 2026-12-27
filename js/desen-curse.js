@@ -31,3 +31,14 @@ export function PISTE(id, c) {
   const bucla = c.v.findIndex((q) => q.bucla);
   return `<rect x="-118" y="-82" width="236" height="164" rx="26" fill="${fond}" stroke="#fff" stroke-width="7"/><g transform="scale(.94)">${alt}</g><path d="M${d}Z" fill="none" stroke="#fff" stroke-width="19" stroke-linejoin="round"/><path d="M${d}Z" fill="none" stroke="${drum}" stroke-width="13" stroke-linejoin="round"/>${bucla > 0 ? `<circle cx="${((c.v[bucla].p[0] - (x0 + x1) / 2) * k + 5).toFixed(0)}" cy="${((c.v[bucla].p[2] - (z0 + z1) / 2) * k - 12).toFixed(0)}" r="17" fill="none" stroke="${drum}" stroke-width="9"/>` : ''}`;
 }
+
+// Țelurile unei curse, mici, pentru rândul de sus și cerințe: cam 44 × 44, cu mijlocul în 0,0.
+export const TEL = {
+  pui: `<g stroke="#23404a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><ellipse cx="2" cy="7" rx="16" ry="13" fill="#ffd62e"/><circle cx="-6" cy="-9" r="10" fill="#ffe05a"/><path d="M-15 -10L-23 -7L-15 -4Z" fill="#ff8a1c"/><path d="M2 5Q10 14 15 4Z" fill="#ffc21a"/></g><circle cx="-8" cy="-11" r="2.4" fill="#23404a"/>`,
+  inghetata: `<g stroke="#23404a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M-10 1H10L0 23Z" fill="#e0a45a"/><circle cy="-6" r="11" fill="#ff8fb3"/><circle cx="2" cy="-17" r="4" fill="#e2402f"/></g>`,
+  rabla: `<g stroke="#23404a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M-22 8V-2H-12L-7 -12H8L13 -2H22V8Z" fill="#d9793a"/><circle cx="-12" cy="9" r="5.5" fill="#23404a"/><circle cx="12" cy="9" r="5.5" fill="#23404a"/><path d="M-4 -2L1 -7L4 -2" fill="none"/></g>`,
+  inel: `<circle r="16" fill="none" stroke="#23404a" stroke-width="11"/><circle r="16" fill="none" stroke="#c77dff" stroke-width="6"/>`,
+  tunel: `<path d="M-23 16V2A23 21 0 0 1 23 2V16Z" fill="#6fae48" stroke="#23404a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M-13 16V4A13 13 0 0 1 13 4V16Z" fill="#23404a"/><path d="M0 16V11M0 6V3" stroke="#ffe14a" stroke-width="3"/>`,
+  salt: `<path d="M-22 16H4V0Z" fill="#ff8a1c" stroke="#23404a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M-6 -6Q8 -22 20 -4M20 -4L19 -14M20 -4L11 -7" fill="none" stroke="#2f9e58" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`,
+  rascruce: `<path d="M0 20V4M0 4Q0 -8 -14 -14M0 4Q0 -8 14 -14M-14 -14L-5 -17M-14 -14L-11 -5M14 -14L5 -17M14 -14L11 -5" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>`,
+};

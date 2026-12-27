@@ -34,11 +34,24 @@ export const LUCRURI = {
   con: { lat: 1.4 }, cutii: { lat: 2.2 }, fan: { lat: 2 }, cuburi: { lat: 2.2 }, cauciucuri: { lat: 1.8 }, om: { lat: 1.8 }, bolovan: { lat: 2 }, minge: { lat: 2.2 }, epave: { lat: 4.5 },
   oi: { lat: 99, viu: true }, gaini: { lat: 99, viu: true }, rate: { lat: 99, viu: true },
 };
+// Ce are de făcut copilul într-o cursă, pe lângă condus: [partea din tur, x, înălțime]. Ce n-a strâns în primul tur îl așteaptă și în al doilea.
+export const TELURI = {
+  prima: { fel: 'pui', locuri: [[0.135, -3], [0.21, 3], [0.3, -3], [0.46, 2], [0.7, 0], [0.79, -3]] },
+  rampe: { fel: 'rascruce', locuri: [[0.23, 0], [0.62, 0]] },
+  plaja: { fel: 'inghetata', locuri: [[0.13, 7], [0.215, -7], [0.305, 7], [0.44, -7], [0.645, 7], [0.745, -7]] },
+  uriase: { fel: 'rabla', locuri: [[0.125, -2.6], [0.21, 2.6], [0.285, 0], [0.36, -2.6], [0.565, 2.6], [0.76, -2.6]] },
+  spatiu: { fel: 'inel', locuri: [[0.23, -2.5], [0.32, 2.5], [0.389, 0, 3.4], [0.45, -2.5], [0.595, 3], [0.741, 0, 3.4]] },
+};
+Object.assign(LUCRURI, { pui: { lat: 2.2, tel: true }, inghetata: { lat: 5, tel: true }, rabla: { lat: 2.2, tel: true }, inel: { lat: 2.4, tel: true }, rascruce: { lat: 99, lung: 8, inalt: 2.4, tel: true } });
+// Răscrucea: în stânga e tunelul, în dreapta trambulina. `la`: cu cât înainte de capătul trambulinei începe tunelul; `alege`: de unde nu se mai schimbă partea.
+export const TUNEL = { la: 8, cat: 34, x: -2.9, alege: 26 };
+const PARTE = { '-1': [-3.5, -2.3], 1: [2, 4.2] };
 const ZBOARA = ['con', 'cutii', 'fan', 'cuburi', 'cauciucuri', 'om', 'bolovan', 'minge'];
-export function lucrurile(id) {
+export function lucrurile(id, tel) {
   const c = circuit(id), { prapastie } = CIRCUITE[id];
   const l = O[id].map(([fel, u, x]) => ({ fel, s: u * c.lung, x }));
   if (prapastie) l.push({ fel: 'prag', s: prapastie.la - 1, x: 0 });
+  tel?.locuri.forEach(([u, x, h = 0]) => l.push({ fel: tel.fel, s: u * c.lung, x, h }));
   return l.sort((a, b) => a.s - b.s).map((q, i) => ({ ...q, i }));
 }
 
@@ -71,19 +84,20 @@ const pas3 = ([a, b, c], u) => (u < 0.5 ? a + (b - a) * u * 2 : b + (c - b) * (u
 const FAPTE = 3; // atâtea lucruri bune îl trec în față și pe primul adversar
 
 export function creeazaCursa(R, pe = R.pe) {
-  const c = circuit(pe), lung = c.lung, total = R.tururi * lung, lucruri = lucrurile(pe), { prapastie } = CIRCUITE[pe], usor = pe === 'spatiu' ? 0.55 : 1;
+  const c = circuit(pe), lung = c.lung, total = R.tururi * lung, tel = TELURI[R.tel ?? R.id], lucruri = lucrurile(pe, tel), rascruci = lucruri.filter((q) => q.fel === 'rascruce'), cateTel = tel ? tel.locuri.length * (rascruci.length ? R.tururi : 1) : 0, { prapastie } = CIRCUITE[pe], usor = pe === 'spatiu' ? 0.55 : 1;
   const masina = (s, x) => ({ s, x, vx: 0, v: 0, h: 0, vy: 0, aer: false });
   const eu = { ...masina(0, 2.8), turbo: 0, energie: 0, invartit: 0, incet: 0, fapte: 0 };
   if (R.rivali.length === 0) eu.x = 0;
   const rivali = R.gonesc ? [{ ...masina(34, 0), fel: 'hot' }] : R.foc ? [0.12, 0.3, 0.48, 0.66, 0.84].map((u, i) => ({ ...masina(u * total, i % 2 ? 2.6 : 0), fel: 'trafic', merg: 11 })) : LA_START.map(([s, x]) => ({ ...masina(s, x), fel: 'rival' }));
   const luate = new Map(); // `tur|i`: ce a fost deja atins
+  const stranse = [];
   let t = 0, gata = false, veste = [];
   const u = () => Math.min(1, Math.max(0, eu.s / total)), zice = (fel, alt) => veste.push({ fel, ...alt });
 
   function sari(o, cat) { if (o.aer) return; o.aer = true; o.vy = cat; o.panta = 0; }
   // Rampa se termină în dreptul lucrului: până acolo mașina o urcă.
   function urca(o) {
-    const s = o.s % lung, q = lucruri.find((l) => LUCRURI[l.fel]?.inalt && s <= l.s && s > l.s - LUCRURI[l.fel].lung && Math.abs(o.x - l.x) < LUCRURI[l.fel].lat), f = q && LUCRURI[q.fel];
+    const s = o.s % lung, q = lucruri.find((l) => LUCRURI[l.fel]?.inalt && s <= l.s && s > l.s - LUCRURI[l.fel].lung && (l.fel === 'rascruce' ? o.x > 0 : Math.abs(o.x - l.x) < LUCRURI[l.fel].lat)), f = q && LUCRURI[q.fel];
     o.panta = q ? Math.atan(f.inalt / f.lung) : 0;
     o.h = q ? f.inalt * (1 - (q.s - s) / f.lung) : 0;
   }
@@ -102,11 +116,23 @@ export function creeazaCursa(R, pe = R.pe) {
     for (let tur = Math.max(0, Math.floor(de / lung)); tur <= Math.floor(la / lung); tur++) for (const q of lucruri) { const s = q.s + tur * lung; if (s > de && s <= la) l.push({ q, tur }); }
     return l;
   }
+  // Un lucru strâns rămâne strâns; doar răscrucea se alege din nou la fiecare tur.
+  const cheia = (q, tur) => (LUCRURI[q.fel].tel && q.fel !== 'rascruce' ? `tel|${q.i}` : `${tur}|${q.i}`);
+  function strange(q, tur) {
+    const ce = q.fel === 'rascruce' ? (eu.x > 0 ? 'salt' : 'tunel') : q.fel;
+    if (q.h && eu.h < 1) return; // inelul de sus se prinde doar din săritură
+    luate.set(cheia(q, tur), true);
+    if (ce === 'salt') sari(eu, 9);
+    if (ce === 'rabla') { eu.vy = 3.5; eu.aer = true; }
+    stranse.push(ce);
+    zice('strans', { i: q.i, ce, n: stranse.length });
+  }
   function atinge({ q, tur }) {
     const { lat } = LUCRURI[q.fel], d = eu.x - q.x;
-    if (Math.abs(d) > lat || luate.has(`${tur}|${q.i}`)) return;
+    if (Math.abs(d) > lat || luate.has(cheia(q, tur))) return;
+    if (LUCRURI[q.fel].tel) { strange(q, tur); return; }
     if (q.fel === 'prag') { sari(eu, pestePrapastie(eu)); zice('salt', { mare: true }); return; }
-    if (LUCRURI[q.fel].viu || (eu.h > 1.1 && q.fel !== 'fulger')) return;
+    if (LUCRURI[q.fel].viu || (eu.aer && eu.h > 1.1 && q.fel !== 'fulger')) return;
     if (q.fel !== 'rampa' && q.fel !== 'sageti') luate.set(`${tur}|${q.i}`, true);
     if (q.fel === 'fulger') { eu.energie = Math.min(ENERGIE, eu.energie + 1); zice('fulger', { i: q.i }); }
     else if (q.fel === 'sageti') { eu.turbo = Math.max(eu.turbo, 1.1); eu.fapte += 0.5; zice('sageti'); }
@@ -127,10 +153,20 @@ export function creeazaCursa(R, pe = R.pe) {
   }
   // Un adversar care dă peste ceva îl aruncă și el.
   function loveste(o, q, s) {
-    const cheia = `${Math.floor(s / lung)}|${q.i}`, d = o.x - q.x;
-    if (Math.abs(d) > LUCRURI[q.fel].lat || luate.has(cheia)) return;
-    luate.set(cheia, true);
+    const k = `${Math.floor(s / lung)}|${q.i}`, d = o.x - q.x;
+    if (Math.abs(d) > LUCRURI[q.fel].lat || luate.has(k)) return;
+    luate.set(k, true);
     zice(q.fel === 'epave' ? 'zdrobitDeEi' : 'lovitDeEi', { i: q.i, spre: Math.sign(-d) || 1, v: o.v });
+  }
+
+  // La răscruce fiecare mașină rămâne pe partea ei: tunelul are perete.
+  function laRascruce(o) {
+    const s = o.s % lung, q = rascruci.find((l) => s > l.s - TUNEL.alege && s < l.s - TUNEL.la + TUNEL.cat + 1);
+    if (!q) { o.parte = 0; return; }
+    if (!o.parte) o.parte = (o.tinta ?? o.x) > 0 ? 1 : -1;
+    const [a, b] = PARTE[o.parte];
+    o.tinta = Math.max(a, Math.min(b, o.tinta ?? o.x));
+    if (s > q.s - TUNEL.la - 2) o.x = Math.max(a, Math.min(b, o.x));
   }
 
   // Un pas de timp. `tinta`: spre ce loc din lățimea drumului trage degetul (null = rămâne unde e).
@@ -139,6 +175,7 @@ export function creeazaCursa(R, pe = R.pe) {
     if (gata) return veste;
     t += dt;
     if (tinta !== null) eu.tinta = Math.max(-LIM, Math.min(LIM, tinta));
+    laRascruce(eu);
     const spre = eu.tinta ?? eu.x, [w, z] = R.aluneca === 'putin' ? [3.6, 0.7] : R.aluneca ? [2.7, 0.5] : [5.5, 1];
     eu.vx += (w * w * (spre - eu.x) - 2 * z * w * eu.vx) * dt * (eu.aer ? 0.35 : 1);
     eu.vx = Math.max(-12, Math.min(12, eu.vx));
@@ -170,17 +207,20 @@ export function creeazaCursa(R, pe = R.pe) {
         o.gandit = (o.gandit ?? 0) - dt;
         if (o.gandit <= 0) {
           o.gandit = 0.5;
-          const inFata = lucruri.filter((q) => { const d = (((q.s - o.s) % lung) + lung) % lung; return d < 26 && !['fulger', 'sageti', 'rampa', 'prag'].includes(q.fel) && !LUCRURI[q.fel].viu; });
+          const inFata = lucruri.filter((q) => { const d = (((q.s - o.s) % lung) + lung) % lung; return d < 26 && !['fulger', 'sageti', 'rampa', 'prag', 'inel', 'inghetata', 'rascruce'].includes(q.fel) && !LUCRURI[q.fel].viu; });
           const liber = (x) => inFata.reduce((k, q) => k + Math.max(0, LUCRURI[q.fel].lat + 0.8 - Math.abs(q.x - x)), 0) + [eu, ...rivali].reduce((k, q) => k + (q !== o && q.s - o.s > -4 && q.s - o.s < 12 ? Math.max(0, 2.6 - Math.abs(q.x - x)) * 1.5 : 0), 0) + Math.abs(x - (o.tinta ?? o.x)) * 0.08;
           o.tinta = [-3.9, -2, 0, 2, 3.9].map((x) => ({ x, k: liber(x) })).sort((a, b) => a.k - b.k)[0].x;
         }
       }
+      laRascruce(o);
       o.v += (v - o.v) * Math.min(1, dt * 3);
       o.vx = Math.max(-5, Math.min(5, ((o.tinta ?? o.x) - o.x) * 2));
       o.x += o.vx * dt;
       o.s += o.v * dt;
       for (const { q } of trecute(inainte, o.s)) {
         if (q.fel === 'prag') sari(o, pestePrapastie(o));
+        else if (q.fel === 'rascruce') { if (o.x > 0) sari(o, 9); }
+        else if (q.fel === 'rabla') { if (Math.abs(o.x - q.x) < LUCRURI.rabla.lat && !luate.has(cheia(q))) sari(o, 5); } // o lasă copilului
         else if (q.fel === 'rampa' && Math.abs(o.x - q.x) < LUCRURI.rampa.lat) sari(o, 7);
         else if ((ZBOARA.includes(q.fel) || q.fel === 'epave') && o.h < 1.1) loveste(o, q, inainte);
       }
@@ -200,6 +240,7 @@ export function creeazaCursa(R, pe = R.pe) {
       departe(a, b, dx >= 0 ? 1 : -1, 2.2, dt);
       (ds < 0 ? a : b).v *= 1 - Math.min(0.5, dt * 1.6);
     }));
+    if (rascruci.length) [eu, ...rivali].forEach(laRascruce);
     const hot = rivali.find((o) => o.fel === 'hot');
     if (hot && ((hot.s - eu.s < 7.5 && u() > 0.5) || u() >= 0.97)) { gata = true; zice('prins'); }
     else if (eu.s >= total) { gata = true; zice('sosit', { loc: locul() }); }
@@ -214,9 +255,10 @@ export function creeazaCursa(R, pe = R.pe) {
   }
   // Ce i-ar folosi copilului mai departe: spre ce x să țină. Pentru „?” și probe.
   function sfat() {
-    const { q } = trecute(eu.s + 2, eu.s + 45).find((e) => ['fulger', 'sageti', 'rampa'].includes(e.q.fel) && !luate.has(`${e.tur}|${e.q.i}`)) ?? {};
+    const { q } = trecute(eu.s + 2, eu.s + 45).find((e) => (LUCRURI[e.q.fel].tel || ['fulger', 'sageti', 'rampa'].includes(e.q.fel)) && !luate.has(cheia(e.q, e.tur))) ?? {};
+    if (q && LUCRURI[q.fel].tel) return q.fel === 'rascruce' ? (stranse.at(-1) === 'tunel' ? 2.9 : TUNEL.x) : Math.max(-3.7, Math.min(3.7, q.x));
     const rau = trecute(eu.s + 2, eu.s + 24).find((e) => ['balta', 'noroi', 'banana', 'gheata', 'con', 'cutii', 'bolovan'].includes(e.q.fel) && Math.abs(e.q.x - (q?.x ?? eu.x)) < 2.6);
     return rau && (!q || rau.q.s < q.s) ? (rau.q.x > 0 ? -LIM + 0.4 : LIM - 0.4) : q ? q.x : 0;
   }
-  return { c, lung, total, lucruri, eu, rivali, luate, pas, turbo, sfat, locul, progres: u, get gata() { return gata; }, get t() { return t; } };
+  return { c, lung, total, lucruri, eu, rivali, luate, tel, stranse, cateTel, pas, turbo, sfat, locul, progres: u, get gata() { return gata; }, get t() { return t; } };
 }
