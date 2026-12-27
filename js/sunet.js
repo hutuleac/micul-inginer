@@ -161,6 +161,10 @@ export const nuPorneste = () => unul(nupleaca, tuse, tuse, stranut);
 
 export const frane = () => suflu('highpass', 2500, 5000, 0.12, 0.45);
 export const cioc = () => nota('triangle', 240, 150, 0.12, 0.05);
+// Când se ridică piciorul de pe accelerație: aerul strâns de turbină iese în câteva pufnituri scurte, tot mai slabe. `cat`: 0…1.
+export const turbo = (cat) => { jurnal?.push({ fel: 'turbo' }); for (let i = 0; i < 5; i++) suflu('bandpass', 1500 - 130 * i, 700, 0.3 * cat * 0.72 ** i, 0.075, i * 0.07); suflu('lowpass', 900, 250, 0.12 * cat, 0.4); };
+// Cutia a schimbat viteza: o bufnitură moale.
+export const viteza = () => { jurnal?.push({ fel: 'viteza' }); nota('sine', 95, 55, 0.22, 0.11); suflu('lowpass', 500, 180, 0.12, 0.09); };
 export const pufait = () => suflu('lowpass', 1300, 350, 0.22, 0.14);
 export const clopot = () => { nota('sine', 1180, 1170, 0.14, 0.4); nota('sine', 1770, 1760, 0.07, 0.3); };
 export const clic = () => nota('square', 1500, 900, 0.05, 0.03);
@@ -172,9 +176,9 @@ export const lumina = () => nota('sine', 700, 1400, 0.15, 0.25);
 
 let zgomot;
 // Zgomot trecut printr-un filtru care alunecă între două frecvențe: aer, abur, apă.
-function suflu(filtru, de, la, volum, durata) {
+function suflu(filtru, de, la, volum, durata, intarziere = 0) {
   if (ctx?.state !== 'running') return;
-  const t = ctx.currentTime, sursa = susur(), f = ctx.createBiquadFilter(), vol = ctx.createGain();
+  const t = ctx.currentTime + intarziere, sursa = susur(), f = ctx.createBiquadFilter(), vol = ctx.createGain();
   f.type = filtru;
   f.frequency.setValueAtTime(de, t);
   f.frequency.exponentialRampToValueAtTime(la, t + durata);

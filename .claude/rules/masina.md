@@ -20,6 +20,8 @@ paths:
 - Mașina stă pe loc, iar drumul se mută pe sub ea și se repetă la 60 m. Ce stă pe drum (vaca) se mută cu `dx`.
 - Motorul stă mic, fără cadru și fără fundal, în colțul din stânga sus, prins de cameră (`MOTOARE` în `js/trei/masina.js`: locul, mărimea și cum e întors, `mic` și `mare`). La atingere crește 10 secunde, iar mașina se dă la dreapta; la un obstacol nou se strânge singur. Lumina din cilindri se micșorează cu pătratul scării, altfel orbește.
 - Fiecare mașină are motorul ei (`motorul` în `MASINI`): BMW șase în linie, Bronco V8, autopompa șase în linie, mare, fără bujii (diesel), toate din `js/trei/motoare-masini.js`; cele trei Porsche, boxer, din `js/trei/boxer.js`. Ordinea scânteilor e în `DECALAJE` (`js/cilindru.js`, testată). Un rând de cilindri înclinat la `b` are manetonul la `b` + decalaj, de aceea la V8 două biele împart același maneton. Piesele vin din `js/trei/motor-piese.js` (`cilindrul`, `miscaCilindrul`, `chiulasa`, `axulCuCame`): o schimbare acolo se vede și la `motor`.
+- **Turația arătată** nu e cea a motorului din calcule (`M.n`), ci a cutiei automate (`creeazaCutia`, `cut.n`): bordul, sunetul, motorul tăiat și tremurul o folosesc pe ea. Motorul e `lin`: fără limitator, cerut de părinte.
+- **Roțile unui model nou** trebuie să fie drepte pe axul lor: `roti-axe.mjs` (în `handoffs/probe/jocuri/`) spune cu câte grade sunt înclinate, `handoffs/indreapta-roti.mjs` le îndreaptă în fișier.
 - Din mers, `R` și `P` așteaptă: mașina frânează singură, apoi intră treapta (`vrea` și `treapta`). START pornește doar în `P` sau `N`.
 - Vaca nu e lovită niciodată, oricât apasă pe accelerație (test). Claxonul o alungă.
 - O mașină nouă: un rând în `MASINI` și locurile măsurate pe model; stropii se așază singuri pe geam.

@@ -1,6 +1,6 @@
 // „Mașina mea”, fără DOM și fără three.js: schimbătorul, mersul, frâna, benzina, ce apare pe drum și vremea. Motorul e cel din `turatie.js`.
 import { VOPSELE } from './alegeri.js';
-import { creeazaMotorul, LIMITA } from './turatie.js';
+import { creeazaMotorul, LIMITA, RALANTI as RALANTI_N } from './turatie.js';
 
 // `ritm`: cât de repede urcă turația; `ton`: cât de ascuțit sună; `far`, `stop`, `semnal`, `semnalSpate`, `inapoi`, `buson`, `teava`: locul lor pe model, în metri, pe partea dreaptă a mașinii.
 // `motor`: unde e motorul adevărat (la Porsche, în spate). `motorul`: cum arată (js/trei/motoare-masini.js, js/trei/boxer.js).
@@ -60,8 +60,29 @@ export function creeazaVremea(zar = Math.random) {
   return w;
 }
 
+// Cutia automată: turația care se vede și se aude în mers. Urcă o treaptă cu mult înainte de roșu, iar când se ridică piciorul, mai devreme.
+const VITEZE = [3.2, 2.1, 1.5, 1.1, 0.8]; // de câte ori se învârte motorul mai repede decât roata
+export function creeazaCutia() {
+  const c = { n: 0, viteza: 1, de: 9, schimbat: 0, // `schimbat`: 1 = tocmai a urcat, -1 = a coborât
+    pas(s, M, v, gaz, inMers) {
+      c.schimbat = 0; c.de += s;
+      if (!inMers || M.stare !== 'pornit') { c.viteza = 1; c.n = M.n; return c; }
+      const la = v * VITEZE[c.viteza - 1];
+      if (c.de > 0.35) {
+        if (la > 2900 + 2300 * gaz && c.viteza < VITEZE.length) c.schimbat = 1;
+        else if (la < 1500 + 900 * gaz && c.viteza > 1 && (v * VITEZE[c.viteza - 2]) < 2700 + 2100 * gaz) c.schimbat = -1;
+        if (c.schimbat) { c.viteza += c.schimbat; c.de = 0; }
+      }
+      // La plecare, cutia patinează puțin: motorul urcă înaintea roții.
+      const patina = c.viteza === 1 ? Math.max(0, Math.min(M.n, 3200) - v * VITEZE[0]) * 0.6 : 0;
+      c.n += (Math.max(Math.min(M.n, RALANTI_N), v * VITEZE[c.viteza - 1] + patina) - c.n) * Math.min(1, s * 11);
+      return c;
+    } };
+  return c;
+}
+
 export function creeazaMasina({ ritm = 1 } = {}) {
-  const M = creeazaMotorul();
+  const M = creeazaMotorul({ lin: true });
   const m = {
     M, treapta: 'P', vrea: 'P', v: 0, drum: 0, benzina: 0.6, cald: 0, frana: 0,
     vaca: null, loc: LOC_GOL, // câți metri mai sunt până la ce stă în drum și la câți se oprește mașina

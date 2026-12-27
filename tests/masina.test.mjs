@@ -1,18 +1,39 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { creeazaMasina, stergator, sterge, MASINI, OBSTACOLE, BANDA, creeazaObstacolele, creeazaVremea, ocolire } from '../js/masina.js';
+import { creeazaMasina, creeazaCutia, stergator, sterge, MASINI, OBSTACOLE, BANDA, creeazaObstacolele, creeazaVremea, ocolire } from '../js/masina.js';
 import { LIMITA } from '../js/turatie.js';
 
 const mers = (m, secunde, gaz = 0, frana = 0, vezi = () => {}) => { for (let t = 0; t < secunde; t += 1 / 60) { m.pas(1 / 60, gaz, frana); vezi(m); } };
 const pornita = (date) => { const m = creeazaMasina(date); m.start(); mers(m, 4); assert.equal(m.M.stare, 'pornit'); return m; };
 
-for (const date of MASINI) test(`${date.fel}: la liber ajunge în roșu, dar nu pleacă de pe loc`, () => {
+for (const date of MASINI) test(`${date.fel}: la liber urcă tare și stă acolo lin, fără tăieri, și nu pleacă de pe loc`, () => {
   const m = pornita(date);
   m.schimba('N');
   let sus = 0;
-  mers(m, 6, 1, 0, () => { sus = Math.max(sus, m.M.n); });
-  assert.ok(sus > LIMITA - 300, `${sus}`);
+  mers(m, 6, 1, 0, () => { assert.ok(!m.M.taie && m.M.n >= sus - 1, `${m.M.n} ${sus}`); sus = Math.max(sus, m.M.n); });
+  assert.ok(sus > 5500 && sus < LIMITA, `${sus}`);
   assert.equal(m.drum, 0);
+});
+
+for (const date of MASINI) test(`${date.fel}: în mers urcă prin trepte, fără să ajungă în roșu; când ridici piciorul, turația cade`, () => {
+  const m = pornita(date), c = creeazaCutia(), trepte = [];
+  m.schimba('D');
+  const cu = (gaz) => (m) => { c.pas(1 / 60, m.M, m.v, gaz, true); if (trepte.at(-1) !== c.viteza) trepte.push(c.viteza); assert.ok(c.n < 5500 && !m.M.taie, `${c.n}`); };
+  mers(m, 25, 1, 0, cu(1));
+  assert.deepEqual(trepte, [1, 2, 3, 4, 5]);
+  const sus = c.n;
+  mers(m, 0.6, 0, 0, cu(0));
+  assert.ok(c.n < sus, `${c.n} ${sus}`);
+  mers(m, 6, 0, 1, cu(0));
+  assert.equal(c.viteza, 1);
+});
+
+test('cutia: piciorul ridicat în plină accelerație schimbă în sus', () => {
+  const c = creeazaCutia(), M = { n: 4000, stare: 'pornit' };
+  for (let i = 0; i < 60; i++) c.pas(1 / 60, M, 1250, 1, true); // 1250 × 3,2 = 4000 rot/min, sub 5200
+  assert.equal(c.viteza, 1);
+  c.pas(1 / 60, M, 1250, 0, true); // fără gaz, pragul e 2900
+  assert.equal(c.viteza, 2);
 });
 
 for (const date of MASINI) test(`${date.fel}: în D merge înainte, în R înapoi și mai încet, iar frâna o oprește`, () => {

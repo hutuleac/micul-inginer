@@ -15,7 +15,8 @@ export const unghiCama = (u, fel) => (((u - VARF[fel]) / 2) * Math.PI) / 180;
 // La 6500 rot/min arborele ar face 650° pe cadru. Pe ecran merge mai încet, dar tot mai repede odată cu turația.
 export const peEcran = (n) => 2400 * Math.pow(Math.max(0, n) / LIMITA, 0.6);
 
-export function creeazaMotorul() {
+// `lin`: fără limitator care taie benzina; spre capăt motorul doar trage tot mai slab.
+export function creeazaMotorul({ lin = false } = {}) {
   let t = 0, clapeta = 0, taiat = false;
   const m = {
     stare: 'oprit', n: 0, turbo: 0, gaze: 0, plin: 0, taie: false,
@@ -41,11 +42,11 @@ export function creeazaMotorul() {
       if (m.n < 300) m.stare = 'oprit';
     } else if (m.stare === 'pornit') {
       // Peste limită, calculatorul taie benzina până scade puțin.
-      if (m.n > LIMITA) taiat = true; else if (m.n < LIMITA - 220) taiat = false;
+      if (lin) taiat = false; else if (m.n > LIMITA) taiat = true; else if (m.n < LIMITA - 220) taiat = false;
       // Cât aer lasă clapeta; la turație mare, același aer se împarte la mai multe curse.
       const ralanti = Math.max(0, Math.min(0.07, 0.019 + (RALANTI - m.n) * 0.0003)), aer = ralanti + 0.6 * Math.pow(clapeta, 1.5);
       m.plin = Math.min(1, aer / Math.max(0.05, m.n / LIMITA));
-      m.n += (taiat ? 0 : 5200 * m.plin * (0.85 + 0.35 * m.turbo)) * h - (frecare + sarcina) * h;
+      m.n += (taiat ? 0 : 5200 * m.plin * (0.85 + 0.35 * m.turbo) * (lin ? Math.max(0, Math.min(1, (LIMITA - m.n) / 700)) : 1)) * h - (frecare + sarcina) * h;
     } else if (m.stare === 'demaror') {
       m.plin = 0;
       // Fiecare compresie îl îngreunează puțin.

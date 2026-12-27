@@ -4,6 +4,12 @@ Ce s-a schimbat în joc, cu cele mai noi sus. Între paranteze e commitul, pentr
 
 ## 27 decembrie 2026
 
+### Mașina mea: roți drepte, cutie de viteze, schimbător mai mic
+- Roțile nu mai bat: la Porsche-ul portocaliu, cele din față erau virate cu 20°, iar la BMW toate patru stăteau înclinate. Îndreptate și la „Curse”.
+- În mers, mașina schimbă singură vitezele: acul urcă, cade și urcă iar, fără să se mai lovească de roșu.
+- Când ridici degetul de pe accelerație se aude turbina pufnind, nu un scârțâit.
+- Schimbătorul e mai mic și stă în dreapta jos, deasupra claxonului.
+
 ### Curse: decorul nu mai stă în aer
 - Palmierii au frunzele prinse de trunchi, iar morile de vânt au ax până la elice.
 - Stâlpii de iluminat din oraș și copacii de pe dealuri ating pământul.

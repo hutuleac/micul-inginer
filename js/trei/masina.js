@@ -10,7 +10,7 @@ import { M as MAT, rotunjit } from './unelte.js';
 import { creeazaPraful } from './particule.js';
 import { drumul, luminile, pompa, ploaia } from './masina-piese.js';
 import { obstacolul, campul, curcubeul } from './masina-drum.js';
-import { MASINI, TREPTE, PE_SECUNDA, OBSTACOLE, creeazaMasina, creeazaObstacolele, creeazaVremea, ocolire, vopseleleMasinii } from '../masina.js';
+import { MASINI, TREPTE, PE_SECUNDA, OBSTACOLE, creeazaMasina, creeazaCutia, creeazaObstacolele, creeazaVremea, ocolire, vopseleleMasinii } from '../masina.js';
 import { semn, maneta, PAS_TREAPTA } from '../desen-masina.js';
 import { peEcran, LIMITA } from '../turatie.js';
 import { creeazaCalitatea } from '../calitate.js';
@@ -42,7 +42,7 @@ const MOTOARE = {
   boxer: { rot: [0.82, 1.18, 0], mic: { x: 190, y: 124, s: 0.23, c: [0, 0] }, mare: { x: 336, y: 288, s: 0.39, c: [0, 0] } },
 };
 const MARE_STA = 10; // secunde cât rămâne mare
-const MANETA = { x: 1076, y: 184 }, SCHIMBA = { x: 46, y: 546 }, VOPSEA = { x: 46, y: 458 }, MIC = 0.68; // `MIC`: cât de mici stau butoanele
+const MANETA = { x: 1092, y: 404, s: 0.76 }, PAS = PAS_TREAPTA * MANETA.s, SCHIMBA = { x: 46, y: 546 }, VOPSEA = { x: 46, y: 458 }, MIC = 0.68; // `MIC`: cât de mici stau butoanele
 // Vopseaua fiecărei mașini. Tricolorul are desenul în textură (`remap`): vopsit, primește un material simplu.
 const ALE_EI = { berlina: MAT.vopseaGalbena, bronco: MAT.vopseaTurcoaz, lat: MAT.vopseaPortocalie, balena: MAT.vopseaRosie }, eVopsea = (fel, m) => (fel === 'tricolor' ? m.name === 'remap' : !!ALE_EI[fel] && m === ALE_EI[fel]);
 // Butoanele stau mici și discrete pe un rând, sus; claxonul, pe bord. Cresc și bat când e nevoie de ele.
@@ -76,7 +76,7 @@ export function porneste(svg, panza, { voce }) {
     vreaMare = Math.max(0, vreaMare - s);
     mare += ((vreaMare ? 1 : 0) - mare) * Math.min(1, s * 6);
     if (mare < 0.002) mare = 0;
-    const { mic, mare: M2 } = MOTOARE[felMotor], k = mare, am = (a, b) => a + (b - a) * k, marime = am(mic.s, M2.s), tremur = 0.0035 * (m.M.n / LIMITA);
+    const { mic, mare: M2 } = MOTOARE[felMotor], k = mare, am = (a, b) => a + (b - a) * k, marime = am(mic.s, M2.s), tremur = 0.0035 * (cut.n / LIMITA);
     const x = (am(mic.x, M2.x) - 566.5) / PE_UNITATE, y = (372 - am(mic.y, M2.y)) / PE_UNITATE;
     sprijin.position.set(x + tremur * Math.sin(timpul * 67), y + tremur * Math.sin(timpul * 79), Z_MOTOR);
     sprijin.scale.setScalar(marime);
@@ -102,13 +102,14 @@ export function porneste(svg, panza, { voce }) {
     <rect id="b-frana" class="piesa atins" x="-80" y="-80" width="160" height="160" role="button" aria-label="Pedala de frână"/>
     <rect id="b-pedala" class="piesa atins" x="-70" y="-88" width="140" height="176" role="button" aria-label="Pedala de accelerație"/>
     ${BUTOANE.map(([f, x]) => `<g id="s-${f}">${buton(f, 0, 0, NUME[f], f === 'claxon' ? [128, 128] : undefined)}${f === 'buson' ? '<circle id="nivel" r="46" fill="none" stroke-width="9" stroke-linecap="round" pathLength="100" transform="rotate(-90)" pointer-events="none"/>' : ''}</g>`).join('')}${buton('schimba', SCHIMBA.x, SCHIMBA.y, 'Altă mașină', [128, 88], MIC)}${buton('vopsea', VOPSEA.x, VOPSEA.y, 'Altă culoare', [128, 88], MIC)}
-    <g transform="translate(${MANETA.x} ${MANETA.y})"><g id="b-maneta" class="piesa" role="button" aria-label="Schimbătorul de viteze"><rect class="atins" x="-66" y="-56" width="132" height="${3 * PAS_TREAPTA + 112}"/>${maneta(TREPTE)}</g></g></g>`);
+    <g transform="translate(${MANETA.x} ${MANETA.y}) scale(${MANETA.s})"><g id="b-maneta" class="piesa" role="button" aria-label="Schimbătorul de viteze"><rect class="atins" x="-115" y="-60" width="170" height="${3 * PAS_TREAPTA + 110}"/>${maneta(TREPTE)}</g></g></g>`);
   const $ = (s) => svg.querySelector(s);
   const el = Object.fromEntries(['raza', 'nivel', 'b-caroserie', 'b-motor', ...BUTOANE.map(([f]) => `s-${f}`)].map((k) => [k, $(`#${k}`)]));
   const cap = $('.maneta-cap');
 
   // ---- mașina aleasă ----
   let nr = Math.max(0, MASINI.findIndex((d) => d.fel === progres.tinut('masina')?.fel)), d, m, car, lum, plo, roti, tabla, L0, cutie, foi, seAlege = false;
+  const cut = creeazaCutia(); // turația care se vede și se aude
   const leagan = arc(9, 0.32), cheia = () => `vopsea-${d.fel}`;
   // Materialele sunt comune cu „Curse”: mașina vopsită primește unul al ei.
   function vopseste(id) {
@@ -148,7 +149,7 @@ export function porneste(svg, panza, { voce }) {
   }
   aduce(nr);
 
-  let timpul = 0, u = 200, rotit = 0, palete = 0, prins = 0, fierbinte = 0, apasat = 0, dinainte = 'oprit', taiat = false, flacara = 0, fumat = 0;
+  let timpul = 0, u = 200, rotit = 0, palete = 0, prins = 0, fierbinte = 0, apasat = 0, dinainte = 'oprit', fumat = 0;
   let tinut = false, tras = null, tine = 0, pedala = 0, peFrana = false, frana = 0, joacaGaz = null, joacaFrana = null, scartait = false, vDinainte = 0;
   let farul = false, noapte = 0, sterg = false, semnal = 0, clipa = 0, aprins = false, bip = 0, cadrul = 'tot', pePrivire = 0, girofar = 0, alim = null, plinCat = 0, treaptaArat = -1, inMers = false, opritDe = 0; // `semnal`: -1 stânga, 1 dreapta, 0 stins
   const incercat = new Set(), k = {}, puncte = {};
@@ -199,7 +200,7 @@ export function porneste(svg, panza, { voce }) {
     if (vreme.fel === 'noapte' && !farul) return 'far';
     return ['motor', 'roteste', 'frana', 'claxon', 'far', 'vopsea', 'schimba', 'R'].find((f) => !incercat.has(f) && (f !== 'vopsea' || foi.length)) ?? (m.vrea === 'R' ? 'D' : 'pedala');
   }
-  const unde = (f) => (TREPTE.includes(f) ? { x: MANETA.x, y: MANETA.y + TREPTE.indexOf(f) * PAS_TREAPTA } : puncte[f]);
+  const unde = (f) => (TREPTE.includes(f) ? { x: MANETA.x, y: MANETA.y + TREPTE.indexOf(f) * PAS } : puncte[f]);
   const indiciu = creeazaIndiciu({ repeta: voce.repeta, ascunde: ascundeMana, arata() { const f = urmatorul(); if (f === 'roteste') arataMana({ x: 640, y: 440 }, { x: 860, y: 440 }); else if (f) arataMana(unde(f)); } });
   const atins = (f) => { incercat.add(f); indiciu.atins(); };
 
@@ -220,7 +221,7 @@ export function porneste(svg, panza, { voce }) {
   }
   const lasaFrana = () => { peFrana = false; };
   const calca = (v) => { lasaFrana(); joacaFrana?.kill(); joacaGaz?.kill(); joacaGaz = null; tras = v; tinut = true; };
-  const ridica = () => { if (tinut && m.M.turbo > 0.45) sunet.aer(); tinut = false; tras = null; };
+  const ridica = () => { if (tinut && m.M.turbo > 0.25) sunet.turbo(m.M.turbo); tinut = false; tras = null; };
   const gazScurt = () => { atins('pedala'); calca(0.9); joacaGaz = gsap.delayedCall(1.6, ridica); };
   const calcaFrana = () => { joacaFrana?.kill(); joacaGaz?.kill(); ridica(); peFrana = true; atins('frana'); };
   const franaScurta = () => { calcaFrana(); joacaFrana = gsap.delayedCall(1.3, lasaFrana); };
@@ -269,7 +270,7 @@ export function porneste(svg, panza, { voce }) {
   gest(svg, $('#b-caroserie'), { activ: mereu, ...rotire, atinge() { rotEu = false; apasa('claxon'); } });
   gest(svg, $('#b-roteste'), { activ: mereu, ...rotire, atinge() { rotEu = false; } });
   gest(svg, $('#b-motor'), { activ: mereu, atinge: apasaMotorul });
-  const treaptaDe = (q) => TREPTE[Math.max(0, Math.min(3, Math.round((q.y - MANETA.y) / PAS_TREAPTA)))];
+  const treaptaDe = (q) => TREPTE[Math.max(0, Math.min(3, Math.round((q.y - MANETA.y) / PAS)))];
   gest(svg, $('#b-maneta'), { activ: mereu, incepe(q) { q0 = q; }, misca(q) { schimba(treaptaDe(q)); }, atinge() { schimba(treaptaDe(q0)); } });
   for (const [f] of BUTOANE) gest(svg, $(`#b-${f}`), { activ: mereu, atinge: () => apasa(f) });
   gest(svg, $('#b-vopsea'), { activ: mereu, atinge: alegeVopsea });
@@ -324,10 +325,9 @@ export function porneste(svg, panza, { voce }) {
   function sunete(nVechi) {
     const M = m.M;
     if (M.stare === 'demaror') { sunet.bucla('demaror', 0.35 + 0.3 * Math.sin(timpul * 21)); if (M.n > 450 && nVechi <= 450) sunet.pufait(); }
-    if (M.stare === 'pornit') sunet.bucla('motor', Math.max(0, Math.min(1, (M.n - 700) / (LIMITA - 700))), d.ton);
-    if (M.turbo > 0.12) { sunet.bucla('turbina', M.turbo); sunet.bucla('aspira', M.gaze * 1.4); }
-    if (M.taie && !taiat) { sunet.poc(); flacara = 1; }
-    taiat = M.taie;
+    if (M.stare === 'pornit') sunet.bucla('motor', Math.max(0, Math.min(1, (cut.n - 700) / (LIMITA - 700))), d.ton);
+    if (cut.schimbat) sunet.viteza();
+    if (M.turbo > 0.12 && pedala > 0.15) sunet.bucla('aspira', M.gaze * 1.1);
     const iute = m.v / LIMITA;
     if (iute > 0.03) sunet.bucla('rulare', iute * 0.7);
     if (m.frana > 0.2 && iute > 0.02) sunet.bucla('placute', m.frana * (0.2 + iute * 0.7));
@@ -342,8 +342,6 @@ export function porneste(svg, panza, { voce }) {
     fumat += s * (M.stare === 'pornit' ? 8 + 95 * M.gaze * d.fum : M.stare === 'demaror' && M.n > 450 ? 40 : 0);
     loc.set(...d.teava);
     for (; fumat > 1; fumat--) fum.pune(loc, { cat: 1, raza: 0.05, marime: (0.5 + 0.8 * des) * d.fum, culoare: des > 0.45 ? '#55585b' : des > 0.2 ? '#9a9da0' : '#d3d6d8', tare: 0.5 + 0.25 * des, sus: 0.5, iute: 0.06 + 0.16 * Math.random(), durata: 1.6, spre: spre.set(-(0.5 + 1.3 * des) * (0.6 + 0.6 * Math.random()) - vx * 0.3, 0.1 + 0.5 * des * Math.random(), 0.12) });
-    if (flacara === 1) fum.pune(loc, { cat: 9, raza: 0.05, marime: 0.42, culoare: '#ffa53a', tare: 1, sus: 0.1, iute: 0.2, durata: 0.16, spre: spre.set(-4.5, 0, 0) });
-    flacara = Math.max(0, flacara - s * 9);
     // Discurile încinse scot fum cât freacă.
     if (m.frana > 0.5 && m.v > 1200 && Math.random() < s * 40) { const r = roti[Math.floor(Math.random() * roti.length)]; r.getWorldPosition(loc); loc.z = Math.abs(loc.z) + 0.15; fum.pune(loc, { cat: 1, raza: 0.1, marime: 0.5, culoare: '#d5d8da', tare: 0.35, sus: 0.6, iute: 0.15, durata: 1, spre: spre.set(-vx * 0.5, 0, 0) }); }
     fum.cadru(s);
@@ -361,7 +359,7 @@ export function porneste(svg, panza, { voce }) {
     if (acasa && !rotEu) { const la = Math.round(rot.x / (2 * Math.PI)) * 2 * Math.PI; if (Math.abs(apropie(rot, la, 3, s) - la) < 0.002) { rot.x = rot.v = 0; acasa = false; } }
     for (const x of Object.keys(k)) apropie(k[x], c[x], 3, s);
     apropie(lung, L0, 4, s);
-    const l = lung.x, dist = k.d.x * l, a = k.a.x + rot.x, dxx = k.dx.x + 0.23 * mare, zg = 0.004 * Math.max(0, m.M.n / LIMITA - 0.5) * l;
+    const l = lung.x, dist = k.d.x * l, a = k.a.x + rot.x, dxx = k.dx.x + 0.23 * mare, zg = 0.004 * Math.max(0, cut.n / LIMITA - 0.5) * l;
     tinta.set(k.x.x * l - Math.cos(a) * dxx * l, 0.62 + k.jos.x * l, Math.sin(a) * dxx * l + car.position.z * 0.6);
     ochi.position.set(tinta.x + dist * Math.sin(a) + zg * Math.sin(timpul * 71), tinta.y + k.h.x * l + zg * Math.sin(timpul * 83), tinta.z + dist * Math.cos(a));
   }
@@ -472,14 +470,15 @@ export function porneste(svg, panza, { voce }) {
     if (frana < 0.01) frana = 0;
     if (alim) alimenteaza(s);
     m.pas(s, alim ? 0 : pedala, frana);
+    cut.pas(s, M, m.v, alim ? 0 : pedala, m.treapta === 'D');
     const dx = m.drum - drumVechi, vx = m.sens * m.v * PE_SECUNDA;
     if (dinainte === 'demaror' && M.stare === 'pornit') { sunet.vruum(); if (m.vrea === 'P') gsap.delayedCall(0.8, () => { if (!alim && m.vrea === 'P') cere('masina-mergi'); }); }
     if (dinainte !== 'oprit' && M.stare === 'oprit' && M.lipsa) { sunet.nuPorneste(); if (!alim) cere('masina-benzina', true); }
     dinainte = M.stare;
 
     // Motorul merge exact cât spune pedala.
-    u += peEcran(M.n) * s;
-    mot.pune(u, M.stare === 'pornit' ? (M.taie ? 0 : Math.min(1, 0.25 + M.plin)) : M.n > 450 ? 0.5 : 0);
+    u += peEcran(cut.n) * s;
+    mot.pune(u, M.stare === 'pornit' ? Math.min(1, 0.25 + M.plin) : M.n > 450 ? 0.5 : 0);
     asazaMotorul(s);
     prins += ((M.stare === 'demaror' ? 1 : 0) - prins) * Math.min(1, s * 18);
     mot.demaror(prins, -u * 7 * (Math.PI / 180));
@@ -514,7 +513,7 @@ export function porneste(svg, panza, { voce }) {
     if (intors && intors !== sensLama) { sensLama = intors; sunet.pufait(); }
     treceVremea(s);
     drumulCuObstacole(s, dx);
-    bord.arata(M.n, pedala, apasat, M.stare === 'oprit' ? '#ff2a12' : '#ff8a1a', m.frana);
+    bord.arata(cut.n, pedala, apasat, M.stare === 'oprit' ? '#ff2a12' : '#ff8a1a', m.frana);
     bord.pulsLumina(M.stare === 'oprit' && !alim && m.benzina ? 0.9 + 0.8 * Math.sin(timpul * 5) : 0.8);
     sunete(nVechi);
     iesFumul(s, vx);
@@ -551,7 +550,7 @@ export function porneste(svg, panza, { voce }) {
     },
     desenate: L.desenate,
     // Pentru probe automate.
-    stare: () => ({ stare: 'joc', masina: d.fel, motor: m.M.stare, n: Math.round(m.M.n), treapta: m.treapta, vrea: m.vrea, v: Math.round(m.v), sens: m.sens, drum: m.drum, benzina: m.benzina, frana: m.frana, vaca: m.vaca, farul, sterg, semnal, alim, vreme: vreme.fel, rot: rot.x, z: car.position.z, ob: ob && { fel: ob.fel, x: ob.x, liber: ob.liber, ocolit: ob.ocolit, fuge: ob.fuge }, semne: Object.keys(marimi).filter((f) => marimi[f] > 0.5), uzi: plo.uzi, cerut, mare, motorul: felMotor, urmatorul: urmatorul(), puncte: { ...puncte, schimba: SCHIMBA, ...Object.fromEntries(TREPTE.map((t) => [t, unde(t)])) } }),
+    stare: () => ({ stare: 'joc', masina: d.fel, motor: m.M.stare, n: Math.round(cut.n), viteza: cut.viteza, treapta: m.treapta, vrea: m.vrea, v: Math.round(m.v), sens: m.sens, drum: m.drum, benzina: m.benzina, frana: m.frana, vaca: m.vaca, farul, sterg, semnal, alim, vreme: vreme.fel, rot: rot.x, z: car.position.z, ob: ob && { fel: ob.fel, x: ob.x, liber: ob.liber, ocolit: ob.ocolit, fuge: ob.fuge }, semne: Object.keys(marimi).filter((f) => marimi[f] > 0.5), uzi: plo.uzi, cerut, mare, motorul: felMotor, urmatorul: urmatorul(), puncte: { ...puncte, schimba: SCHIMBA, ...Object.fromEntries(TREPTE.map((t) => [t, unde(t)])) } }),
     // Doar la probe: sare peste minute de mers.
     proba: (x) => { if ('benzina' in x) m.benzina = x.benzina; if (x.ob) { scoateObstacolul(); fortat = OBSTACOLE.find((o) => o.fel === x.ob); } if (x.vreme) Object.assign(vreme, { fel: x.vreme, t: 0, bine: 0 }); },
   };
