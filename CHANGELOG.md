@@ -4,6 +4,11 @@ Ce s-a schimbat în joc, cu cele mai noi sus. Între paranteze e commitul, pentr
 
 ## 28 decembrie 2026
 
+### Mașina mea: semnalizările jos
+- Săgețile sunt mari, jos, în stânga și în dreapta, deasupra bordului.
+- Merg oricând. Dacă banda nu e liberă sau mașina stă, săgeata clipește și mașina trece singură când se poate; apăsată iar, se anulează.
+- Ștergătoarele, benzina și farurile s-au strâns sus, în dreapta.
+
 ### Mașina mea: frânare mai târziu, camera rămâne în spate, fără fum
 - Mașina accelerează cât apasă copilul până aproape de obstacol. Nu mai încetinește singură de la distanță; frâna de siguranță intră abia la capăt.
 - Cercul de pe frână și indicatorul mare apar după viteză, mai aproape de obstacol. Dacă frânează atunci, mașina ajunge lângă obstacol, nu departe de el, și la prag sau curbă.

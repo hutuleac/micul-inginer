@@ -49,7 +49,9 @@ const MANETA = { x: 1092, y: 404, s: 0.76 }, PAS = PAS_TREAPTA * MANETA.s, SCHIM
 // Vopseaua fiecărei mașini. Tricolorul are desenul în textură (`remap`): vopsit, primește un material simplu.
 const ALE_EI = { berlina: MAT.vopseaGalbena, bronco: MAT.vopseaTurcoaz, lat: MAT.vopseaPortocalie, balena: MAT.vopseaRosie }, eVopsea = (fel, m) => (fel === 'tricolor' ? m.name === 'remap' : !!ALE_EI[fel] && m === ALE_EI[fel]);
 // Butoanele stau mici și discrete pe un rând, sus; claxonul, pe bord. Cresc și bat când e nevoie de ele.
-const BUTOANE = [['stanga', 748, 52], ['sterge', 834, 52], ['buson', 920, 52], ['far', 1006, 52], ['dreapta', 1092, 52], ['claxon', 1064, 676]];
+// Semnalizările stau mari, jos, deasupra bordului, lângă degetele mari: se folosesc oricând.
+const BUTOANE = [['stanga', 180, 495], ['sterge', 920, 52], ['buson', 1006, 52], ['far', 1092, 52], ['dreapta', 945, 495], ['claxon', 1064, 676]];
+const SAGETI = ['stanga', 'dreapta'];
 const NUME = { buson: 'Pune benzină', sterge: 'Ștergătoarele', stanga: 'Semnalizează la stânga', dreapta: 'Semnalizează la dreapta', far: 'Farurile', claxon: 'Claxonul' };
 const SEMN = 34; // cu câți metri înainte de ce vestește stă indicatorul de pe margine
 
@@ -117,7 +119,7 @@ export function porneste(svg, panza, { voce }) {
     <circle id="b-start" class="piesa atins" r="78" role="button" aria-label="Pornește sau oprește motorul"/>
     <rect id="b-frana" class="piesa atins" x="-80" y="-80" width="160" height="160" role="button" aria-label="Pedala de frână"/>
     <rect id="b-pedala" class="piesa atins" x="-70" y="-88" width="140" height="176" role="button" aria-label="Pedala de accelerație"/>
-    ${BUTOANE.map(([f, x]) => `<g id="s-${f}">${buton(f, 0, 0, NUME[f], f === 'claxon' ? [128, 128] : undefined)}${f === 'buson' ? '<circle id="nivel" r="46" fill="none" stroke-width="9" stroke-linecap="round" pathLength="100" transform="rotate(-90)" pointer-events="none"/>' : ''}</g>`).join('')}${buton('schimba', SCHIMBA.x, SCHIMBA.y, 'Altă mașină', [128, 88], MIC)}${buton('vopsea', VOPSEA.x, VOPSEA.y, 'Altă culoare', [128, 88], MIC)}
+    ${BUTOANE.map(([f, x]) => `<g id="s-${f}">${buton(f, 0, 0, NUME[f], f === 'claxon' ? [128, 128] : SAGETI.includes(f) ? [120, 128] : undefined)}${f === 'buson' ? '<circle id="nivel" r="46" fill="none" stroke-width="9" stroke-linecap="round" pathLength="100" transform="rotate(-90)" pointer-events="none"/>' : ''}</g>`).join('')}${buton('schimba', SCHIMBA.x, SCHIMBA.y, 'Altă mașină', [128, 88], MIC)}${buton('vopsea', VOPSEA.x, VOPSEA.y, 'Altă culoare', [128, 88], MIC)}
     <g transform="translate(${MANETA.x} ${MANETA.y}) scale(${MANETA.s})"><g id="b-maneta" class="piesa" role="button" aria-label="Schimbătorul de viteze"><rect class="atins" x="-115" y="-60" width="170" height="${3 * PAS_TREAPTA + 110}"/>${maneta(TREPTE)}</g></g>
     <rect id="b-repara" class="atins" x="110" y="100" width="905" height="452" role="button" aria-label="Repară" style="display:none"/><g id="grade" pointer-events="none" style="display:none"><rect x="-17" y="-104" width="34" height="186" rx="17" fill="#fff" stroke="#23404a" stroke-width="6"/><rect id="grade-sus" x="-7" width="14" rx="7"/><circle cy="92" r="27" stroke="#23404a" stroke-width="6"/></g></g>`);
   const $ = (s) => svg.querySelector(s);
@@ -199,7 +201,8 @@ export function porneste(svg, panza, { voce }) {
   function scoateObstacolul() {
     if (ob) { ob.o.g.visible = false; ob = null; }
     m.vaca = m.incet = null; stalp.visible = false; el.vestire.style.display = 'none';
-    semnal = 0; inTunel = false;
+    if (!ceruta()) semnal = 0;
+    inTunel = false;
     planifica();
   }
   const elibereaza = (id) => { m.vaca = null; ob.liber = true; if (cerut === id) { cerut = null; voce.taci(); text.cere(null); } };
@@ -259,6 +262,7 @@ export function porneste(svg, panza, { voce }) {
     sunet.cioc(); atins(t);
     m.schimba(t);
     intoarce();
+    if (t === 'P' || t === 'R') semnal = 0;
     cadrul = t === 'R' ? 'spate' : 'tot';
     pePrivire = 0;
   }
@@ -273,6 +277,8 @@ export function porneste(svg, panza, { voce }) {
     if (d.fel === 'pompieri') { sunet.claxonMare(); girofar = 3.2; } else sunet.claxon();
     if (ob?.cum === 'claxon' && !ob.fuge && ob.x < 30 && ob.x > 0) { ob.fuge = true; ob.t = 0; gsap.delayedCall(0.35, { vaca: sunet.vaca, oi: sunet.oaie, rate: sunet.mac }[ob.fel]); elibereaza(cerinta()); }
   }
+  // Semnalizare spre banda cealaltă, încă netrecută: rămâne până trece sau până e anulată.
+  const ceruta = () => semnal !== 0 && (semnal < 0 ? 1 : 0) !== banda;
   // Semnalizarea spune încotro trecem; mașina schimbă banda abia după ea.
   function semnalizeaza(parte) {
     if (trec) return;
@@ -286,7 +292,7 @@ export function porneste(svg, panza, { voce }) {
     stanga() { semnalizeaza(-1); },
     dreapta() { semnalizeaza(1); },
     claxon: claxoneaza,
-    buson() { if (alim || rep) return; if (m.benzina > 0.97) { sunet.clopot(); salta('buson'); return; } alim = 'opreste'; m.schimba('P'); sunet.clic(); indiciu.opreste(); if (cerut === 'masina-benzina') { cerut = null; voce.taci(); } },
+    buson() { if (alim || rep) return; if (m.benzina > 0.97) { sunet.clopot(); salta('buson'); return; } alim = 'opreste'; semnal = 0; m.schimba('P'); sunet.clic(); indiciu.opreste(); if (cerut === 'masina-benzina') { cerut = null; voce.taci(); } },
   };
   const gata = (id) => { if (cerut === id) { cerut = null; voce.taci(); text.cere(null); } };
   const salta = (f) => gsap.fromTo(`#b-${f}`, { scale: 0.86, transformOrigin: '50% 50%' }, { scale: 1, duration: 0.45, ease: 'back.out(3)' });
@@ -334,7 +340,7 @@ export function porneste(svg, panza, { voce }) {
     const mers = m.M.stare === 'pornit';
     ridica(); lasaFrana();
     aduce((nr + 1) % MASINI.length);
-    trec = null; abate.x = abate.v = 0; asteaptaBecul = false; caldura = 0;
+    trec = null; semnal = 0; abate.x = abate.v = 0; asteaptaBecul = false; caldura = 0;
     scoateObstacolul(); intoarce();
     adu(nr + 1).catch(() => {});
     if (mers) m.start();
@@ -377,6 +383,7 @@ export function porneste(svg, panza, { voce }) {
     if (rep || alim) return;
     if (seAlege && inchideAlegerea()) gataAles();
     rep = { fel, t: 0, faza: 'merge' };
+    if (ceruta()) semnal = 0;
     if (cerut && cerut !== 'masina-cere') gata(cerut);
     if (fel === 'pana') {
       moale?.curata();
@@ -542,8 +549,8 @@ export function porneste(svg, panza, { voce }) {
   function apareSemnul(f, vrea, rezolvat, pornit, e, x, y, s) {
     marimi[f] = Math.max(0, (marimi[f] ?? 0) + ((vrea ? 1 : 0) - (marimi[f] ?? 0)) * Math.min(1, s * 9));
     const k = marimi[f];
-    e.setAttribute('opacity', pornit ? 1 : 0.8 + 0.2 * k);
-    const cat = MIC + 0.3 * k + (rezolvat ? 0 : 0.07 * k * Math.sin(timpul * 6));
+    e.setAttribute('opacity', pornit || SAGETI.includes(f) ? 1 : 0.8 + 0.2 * k);
+    const cat = (SAGETI.includes(f) ? 1 : MIC) + 0.3 * k + (rezolvat ? 0 : 0.07 * k * Math.sin(timpul * 6));
     e.setAttribute('transform', `translate(${x} ${y}) scale(${cat})`);
     e.querySelector('.atins').setAttribute('transform', `scale(${1 / cat})`); // zona de atins rămâne la fel de mare
     if (fete[f] !== pornit) { fete[f] = pornit; e.querySelector('.fata').setAttribute('fill', pornit ? '#ffd54a' : '#fff'); }
@@ -552,6 +559,7 @@ export function porneste(svg, panza, { voce }) {
     const aproape = cadrul === 'parbriz' || Math.cos(rot.x) < 0.6 ? 0 : 1, claxon = ob?.cum === 'claxon' && !ob.fuge && ob.x < 30 && ob.x > 0, ocol = ['ocoleste', 'fereste'].includes(ob?.cum) && ob.banda === (trec?.din ?? banda) && ob.x < 70 && ob.x > 0;
     const vrea = { buson: m.benzina < 0.25 || !!alim, sterge: vreme.fel === 'ploaie', far: vreme.fel === 'noapte' || laTunel(), stanga: ocol && !ob.banda, dreapta: ocol && !!ob.banda, claxon };
     const rezolvat = { buson: !!alim, sterge: sterg, far: farul, stanga: !!trec, dreapta: !!trec, claxon: false }, pornit = { sterge: sterg, far: farul, stanga: aprins && semnal < 0, dreapta: aprins && semnal > 0 };
+    for (const f of SAGETI) el[`s-${f}`].style.display = rep && rep.faza !== 'merge' ? 'none' : ''; // la reparat, ar sta peste unelte
     for (const [f, x, y] of BUTOANE) apareSemnul(f, vrea[f], rezolvat[f], !!pornit[f], el[`s-${f}`], x, y, s);
     vesteste();
     // Cât motorul e mare, o rază ușoară arată de unde vine.
@@ -769,7 +777,8 @@ export function porneste(svg, panza, { voce }) {
     lum.far(farul ? slab : 0, noapte, ochi, rep?.fel === 'bec' && !rep.bun);
     lum.stop(m.frana > 0.05 ? 1 : farul ? 0.3 : 0, ochi);
     lum.inapoi(m.treapta === 'R' ? 1 : 0, ochi);
-    if (semnal && !trec && clipa > 5) semnal = 0; // fără motiv, se stinge singură
+    if (ceruta() && !trec && !rep && !alim && inMers && m.treapta === 'D') treci(semnal < 0 ? 1 : 0); // cerută mai devreme: trece când se poate
+    if (semnal && !ceruta() && !trec && clipa > 5) semnal = 0; // fără motiv, se stinge singură
     if (semnal) { clipa += s; const acum = clipa % 0.72 < 0.36; if (acum !== aprins) { aprins = acum; if (acum) sunet.clic(); else sunet.cioc(); } } else aprins = false;
     if (rep && rep.faza !== 'merge') lum.avarii(timpul % 0.8 < 0.4 && !(vedere && apropiat > 0.2) ? slab : 0, ochi); else lum.semnal(aprins ? 1 : 0, ochi, semnal > 0);
     if (m.treapta === 'R' && M.stare === 'pornit') { bip -= s; if (bip <= 0) { bip = 0.8; sunet.ton(980); } } else bip = 0;
