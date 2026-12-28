@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { creeazaMasina, creeazaCutia, stergator, sterge, MASINI, OBSTACOLE, DEFECTE, creeazaDrumul, BANDA, creeazaObstacolele, creeazaVremea, creeazaCalea, trecere, lungimeaTrecerii, sePoateTrece, PE_SECUNDA, ANUNT, SE_VEDE } from '../js/masina.js';
+import { creeazaMasina, creeazaCutia, stergator, sterge, MASINI, OBSTACOLE, DEFECTE, creeazaDrumul, BANDA, creeazaObstacolele, creeazaVremea, creeazaCalea, trecere, lungimeaTrecerii, sePoateTrece, PE_SECUNDA, ANUNT, franeazaDe, SE_VEDE } from '../js/masina.js';
 import { LIMITA } from '../js/turatie.js';
 
 const mers = (m, secunde, gaz = 0, frana = 0, vezi = () => {}) => { for (let t = 0; t < secunde; t += 1 / 60) { m.pas(1 / 60, gaz, frana); vezi(m); } };
@@ -168,26 +168,42 @@ test('nu trece pe banda ocupată și nici pe pod sau în tunel', () => {
   assert.ok(!sePoateTrece(1, { cum: 'incet', fel: 'pod', x: 5, lung: 14 }, 4.4) && sePoateTrece(1, { cum: 'incet', fel: 'pod', x: 60, lung: 14 }, 4.4));
 });
 
-for (const date of MASINI) test(`${date.fel}: vestită din timp, cine frânează după două secunde oprește singur, lin; cine nu, tot nu atinge`, () => {
+for (const date of MASINI) test(`${date.fel}: accelerează până aproape de obstacol; frâna singură vine abia la capăt`, () => {
   const plina = () => { const m = pornita(date); m.schimba('D'); mers(m, 20, 1); Object.assign(m, { vaca: ANUNT, loc: 2 }); return m; };
   const m = plina(), iute = m.v * PE_SECUNDA;
-  mers(m, 2, 1);
-  assert.ok(m.ajuta && m.v * PE_SECUNDA < iute - 2, 'a început singură, ușor');
-  assert.ok(m.vaca > 40, `mai are loc: ${m.vaca}`);
-  mers(m, 4, 0, 0.6);
-  assert.ok(m.v === 0 && m.vaca > 10, `a oprit copilul: ${m.vaca}`);
-  const n = plina(); let tare = 0;
-  mers(n, 25, 1, 0, () => { assert.ok(n.vaca > 1.5); if (n.frana > 0.5 && n.v > 200) tare = Math.max(tare, n.vaca); });
-  assert.ok(n.v === 0 && tare > 0 && tare < 14, `frâna tare abia lângă obstacol: ${tare}`);
+  // La cel mult 24 m/s și 11 m/s², frâna singură are nevoie de cel mult 26 m, plus cei 2 ai locului.
+  while (m.vaca > 32) { mers(m, 1 / 60, 1); assert.equal(m.frana, 0, `frânează de la ${m.vaca} m`); }
+  assert.ok(m.v * PE_SECUNDA >= iute - 0.5, 'n-a încetinit pe drum');
+  mers(m, 20, 1, 0, () => assert.ok(m.vaca > 1.5));
+  assert.ok(m.v === 0 && m.vaca < 4, `oprită lângă obstacol: ${m.vaca}`);
 });
 
-test('unde trebuie mers încet, mașina ajută puțin, dar restul îl face copilul', () => {
-  const plina = () => { const m = pornita(); m.schimba('D'); mers(m, 20, 1); m.incet = { x: ANUNT, v: 8 }; return m; };
-  const m = plina();
-  while (m.incet.x > 0) mers(m, 1 / 60, 1);
-  assert.ok(m.v * PE_SECUNDA > 10.5 && m.v * PE_SECUNDA < 13, `fără el, prea repede: ${m.v * PE_SECUNDA}`);
-  const n = plina();
-  while (n.incet.x > 0) mers(n, 1 / 60, 0.2, n.v * PE_SECUNDA > 7.5 ? 0.4 : 0);
+for (const date of MASINI) test(`${date.fel}: oricât de devreme apasă copilul frâna la semn, mașina se oprește lângă obstacol, nu departe`, () => {
+  for (const gaz of [1, 0.35]) {
+    const m = pornita(date); m.schimba('D'); mers(m, 20, gaz); Object.assign(m, { vaca: ANUNT, loc: 2 });
+    while (m.vaca - m.loc > franeazaDe(m.v * PE_SECUNDA)) mers(m, 1 / 60, gaz);
+    mers(m, 12, 0, 1, () => assert.ok(m.vaca > 1.5));
+    assert.ok(m.v === 0 && m.vaca < 8, `${gaz}: ${m.vaca}`);
+  }
+});
+
+test('semnul de frânat vine după viteză: mai aproape când mașina merge încet', () => {
+  // v²-ținta², la 9 m/s², plus 1,4 s de gândit: 23²/18 + 32,2 = 61,6; la 8 m/s: 3,6 + 11,2 = 14,8.
+  assert.ok(Math.abs(franeazaDe(23) - 61.6) < 0.1);
+  assert.ok(Math.abs(franeazaDe(8) - 14.8) < 0.1);
+  assert.equal(franeazaDe(2), 10);
+});
+
+test('unde trebuie mers încet (și la cuie), mașina ajută abia în ultimii 25 m, iar restul îl face copilul', () => {
+  for (const v of [8, 6]) {
+    const m = pornita(); m.schimba('D'); mers(m, 20, 1); m.incet = { x: ANUNT, v };
+    while (m.incet.x > 25.5) { mers(m, 1 / 60, 1); assert.equal(m.frana, 0, `frânează de la ${m.incet.x} m`); }
+    const iute = m.v * PE_SECUNDA;
+    while (m.incet.x > 0) mers(m, 1 / 60, 1);
+    assert.ok(m.v * PE_SECUNDA < iute - 2 && m.v * PE_SECUNDA > v + 3, `ajută, dar nu ajunge: ${m.v * PE_SECUNDA}`);
+  }
+  const n = pornita(); n.schimba('D'); mers(n, 20, 1); n.incet = { x: ANUNT, v: 8 };
+  mers(n, 3, 0, 1);
   assert.ok(n.v * PE_SECUNDA < 8.2, `${n.v * PE_SECUNDA}`);
 });
 

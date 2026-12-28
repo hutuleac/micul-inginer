@@ -6,17 +6,16 @@ import { creeazaMotorul, LIMITA, RALANTI as RALANTI_N } from './turatie.js';
 // `motor`: unde e motorul adevărat (la Porsche, în spate). `motorul`: cum arată (js/trei/motoare-masini.js, js/trei/boxer.js).
 // `parbriz`: marginea de jos și cea de sus [x, y], apoi jumătate din lățime. Ritmul și tonul sunt alese de noi, nu măsurate.
 export const MASINI = [
-  { fel: 'berlina', vopsea: ['#ffcf00', 1], motorul: 'sase', ritm: 1.25, ton: 1.12, fum: 1, motor: [1.3, 0.75], far: [2.03, 0.6, 0.62], stop: [-2.01, 0.7, 0.5], semnalSpate: [-1.95, 0.72, 0.64], inapoi: [-2.03, 0.7, 0.35], semnal: [1.98, 0.6, 0.78], buson: [-1.45, 0.78, 0.86], teava: [-2.15, 0.25, 0.45], parbriz: [[0.86, 0.84], [0.3, 1.15], 0.55] },
-  { fel: 'bronco', vopsea: ['#1f93a8', 2], motorul: 'v8', ritm: 1, ton: 0.92, fum: 1.2, motor: [1.35, 0.95], far: [2.02, 0.86, 0.62], stop: [-1.7, 0.86, 0.77], semnalSpate: [-1.7, 0.97, 0.77], inapoi: [-1.7, 0.76, 0.77], semnal: [2.0, 0.62, 0.8], buson: [-1.5, 0.95, 0.98], teava: [-2.05, 0.35, 0.5], parbriz: [[0.74, 1.18], [0.5, 1.62], 0.62] },
-  { fel: 'pompieri', motorul: 'camion', ritm: 0.6, ton: 0.62, fum: 1.8, motor: [2.4, 1.0], far: [3.12, 0.8, 0.9], stop: [-3.23, 0.74, 0.92], semnalSpate: [-3.23, 0.9, 0.92], inapoi: [-3.23, 0.6, 0.92], semnal: [3.1, 0.98, 1.08], buson: [-2.2, 0.9, 1.2], teava: [-3.3, 0.4, 0.7], parbriz: [[3.08, 1.38], [2.99, 1.92], 0.95] },
-  { fel: 'tricolor', vopsea: ['#f4f4ef', 4], motorul: 'boxer', ritm: 1.35, ton: 1.05, fum: 1, motor: [-1.6, 0.6], far: [1.98, 0.57, 0.57], stop: [-1.67, 0.42, 0.5], semnalSpate: [-1.59, 0.42, 0.62], inapoi: [-1.72, 0.42, 0.36], semnal: [2.02, 0.36, 0.6], buson: [1.25, 0.7, 0.72], teava: [-2.1, 0.2, 0.32], parbriz: [[0.72, 0.86], [0.38, 1.1], 0.52] },
-  { fel: 'lat', vopsea: ['#f26a00', 1], motorul: 'boxer', ritm: 1.3, ton: 1.1, fum: 1, motor: [-1.6, 0.6], far: [1.85, 0.65, 0.6], stop: [-2.06, 0.58, 0.54], semnalSpate: [-1.94, 0.58, 0.69], inapoi: [-2.1, 0.58, 0.38], semnal: [1.9, 0.4, 0.68], buson: [1.25, 0.74, 0.84], teava: [-2.15, 0.2, 0.5], parbriz: [[0.62, 0.94], [0.34, 1.14], 0.52] },
-  { fel: 'balena', vopsea: ['#c4140c', 0], motorul: 'boxer', ritm: 1.2, ton: 1, fum: 1.1, motor: [-1.6, 0.6], far: [1.85, 0.68, 0.62], stop: [-1.95, 0.55, 0.53], semnalSpate: [-1.86, 0.55, 0.67], inapoi: [-1.99, 0.55, 0.38], semnal: [2.0, 0.42, 0.62], buson: [1.25, 0.76, 0.78], teava: [-2.1, 0.22, 0.45], parbriz: [[0.64, 0.94], [0.28, 1.17], 0.52] },
+  { fel: 'berlina', vopsea: ['#ffcf00', 1], motorul: 'sase', ritm: 1.25, ton: 1.12, motor: [1.3, 0.75], far: [2.03, 0.6, 0.62], stop: [-2.01, 0.7, 0.5], semnalSpate: [-1.95, 0.72, 0.64], inapoi: [-2.03, 0.7, 0.35], semnal: [1.98, 0.6, 0.78], buson: [-1.45, 0.78, 0.86], parbriz: [[0.86, 0.84], [0.3, 1.15], 0.55] },
+  { fel: 'bronco', vopsea: ['#1f93a8', 2], motorul: 'v8', ritm: 1, ton: 0.92, motor: [1.35, 0.95], far: [2.02, 0.86, 0.62], stop: [-1.7, 0.86, 0.77], semnalSpate: [-1.7, 0.97, 0.77], inapoi: [-1.7, 0.76, 0.77], semnal: [2.0, 0.62, 0.8], buson: [-1.5, 0.95, 0.98], parbriz: [[0.74, 1.18], [0.5, 1.62], 0.62] },
+  { fel: 'pompieri', motorul: 'camion', ritm: 0.6, ton: 0.62, motor: [2.4, 1.0], far: [3.12, 0.8, 0.9], stop: [-3.23, 0.74, 0.92], semnalSpate: [-3.23, 0.9, 0.92], inapoi: [-3.23, 0.6, 0.92], semnal: [3.1, 0.98, 1.08], buson: [-2.2, 0.9, 1.2], parbriz: [[3.08, 1.38], [2.99, 1.92], 0.95] },
+  { fel: 'tricolor', vopsea: ['#f4f4ef', 4], motorul: 'boxer', ritm: 1.35, ton: 1.05, motor: [-1.6, 0.6], far: [1.98, 0.57, 0.57], stop: [-1.67, 0.42, 0.5], semnalSpate: [-1.59, 0.42, 0.62], inapoi: [-1.72, 0.42, 0.36], semnal: [2.02, 0.36, 0.6], buson: [1.25, 0.7, 0.72], parbriz: [[0.72, 0.86], [0.38, 1.1], 0.52] },
+  { fel: 'lat', vopsea: ['#f26a00', 1], motorul: 'boxer', ritm: 1.3, ton: 1.1, motor: [-1.6, 0.6], far: [1.85, 0.65, 0.6], stop: [-2.06, 0.58, 0.54], semnalSpate: [-1.94, 0.58, 0.69], inapoi: [-2.1, 0.58, 0.38], semnal: [1.9, 0.4, 0.68], buson: [1.25, 0.74, 0.84], parbriz: [[0.62, 0.94], [0.34, 1.14], 0.52] },
+  { fel: 'balena', vopsea: ['#c4140c', 0], motorul: 'boxer', ritm: 1.2, ton: 1, motor: [-1.6, 0.6], far: [1.85, 0.68, 0.62], stop: [-1.95, 0.55, 0.53], semnalSpate: [-1.86, 0.55, 0.67], inapoi: [-1.99, 0.55, 0.38], semnal: [2.0, 0.42, 0.62], buson: [1.25, 0.76, 0.78], parbriz: [[0.64, 0.94], [0.28, 1.17], 0.52] },
 ];
 export const TREPTE = ['P', 'R', 'N', 'D'];
 export const PE_SECUNDA = 24 / LIMITA; // din turația roții în metri pe secundă: circa 85 km/h la capăt
 const RAPORT = { D: 1, R: 3.2 }; // înapoi, roata merge de trei ori mai încet
-const USOR = 12; // m/s: până aici încetinește mașina singură, din timp
 const PLIN = 90, RALANTI = 420; // secunde cu un plin: cu pedala la podea, respectiv pe loc
 const LOC_GOL = 2; // la câți metri de vacă se oprește
 
@@ -32,7 +31,11 @@ export const OBSTACOLE = [
 // Capcane: se pot ocoli din mers, pe cealaltă bandă; mașina nu se oprește din cauza lor. Călcate, strică ceva.
 export const CAPCANE = [{ fel: 'cuie', cum: 'fereste', lung: 2.2, semn: 'cuie' }, { fel: 'noroi', cum: 'fereste', lung: 3.4, semn: 'noroi' }];
 export const SE_VEDE = 120; // la câți metri în față apare
-export const ANUNT = 95; // de aici îl vestește indicatorul și mașina începe să încetinească ușor
+export const ANUNT = 95; // de aici îl vestește indicatorul
+const TARE = 3200 * PE_SECUNDA; // m/s²: cât frânează pedala apăsată până la capăt
+const SINGURA = 9, APROAPE = 25; // m/s²: de la cât frânează mașina singură; m: de aici ajută unde trebuie mers încet
+// De la câți metri se cere frâna: după viteză, cu loc de gândit. Până atunci copilul accelerează în voie.
+export const franeazaDe = (v, bine = 0) => Math.max(10, (v * v - bine * bine) / 18 + v * 1.4);
 // Urmează mereu altceva, în altă ordine: toate o dată, amestecate, fără două la fel de rezolvat la rând. Întâi vaca, pe care o știe.
 export function creeazaObstacolele(zar = Math.random) {
   let sac = [], ultim = null;
@@ -141,7 +144,7 @@ export function creeazaMasina({ ritm = 1 } = {}) {
     M, treapta: 'P', vrea: 'P', v: 0, drum: 0, benzina: 0.6, cald: 0, frana: 0,
     vaca: null, loc: LOC_GOL, // câți metri mai sunt până la ce stă în drum și la câți se oprește mașina
     incet: null, // { x, v }: peste câți metri trebuie mers încet și cât de încet
-    panta: 0, ajuta: false, // `ajuta`: mașina a început singură să încetinească, ușor
+    panta: 0, prinde: false, // `prinde`: frâna de siguranță a intrat și ține până oprește
     // Din mers, cutia nu trece înapoi sau în parcare: întâi se oprește mașina, apoi intră treapta.
     schimba(t) { m.vrea = t; if (t === 'N') m.treapta = t; },
     // Un motor cu cutie automată pornește doar în parcare sau la liber.
@@ -158,13 +161,17 @@ export function creeazaMasina({ ritm = 1 } = {}) {
       const potrivit = m.v < 40 || (m.vrea === 'D' && m.sens > 0) || (m.vrea === 'R' && m.sens < 0);
       if (potrivit) { m.treapta = m.vrea; if (RAPORT[m.vrea] && m.sens !== (m.vrea === 'R' ? -1 : 1)) m.v = 0; } else frana = Math.max(frana, 0.8);
     }
-    // Întâi încetinește ușor, din timp: partea grea a frânării e a copilului. Dacă el nu frânează, mașina se oprește singură, tare, abia lângă obstacol.
-    m.ajuta = false;
+    // Mașina merge cât apasă copilul până aproape de obstacol. Ce o oprește are frâna singură abia la capăt; unde trebuie doar mers încet, ajută puțin.
     const iute = m.v * PE_SECUNDA, blocat = m.vaca !== null && m.sens > 0;
+    if (!blocat || iute < 1.5) m.prinde = false;
     if (iute > 0 && m.sens > 0) {
-      const x = blocat ? m.vaca - m.loc : m.incet?.x, bun = blocat ? USOR : (m.incet?.v ?? 0) * 1.45;
-      if (x < ANUNT && iute > bun) { m.ajuta = true; frana = Math.max(frana, 0.21); }
-      if (blocat && (x <= 0 || iute * iute > 2 * 6.5 * x)) frana = 1;
+      if (blocat) {
+        const x = m.vaca - m.loc, cere = x > 0 ? (iute * iute) / (2 * Math.max(0.1, x - Math.min(2, iute * 0.2))) : Infinity; // cât trebuie frânat ca să stea la loc (țintește puțin înainte: motorul mai împinge)
+        if (cere > SINGURA) m.prinde = true;
+        if (m.prinde) frana = Math.min(1, Math.max(0.45, cere / TARE));
+        // Apăsată de copil la semn, frâna se dozează: oricât de devreme, mașina ajunge lângă obstacol.
+        else if (frana > 0 && x < franeazaDe(iute)) frana = Math.min(frana, Math.max(0.15, cere / TARE));
+      } else if (m.incet?.x < APROAPE && iute > m.incet.v * 1.45) frana = Math.max(frana, 0.21);
     }
     m.frana = frana;
     if (frana > 0.1) gaz = 0;

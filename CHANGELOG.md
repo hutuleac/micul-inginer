@@ -4,6 +4,14 @@ Ce s-a schimbat în joc, cu cele mai noi sus. Între paranteze e commitul, pentr
 
 ## 28 decembrie 2026
 
+### Mașina mea: frânare mai târziu, camera rămâne în spate, fără fum
+- Mașina accelerează cât apasă copilul până aproape de obstacol. Nu mai încetinește singură de la distanță; frâna de siguranță intră abia la capăt.
+- Cercul de pe frână apare după viteză, mai aproape de obstacol. Oricât de devreme frânează copilul atunci, mașina se oprește lângă obstacol, nu departe de el.
+- Unde trebuie mers încet (prag, groapă, curbă) și la cuie sau noroi, mașina ajută doar pe ultimii metri.
+- Cât e în D, camera rămâne în spate, și când mașina stă. Trece în lateral doar în parcare, înapoi, la pompă și la reparat.
+- La obstacol, camera doar urcă puțin, fără să se mai întoarcă.
+- Fără fum din țeavă și de la frâne; praful de derapaj e mult mai puțin.
+
 ### Mașina mea: cinci reparații la drum
 - Din când în când se strică ceva: mașina oprește singură, camera se apropie și copilul repară, trăgând sau atingând.
 - **Pană**, dacă trece peste cuie: scoate cuiul, pune peticul, umflă roata cu pompa.

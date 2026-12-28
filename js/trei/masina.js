@@ -12,7 +12,7 @@ import { drumul } from './masina-cale.js';
 import { luminile, pompa, ploaia } from './masina-piese.js';
 import { obstacolul, indicatorul, campul, curcubeul, GROPI } from './masina-drum.js';
 import { creeazaAtelierul, roataMoale } from './masina-reparatii.js';
-import { MASINI, TREPTE, PE_SECUNDA, deFel, creeazaMasina, creeazaCutia, creeazaDrumul, creeazaVremea, creeazaCalea, trecere, lungimeaTrecerii, sePoateTrece, vopseleleMasinii, SE_VEDE, ANUNT, BANDA } from '../masina.js';
+import { MASINI, TREPTE, PE_SECUNDA, deFel, creeazaMasina, creeazaCutia, creeazaDrumul, creeazaVremea, creeazaCalea, trecere, lungimeaTrecerii, sePoateTrece, vopseleleMasinii, SE_VEDE, ANUNT, franeazaDe, BANDA } from '../masina.js';
 import { semn, maneta, PAS_TREAPTA, indicator } from '../desen-masina.js';
 import { peEcran, LIMITA } from '../turatie.js';
 import { creeazaCalitatea } from '../calitate.js';
@@ -32,9 +32,9 @@ const CADRE = {
   spate: { a: -0.62, d: 2.7, h: 0.42, dx: 0.1, x: 0, jos: 0.13 },
   parbriz: { a: 0.92, d: 1.75, h: 0.4, dx: 0.1, x: 0.12, jos: 0.1 },
   mers: { a: -1.3, d: 2.75, h: 0.5, dx: 0, x: 0.35, jos: 0.02 }, // din spate, cât merge
-  drum: { a: -1.2, d: 3.3, h: 0.85, dx: 0.06, x: 0.85, jos: -0.1 }, // tot din spate, mai de sus: se vede ce stă pe drum
+  drum: { a: -1.3, d: 3.3, h: 0.85, dx: 0.06, x: 0.85, jos: -0.1 }, // tot din spate, mai de sus: se vede ce stă pe drum
   tunel: { a: -1.44, d: 2.6, h: 0.3, dx: 0, x: 0.3, jos: 0.04 }, // prin poartă și sub boltă
-  pesteCabina: { a: -0.72, d: 3.1, h: 1.05, dx: 0, x: 0.42, jos: -0.08 }, // la fel, la o mașină înaltă: ce e aproape de bot nu se ascunde după cabină
+  pesteCabina: { a: -1.3, d: 3.1, h: 1.95, dx: 0, x: 0.42, jos: -0.1 }, // la fel, la o mașină înaltă: ce e aproape de bot nu se ascunde după cabină
 };
 // Motorul e prins de cameră. `mic` și `mare`: locul (în pixelii scenei), mărimea și mijlocul lui; `rot`: cum e întors, ca să se vadă pistoanele.
 const Z_MOTOR = -4, PE_UNITATE = 347;
@@ -169,9 +169,9 @@ export function porneste(svg, panza, { voce }) {
   let rep = null; // reparația de acum, dacă e una
   aduce(nr);
 
-  let timpul = 0, u = 200, rotit = 0, palete = 0, prins = 0, fierbinte = 0, apasat = 0, dinainte = 'oprit', fumat = 0;
+  let timpul = 0, u = 200, rotit = 0, palete = 0, prins = 0, fierbinte = 0, apasat = 0, dinainte = 'oprit';
   let tinut = false, tras = null, tine = 0, pedala = 0, peFrana = false, frana = 0, joacaGaz = null, joacaFrana = null, scartait = false, vDinainte = 0;
-  let farul = false, noapte = 0, sterg = false, semnal = 0, clipa = 0, aprins = false, bip = 0, cadrul = 'tot', pePrivire = 0, girofar = 0, alim = null, plinCat = 0, treaptaArat = -1, inMers = false, opritDe = 0; // `semnal`: -1 stânga, 1 dreapta, 0 stins
+  let farul = false, noapte = 0, sterg = false, semnal = 0, clipa = 0, aprins = false, bip = 0, cadrul = 'tot', pePrivire = 0, girofar = 0, alim = null, plinCat = 0, treaptaArat = -1, dinSpate = false, inMers = false, opritDe = 0; // `semnal`: -1 stânga, 1 dreapta, 0 stins
   const incercat = new Set(), k = {}, puncte = {};
   for (const x of Object.keys(CADRE.tot)) k[x] = { x: CADRE.tot[x], v: 0 };
   const lung = { x: L0, v: 0 }, privire = { x: 0, v: 0 }; // `privire`: camera merge cu banda
@@ -185,7 +185,7 @@ export function porneste(svg, panza, { voce }) {
   function planifica(date = urmeaza(), dupa = date.dupa) { pana = { ...date, la: m.drum + dupa }; cale.pune(pana, pana.la + nas()); }
   planifica();
   let asteaptaBecul = false;
-  const sta = () => ob && m.vaca !== null && m.v === 0 && m.treapta === 'D' && m.vaca <= m.loc + 0.5; // mașina așteaptă din cauza lui
+  const sta = () => ob && m.vaca !== null && m.v === 0 && m.treapta === 'D' && m.vaca <= m.loc + 3; // mașina așteaptă din cauza lui; frâna singură o poate opri cu puțin înainte
   function aparObstacol(date) {
     const o = (facute[date.fel] ??= obstacolul(date.fel));
     ob = { ...date, o, x: date.la - m.drum, t: 0, cat: 0, jos: 0, fuge: false, liber: false, iute: false, singur: false, banda, ude: new Set() };
@@ -494,15 +494,6 @@ export function porneste(svg, panza, { voce }) {
     if (girofar > 0) sunet.bucla('sirena', 0.5 + 0.5 * Math.sin(timpul * 4));
   }
   const loc = new T.Vector3(), spre = new T.Vector3();
-  function iesFumul(s, vx) {
-    const M = m.M, des = Math.min(1, M.gaze * 1.8 * Math.sqrt(d.fum));
-    fumat += s * (M.stare === 'pornit' ? 4 + 14 * M.gaze * d.fum : M.stare === 'demaror' && M.n > 450 ? 10 : 0); // abia se vede, cerut de părinte
-    car.localToWorld(loc.set(...d.teava));
-    for (; fumat > 1; fumat--) fum.pune(loc, { cat: 1, raza: 0.05, marime: 0.3 + 0.2 * des, culoare: des > 0.2 ? '#9a9da0' : '#d3d6d8', tare: 0.28, sus: 0.3, iute: 0.06 + 0.16 * Math.random(), durata: 0.9, spre: spre.set(-(0.5 + 1.3 * des) * (0.6 + 0.6 * Math.random()) - vx * 0.3, 0.1 + 0.5 * des * Math.random(), 0.12) });
-    // Discurile încinse scot fum cât freacă.
-    if (m.frana > 0.5 && m.v > 1200 && Math.random() < s * 8) { const r = roti[Math.floor(Math.random() * roti.length)]; r.getWorldPosition(loc); loc.z = Math.abs(loc.z) + 0.15; fum.pune(loc, { cat: 1, raza: 0.1, marime: 0.3, culoare: '#d5d8da', tare: 0.25, sus: 0.6, iute: 0.15, durata: 1, spre: spre.set(-vx * 0.5, 0, 0) }); }
-    fum.cadru(s);
-  }
   function camera(s) {
     if (pePrivire > 0 && (pePrivire -= s) <= 0) cadrul = m.vrea === 'R' ? 'spate' : 'tot';
     // Cât e ceva de rezolvat în față, camera se întoarce să se vadă.
@@ -513,8 +504,11 @@ export function porneste(svg, panza, { voce }) {
     // Când pleacă, trece în spatele mașinii; se întoarce din lateral după ce s-a oprit de tot.
     const merge = m.treapta === 'D' && (inMers ? m.v > 60 : m.v > 150 && pedala > 0.2);
     opritDe = merge ? 0 : opritDe + s;
-    if (merge ? !inMers : inMers && opritDe > 0.7) { inMers = merge; intoarce(); }
-    const c = CADRE[subBolta && inMers ? 'tunel' : inFata ? (cutie.max.y > 2 && ob.cum !== 'ocoleste' ? 'pesteCabina' : 'drum') : pePrivire > 0 ? cadrul : inMers && cadrul === 'tot' ? 'mers' : cadrul];
+    if (merge ? !inMers : inMers && opritDe > 0.7) inMers = merge;
+    // Camera rămâne în spate cât e în D, și oprită: lateral doar în P, R sau N, la pompă și la reparat.
+    const spate = m.treapta === 'D' && m.M.stare === 'pornit' && (dinSpate || merge);
+    if (spate !== dinSpate) { dinSpate = spate; intoarce(); }
+    const c = CADRE[subBolta && dinSpate ? 'tunel' : inFata ? (cutie.max.y > 2 && ob.cum !== 'ocoleste' ? 'pesteCabina' : 'drum') : pePrivire > 0 ? cadrul : dinSpate && cadrul === 'tot' ? 'mers' : cadrul];
     if (acasa && !rotEu) { const la = Math.round(rot.x / (2 * Math.PI)) * 2 * Math.PI; if (Math.abs(apropie(rot, la, 3, s) - la) < 0.002) { rot.x = rot.v = 0; acasa = false; } }
     for (const x of Object.keys(k)) apropie(k[x], c[x], 3, s);
     apropie(lung, L0, 4, s);
@@ -577,7 +571,7 @@ export function porneste(svg, panza, { voce }) {
   }
 
   // Trebuie frânat acum? Se arată pe pedală cât mașina merge mai repede decât ar trebui pentru ce urmează.
-  const deFranat = () => !!ob && !rep && m.treapta === 'D' && ob.x > -ob.lung * 0.6 && ob.x < ANUNT && ((m.vaca !== null && m.v * PE_SECUNDA > 3) || (ob.bine && m.v * PE_SECUNDA > ob.bine + 1));
+  const deFranat = () => !!ob && !rep && m.treapta === 'D' && ob.x > -ob.lung * 0.6 && (ob.deAproape ||= ob.x < franeazaDe(m.v * PE_SECUNDA, ob.bine)) && ((m.vaca !== null && m.v * PE_SECUNDA > 3) || (ob.bine && m.v * PE_SECUNDA > ob.bine + 1));
   const laTunel = () => ob?.fel === 'tunel' && ob.x < 70 && ob.x > -ob.lung;
   let vestit = null;
   // Vestirea: indicatorul mare din dreapta, care crește cât ne apropiem, și cel de pe margine.
@@ -689,7 +683,7 @@ export function porneste(svg, panza, { voce }) {
       // Forța din curbă: mașina se apleacă; prea repede, îi fug roțile spre marginea din afară, apoi revine.
       const k = cale.curbura(m.drum) * iute * iute;
       if (Math.abs(k) > 3.4 && !ob.iute) { ob.iute = true; sunet.scrasnet(); }
-      if (ob.iute && Math.abs(k) > 2) for (const r of roti) if (Math.random() < s * 25) fum.pune(r.getWorldPosition(loc).setY(car.position.y + 0.08), { cat: 1, raza: 0.15, marime: 0.7, culoare: '#cfc6b4', tare: 0.45, sus: 0.6, iute: 0.3, durata: 0.9, spre: spre.set(-iute * 0.3, 0, 0) });
+      if (ob.iute && Math.abs(k) > 2) for (const r of roti) if (Math.random() < s * 6) fum.pune(r.getWorldPosition(loc).setY(car.position.y + 0.08), { cat: 1, raza: 0.1, marime: 0.45, culoare: '#cfc6b4', tare: 0.25, sus: 0.6, iute: 0.3, durata: 0.9, spre: spre.set(-iute * 0.3, 0, 0) });
     }
     if (ob.fel === 'deal' && u > 0.5 && !ob.ude.has('varf')) { ob.ude.add('varf'); if (preaIute) { ob.iute = true; hop(3.4); sunet.boing(); } }
     if (m.incet && ob.x < -ob.lung * (ob.fel === 'curba' || ob.fel === 'deal' ? 0.7 : 1) - lungime() * 0.5) { m.incet = null; bucuros(); }
@@ -790,7 +784,7 @@ export function porneste(svg, panza, { voce }) {
     bord.pulsLumina(M.stare === 'oprit' && !alim && m.benzina && (!rep || rep.faza === 'start') ? 0.9 + 0.8 * Math.sin(timpul * 5) : 0.8);
     sunete(nVechi);
     abur(s);
-    iesFumul(s, vx);
+    fum.cadru(s);
     L.cerul.cadru(timpul);
     camera(s);
     ochi.lookAt(tinta);
