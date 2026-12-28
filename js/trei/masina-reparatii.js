@@ -18,6 +18,22 @@ const FACE = {
     const g = grup(cilindru(0.055, 0.46, M.rosu, [0, 0, 0], 'y', 0.055, 24), rotunjit(0.36, 0.04, 0.16, 0.015, M.otelInchis, [0, -0.25, 0]), cilindru(0.065, 0.03, M.crom, [0, 0.235, 0], 'y', 0.065, 24), maner);
     return Object.assign(g, { maner });
   },
+  // Cricul în foarfecă și cheia în cruce; `maner` e partea care se apasă, ca la pompă.
+  cric() {
+    // Originea e la talpă; `inalt` îl ridică până sub prag. Mânerul e în lateral.
+    const foarfeca = grup([-1, 1].flatMap((k) => [-1, 1].map((v) => cutie(0.53, 0.035, 0.09, M.otelInchis, [k * 0.065, 0.5 + v * 0.25, 0], [0, 0, k * v * -1.317])))), sus = rotunjit(0.22, 0.05, 0.14, 0.015, M.rosu);
+    const maner = grup(cilindru(0.014, 0.24, M.crom, [-0.2, 0.19, 0], 'x', 0.014, 10), cilindru(0.03, 0.14, M.negru, [-0.33, 0.19, 0], 'y', 0.03, 14));
+    const g = grup(rotunjit(0.38, 0.045, 0.18, 0.015, M.rosu, [0, 0.022, 0]), foarfeca, sus, maner);
+    const inalt = (h) => { foarfeca.scale.y = h; sus.position.y = h; };
+    inalt(0.3);
+    return Object.assign(g, { maner, inalt });
+  },
+  cheie() {
+    const maner = grup(cilindru(0.022, 0.5, M.crom, [0, 0, 0], 'y', 0.022, 12), cilindru(0.022, 0.5, M.crom, [0, 0, 0], 'x', 0.022, 12), [[0, 0.25], [0, -0.25], [0.25, 0], [-0.25, 0]].map(([x, y]) => cilindru(0.042, 0.08, M.otelInchis, [x, y, 0], 'z', 0.042, 6)));
+    return Object.assign(grup(maner), { maner });
+  },
+  // Tăietura din cauciuc: pânza ruptă se vede deschisă pe negru.
+  ruptura: () => grup([[-0.07, 0, 0.7], [-0.022, 0.012, -0.8], [0.028, -0.008, 0.8], [0.075, 0.008, -0.7]].map(([x, y, r]) => cutie(0.07, 0.022, 0.03, PETIC2, [x, y, 0], [0, 0, r]))),
   burete: () => grup(rotunjit(0.36, 0.22, 0.14, 0.05, BURETE), sir(9, (i) => bila(0.018 + 0.008 * (i % 3), PORI, [-0.13 + ((i * 0.618) % 1) * 0.27, -0.07 + ((i * 0.4142) % 1) * 0.15, 0.066], [1, 1, 0.4]))),
   stropitoare: () => grup(cilindru(0.13, 0.24, M.albastru, [0, 0, 0], 'y', 0.115, 28), inel(0.118, 0.012, M.crom, [0, 0.12, 0], [Math.PI / 2, 0, 0]), teava([[-0.1, -0.05, 0], [-0.22, 0.04, 0], [-0.33, 0.17, 0]], 0.024, M.albastru), cilindru(0.05, 0.02, M.crom, [-0.33, 0.17, 0], 'y', 0.05, 20), teava([[0.1, 0.1, 0], [0.25, 0.12, 0], [0.24, -0.06, 0], [0.12, -0.08, 0]], 0.018, M.albastru)),
   bidon: () => grup(rotunjit(0.24, 0.3, 0.12, 0.03, M.negru), rotunjit(0.17, 0.13, 0.13, 0.01, M.galben, [0.01, -0.05, 0]), cilindru(0.03, 0.05, M.galben, [0.01, -0.03, 0.066], 'z', 0.03, 18), teava([[-0.07, 0.13, 0], [-0.16, 0.17, 0], [-0.33, 0.17, 0]], 0.026, M.galben), teava([[0.02, 0.15, 0], [0.09, 0.2, 0], [0.15, 0.12, 0], [0.13, 0, 0]], 0.018, M.negru)),
@@ -115,14 +131,17 @@ export function creeazaAtelierul({ L, masa }) {
     });
   }
   // Pompa: fiecare apăsare pe mâner sau fiecare tras în jos umflă puțin.
-  function pompeaza(u, lovituri, umfla) {
+  // La cheie (`invarte`) fiecare apăsare o rotește, în loc s-o coboare.
+  function pompeaza(u, lovituri, umfla, { invarte = false } = {}) {
     let n = 0, sus = null, ocupat = false, singura = 0;
     const pas = { gata: false };
     function loveste() {
       if (ocupat || n >= lovituri) return;
       ocupat = true; n++;
       sunet.pompa();
-      gsap.timeline({ onComplete() { ocupat = false; if (n >= lovituri) pas.gata = true; } }).to(u.o.maner.position, { y: -0.17, duration: 0.16, ease: 'power2.in' }).call(() => umfla(n / lovituri)).to(u.o.maner.position, { y: 0, duration: 0.24, ease: 'power1.out' });
+      const gata = () => { ocupat = false; if (n >= lovituri) pas.gata = true; };
+      if (invarte) { gsap.timeline({ onComplete: gata }).to(u.o.maner.rotation, { z: -n * 1.05, duration: 0.3, ease: 'power2.inOut' }).call(() => umfla(n / lovituri)).to({}, { duration: 0.1 }); return; }
+      gsap.timeline({ onComplete: gata }).to(u.o.maner.position, { y: -0.17, duration: 0.16, ease: 'power2.in' }).call(() => umfla(n / lovituri)).to(u.o.maner.position, { y: 0, duration: 0.24, ease: 'power1.out' });
     }
     return Object.assign(pas, {
       incepe(q) { sus = null; if (aproape(q, u) < 190) { sus = q.y; loveste(); } },
@@ -201,7 +220,7 @@ export function creeazaAtelierul({ L, masa }) {
     },
     ascunde() { const u = tot[tot.length - 1]; u.g.visible = false; },
     pleaca() { cabluri.forEach((o) => { o.visible = false; }); tot.forEach((u) => { if (u.g.visible) u.dispare(); }); },
-    scoate() { pasi.forEach((p) => p.opreste?.()); tot.forEach((u) => { gsap.killTweensOf(u); if (u.o.maner) gsap.killTweensOf(u.o.maner.position); gsap.killTweensOf(u.g.rotation); }); g.traverse((o) => o.geometry?.dispose()); masa.remove(g); pasi = []; },
+    scoate() { pasi.forEach((p) => p.opreste?.()); tot.forEach((u) => { gsap.killTweensOf(u); if (u.o.maner) gsap.killTweensOf([u.o.maner.position, u.o.maner.rotation]); gsap.killTweensOf(u.g.rotation); }); g.traverse((o) => o.geometry?.dispose()); masa.remove(g); pasi = []; },
   };
 }
 
@@ -214,10 +233,25 @@ export function roataMoale(roata) {
   const r = {
     nod: roata, raza: roata.userData.roata, lateral: c.max.z - roata.getWorldPosition(new T.Vector3()).z + roata.position.z,
     pune(cat) { roata.position.y = y0 - 0.055 * cat; umflatura.visible = cat > 0.05; umflatura.scale.y = 0.04 * cat; umflatura.position.y = 0.03 * cat; },
-    // Peticul rămâne pe roată și se învârte cu ea.
-    lipeste(loc) { petic = FACE.petic(); petic.scale.setScalar(0.62); petic.position.copy(loc); roata.parent.add(petic); roata.attach(petic); },
+    // Peticul și tăietura rămân pe roată și se învârt cu ea; `loc` e în lume, și pe banda stângă.
+    lipeste(loc) { petic = FACE.petic(); petic.scale.setScalar(0.62); petic.position.copy(roata.parent.worldToLocal(loc.clone())); roata.parent.add(petic); roata.attach(petic); },
+    taie(loc) { petic = FACE.ruptura(); petic.position.copy(roata.parent.worldToLocal(loc.clone())); roata.parent.add(petic); roata.attach(petic); },
     scoate() { r.pune(0); umflatura.removeFromParent(); },
-    curata() { r.scoate(); petic?.removeFromParent(); },
+    curata() { r.scoate(); petic?.removeFromParent(); roata.visible = true; },
   };
   return r;
+}
+
+// Copia roții, ca unealtă: cu geometria ei (`scoate` o eliberează), întoarsă cum se vede acum și cu raza de `raza` pixeli.
+export function roataUnealta(roata, ochi, raza) {
+  const c = roata.clone(true);
+  c.traverse((o) => { if (o.geometry) o.geometry = o.geometry.clone(); });
+  c.visible = true;
+  c.position.set(0, 0, 0);
+  c.quaternion.copy(ochi.quaternion).invert().multiply(roata.getWorldQuaternion(ochi.quaternion.clone()));
+  roata.getWorldScale(c.scale);
+  c.position.sub(new T.Box3().setFromObject(c).getCenter(new T.Vector3()));
+  const g = grup(c);
+  g.scale.setScalar(raza / PE_UNITATE / roata.userData.roata);
+  return g;
 }

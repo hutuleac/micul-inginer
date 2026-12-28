@@ -118,13 +118,13 @@ test('obstacolele: vaca întâi, apoi toate, amestecate, niciodată două de ace
   assert.ok(ordini.size > 25);
 });
 
-test('defectele: rare, întâi pana, toate cinci pe rând, fiecare cu cauza lui pe drum', () => {
+test('defectele: rare, întâi pana, toate șapte pe rând, fiecare cu cauza lui pe drum', () => {
   for (let j = 0; j < 40; j++) {
     const urmatorul = creeazaDrumul(), l = Array.from({ length: 120 }, urmatorul), unde = l.flatMap((o, i) => (o.defect ? [i] : [])), fel = unde.map((i) => l[i].defect);
     assert.equal(unde[0], 4);
-    assert.equal(fel[0], 'pana');
+    assert.deepEqual(fel.slice(0, 3), ['pana', 'rupta', 'moale']); // cele de la roată întâi, ca să nu se aștepte mult
     unde.slice(1).forEach((x, i) => { const cat = x - unde[i]; assert.ok(cat >= 6 && cat <= 8, `${cat}`); assert.notEqual(fel[i + 1], fel[i]); });
-    assert.equal(new Set(fel.slice(0, 5)).size, 5);
+    assert.equal(new Set(fel.slice(0, 7)).size, 7);
     for (const i of unde) { assert.equal(l[i].fel, DEFECTE.find((d) => d.fel === l[i].defect).peste); assert.ok(l[i].dupa > SE_VEDE && l[i].semn !== null); }
   }
 });

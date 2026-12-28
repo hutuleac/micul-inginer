@@ -4,6 +4,12 @@ Ce s-a schimbat în joc, cu cele mai noi sus. Între paranteze e commitul, pentr
 
 ## 28 decembrie 2026
 
+### Mașina mea: roată moale și roată ruptă
+- După pietriș, roata se poate dezumfla: se umflă cu pompa.
+- După groapă, roata se poate rupe: ridici mașina pe cric, scoți roata, pui alta și strângi cu cheia.
+- Pana de la cuie rămâne: scos cuiul, petic, pompă. Roata ruptă și cea moale vin imediat după prima pană.
+- Reparat: pe banda stângă, peticul apărea alături de roată.
+
 ### Mașina mea: semnalizările jos
 - Săgețile sunt mari, jos, în stânga și în dreapta, deasupra bordului.
 - Merg oricând. Dacă banda nu e liberă sau mașina stă, săgeata clipește și mașina trece singură când se poate; apăsată iar, se anulează.

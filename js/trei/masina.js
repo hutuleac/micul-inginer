@@ -11,7 +11,7 @@ import { creeazaPraful } from './particule.js';
 import { drumul } from './masina-cale.js';
 import { luminile, pompa, ploaia } from './masina-piese.js';
 import { obstacolul, indicatorul, campul, curcubeul, GROPI } from './masina-drum.js';
-import { creeazaAtelierul, roataMoale } from './masina-reparatii.js';
+import { creeazaAtelierul, roataMoale, roataUnealta } from './masina-reparatii.js';
 import { MASINI, TREPTE, PE_SECUNDA, deFel, creeazaMasina, creeazaCutia, creeazaDrumul, creeazaVremea, creeazaCalea, trecere, lungimeaTrecerii, sePoateTrece, vopseleleMasinii, SE_VEDE, ANUNT, franeazaDe, BANDA } from '../masina.js';
 import { semn, maneta, PAS_TREAPTA, indicator } from '../desen-masina.js';
 import { peEcran, LIMITA } from '../turatie.js';
@@ -278,7 +278,7 @@ export function porneste(svg, panza, { voce }) {
     if (ob?.cum === 'claxon' && !ob.fuge && ob.x < 30 && ob.x > 0) { ob.fuge = true; ob.t = 0; gsap.delayedCall(0.35, { vaca: sunet.vaca, oi: sunet.oaie, rate: sunet.mac }[ob.fel]); elibereaza(cerinta()); }
   }
   // Semnalizare spre banda cealaltă, încă netrecută: rămâne până trece sau până e anulată.
-  const ceruta = () => semnal !== 0 && (semnal < 0 ? 1 : 0) !== banda;
+  const ceruta = () => semnal !== 0 && m.treapta === 'D' && (semnal < 0 ? 1 : 0) !== banda && clipa < 20; // în parcare sau uitată, ticăitul nu ține la nesfârșit
   // Semnalizarea spune încotro trecem; mașina schimbă banda abia după ea.
   function semnalizeaza(parte) {
     if (trec) return;
@@ -375,8 +375,9 @@ export function porneste(svg, panza, { voce }) {
   }
 
   // ---- reparațiile: se vede ce s-a stricat, mașina oprește singură, camera se apropie, iar uneltele apar ----
-  let moaleCat = 0, caldura = 0, apropiat = 0, vedere = null, aproapeDe = 0; // `caldura`: 0–1, cât de încins e motorul
-  const CERE = { pana: 'masina-pana', incins: 'masina-incins', baterie: 'masina-baterie', murdar: 'masina-murdar', bec: 'masina-bec' };
+  let ridicat = 0, moaleCat = 0, caldura = 0, apropiat = 0, vedere = null, aproapeDe = 0; // `caldura`: 0–1, cât de încins e motorul
+  const CERE = { pana: 'masina-pana', incins: 'masina-incins', baterie: 'masina-baterie', murdar: 'masina-murdar', bec: 'masina-bec', moale: 'masina-moale', rupta: 'masina-rupta' };
+  const ROTI = ['pana', 'moale', 'rupta']; // ce lasă roata din față turtită
   const RAR = 1388; // pixeli pentru un metru aflat la un metru de cameră
   const langaMasina = (x, y, z) => tabla.localToWorld(new T.Vector3(x, y, z));
   function strica(fel) {
@@ -385,7 +386,7 @@ export function porneste(svg, panza, { voce }) {
     rep = { fel, t: 0, faza: 'merge' };
     if (ceruta()) semnal = 0;
     if (cerut && cerut !== 'masina-cere') gata(cerut);
-    if (fel === 'pana') {
+    if (ROTI.includes(fel)) {
       moale?.curata();
       moale = roataMoale(roti.filter((r) => r.position.z > 0).sort((a, b) => b.position.x - a.position.x)[0]);
       sunet.poc(); sunet.fas();
@@ -397,17 +398,42 @@ export function porneste(svg, panza, { voce }) {
     murdar() { const [[x0, y0], [x1, y1]] = d.parbriz; return { p: langaMasina((x0 + x1) / 2, (y0 + y1) / 2, 0), a: 1.12, e: 0.42, d: 2.5 + d.parbriz[2] * 1.4, x: 480, y: 330 }; },
     bec() { return { p: langaMasina(...d.far), a: 0.95, e: 0.12, d: 2.7, x: 430, y: 330 }; },
   };
+  const umfla = (at, ventil) => {
+    const p = at.unealta(at.FACE.pompa(), { x: 800, y: 350 }), f = at.cablu(MAT.cauciuc, () => ({ x: p.x - 18, y: p.y + 70 }), () => L.peEcran(ventil), 60);
+    at.adauga(() => { f.cadru(); f.o.visible = p.g.visible && p.s > 0.5; });
+    return at.pompeaza(p, 5, (cat) => { rep.umplu = cat; });
+  };
   const ATELIER = {
+    // Numai dezumflată: se umflă la loc.
+    moale(at) {
+      const w = rep.roata, ventil = new T.Vector3(car.position.x + w.x + w.raza * 0.5, w.y - w.raza * 0.3, car.position.z + w.fata);
+      return [() => umfla(at, ventil)];
+    },
+    // Ruptă: ridicată pe cric, scoasă, alta în loc, strânsă cu cheia; mașina coboară la plecare.
+    rupta(at) {
+      const g = moale, nod = g.nod, butuc = () => nod.getWorldPosition(new T.Vector3()), la = () => L.peEcran(butuc());
+      const copia = () => { const a = la(), b = L.peEcran(butuc().add(new T.Vector3(0, g.raza, 0))); return roataUnealta(nod, ochi, Math.hypot(a.x - b.x, a.y - b.y)); };
+      // Cricul stă pe asfalt, sub prag, în spatele roții, și urcă odată cu mașina până la plecare.
+      const langa = (y) => { const b = butuc(); return L.peEcran(new T.Vector3(b.x - g.raza * 1.45, y, car.position.z + g.lateral)); };
+      const cric = () => {
+        const sol = langa(0), prag = sol.y - langa(g.raza * 0.62).y, urca = sol.y - langa(0.1).y, u = at.unealta(at.FACE.cric(), { x: Math.max(150, sol.x), y: sol.y });
+        const pune = () => u.o.inalt((prag + urca * ridicat) / 347);
+        pune(); at.adauga(pune);
+        return at.pompeaza(u, 4, (cat) => { rep.sus = cat; });
+      };
+      return [
+        cric,
+        () => { const veche = at.unealta(copia(), la(), { apare: false }); rep.umplu = 1; moaleCat = 0; g.pune(0); nod.visible = false; return at.duce([{ u: veche, spre: { x: la().x + 260, y: la().y + 60 }, scos() { sunet.scartie(); } }]); },
+        () => { g.curata(); nod.visible = false; const noua = at.unealta(copia(), { x: 830, y: 390 }); return at.duce([{ u: noua, la, facut() { nod.visible = true; at.ascunde(); sunet.prinde(); } }]); },
+        () => at.pompeaza(at.unealta(at.FACE.cheie(), la()), 3, () => sunet.clic(), { invarte: true }),
+      ];
+    },
     pana(at) {
       const gol = moale, w = rep.roata, u = 0.5, gaura = new T.Vector3(car.position.x + w.x + w.raza * 0.83 * Math.cos(u), w.y + w.raza * 0.83 * Math.sin(u), car.position.z + w.fata), ventil = new T.Vector3(car.position.x + w.x + w.raza * 0.5, w.y - w.raza * 0.3, car.position.z + w.fata), la = () => L.peEcran(gaura), cui = at.unealta(at.FACE.cui(), la());
       return [
         () => at.duce([{ u: cui, spre: { x: la().x + 210, y: la().y - 120 }, scos() { sunet.fas(); } }]),
         () => at.duce([{ u: at.unealta(at.FACE.petic(), { x: 790, y: 330 }), la, facut() { sunet.prinde(); gol.lipeste(gaura); at.ascunde(); } }]),
-        () => {
-          const p = at.unealta(at.FACE.pompa(), { x: 800, y: 350 }), f = at.cablu(MAT.cauciuc, () => ({ x: p.x - 18, y: p.y + 70 }), () => L.peEcran(ventil), 60);
-          at.adauga(() => { f.cadru(); f.o.visible = p.g.visible && p.s > 0.5; });
-          return at.pompeaza(p, 5, (cat) => { rep.umplu = cat; });
-        },
+        () => umfla(at, ventil),
       ];
     },
     murdar(at) {
@@ -449,13 +475,15 @@ export function porneste(svg, panza, { voce }) {
     rep.t += s;
     // Întâi se simte că nu mai merge bine, apoi mașina oprește singură.
     // Dacă trece pe cealaltă bandă, termină întâi.
-    if (rep.faza === 'merge' && rep.t > ({ pana: 1.5, incins: 1.2 }[rep.fel] ?? 0.7) && (!trec || m.v < 300 || rep.t > 5)) { rep.faza = 'opreste'; ridica(); lasaFrana(); if (m.vrea !== 'P') m.schimba('P'); indiciu.opreste(); }
+    if (rep.faza === 'merge' && rep.t > ({ pana: 1.5, moale: 1.5, incins: 1.2 }[rep.fel] ?? 0.7) && (!trec || m.v < 300 || rep.t > 5)) { rep.faza = 'opreste'; ridica(); lasaFrana(); if (m.vrea !== 'P') m.schimba('P'); indiciu.opreste(); }
     if (rep.faza === 'opreste' && m.v === 0 && !trec) {
       rep.faza = 'apropie'; rep.t = 0;
       intoarce(); cadrul = 'tot'; pePrivire = 0;
       if (rep.fel === 'incins') { m.M.opreste(); vreaMare = 1e9; } else vreaMare = 0;
-      if (moale && rep.fel === 'pana') { const r = moale.nod.position; rep.roata = { x: r.x, y: moale.raza, z: r.z, raza: moale.raza, fata: moale.lateral }; }
-      vedere = VEDERI[rep.fel]?.() ?? null; aproapeDe = 1;
+      if (moale && ROTI.includes(rep.fel)) { const r = moale.nod.position; rep.roata = { x: r.x, y: moale.raza, z: r.z, raza: moale.raza, fata: moale.lateral }; }
+      // Tăietura se pune abia acum, cu roata oprită: mereu în același loc, la vedere.
+      if (rep.fel === 'rupta') { const n = moale.nod.getWorldPosition(new T.Vector3()); moale.taie(n.add(new T.Vector3(moale.raza * 0.82 * Math.cos(0.5), moale.raza * 0.82 * Math.sin(0.5), moale.lateral - moale.nod.position.z + 0.02))); }
+      vedere = VEDERI[ROTI.includes(rep.fel) ? 'pana' : rep.fel]?.() ?? null; aproapeDe = 1;
     }
     if (rep.faza === 'apropie' && rep.t > 1.7) {
       rep.faza = 'lucru';
@@ -466,9 +494,9 @@ export function porneste(svg, panza, { voce }) {
       cere(CERE[rep.fel], true);
     }
     if (rep.faza === 'lucru') { const i = rep.at.pas; rep.at.cadru(s, timpul); if (rep?.at && rep.at.pas !== i) indiciu.asteapta(); }
-    if (rep.fel === 'pana') { const vrea = rep.umplu === undefined ? 1 : 1 - rep.umplu; moaleCat += (vrea - moaleCat) * Math.min(1, s * (rep.umplu === undefined ? 3 : 8)); moale.pune(moaleCat); }
+    if (ROTI.includes(rep.fel)) { const vrea = rep.umplu === undefined ? 1 : 1 - rep.umplu; moaleCat += (vrea - moaleCat) * Math.min(1, s * (rep.umplu === undefined ? 3 : 8)); moale.pune(moaleCat); }
     if (rep.faza === 'start' && m.M.stare === 'pornit') incheie();
-    if (rep.faza === 'pleaca' && rep.t > 1.1) { rep.at.scoate(); rep.gat?.removeFromParent(); if (rep.fel === 'pana') { moaleCat = 0; moale.scoate(); } rep = null; indiciu.asteapta(); }
+    if (rep.faza === 'pleaca' && rep.t > 1.1) { rep.at.scoate(); rep.gat?.removeFromParent(); if (ROTI.includes(rep.fel)) { moaleCat = 0; moale.scoate(); } rep = null; indiciu.asteapta(); }
   }
   function reparat() {
     el['b-repara'].style.display = 'none';
@@ -618,6 +646,7 @@ export function porneste(svg, panza, { voce }) {
       if (ob.fel === 'urs' && ob.x < 17) { ob.cat = Math.min(1, ob.cat + s / 5); if (ob.cat > 0.93 && !ob.liber) elibereaza(null); }
       if (ob.cum === 'fereste') feresteTe(iute);
       if (ob.defect === 'incins' && ob.x < -ob.lung * 0.35) { caldura = Math.min(1, caldura + s / 2.5); if (ob.x < -ob.lung) { delete ob.defect; caldura = 1; strica('incins'); } }
+      if ((ob.defect === 'moale' || ob.defect === 'rupta') && ob.x < -ob.lung - 1) { const f = ob.defect; delete ob.defect; strica(f); }
       if (ob.defect === 'baterie' && m.v === 0 && ob.t > 1.4 && m.M.stare === 'pornit' && m.benzina > 0.02) { delete ob.defect; strica('baterie'); }
       if (ob.fel === 'tren') treceTrenul(s);
       if (ob.cum === 'peste' || ob.cum === 'incet') trecePeste(s, iute);
@@ -714,10 +743,11 @@ export function porneste(svg, panza, { voce }) {
     if (!ob || (ob.cum !== 'incet' && ob.cum !== 'peste')) denivelare = [0, 0];
     if (salt.y > 0) { salt.v -= 9.8 * s; salt.y += salt.v * s; if (salt.y <= 0) { salt.y = 0; if (salt.v < -2.5) { salt.v *= -0.3; salt.y = 0.001; } sunet.buf(); } }
     const [f, sp] = denivelare, z = baza + abate.x;
-    car.position.set(0, (f + sp) / 2 + salt.y, z);
+    ridicat += ((rep && rep.faza !== 'pleaca' ? (rep.sus ?? 0) : 0) - ridicat) * Math.min(1, s * 6); // cât e pe cric
+    car.position.set(0, (f + sp) / 2 + salt.y + 0.1 * ridicat, z);
     car.rotation.order = 'YZX';
     car.rotation.set(0, dx > 0.001 ? -Math.atan((peBanda() - zi + (abate.x - abDinainte) * 0.6) / dx) + abate.x * -0.07 : car.rotation.y * Math.exp(-4 * s) * (trec ? 0 : 1) + (trec ? car.rotation.y : 0), Math.atan(m.panta) + Math.atan((f - sp) / (osii[0] - osii[1])) + (salt.y > 0.02 ? salt.v * 0.012 : 0));
-    tabla.rotation.x = 0.018 * moaleCat + leaganRuliu.pas(s, Math.max(-0.07, Math.min(0.07, -k * 0.009)));
+    tabla.rotation.x = 0.018 * moaleCat - 0.035 * ridicat + leaganRuliu.pas(s, Math.max(-0.07, Math.min(0.07, -k * 0.009)));
   }
   function treceVremea(s) {
     if (!rep) vreme.pas(s, { merge: m.M.stare === 'pornit' && !alim, sterg, far: farul });
@@ -821,6 +851,7 @@ export function porneste(svg, panza, { voce }) {
       inchis = true;
       gsap.ticker.remove(cadru);
       rep?.at?.scoate();
+      moale?.curata(); // roata scoasă la mijlocul schimbării se pune la loc: modelul rămâne și pentru alte jocuri
       removeEventListener('resize', asaza);
       indiciu.opreste();
       gsap.killTweensOf([cap, rot, ...(P ? [P.g.position] : [])]);

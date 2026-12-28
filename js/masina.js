@@ -51,16 +51,17 @@ export function creeazaObstacolele(zar = Math.random) {
 }
 
 // Defectele vin rar, pe rând, fiecare cu o cauză care se vede: `peste` e ce apare pe drum înaintea lui. Nu sunt o pedeapsă pentru viteză.
-export const DEFECTE = [{ fel: 'pana', peste: 'cuie' }, { fel: 'murdar', peste: 'noroi' }, { fel: 'incins', peste: 'deal' }, { fel: 'baterie', peste: 'semafor' }, { fel: 'bec', peste: 'balta' }];
+export const DEFECTE = [{ fel: 'pana', peste: 'cuie' }, { fel: 'murdar', peste: 'noroi' }, { fel: 'incins', peste: 'deal' }, { fel: 'baterie', peste: 'semafor' }, { fel: 'bec', peste: 'balta' }, { fel: 'moale', peste: 'pietris' }, { fel: 'rupta', peste: 'groapa' }];
 export const deFel = (fel) => [...OBSTACOLE, ...CAPCANE].find((o) => o.fel === fel);
 export function creeazaDrumul(zar = Math.random) {
   const urmatorul = creeazaObstacolele(zar);
-  let pana = 4, sac = [], ultim = null; // `pana`: câte obstacole obișnuite mai sunt până la primul
+  const intai = ['pana', 'rupta', 'moale']; // cele de la roată vin primele, apoi restul amestecate
+  let pana = 4, sac = DEFECTE.filter((d) => !intai.includes(d.fel)), ultim = null; // `pana`: câte obstacole obișnuite mai sunt până la primul
   return () => {
     const o = urmatorul();
     if (pana-- > 0) return o;
     pana = 5 + Math.floor(3 * zar());
-    if (!ultim) { ultim = DEFECTE[0]; sac = DEFECTE.slice(1); } else {
+    if (intai.length) { const fel = intai.shift(); ultim = DEFECTE.find((d) => d.fel === fel); } else {
       if (!sac.length) sac = DEFECTE.filter((d) => d !== ultim);
       ultim = sac.splice(Math.floor(zar() * sac.length), 1)[0];
     }
