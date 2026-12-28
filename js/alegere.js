@@ -63,7 +63,13 @@ export function butonAlegeri(svg, { activ, tinta, pauza, reia }) {
   svg.querySelector('#mana').insertAdjacentHTML('beforebegin', '<g id="b-alegeri" class="piesa" transform="translate(1062 92)"><rect class="tava" x="-64" y="-64" width="128" height="128" rx="28"/><g></g></g>');
   const b = svg.querySelector('#b-alegeri');
   const imbracaButonul = () => { b.lastElementChild.innerHTML = `<g transform="translate(-14 10) scale(.8)">${semn('masina')}</g><g transform="translate(20 -22) scale(.6)">${semn('palarie')}</g>`; };
-  const gata = () => { b.style.display = ''; imbracaButonul(); reia(); };
+  let aratat = true; // ce vrea scena; tava deschisă ascunde butonul oricum
+  const gata = () => {
+    if (!b.isConnected) return; // runda s-a schimbat între timp
+    b.style.display = aratat ? '' : 'none';
+    imbracaButonul();
+    if (activ()) reia();
+  };
 
   function deschide() {
     pauza();
@@ -93,5 +99,11 @@ export function butonAlegeri(svg, { activ, tinta, pauza, reia }) {
   }
   imbracaButonul();
   gest(svg, b, { activ: () => activ() && !deschisa && !b.style.display, atinge: deschide });
-  return { arata: (da) => { b.style.display = da ? '' : 'none'; } };
+  function arata(da) {
+    aratat = da;
+    // Jocul a pornit mai departe cu tava deschisă (roată lăsată cu alt deget): se închide.
+    if (!da && svg.querySelector('#val-alegeri')) { inchideAlegerea(); svg.querySelectorAll('#val-alegeri, #meniu-ales, #de-ales').forEach((e) => e.remove()); }
+    b.style.display = da ? '' : 'none';
+  }
+  return { arata };
 }
