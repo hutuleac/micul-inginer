@@ -47,7 +47,14 @@ export function imbraca(fel, id, radacina = document.documentElement) {
   else radacina.dataset[fel] = id;
 }
 export const imbracaTot = () => { for (const [fel, id] of Object.entries(alese())) imbraca(fel, id); };
+const dezbraca = (fel, radacina) => { delete radacina.dataset[fel]; for (const nume of Object.keys(FELURI[fel][0].variabile ?? {})) radacina.style.removeProperty(nume); };
+// „Ca la început”, doar pentru felurile cerute: restul rămân alese.
+export function reseteaza(feluri, unde = globalThis.localStorage, radacina = document.documentElement) {
+  const ramase = alese(unde);
+  for (const fel of feluri) { delete ramase[fel]; dezbraca(fel, radacina); }
+  try { unde.setItem(CHEIE, JSON.stringify(ramase)); } catch { /* fără memorie */ }
+}
 export function sterge(radacina = document.documentElement) {
   try { localStorage.removeItem(CHEIE); localStorage.removeItem('casa-culoare'); } catch { /* nimic de șters */ }
-  for (const [fel, l] of Object.entries(FELURI)) { delete radacina.dataset[fel]; for (const nume of Object.keys(l[0].variabile ?? {})) radacina.style.removeProperty(nume); }
+  for (const fel of Object.keys(FELURI)) dezbraca(fel, radacina);
 }

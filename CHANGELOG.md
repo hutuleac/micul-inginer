@@ -4,6 +4,10 @@ Ce s-a schimbat în joc, cu cele mai noi sus. Între paranteze e commitul, pentr
 
 ## 28 decembrie 2026
 
+### Mașina ursului: se alege din nou, oricând
+- La „Ce roți punem?” și „Ce s-a stricat?”, un buton în dreapta sus schimbă culoarea mașinii, pălăria ursului și abțibildul, în orice rundă.
+- Buretele de lângă ele le șterge pe toate trei: mașina e iar ca la început.
+
 ### Mașina mea: roată moale și roată ruptă
 - După pietriș, roata se poate dezumfla: se umflă cu pompa.
 - După groapă, roata se poate rupe: ridici mașina pe cric, scoți roata, pui alta și strângi cu cheia.

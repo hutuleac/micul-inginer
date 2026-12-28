@@ -12,7 +12,7 @@ import { TOATE, RUNDE, NOI_DE_LA, LOCURI, loculLui, pieseLa, stricate } from '..
 import { LUPITA, creeazaCautarea } from '../lupa.js';
 import * as sunet from '../sunet.js';
 import { raspunsBun, rundaGata } from '../sarbatoare.js';
-import { deAles } from '../alegere.js';
+import { deAles, butonAlegeri } from '../alegere.js';
 
 const MIJLOC = 500, AX = 150, RAZA = 62, TAVI = [270, 566, 862], TAVA_Y = 632;
 const LASATA = 18; // cât coboară axul când cauciucul e dezumflat
@@ -143,8 +143,17 @@ export default {
       apar(lista);
     }
 
+    const alegeri = butonAlegeri(svg, {
+      activ: () => ['alege', 'cauta', 'repara'].includes(stare),
+      tinta: (fel) => ({ x: poz.x + { masina: 0, palarie: -18, abtibild: 12 }[fel], y: poz.y + { masina: -60, palarie: -222, abtibild: -50 }[fel] }),
+      pauza: () => indiciu.opreste(),
+      reia: () => indiciu.asteapta(),
+    });
+    alegeri.arata(false);
+
     function cere(id) {
       stare = 'alege';
+      alegeri.arata(true);
       voce.spune(id);
       indiciu.asteapta();
     }
@@ -242,6 +251,7 @@ export default {
 
     function pleaca() {
       stare = 'gata';
+      alegeri.arata(false);
       mirat(false);
       deAles(svg, {}, porneste);
     }
@@ -260,6 +270,7 @@ export default {
     const cautarea = cauta && creeazaCautarea(svg, { activ: () => stare === 'cauta', atins: () => indiciu.atins(), gasit: verifica });
     function cereCautarea() {
       stare = 'cauta';
+      alegeri.arata(true);
       cautarea.arata();
       voce.spune(revizie ? 'defect-revizie' : 'defect-cauta');
       indiciu.asteapta();

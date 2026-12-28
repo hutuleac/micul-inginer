@@ -6,7 +6,7 @@ import { creeazaIndiciu } from '../indiciu.js';
 import { MANA, FUNDAL, URS, DRUM } from '../desen.js';
 import { atingeri, sapcaZboara } from '../viu.js';
 import { PE_USA } from '../desen-alegeri.js';
-import { deAles } from '../alegere.js';
+import { deAles, butonAlegeri } from '../alegere.js';
 import * as sunet from '../sunet.js';
 import { raspunsBun, rundaGata } from '../sarbatoare.js';
 
@@ -141,8 +141,16 @@ export default {
     const atins = () => indiciu.atins();
     svg.onpointerdown = atins;
 
+    const alegeri = butonAlegeri(svg, {
+      activ: () => stare === 'alege',
+      tinta: (fel) => ({ x: poz.x + { masina: 0, palarie: -18, abtibild: 12 }[fel], y: poz.y + { masina: -60, palarie: -222, abtibild: -50 }[fel] }),
+      pauza: () => indiciu.opreste(),
+      reia: () => indiciu.asteapta(),
+    });
+
     function cere(id) {
       stare = 'alege';
+      alegeri.arata(true);
       voce.spune(id);
       indiciu.asteapta();
     }
@@ -156,6 +164,7 @@ export default {
 
     function monteaza(p) {
       stare = 'montare';
+      alegeri.arata(false);
       indiciu.opreste();
       montata = p;
       for (const [id, f] of [['#roata-spate', p.spate], ['#roata-fata', p.fata]]) $(id).innerHTML = `<g>${desenRoata(f)}</g>`;

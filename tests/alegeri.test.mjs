@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
-import { FELURI, ceSeAlege, felulDeSus, alese, tine } from '../js/alegeri.js';
+import { FELURI, ceSeAlege, felulDeSus, alese, tine, reseteaza } from '../js/alegeri.js';
 import { varianta } from '../js/desen-alegeri.js';
 import { MASINI, vopseleleMasinii } from '../js/masina.js';
 import { VEHICULE } from '../js/vehicule.js';
@@ -63,4 +63,14 @@ test('după pasul de ales, revine cerința dinainte, dacă n-a venit alta între
   v.spune('masina-ploaie');
   laLoc();
   assert.equal(scris.at(-1), 'masina-ploaie');
+});
+
+test('„ca la început” șterge doar ce i se cere', () => {
+  const tot = { masina: '#3fa860', palarie: 'joben', abtibild: 'inima', tren: '#2f63c1' }, m = new Map([['cum-merge-alegeri', JSON.stringify(tot)]]);
+  const unde = { getItem: (k) => m.get(k) ?? null, setItem: (k, v) => m.set(k, v) }, scoase = [];
+  const radacina = { dataset: { palarie: 'joben', abtibild: 'inima' }, style: { removeProperty: (n) => scoase.push(n) } };
+  reseteaza(['masina', 'palarie', 'abtibild'], unde, radacina);
+  assert.deepEqual(alese(unde), { tren: '#2f63c1' });
+  assert.deepEqual(radacina.dataset, {});
+  assert.deepEqual(scoase, ['--masina', '--masina-lucire', '--masina-usa']);
 });

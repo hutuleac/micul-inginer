@@ -1,7 +1,7 @@
 // Un pas de ales, înainte de plecare: câteva variante, toate bune. Jocul merge mai departe după orice alegere.
-import { FELURI, ceSeAlege, felulDeSus, alese, tine, imbraca } from './alegeri.js';
+import { FELURI, ceSeAlege, felulDeSus, alese, tine, imbraca, reseteaza } from './alegeri.js';
 import { varianta } from './desen-alegeri.js';
-import { piese, apar } from './atinge.js';
+import { piese, apar, gest } from './atinge.js';
 import { creeazaIndiciu } from './indiciu.js';
 import { arataUna, ascundeMana } from './mana.js';
 import * as sunet from './sunet.js';
@@ -50,4 +50,48 @@ export function deAles(svg, { fel: cerut, cheie, variante, sus, tinta = { x: 566
   deschisa = { opreste() { opreste(); g.remove(); laLoc(); }, pas: () => pune(lista.find((p) => p.id !== acum)) };
   const laLoc = voce.trecator(`ales-${fel}`);
   indiciu.asteapta();
+}
+
+const DIN_NOU = ['masina', 'palarie', 'abtibild'];
+const BURETE = '<g stroke="#23404a" stroke-width="4" stroke-linejoin="round"><rect x="-44" y="-8" width="88" height="48" rx="14" fill="#ffd45e"/><path fill="#5cc4a0" d="M-44 -8V-14Q-44 -22 -30 -22H30Q44 -22 44 -14V-8Z"/><g fill="#fff"><circle cx="-24" cy="-44" r="13"/><circle cx="8" cy="-52" r="9"/><circle cx="30" cy="-38" r="6"/></g></g>';
+// Desenul fiecărui lucru arată ce e ales acum.
+const semn = (fel) => (fel === 'din-nou' ? BURETE : varianta(fel, FELURI[fel].find((v) => v.id === alese()[fel]) ?? FELURI[fel][fel === 'abtibild' ? 1 : 0]));
+
+// Butonul din dreapta sus, pentru vopsea, pălărie și abțibild, oricând jocul așteaptă. Deschide trei lucruri de schimbat și buretele, care le șterge pe toate trei.
+// `tinta(fel)`: unde zboară varianta aleasă; `pauza` și `reia`: indiciul scenei.
+export function butonAlegeri(svg, { activ, tinta, pauza, reia }) {
+  svg.querySelector('#mana').insertAdjacentHTML('beforebegin', '<g id="b-alegeri" class="piesa" transform="translate(1062 92)"><rect class="tava" x="-64" y="-64" width="128" height="128" rx="28"/><g></g></g>');
+  const b = svg.querySelector('#b-alegeri');
+  const imbracaButonul = () => { b.lastElementChild.innerHTML = `<g transform="translate(-14 10) scale(.8)">${semn('masina')}</g><g transform="translate(20 -22) scale(.6)">${semn('palarie')}</g>`; };
+  const gata = () => { b.style.display = ''; imbracaButonul(); reia(); };
+
+  function deschide() {
+    pauza();
+    b.style.display = 'none';
+    // Vălul ține degetul departe de scenă; atins pe lângă tavă, închide fără să schimbe nimic.
+    svg.querySelector('#mana').insertAdjacentHTML('beforebegin', `<g id="val-alegeri"><rect x="-2000" y="-1500" width="5200" height="3800" fill="transparent"/></g><g id="meniu-ales"><rect class="fond-ales" x="118" y="560" width="1004" height="178" rx="30"/>${[...DIN_NOU, 'din-nou'].map((fel) => `<g class="piesa" data-din-nou="${fel}"><rect class="atins" x="-76" y="-80" width="152" height="164"/><g></g></g>`).join('')}</g>`);
+    const val = svg.querySelector('#val-alegeri'), meniu = svg.querySelector('#meniu-ales');
+    const lista = [...meniu.querySelectorAll('.piesa')].map((el, i) => ({ el, fel: el.dataset.dinNou, acasa: { x: 344 + i * 184, y: 652 } }));
+    const deseneaza = () => lista.forEach((p) => { p.el.lastElementChild.innerHTML = semn(p.fel); });
+    const scoate = () => { val.remove(); meniu.remove(); };
+    const inchide = () => { deschisa = null; scoate(); gata(); };
+    for (const el of [val, meniu]) el.addEventListener('pointerdown', (e) => e.stopPropagation());
+    gest(svg, val, { activ: () => !!deschisa, atinge: () => { inchideAlegerea(); scoate(); gata(); } });
+    piese(svg, lista, {
+      activ: () => meniu.isConnected, ridica: sunet.ia, laTinta: ({ y }) => y < 540,
+      pus(p) {
+        gsap.to(p.el, { ...p.acasa, scale: 1, duration: 0.25 });
+        if (p.fel === 'din-nou') { reseteaza(DIN_NOU); sunet.pleosc(); deseneaza(); return; }
+        meniu.remove();
+        deschisa = null;
+        deAles(svg, { fel: p.fel, tinta: tinta(p.fel) }, () => { val.remove(); gata(); });
+      },
+    });
+    deseneaza();
+    apar(lista);
+    deschisa = { opreste: scoate, pas: inchide };
+  }
+  imbracaButonul();
+  gest(svg, b, { activ: () => activ() && !deschisa && !b.style.display, atinge: deschide });
+  return { arata: (da) => { b.style.display = da ? '' : 'none'; } };
 }
