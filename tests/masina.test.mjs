@@ -286,3 +286,12 @@ test('din R în D, cu pedala ținută, mașina pornește înainte', () => {
   mers(m, 3, 1);
   assert.ok(m.treapta === 'D' && m.sens > 0 && m.drum > de + 3, `${m.sens} ${m.drum - de}`);
 });
+
+for (const date of [MASINI[0], MASINI[2]]) test(`${date.fel}: la prag sau curbă, frâna ținută de la semn aduce mașina la viteza bună lângă obstacol, nu departe`, () => {
+  for (const v of [7, 10]) for (const gaz of [1, 0.35]) {
+    const m = pornita(date); m.schimba('D'); mers(m, 20, gaz); m.incet = { x: ANUNT, v };
+    while (m.incet.x > franeazaDe(m.v * PE_SECUNDA, v)) mers(m, 1 / 60, gaz);
+    mers(m, 20, 0, 1);
+    assert.ok(m.v === 0 && m.incet.x < 8 && m.incet.x > -4, `${v} ${gaz}: oprit la ${m.incet.x} m`);
+  }
+});

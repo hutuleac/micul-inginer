@@ -571,12 +571,14 @@ export function porneste(svg, panza, { voce }) {
   }
 
   // Trebuie frânat acum? Se arată pe pedală cât mașina merge mai repede decât ar trebui pentru ce urmează.
-  const deFranat = () => !!ob && !rep && m.treapta === 'D' && ob.x > -ob.lung * 0.6 && (ob.deAproape ||= ob.x < franeazaDe(m.v * PE_SECUNDA, ob.bine)) && ((m.vaca !== null && m.v * PE_SECUNDA > 3) || (ob.bine && m.v * PE_SECUNDA > ob.bine + 1));
+  const deFranat = () => !!ob && !rep && m.treapta === 'D' && ob.x > -ob.lung * 0.6 && (ob.deAproape ||= ob.x - (ob.loc ?? 0) < franeazaDe(m.v * PE_SECUNDA, ob.bine)) && ((m.vaca !== null && m.v * PE_SECUNDA > 3) || (ob.bine && m.v * PE_SECUNDA > ob.bine + 1));
   const laTunel = () => ob?.fel === 'tunel' && ob.x < 70 && ob.x > -ob.lung;
   let vestit = null;
   // Vestirea: indicatorul mare din dreapta, care crește cât ne apropiem, și cel de pe margine.
   function vesteste() {
-    const se = !!ob?.semn && ob.x < ANUNT && ob.x > 22 && !ob.liber && m.treapta === 'D' && !alim && !rep;
+    // Unde e de frânat, indicatorul mare vine odată cu cercul de pe frână: cine apasă atunci ajunge lângă obstacol. Din timp, rămâne cel de pe margine.
+    const franat = !!(ob?.loc || ob?.bine), aproape = !franat || (deFranat(), !!ob.deAproape);
+    const se = !!ob?.semn && aproape && ob.x < ANUNT && ob.x > (franat ? (ob.loc ?? 0) + 4 : 22) && !ob.liber && m.treapta === 'D' && !alim && !rep;
     if (se && vestit !== ob) { vestit = ob; el.vestire.innerHTML = indicator(ob.semn, ob.spre); sunet.clopot(); }
     el.vestire.style.display = se ? '' : 'none';
     if (se) { const u = 1 - ob.x / ANUNT; el.vestire.setAttribute('transform', `translate(985 ${220 + 12 * u}) scale(${0.72 + 0.5 * u + (deFranat() ? 0.04 * Math.sin(timpul * 9) : 0)})`); }

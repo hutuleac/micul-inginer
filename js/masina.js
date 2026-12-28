@@ -171,7 +171,12 @@ export function creeazaMasina({ ritm = 1 } = {}) {
         if (m.prinde) frana = Math.min(1, Math.max(0.45, cere / TARE));
         // Apăsată de copil la semn, frâna se dozează: oricât de devreme, mașina ajunge lângă obstacol.
         else if (frana > 0 && x < franeazaDe(iute)) frana = Math.min(frana, Math.max(0.15, cere / TARE));
-      } else if (m.incet?.x < APROAPE && iute > m.incet.v * 1.45) frana = Math.max(frana, 0.21);
+      } else if (m.incet) {
+        const { x, v } = m.incet;
+        // La fel aici: ținută de la semn, frâna aduce mașina la viteza bună chiar lângă obstacol; sub ea, frânează de tot.
+        if (frana > 0 && iute > v && x < franeazaDe(iute, v)) frana = Math.min(frana, Math.max(0.15, (iute * iute - v * v) / (2 * Math.max(0.1, x - 3)) / TARE));
+        if (x < APROAPE && iute > v * 1.45) frana = Math.max(frana, 0.21);
+      }
     }
     m.frana = frana;
     if (frana > 0.1) gaz = 0;
