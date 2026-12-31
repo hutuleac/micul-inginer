@@ -19,6 +19,6 @@ test('fiecare joc se găsește o singură dată: acasă sau într-un dosar', () 
 });
 
 test('jocurile de construit stau împreună', () => {
-  assert.deepEqual(['utilaje', 'casa', 'bloc', 'ferma', 'construiesc', 'blocul'].map(dosarulLui), Array(6).fill('construim'));
+  assert.deepEqual(['utilaje', 'casa', 'creste', 'bloc', 'ferma', 'construiesc', 'blocul'].map(dosarulLui), Array(7).fill('construim'));
   assert.equal(dosarulLui('roti'), undefined);
 });

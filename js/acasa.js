@@ -13,6 +13,7 @@ import { SEMNE_BLOC } from './desen-blocul.js';
 import { INTERSECTIE, cladire, vehicul as dinOras } from './desen-oras.js';
 import { blocMic, sageataEtaj } from './desen-lift.js';
 import { excavatorul } from './desen-utilaje.js';
+import { piscinaSus, TOBOGAN } from './desen-creste.js';
 import * as sunet from './sunet.js';
 
 export const REPLICI = ['acasa-cere'];
@@ -21,7 +22,7 @@ const LAT = 176, INALT = 188, PE_RAND = 6, SUS = 240, RAND = 163, PAS = 178, MAR
 const LIBERE = ['liber', 'masina', 'oras'], LARG = { l: 230, h: 134, y: 78, pas: 268 };
 // Jocurile de același fel stau în dosare: două carduri late, jos, care se deschid. Lățimea vine din câte jocuri are fiecare.
 export const DOSARE = {
-  construim: { nume: 'Construim', fond: '#ffd2c4', jocuri: ['utilaje', 'casa', 'bloc', 'ferma', 'construiesc', 'blocul'] },
+  construim: { nume: 'Construim', fond: '#ffd2c4', jocuri: ['utilaje', 'casa', 'creste', 'bloc', 'ferma', 'construiesc', 'blocul'] },
   numere: { nume: 'Numere', fond: '#cfe6f7', jocuri: ['lift', 'statia', 'cate', 'scade', 'remorca', 'perechi', 'ridica'] },
 };
 export const dosarulLui = (id) => Object.keys(DOSARE).find((d) => DOSARE[d].jocuri.includes(id));
@@ -59,6 +60,7 @@ const CARDURI = [
   { id: 'forme', nume: 'Din plat în 3D', fond: '#ffd2c4', desen: '<g stroke="#23404a" stroke-width="6" stroke-linejoin="round"><path fill="#f0a02c" d="M-92 26L-34 8L4 26L-54 48Z"/><path fill="#f0a02c" d="M4 -40L52 -58L96 -40V48L48 68L4 48Z"/><path fill="#ffc35e" d="M4 -40L52 -58L96 -40L48 -20Z"/><path fill="none" d="M48 -20V68"/></g><path fill="none" stroke="#2f8f5b" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" d="M-66 -20Q-56 -70 -18 -62M-34 -80L-16 -62L-36 -46"/>' },
   { id: 'blocul', nume: 'Blocul meu', fond: '#ffd2c4', desen: `<g transform="scale(1.15)">${['crem', 'albastru', 'caramiziu'].map((c, i) => `<g transform="translate(-14 ${44 - i * 52})">${SEMNE_BLOC[c]}</g>`).join('')}<g transform="translate(66 24) scale(.95)">${SEMNE_BLOC.copac}</g></g>` },
   { id: 'oras', nume: 'Orașul meu', fond: '#d3e8b8', desen: `<g transform="scale(1.15)">${INTERSECTIE}<g transform="translate(-50 -48) scale(.62)">${cladire('casa')}</g><g transform="translate(52 -50) scale(.62)">${cladire('bloc')}</g><g transform="translate(-46 11) scale(.62)">${dinOras('pompieri')}</g><g transform="translate(52 50) scale(.55)">${cladire('parc')}</g><g transform="translate(11 48) rotate(-90) scale(.62)">${dinOras('auto', 1)}</g></g>` },
+  { id: 'creste', nume: 'Casa mea crește', fond: '#ffd2c4', desen: `<g transform="translate(-42 -14) scale(.62)"><path fill="#f0bf4c" stroke="#23404a" stroke-width="7" d="M-78 -6H78V80H-78Z"/><path fill="#b8432c" stroke="#23404a" stroke-width="7" stroke-linejoin="round" d="M-98 -6L0 -86L98 -6Z"/><path fill="#2f7fc1" stroke="#23404a" stroke-width="6" d="M-54 20H-14V80H-54Z"/><path fill="#bfe3f2" stroke="#23404a" stroke-width="6" d="M14 18H56V52H14Z"/></g><g transform="translate(28 62) scale(1.05 .72)">${piscinaSus('fasole')}</g><g transform="translate(74 14) scale(.78)">${TOBOGAN}</g>` },
   { id: 'construiesc', nume: 'Atelierul meu', fond: '#ffd2c4', desen: '<g stroke="#23404a" stroke-width="6" stroke-linejoin="round"><path fill="#2f7fe0" d="M-88 10V74A24 10 0 0 0 -40 74V10ZM40 10V74A24 10 0 0 0 88 74V10Z"/><path fill="#e2572f" d="M-98 -22H98V14H-98Z"/><path fill="#c4532f" d="M-92 -22L-62 -76L-32 -22Z"/><circle cx="62" cy="-54" r="31" fill="#ffc42e"/><path fill="#f0a02c" d="M-24 -72H24V-22H-24Z"/><path fill="#f2690d" d="M-22 -72L0 -114L22 -72Z"/></g><path stroke="#5d666a" stroke-width="8" stroke-linecap="round" d="M-104 86H104"/>' },
 ];
 

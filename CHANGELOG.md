@@ -4,6 +4,10 @@ Ce s-a schimbat în joc, cu cele mai noi sus. Între paranteze e commitul, pentr
 
 ## 31 decembrie 2026
 
+### Joc nou: „Casa mea crește”
+- Card nou în „Construim”, lângă casă. Curtea casei gata primește, pe rând, lucruri noi; prima e piscina.
+- Runda 1: groapa are altă formă de fiecare dată, iar macaraua coboară piscina care încape în ea. Una nepotrivită rămâne pe mal și se leagănă. Apoi scara și toboganul, la locul lor.
+
 ### Șantierul liber, runda 9
 - Ultima rundă n-are cerință: copilul conduce, când vrea, excavatorul, basculanta, buldozerul și betoniera. Fundația făcută de el rămâne întreagă, în spate.
 - Pământul se plimbă în cerc: excavatorul îl pune în camion, camionul îl varsă lângă groapă, buldozerul îl împinge la loc. Betoniera toarnă blocuri mari, care se așază la gard.

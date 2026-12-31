@@ -143,9 +143,11 @@ const zar = (s) => () => (s = (s * 16807) % 2147483647) / 2147483647;
 export const intins = (l, a, m, x, y, z) => { const o = corp(new T.PlaneGeometry(l, a), m, [x, y, z], [-Math.PI / 2, 0, 0]); o.castShadow = false; return o; };
 // Rama: iarbă cu un gol dreptunghiular, umplut de groapă. `liber(z, x)`: false unde nu au voie pietre, ca pe o stradă. `plin`: fără gol, pentru ce nu are fundație.
 let pajiste;
-export function teren(liber = () => true, plin = false) {
-  const { l, a } = GROAPA, D = 240, r = zar(31), m = plin ? (pajiste ??= terenul(true)) : S.teren; // numai la fermă are relief: celelalte șantiere rămân netede
-  const sol = [intins(D, (D - a) / 2, m, 0, 0, -(D + a) / 4), intins(D, (D - a) / 2, m, 0, 0, (D + a) / 4), intins((D - l) / 2, a, m, -(D + l) / 4, 0, 0), intins((D - l) / 2, a, m, (D + l) / 4, 0, 0), ...(plin ? [intins(l, a, m, 0, 0, 0)] : [])];
+export function teren(liber = () => true, plin = false, { x: gx, z: gz, l, a } = { x: 0, z: 0, ...GROAPA }) {
+  const D = 240, r = zar(31), m = plin ? (pajiste ??= terenul(true)) : S.teren; // numai la fermă are relief: celelalte șantiere rămân netede
+  // Patru fâșii în jurul golului `gol`, oriunde ar fi el; în mijloc, ca la orice șantier, dacă nu se spune altfel.
+  const s = gz - a / 2 + D / 2, j = D / 2 - gz - a / 2, st = gx - l / 2 + D / 2, dr = D / 2 - gx - l / 2;
+  const sol = [intins(D, s, m, 0, 0, -D / 2 + s / 2), intins(D, j, m, 0, 0, D / 2 - j / 2), intins(st, a, m, -D / 2 + st / 2, 0, gz), intins(dr, a, m, D / 2 - dr / 2, 0, gz), ...(plin ? [intins(l, a, m, 0, 0, 0)] : [])];
   const gard = sir(23, (i) => [cutie(0.12, 1.3, 0.12, F.alb, [-27 + i * 2.5, 0.65, -14]), i < 22 && [0.5, 1].map((y) => cutie(2.5, 0.16, 0.05, F.alb, [-25.75 + i * 2.5, y, -14]))]).flat(3).filter(Boolean);
   const copaci = sir(17, (i) => pom(-34 + i * 4.3 + r() * 2, -18 - r() * 6, 5 + r() * 3.4, i % 2 ? S.frunze : S.frunze2, r)).flat(2);
   const dealuri = [[-70, -105, 62, 13], [5, -120, 75, 17], [82, -108, 58, 12]].map(([x, z, R, h], i) => { const o = corp(new T.SphereGeometry(1, 36, 14, 0, 2 * Math.PI, 0, Math.PI / 2), i === 1 ? S.deal : S.deal2, [x, -1, z]); o.scale.set(R, h, R * 0.55); o.castShadow = false; return o; });

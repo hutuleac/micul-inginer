@@ -1,0 +1,11 @@
+// „Casa mea crește”: casa gata primește, pe rând, lucruri noi în curte. Fiecare rundă începe de unde s-a oprit cealaltă.
+import { santierul } from './etape.js';
+import { gataPana } from './creste-straturi.js';
+import { alegePiscina } from './creste-piscina.js';
+import { GOL } from '../creste.js';
+
+export const porneste = santierul({
+  pasi: [alegePiscina], gataPana, gol: GOL, zid: () => true, lucruri: () => true,
+  // Fără pietre și smocuri prin curte și prin piscină.
+  liber: () => (z, x) => z < -9 || z > 13 || x < -24 || x > 13,
+});

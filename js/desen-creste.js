@@ -1,0 +1,6 @@
+// Desenele jocului „Casa mea crește”, pentru card și cerințe. Fără id-uri.
+const LINIE = 'stroke="#23404a" stroke-width="4" stroke-linejoin="round"';
+const CONTUR = { rotunda: 'M0 -34A34 34 0 1 1 0 34A34 34 0 1 1 0 -34Z', lunga: 'M-46 -22H46Q56 -22 56 -12V12Q56 22 46 22H-46Q-56 22 -56 12V-12Q-56 -22 -46 -22Z', fasole: 'M-30 -30Q0 -38 30 -30Q58 -20 52 10Q44 34 22 28Q0 8 -22 28Q-44 34 -52 10Q-58 -20 -30 -30Z' };
+export const piscinaSus = (forma, apa = '#5cc4e8') => `<path fill="${apa}" stroke="#23404a" stroke-width="15" stroke-linejoin="round" d="${CONTUR[forma]}"/><path fill="none" stroke="#f4efe2" stroke-width="8" stroke-linejoin="round" d="${CONTUR[forma]}"/>`;
+export const TOBOGAN = `<path stroke="#23404a" stroke-width="8" stroke-linecap="round" d="M34 -34V40M14 -20V40M14 -2H34M14 18H34"/><path fill="none" stroke="#23404a" stroke-width="17" stroke-linecap="round" d="M30 -34Q8 -30 -8 0T-52 28"/><path fill="none" stroke="#e2402f" stroke-width="10" stroke-linecap="round" d="M30 -34Q8 -30 -8 0T-52 28"/>`;
+export const SCARITA = '<path fill="none" stroke="#23404a" stroke-width="13" stroke-linecap="round" d="M-16 40V-18Q-16 -36 4 -36M16 40V-18Q16 -36 36 -36M-16 -4H16M-16 18H16"/><path fill="none" stroke="#c9d2d5" stroke-width="6" stroke-linecap="round" d="M-16 40V-18Q-16 -36 4 -36M16 40V-18Q16 -36 36 -36M-16 -4H16M-16 18H16"/>';

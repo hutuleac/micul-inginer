@@ -1,7 +1,7 @@
 // Jocul fără internet: pornește mereu din ce s-a salvat. La o publicare nouă, versiunea ei se descarcă
 // în fundal și intră la următoarea deschidere, întreagă: fișiere vechi și noi nu se amestecă.
 // VERSIUNE și FISIERE le scrie tools/offline.mjs; testele pică dacă rămân în urmă.
-const VERSIUNE = '5ff1e2b6b541';
+const VERSIUNE = '7cc2e45c3f5d';
 const FISIERE = [
   './',
   'audio/replici.json',
@@ -32,11 +32,13 @@ const FISIERE = [
   'js/circuit.js',
   'js/construiesc.js',
   'js/convoi.js',
+  'js/creste.js',
   'js/curse.js',
   'js/defecte.js',
   'js/desen-alegeri.js',
   'js/desen-blocul.js',
   'js/desen-convoi.js',
+  'js/desen-creste.js',
   'js/desen-curse.js',
   'js/desen-drum.js',
   'js/desen-lift.js',
@@ -94,6 +96,7 @@ const FISIERE = [
   'js/scene/cate.js',
   'js/scene/construiesc.js',
   'js/scene/convoi.js',
+  'js/scene/creste.js',
   'js/scene/curse.js',
   'js/scene/defect.js',
   'js/scene/desfa.js',
@@ -164,6 +167,9 @@ const FISIERE = [
   'js/trei/casa.js',
   'js/trei/cer.js',
   'js/trei/construiesc.js',
+  'js/trei/creste-piscina.js',
+  'js/trei/creste-straturi.js',
+  'js/trei/creste.js',
   'js/trei/cupa.js',
   'js/trei/cursa-lucruri.js',
   'js/trei/cursa-lume.js',
@@ -278,6 +284,7 @@ const FISIERE = [
   'poze/casa.webp',
   'poze/cate.webp',
   'poze/convoi.webp',
+  'poze/creste.webp',
   'poze/curse.webp',
   'poze/defect.webp',
   'poze/desfa-berlina.webp',
