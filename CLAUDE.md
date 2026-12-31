@@ -2,6 +2,8 @@
 
 Joc ghidat de desene și sunete, pentru copii care încă nu citesc. Rulează pe iPad (orizontal, 1133 × 744) și în browser. Site static: HTML, SVG, module JavaScript, GSAP local. Fără npm, framework, build sau server.
 
+Repo: `hutuleac/micul-inginer`. Cheile din `localStorage` rămân `cum-merge-*` (numele vechi): redenumite, șterg progresul. Repo-ul `hutuleac/cum-merge` e doar redirectul de la adresa veche.
+
 Planul, backlogul și starea sunt în `PLAN.md`, doar local. Citește-l înainte să construiești ceva.
 
 Orice schimbare pe care o vede sau o aude copilul primește un rând în `CHANGELOG.md`, la data ei, înainte de push. Rândurile vechi nu se șterg și nu se rescriu, nici când ceva e scos din joc.
