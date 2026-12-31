@@ -1,5 +1,5 @@
 // „Casa mea crește”, fără DOM: ce se adaugă lângă casa gata. Întâi piscina: formele, locul ei, apa.
-export const RUNDE = 2;
+export const RUNDE = 3;
 
 // ---- piscina ---- `GOL`: dreptunghiul scos din iarbă, unde e groapa; `ADANC`: cât de adâncă e.
 export const GOL = { x: -14.5, z: 2.4, l: 7.6, a: 5.4 }, ADANC = 1.15;
@@ -45,3 +45,15 @@ export function alegeLucruri(amesteca) {
 // Locurile din apă, față de mijloc: bune la toate cele trei forme (adâncitura fasolei e în față).
 export const PE_APA = [[-1.35, -0.45], [0.05, -0.85], [1.3, -0.4]], PE_FUND = [[-0.65, -0.35], [0.7, -0.6]];
 export const jucariile = (l) => (Array.isArray(l) ? l.filter((f) => LUCRURI[f] !== undefined).slice(0, DE_PLUTIT + DE_SCUFUNDAT) : []);
+
+// ---- apa curată ---- Ce se întâmplă când copilul duce apa mai departe la `id`, după ce a trecut prin `prin`.
+export function urmareApa(prin, id) {
+  if (id !== 'bazin') return prin.includes(id) ? 'nimic' : 'leaga';
+  if (!prin.length) return 'nimic';
+  return !prin.includes('pompa') ? 'sta' : prin.includes('filtru') ? 'bun' : 'verde';
+}
+export const FRUNZE = 6;
+// Frunzele stau în jumătatea din față, unde nu le acoperă jucăriile; la orice formă, pe apă.
+export const locFrunza = (forma, i) => { const u = 0.12 + (i * (Math.PI - 0.24)) / (FRUNZE - 1), r = raza(forma, u) * (i % 2 ? 0.55 : 0.74); return [r * Math.cos(u), r * Math.sin(u)]; };
+// Unde rămân urșii în apă: în fața jucăriilor.
+export const LOC_URS = [[-1.25, 0.35], [1.25, 0.35]];

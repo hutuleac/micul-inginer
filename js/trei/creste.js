@@ -2,10 +2,11 @@
 import { santierul } from './etape.js';
 import { gataPana } from './creste-straturi.js';
 import { alegePiscina, apaSiJucarii } from './creste-piscina.js';
+import { baiaUrsilor } from './creste-apa.js';
 import { GOL } from '../creste.js';
 
 export const porneste = santierul({
-  pasi: [alegePiscina, apaSiJucarii], gataPana, gol: GOL, zid: () => true, lucruri: () => true,
+  pasi: [alegePiscina, apaSiJucarii, baiaUrsilor], gataPana, gol: GOL, zid: () => true, lucruri: () => true,
   // Fără pietre și smocuri prin curte și prin piscină.
   liber: () => (z, x) => z < -9 || z > 13 || x < -24 || x > 13,
 });

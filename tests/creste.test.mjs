@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { FORME, GOL, UNGHIURI, raza, laGol, incape, formaBuna, nivelul, cumE, FUNDUL, DUNGA, LUCRURI, alegeLucruri, PE_APA, PE_FUND, jucariile } from '../js/creste.js';
+import { FORME, GOL, UNGHIURI, raza, laGol, incape, formaBuna, nivelul, cumE, FUNDUL, DUNGA, LUCRURI, alegeLucruri, PE_APA, PE_FUND, jucariile, urmareApa, locFrunza, FRUNZE, LOC_URS } from '../js/creste.js';
 
 const aproape = (a, b, e = 0.01) => assert.ok(Math.abs(a - b) < e, `${a} ≠ ${b}`);
 
@@ -27,4 +27,13 @@ test('ce plutește: mereu trei din cinci', () => {
 });
 test('ce plutește: locurile din apă sunt în piscină la orice formă', () => {
   for (const f of FORME) for (const [x, z] of [...PE_APA, ...PE_FUND]) assert.ok(Math.hypot(x, z) + 0.45 < raza(f, Math.atan2(z, x)), `${f} ${x},${z}`);
+});
+
+test('apa curată: fără pompă stă, fără filtru rămâne verde, iar ordinea lor nu contează', () => {
+  assert.equal(urmareApa([], 'bazin'), 'nimic'); assert.equal(urmareApa([], 'filtru'), 'leaga'); assert.equal(urmareApa(['pompa'], 'pompa'), 'nimic');
+  assert.equal(urmareApa(['pompa'], 'bazin'), 'verde'); assert.equal(urmareApa(['filtru'], 'bazin'), 'sta');
+  assert.equal(urmareApa(['pompa', 'filtru'], 'bazin'), 'bun'); assert.equal(urmareApa(['filtru', 'pompa'], 'bazin'), 'bun');
+});
+test('frunzele și urșii stau pe apă la orice formă', () => {
+  for (const f of FORME) for (const [x, z] of [...Array.from({ length: FRUNZE }, (_, i) => locFrunza(f, i)), ...LOC_URS]) assert.ok(Math.hypot(x, z) + 0.15 < raza(f, Math.atan2(z, x)), `${f} ${x},${z}`);
 });

@@ -6,7 +6,8 @@ export default scena3d({
   id: 'creste',
   runde: RUNDE,
   replici: ['creste-forma', 'creste-nu-incape', 'creste-pune', 'creste-piscina',
-    'creste-umple', 'creste-varsa', 'creste-pluteste', 'creste-fund', 'creste-plutesc'],
+    'creste-umple', 'creste-varsa', 'creste-pluteste', 'creste-fund', 'creste-plutesc',
+    'creste-frunze', 'creste-circuit', 'creste-verde', 'creste-sta', 'creste-baie', 'creste-curata'],
   incarca: () => import('../trei/creste.js'),
   modele: () => import('../trei/santier.js').then((m) => m.incarcaUtilajele([])),
 });

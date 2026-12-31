@@ -96,7 +96,7 @@ export function alegePiscina(A) {
 // ---- 2: umplutul, apoi ce plutește ----
 // Cât de sus stă originea fiecăruia când e pe iarbă; cele plate, fără.
 const PE_IARBA = { bustean: 0.27, minge: 0.23, ratusca: 0.17, mar: 0.18, barcuta: 0.07, piatra: 0.05 };
-const inceput = (A) => { locuita(A); A.L.lumineaza(GOL.x + 1); A.priveste(...VEDE_PISCINA); gsap.delayedCall(0.5, () => A.priveste(...VEDE_APA, 1.5)); };
+export const inceput = (A) => { locuita(A); A.L.lumineaza(GOL.x + 1); A.priveste(...VEDE_PISCINA); gsap.delayedCall(0.5, () => A.priveste(...VEDE_APA, 1.5)); };
 // Un urs privește de pe margine și se bucură cu copilul.
 export function privitor(A, x = GOL.x + 5.1, z = GOL.z + 2.3) { const u = ursul({ mic: true }); u.casca.visible = false; u.position.set(x, 0, z); u.rotation.y = -0.75; A.scena.add(u); return u; }
 // Apa curge cât ții degetul; se oprește la dungă. Prea multă dă pe dinafară, apoi rămâne tot la dungă.

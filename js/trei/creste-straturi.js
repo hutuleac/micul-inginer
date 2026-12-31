@@ -56,7 +56,7 @@ const FEL = {
   minge: () => sir(6, (i) => corp(new T.SphereGeometry(0.42, 8, 16, (i * Math.PI) / 3, Math.PI / 3), [S.rosu, V.alb, S.usa2][i % 3], [0, 0.22, 0], [0.4, 0, 0.3])),
   ratusca: () => [bilaT(0.34, V.galben, [0, 0.12, 0], [1.25, 0.8, 0.95]), bilaT(0.23, V.galben, [0.24, 0.5, 0]), bilaT(0.1, V.portocaliu, [0.48, 0.46, 0], [1.2, 0.5, 1]), [-1, 1].map((k) => [bilaT(0.035, V.negru, [0.4, 0.57, k * 0.11]), bilaT(0.2, V.galben, [-0.08, 0.2, k * 0.28], [1.1, 0.55, 0.4])]), bilaT(0.12, V.galben, [-0.42, 0.3, 0], [1.1, 0.7, 0.7])],
   mar: () => [bilaT(0.3, S.rosu, [0, 0.12, 0], [1, 0.92, 1]), cilindru(0.02, 0.18, S.trunchi, [0.02, 0.44, 0], 'y', 0.02, 6), bilaT(0.09, S.frunze2, [0.11, 0.48, 0], [1.3, 0.3, 0.7])],
-  bustean: () => [cilindru(0.3, 1.7, S.trunchi, [0, 0.06, 0], 'x', 0.3, 18), [-1, 1].map((k) => cilindru(0.26, 0.02, S.scandura, [k * 0.855, 0.06, 0], 'x', 0.26, 18))],
+  bustean: () => [cilindru(0.3, 1.3, S.trunchi, [0, 0.06, 0], 'x', 0.3, 18), [-1, 1].map((k) => cilindru(0.26, 0.02, S.scandura, [k * 0.655, 0.06, 0], 'x', 0.26, 18))],
   barcuta: () => [cutie(0.95, 0.24, 0.5, S.rosu, [0, 0.06, 0]), corp(new T.CylinderGeometry(0.25, 0.25, 0.24, 20), S.rosu, [0.475, 0.06, 0]), cilindru(0.025, 0.85, S.scandura, [0, 0.55, 0], 'y', 0.025, 8), cutie(0.46, 0.55, 0.02, V.alb, [0.26, 0.62, 0])],
   piatra: () => [corp(new T.IcosahedronGeometry(0.34, 1), S.piatra, [0, 0.24, 0], [0.4, 0.8, 0])],
   cheie: () => [cutie(0.8, 0.07, 0.16, S.tabla, [0, 0.05, 0]), [-1, 1].map((k) => corp(new T.TorusGeometry(0.15, 0.055, 8, 18), S.tabla, [k * 0.5, 0.05, 0], [Math.PI / 2, 0, 0]))],
