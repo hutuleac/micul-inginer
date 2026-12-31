@@ -59,7 +59,7 @@ export function santierLiber(A) {
     if (C.ocupat) return;
     if (C.unde === unde) { apoi?.(); return; }
     // Nu pleacă de sub cupa plină și nu dă peste buldozer.
-    if (unde === 'mal' && (E.ocupat || (E.plina && B.acum.tura.x > 0.3))) { claxon(); return; }
+    if (unde === 'mal' && (E.ocupat || (E.plina && B.acum.tura.x > 0.45))) { E.chemat = false; claxon(); return; }
     C.ocupat = true;
     claxon();
     const porneste = () => {
@@ -196,7 +196,7 @@ export function santierLiber(A) {
   }
   function fereste() {
     // Fără camion dedesubt, cabina se oprește pe drum, iar camionul vine singur.
-    if (E.plina && tinta.tura > 0.3 && !incape()) { tinta.tura = 0.3; if (!E.chemat) { E.chemat = true; vino(); } }
+    if (E.plina && tinta.tura > 0.3 && !incape()) { tinta.tura = 0.3; if (!E.chemat) { E.chemat = true; vino(() => { E.chemat = false; }); } }
     const k = Math.min(1, Math.max(tinta.tura, B.acum.tura.x) / 0.3);
     if (tinta.tura > 0.05 || B.acum.tura.x > 0.12) { tinta.brat = Math.max(tinta.brat, sapa(true).brat + (0.45 - sapa(true).brat) * k); tinta.cot = Math.max(tinta.cot, -0.88 + 1.13 * k); }
     for (let i = 0; i < 40 && dintii(tinta) < -0.45; i++) tinta.brat += 0.02;
@@ -327,6 +327,8 @@ export function santierLiber(A) {
       if (M.tine) { M.tine = false; if (e.type !== 'pointercancel') M.inca = 0.8; }
       if (!p || sfarsit) return;
       if (p.cine === 'cabina' && de.tras) tinta.tura = tinta.tura > 0.28 ? (E.plina && !incape() ? 0.3 : TURA) : 0;
+      // Bena pornită se golește până la capăt: pe jumătate, camionul ar pleca cu ea ridicată.
+      if (p.fel === 'bena' && C.sus > 0 && !C.ocupat) varsaSingur();
       if (e.type === 'pointercancel' || de.tras) return;
       if (p.cine === 'sageata') incheie();
       else if (p.cine === 'camion') atingeCamion();
