@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { FORME, GOL, UNGHIURI, raza, laGol, incape, formaBuna, nivelul, cumE, FUNDUL, DUNGA, LUCRURI, alegeLucruri, PE_APA, PE_FUND, jucariile, urmareApa, locFrunza, FRUNZE, LOC_URS, ordineaPompei, GARAJ, GARAJE, MASINA, probaGaraj, opreste, USA_G, peSina, panoul, urmareUsa, PARCARE, cumParcheaza, vitezaParcare, pauzaBip, cateLiniute, LINIUTE, COPAC_B, COPACI, probaCopac, ordineaCopacilor, xCopac, mijlocCopaci, PODEA, STRAMB, ridicaCapat, mingeaPePodea, TREPTE, urca, treaptaBuna, trepteleBune, locTreapta, LOCURI_GARD, L_GARD, SCARA_C, SUS_COS, poateRidica, urcaCosul, catTragi, LOCURI_STALPI, STALPI, golul, staDrept, stalpiiBuni, undeStalp, ceMut } from '../js/creste.js';
+import { FORME, GOL, UNGHIURI, raza, laGol, incape, formaBuna, nivelul, cumE, FUNDUL, DUNGA, LUCRURI, alegeLucruri, PE_APA, PE_FUND, jucariile, urmareApa, locFrunza, FRUNZE, LOC_URS, ordineaPompei, GARAJ, GARAJE, MASINA, probaGaraj, opreste, USA_G, peSina, panoul, urmareUsa, PARCARE, cumParcheaza, vitezaParcare, pauzaBip, cateLiniute, LINIUTE, COPAC_B, COPACI, probaCopac, ordineaCopacilor, xCopac, mijlocCopaci, PODEA, STRAMB, ridicaCapat, mingeaPePodea, TREPTE, urca, treaptaBuna, trepteleBune, locTreapta, LOCURI_GARD, L_GARD, SCARA_C, SUS_COS, poateRidica, urcaCosul, catTragi, LOCURI_STALPI, STALPI, golul, staDrept, stalpiiBuni, undeStalp, ceMut, MUSAFIRI, laMasa, tavile, cumAjung, BECURI, panaUnde, peSir, tBec } from '../js/creste.js';
 
 const aproape = (a, b, e = 0.01) => assert.ok(Math.abs(a - b) < e, `${a} ≠ ${b}`);
 
@@ -139,4 +139,15 @@ test('foișorul: patru stâlpi la rând îl lasă să se aplece spre golul lor; 
   for (const l of toate.filter((q) => !staDrept(q))) { const { de, la } = ceMut(l); assert.ok(staDrept([...l.filter((i) => i !== de), la])); }
   for (const start of [[], [0], [2, 3], [0, 1, 2], [5, 0, 1]]) { const l = [...start]; while (l.length < STALPI) l.push(undeStalp(l)); assert.ok(staDrept(l), l.join()); }
   for (const rau of [undefined, [0, 1, 2, 3], [0, 0, 3, 4], [0, 1, 3], [0, 1, 3, 9]]) assert.deepEqual(stalpiiBuni(rau), [0, 1, 3, 4]);
+});
+
+test('petrecerea: o singură tavă are câte farfurii sunt musafiri; scaunele nu se calcă', () => {
+  for (const n of MUSAFIRI) {
+    assert.deepEqual(tavile(n).map((k) => cumAjung(k, n)), ['putine', 'bun', 'multe']);
+    for (let i = 0; i < n; i++) { const [x, z] = laMasa(i, n, 1.25); assert.ok(z < 0); if (i) { const [a, b] = laMasa(i - 1, n, 1.25); assert.ok(Math.hypot(x - a, z - b) > 0.8, `${n}`); } }
+  }
+});
+test('becurile: curentul se oprește la primul loc gol; cu toate puse, trece până la capăt', () => {
+  assert.equal(panaUnde([4, 1, 5]), 1); assert.equal(panaUnde([4]), 4); assert.equal(panaUnde([]), BECURI);
+  const x = Array.from({ length: BECURI }, (_, i) => peSir(tBec(i))); x.forEach((p, i) => { assert.ok(p[1] > 0); if (i) assert.ok(p[0] > x[i - 1][0] + 0.5); });
 });

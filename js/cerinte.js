@@ -26,7 +26,7 @@ import { blocMic, sageataEtaj, placa } from './desen-lift.js';
 import { MASINUTA, MANETA_MICA, SEMNE, OAIE, indicator } from './desen-masina.js';
 import * as bl from './cerinte-bloc.js';
 import * as ca from './cerinte-casa.js';
-import { FRUNZA, PLASA, POMPA_MICA, FILTRU_MIC, piscinaTaiata, MINGE, piscinaSus, TOBOGAN, SCARITA, MASINA_BAGAJE, cadru, PERETE_GEAM, ACOPERIS_MIC, usaMica, TELE, SINA_MICA, ROLE_MICI, MOTOR_MIC, GARAJ_DESCHIS, STECHER, baterieMasina, COPAC_MIC, URS_MIC, podeaMica, PODEA_MICA, CASUTA_MICA, SCARA_MICA, GARD_MIC, ROATA_MICA, GUSTARE_MICA, LADA_MICA, scripeteMic, STALP_MIC, ACOPERIS_ASCUTIT, foisorMic, foisorSus } from './desen-creste.js';
+import { FRUNZA, PLASA, POMPA_MICA, FILTRU_MIC, piscinaTaiata, MINGE, piscinaSus, TOBOGAN, SCARITA, MASINA_BAGAJE, cadru, PERETE_GEAM, ACOPERIS_MIC, usaMica, TELE, SINA_MICA, ROLE_MICI, MOTOR_MIC, GARAJ_DESCHIS, STECHER, baterieMasina, COPAC_MIC, URS_MIC, podeaMica, PODEA_MICA, CASUTA_MICA, SCARA_MICA, GARD_MIC, ROATA_MICA, GUSTARE_MICA, LADA_MICA, scripeteMic, STALP_MIC, ACOPERIS_ASCUTIT, foisorMic, foisorSus, SCAUN_MIC, FARFURIE, tavaMica, BEC_MIC, sirulMic } from './desen-creste.js';
 import { DESENE_FERMA } from './cerinte-ferma.js';
 import { excavatorul, buldozerul, basculantaMica, betonieraMica, SAC, GRAMADA } from './desen-utilaje.js';
 // Bidonul albastru e de apă, cel roșu de benzină.
@@ -460,6 +460,9 @@ export const CERINTE = {
   'creste-podea': `${la(-118, 0, 1, PODEA_MICA, 'balon-pleaca')}${sageata(-40)}${la(92, 0, 0.95, COPAC_MIC.bun)}`,
   'creste-drept': `${la(-104, 0, 0.92, podeaMica(-14, -34))}${sageata(-14)}${la(100, 0, 0.92, podeaMica(0, 28))}`,
   'creste-casuta': `${la(-118, 0, 1, CASUTA_MICA, 'balon-pleaca')}${sageata(-48)}${la(82, 0, 0.92, podeaMica(0, null))}`,
+  'creste-scaune': `${la(-130, 0, 0.95, SCAUN_MIC, 'balon-pleaca')}${sageata(-74)}${la(20, 4, 0.8, URS_MIC)}${la(86, 4, 0.8, URS_MIC)}${la(152, 4, 0.8, URS_MIC)}`,
+  'creste-farfurii': `${la(-160, 0, 0.9, tavaMica(4), 'balon-pleaca')}${la(-90, 0, 0.9, tavaMica(5), 'balon-pleaca')}${sageata(-36)}${[34, 90, 146].map((x) => `${la(x, -10, 0.62, URS_MIC)}${la(x, 30, 0.8, FARFURIE)}`).join('')}`,
+  'creste-becuri': `${la(-150, 0, 0.95, BEC_MIC, 'balon-pleaca')}${sageata(-96)}${la(24, 0, 0.95, sirulMic([0, 2]))}`,
   'creste-stalpi': `${la(-146, 0, 0.95, STALP_MIC, 'balon-pleaca')}${la(-116, 0, 0.95, STALP_MIC, 'balon-pleaca')}${sageata(-66)}${la(64, 0, 1, foisorSus([]))}`,
   'creste-acoperis': `${la(-122, 6, 0.95, ACOPERIS_ASCUTIT, 'balon-pleaca')}${sageata(-40)}${la(84, 0, 0.95, foisorMic([-38, -14, 14, 38]))}`,
   'creste-muta': `${la(0, 0, 1.05, foisorSus([0, 1, 2, 3]))}${la(-120, 0, 0.9, STALP_MIC, 'balon-pleaca')}${sageata(90)}${la(168, 6, 0.75, foisorMic([-38, -14, 14, 38], true))}`,

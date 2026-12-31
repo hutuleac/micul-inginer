@@ -23,6 +23,7 @@ paths:
 | `js/trei/creste-scara.js` | runda 8: treptele (`urca`, `locTreapta`), apoi gardul (`LOCURI_GARD`) |
 | `js/trei/creste-scripete.js` | runda 9: coșul, frânghia, a doua roată (`poateRidica`, `urcaCosul`) |
 | `js/trei/creste-foisor-forme.js`, `js/trei/creste-foisor.js` | runda 10: stâlpii (`golul`, `staDrept`), acoperișul, ploaia; stă în stânga piscinei (`FOISOR`) |
+| `js/trei/creste-petrecere-forme.js`, `js/trei/creste-petrecere.js` | runda 11: scaunele, tava potrivită (`cumAjung`), șirul de becuri (`panaUnde`) |
 | `js/desen-creste.js` | desenele pentru card și cerințe |
 
 - Povestea nu se întoarce, ca la Șantierul: nimic făcut de copil nu se desface la runda următoare. Groapa e gata săpată dinadins: copilul a săpat deja la casă și la Șantierul.
@@ -44,6 +45,7 @@ paths:
 - Scripetele e adevărat: cu două roți, coșul urcă jumătate din frânghia trasă (test). Frânghia rămâne prinsă când se ridică degetul; mânerul se întoarce singur sus. A doua roată se poate pune și înainte de prima încercare.
 - Coșul gol, gustarea și lada rămân în `casaInCopac(…, cuScripete)`, pentru rundele de după 9.
 - Acoperișul foișorului stă doar dacă mijlocul lui e între stâlpi: din 15 așezări, cad cele șase cu toți patru la rând (test). Se apleacă spre gol, iar copilul mută un singur stâlp, nu o ia de la capăt. Locurile se țin în progres (`stalpi`).
+- Becurile sunt pe un singur fir, altceva decât cercul cu fir roșu și albastru de la „Casa”: un loc gol le ține pe toate stinse. Numărul de musafiri se ține în progres (`musafiri`).
 - Podeaua stă într-un cui: orice jumătate de ecran ridică de capătul ei, tras sau cu atingeri. Se acceptă la ridicarea degetului (`eDreapta`).
-- Cu un singur loc rămas, `banc` trimite locul null la atingere.
+- Cu un singur loc rămas, `banc` trimite locul null la atingere: `loc ??= B.goale()[0]`. Proba prin atingere, cu toate piesele puse, o prinde.
 - Proba: `handoffs/probe/jocuri/creste.mjs` (`FORMA=rotunda|lunga|fasole`).

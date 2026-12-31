@@ -54,7 +54,8 @@ const treptele = (A, urs) => (gata) => {
   }
   function urmatoarea() {
     const o = gramada.filter((p) => !p.pus).at(-1);
-    B.seteaza(o ? [o] : [], locuri, (p, loc) => {
+    B.seteaza(o ? [o] : [], locuri, (p, unde) => {
+      const loc = unde ?? B.goale()[0]; // cu un singur loc rămas, atingerea vine fără el
       A.sta(); p.pus = loc.plin = true; locuri.forEach((q) => { q.visible = false; });
       B.du(p, loc.position, () => { sunet.cioc(); A.bucati.scantei(loc.position); puse.push(loc.fel); urmatoarea(); merge(); }, 0.1);
     });

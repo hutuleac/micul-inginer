@@ -1,5 +1,5 @@
 // „Casa mea crește”, fără DOM: ce se adaugă lângă casa gata. Întâi piscina: formele, locul ei, apa.
-export const RUNDE = 10;
+export const RUNDE = 11;
 
 // ---- piscina ---- `GOL`: dreptunghiul scos din iarbă, unde e groapa; `ADANC`: cât de adâncă e.
 export const GOL = { x: -14.5, z: 2.4, l: 7.6, a: 5.4 }, ADANC = 1.15;
@@ -152,3 +152,20 @@ const LIBERE = (stalpi) => Array.from({ length: LOCURI_STALPI }, (_, i) => i).fi
 // Locul care umple cel mai bine golul; ce stâlp, mutat unde, îl face să stea drept.
 export const undeStalp = (stalpi) => (stalpi.length ? LIBERE(stalpi).sort((a, b) => golul([...stalpi, a]).cat - golul([...stalpi, b]).cat)[0] : 0);
 export const ceMut = (stalpi) => stalpi.flatMap((de) => LIBERE(stalpi).map((la) => ({ de, la }))).find(({ de, la }) => staDrept([...stalpi.filter((i) => i !== de), la]));
+
+// ---- petrecerea ---- Musafirii stau de partea cealaltă a mesei, cu fața spre noi. Unghiurile sunt față de mijlocul mesei.
+export const MUSAFIRI = [3, 4], musafiriBuni = (n) => (MUSAFIRI.includes(n) ? n : 4);
+export const unghiScaun = (i, n) => { const m = n > 3 ? 0.55 : 0.75; return -Math.PI + m + (i * (Math.PI - 2 * m)) / (n - 1); };
+export const laMasa = (i, n, r) => [r * Math.cos(unghiScaun(i, n)), r * Math.sin(unghiScaun(i, n))];
+// Trei tăvi: cu una mai puțin, câte trebuie, cu una în plus.
+export const tavile = (n) => [n - 1, n, n + 1];
+export const cumAjung = (k, n) => (k < n ? 'putine' : k > n ? 'multe' : 'bun');
+// Becurile stau unul după altul pe același fir: curentul ajunge doar până la primul loc gol.
+export const BECURI = 6, BECURI_LIPSA = 3;
+export const panaUnde = (gol) => (gol.length ? Math.min(...gol) : BECURI);
+// Pe marginea din față a acoperișului, de la stânga la dreapta: `t` între 0 și 1.
+export function peSir(t, r = FOISOR.acoperis) {
+  const s = Math.min(2.999, Math.max(0, t * 3)), i = Math.floor(s), [a, b] = locStalp(3 - i, r), [c, d] = locStalp(2 - i, r), k = s - i;
+  return [a + (c - a) * k, b + (d - b) * k];
+}
+export const tBec = (i) => (i + 0.5) / BECURI;
