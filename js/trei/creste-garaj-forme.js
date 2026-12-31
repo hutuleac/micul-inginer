@@ -1,10 +1,11 @@
 // Garajul și mașina familiei: doar formele. Originea garajului e în prag, jos, la mijlocul ușii; el se întinde spre −x.
 import { T, S, grup, cutie, cilindru, corp, bila, sir, topeste, suprafata } from './santier.js';
 import { bara } from './macara.js';
+import { teava } from './unelte.js';
 import { geamul } from './casa-straturi.js';
 import { culoareaCasei } from './casa-haina.js';
 import { masina } from './masini.js';
-import { GARAJ, GARAJE, MASINA, USA_G, PIESE_USA, peSina, panoul } from '../creste.js';
+import { GARAJ, GARAJE, MASINA, USA_G, PIESE_USA, PARCARE, peSina, panoul } from '../creste.js';
 
 const { a: LAT } = GARAJ, Z = LAT / 2 + 0.08, { l: L0, h: H0 } = GARAJE.bun;
 // Scheletul de lemn: stâlpi, grinzi și câte o proptea pe fiecare parte.
@@ -51,6 +52,20 @@ export function masinaFamiliei(fel = 'bronco') {
   const o = grup(m, bagaje); let x = null, z = 0;
   o.add(cilindru(0.13, 0.05, S.negru, PRIZA_M, 'z', 0.13, 20), cilindru(0.08, 0.06, S.toc, PRIZA_M, 'z', 0.08, 16));
   return Object.assign(o, { bagaje, corpul: m, cadru() { const u = o.rotation.y, d = x === null ? 0 : (o.position.x - x) * Math.cos(u) - (o.position.z - z) * Math.sin(u); x = o.position.x; z = o.position.z; roti.forEach((r) => { r.rotation.z -= d / r.userData.roata; }); } });
+}
+
+export const CUTIE = new T.Vector3(7.62, 1.35, 7.05);
+export const stecherul = () => topeste(grup(cilindru(0.13, 0.3, S.negru, [0, 0, 0.08], 'z', 0.15, 16), cilindru(0.1, 0.06, S.usa2, [0, 0, 0.25], 'z', 0.1, 16), [-1, 1].map((k) => cilindru(0.025, 0.12, S.tabla, [k * 0.05, 0, -0.11], 'z', 0.025, 8))));
+// Cutia de încărcat și cauciucul care oprește mașina, pe peretele din spate.
+export function dinGaraj() {
+  const lampa = new T.MeshStandardMaterial({ color: '#3a4a44', emissive: '#45e06a', emissiveIntensity: 0 }), g = grup(topeste(grup(cutie(0.22, 0.7, 0.5, S.toc, [CUTIE.x, CUTIE.y, CUTIE.z]), cilindru(0.09, 0.06, S.negru, [CUTIE.x + 0.12, CUTIE.y - 0.2, CUTIE.z], 'x', 0.09, 14), corp(new T.TorusGeometry(0.28, 0.1, 10, 24), S.negru, [7.56, 0.75, GARAJ.z - 0.2], [0, Math.PI / 2, 0]))), cutie(0.03, 0.12, 0.3, lampa, [CUTIE.x + 0.12, CUTIE.y + 0.18, CUTIE.z]));
+  return Object.assign(g, { aprinde(k) { lampa.emissiveIntensity = 1.8 * k; } });
+}
+// Mașina lăsată la încărcat după runda 6, cu cablul pus.
+export function masinaParcata() {
+  const m = masinaFamiliei(), c = dinGaraj(), s = stecherul(), x = PARCARE.loc + PRIZA_M[0], y = 0.05 + PRIZA_M[1], z = GARAJ.z + PRIZA_M[2] + 0.12;
+  m.position.set(PARCARE.loc, 0.05, GARAJ.z); s.position.set(x, y, z); c.aprinde(1);
+  return grup(m, c, s, teava([[CUTIE.x + 0.12, CUTIE.y - 0.3, CUTIE.z], [CUTIE.x + 0.9, 0.35, CUTIE.z + 0.12], [x - 0.9, 0.35, z + 0.4], [x, y, z + 0.3]], 0.045, S.portocaliu, 30, 8));
 }
 
 // ---- ușa ---- `deschide(k)`: 0 = închisă, 1 = sub tavan. Șina, rolele și motorul se văd abia montate (`are`).

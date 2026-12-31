@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { FORME, GOL, UNGHIURI, raza, laGol, incape, formaBuna, nivelul, cumE, FUNDUL, DUNGA, LUCRURI, alegeLucruri, PE_APA, PE_FUND, jucariile, urmareApa, locFrunza, FRUNZE, LOC_URS, ordineaPompei, GARAJ, GARAJE, MASINA, probaGaraj, opreste, USA_G, peSina, panoul, urmareUsa, PARCARE, cumParcheaza, vitezaParcare, pauzaBip, cateLiniute, LINIUTE } from '../js/creste.js';
+import { FORME, GOL, UNGHIURI, raza, laGol, incape, formaBuna, nivelul, cumE, FUNDUL, DUNGA, LUCRURI, alegeLucruri, PE_APA, PE_FUND, jucariile, urmareApa, locFrunza, FRUNZE, LOC_URS, ordineaPompei, GARAJ, GARAJE, MASINA, probaGaraj, opreste, USA_G, peSina, panoul, urmareUsa, PARCARE, cumParcheaza, vitezaParcare, pauzaBip, cateLiniute, LINIUTE, COPAC_B, COPACI, probaCopac, ordineaCopacilor, xCopac, mijlocCopaci, PODEA, STRAMB, ridicaCapat, mingeaPePodea } from '../js/creste.js';
 
 const aproape = (a, b, e = 0.01) => assert.ok(Math.abs(a - b) < e, `${a} ≠ ${b}`);
 
@@ -87,4 +87,25 @@ test('parcarea: ținută apăsat, mașina stă destul în locul bun ca degetul s
 test('parcarea: bipurile se îndesesc, liniuțele se umplu', () => {
   for (let x = PARCARE.de; x > PARCARE.bine; x -= 0.5) { assert.ok(pauzaBip(x - 0.4) < pauzaBip(x)); assert.ok(cateLiniute(x - 0.4) >= cateLiniute(x)); assert.ok(cateLiniute(x) < LINIUTE); }
   assert.equal(pauzaBip(PARCARE.loc), 0); assert.equal(cateLiniute(PARCARE.loc), LINIUTE);
+});
+
+test('copacul: fiecare greșește dintr-un singur motiv, iar mărimea nu dă răspunsul', () => {
+  for (const [id, c] of Object.entries(COPACI)) assert.equal(probaCopac(c), id);
+  const { bun, subtire, uscat } = COPACI;
+  assert.ok(uscat.r > bun.r && subtire.h > bun.h);
+});
+test('copacii: cel bun stă pe loc, ceilalți lângă el, oricum ar fi amestecați', () => {
+  for (const o of [['bun', 'uscat', 'subtire'], ['uscat', 'bun', 'subtire'], ['subtire', 'uscat', 'bun']]) {
+    assert.deepEqual(ordineaCopacilor(o), o); assert.equal(xCopac(o, 'bun'), COPAC_B.x);
+    const x = o.map((f) => xCopac(o, f)); assert.ok(x[0] < x[1] && x[1] < x[2]); assert.equal(mijlocCopaci(o), x[1]);
+  }
+  for (const rau of [undefined, ['bun'], ['bun', 'bun', 'uscat'], 'bun']) assert.equal(ordineaCopacilor(rau).length, 3);
+});
+test('podeaua: din orice colț strâmb, atingerile pe capătul de jos o fac dreaptă', () => {
+  for (const u0 of [0.24, -0.24, 0.32, -0.32, 0.07, -0.11]) { let u = u0, n = 0; while (u && n < 9) { u = ridicaCapat(u, u > 0 ? -1 : 1); n++; } assert.equal(u, 0); assert.ok(n <= 4, `${u0}: ${n}`); }
+  assert.equal(ridicaCapat(0.32, 1), 0.32);
+});
+test('podeaua: strâmbă, mingea cade la capătul de jos; dreaptă, stă', () => {
+  const dupa = (u, s) => { let m = { x: 0, v: 0 }; for (let i = 0; i < s * 60; i++) m = mingeaPePodea(m, u, 1 / 60); return m.x; };
+  assert.ok(dupa(STRAMB, 3) < -PODEA.l / 2); assert.ok(dupa(-STRAMB, 3) > PODEA.l / 2); assert.equal(Math.abs(dupa(0, 3)), 0);
 });

@@ -18,6 +18,8 @@ paths:
 | `js/trei/creste-garaj.js` | runda 4: ce garaj încape (`probaGaraj`), pereții și acoperișul; `inceputGaraj`, `condu` |
 | `js/trei/creste-usa.js` | runda 5: șina, rolele, motorul și telecomanda (`urmareUsa`); `peTelecomanda`, `pornesteUsa` |
 | `js/trei/creste-parcare.js` | runda 6: sosirea, datul înapoi cu senzor (`vitezaParcare`, `pauzaBip`, `cateLiniute`), încărcatul |
+| `js/trei/creste-copac-forme.js` | cei trei copaci, podeaua, proptelele, căsuța; `casaInCopac(ordine)` = tot ce e gata după runda 7 |
+| `js/trei/creste-copac.js` | runda 7: ursul încearcă copacul (`probaCopac`), podeaua se îndreaptă (`ridicaCapat`, `mingeaPePodea`), căsuța |
 | `js/desen-creste.js` | desenele pentru card și cerințe |
 
 - Povestea nu se întoarce, ca la Șantierul: nimic făcut de copil nu se desface la runda următoare. Groapa e gata săpată dinadins: copilul a săpat deja la casă și la Șantierul.
@@ -32,6 +34,9 @@ paths:
 - Peretele dinspre noi al garajului coboară cât se lucrează înăuntru (`garaj.arata(false)`) și se ridică la sfârșit. Ce trebuie văzut înăuntru stă sub y = 2,4: mai sus îl acoperă streașina.
 - Ușa deschisă stă toată sub tavan, peste bagaje (`panoul`, test).
 - Lângă perete mașina încetinește, ca degetul să apuce să se ridice în locul bun (peste 1,2 s, test). La a doua lovitură se așază singură.
-- După runda 6 mașina rămâne în garajul închis, dar se vede prin geam: runda 7 pune în `gataPana(n > 5)` mașina, cablul, cutia și cauciucul din `dinGaraj()`, când garajul e în cadru. Runda 6 are deja 374 de desenări din 430.
+- După runda 6 mașina rămâne la încărcat (`masinaParcata`, în `gataPana(n > 5)`) și se vede prin geam.
+- Copacul bun stă mereu în `COPAC_B`; se amestecă doar ceilalți doi, iar camera se mută după grup. Ordinea se ține în progres (`tinut('creste').copaci`), iar rundele următoare o citesc prin `ordineaCopacilor`.
+- Cel uscat e cel mai gros, iar cel subțire cel mai înalt, ca mărimea să nu dea răspunsul (test).
+- Podeaua stă într-un cui: orice jumătate de ecran ridică de capătul ei, tras sau cu atingeri. Se acceptă la ridicarea degetului (`eDreapta`).
 - Cu un singur loc rămas, `banc` trimite locul null la atingere.
 - Proba: `handoffs/probe/jocuri/creste.mjs` (`FORMA=rotunda|lunga|fasole`).

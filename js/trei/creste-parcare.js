@@ -1,8 +1,8 @@
 // Runda 6: mașina familiei vine acasă. Ușa se deschide din telecomandă, mașina dă înapoi cât ții degetul, apoi se încarcă peste noapte.
-import { S, T, grup, corp, cutie, cilindru, prinde, topeste } from './santier.js';
+import { S, T, grup, corp, cilindru, prinde } from './santier.js';
 import { ursul } from './casa-urs.js';
 import { banc, insira, strat } from './bloc-banc.js';
-import { masinaFamiliei, PRIZA_M } from './creste-garaj-forme.js';
+import { masinaFamiliei, dinGaraj, stecherul, CUTIE, PRIZA_M } from './creste-garaj-forme.js';
 import { inceputGaraj } from './creste-garaj.js';
 import { VEDE_USA, punTelecomanda, peTelecomanda } from './creste-usa.js';
 import { GARAJ, PARCARE, LINIUTE, cumParcheaza, vitezaParcare, pauzaBip, cateLiniute } from '../creste.js';
@@ -10,7 +10,7 @@ import { baterieMasina } from '../desen-creste.js';
 import { arataMana } from '../mana.js';
 import * as sunet from '../sunet.js';
 
-const V = (x, y, z) => new T.Vector3(x, y, z), CUTIE = V(7.62, 1.35, 7.05);
+const V = (x, y, z) => new T.Vector3(x, y, z);
 // Un semn dreptunghiular deasupra garajului; `scrie(html)` îi schimbă desenul.
 function semnul(S1, unde) {
   S1.el.insertAdjacentHTML('beforeend', '<g></g>');
@@ -80,7 +80,7 @@ const parcheaza = (A, auto, S1) => (gata) => {
 
 const incarca = (A, auto, S1, casuta) => (gata) => {
   const { L, scena } = A, B = banc(A, { tavan: 3, sus: 0.6, perete: 7.3, aproape: 160, rezerva: 130 }), priza = V(auto.position.x + PRIZA_M[0], 0.05 + PRIZA_M[1], GARAJ.z + PRIZA_M[2] + 0.12);
-  const stecher = Object.assign(grup(topeste(grup(cilindru(0.13, 0.3, S.negru, [0, 0, 0.08], 'z', 0.15, 16), cilindru(0.1, 0.06, S.usa2, [0, 0, 0.25], 'z', 0.1, 16), [-1, 1].map((k) => cilindru(0.025, 0.12, S.tabla, [k * 0.05, 0, -0.11], 'z', 0.025, 8)))), prinde(1, 1, 0.6)), { fel: 'stecher' });
+  const stecher = Object.assign(grup(stecherul(), prinde(1, 1, 0.6)), { fel: 'stecher' });
   const cablu = Array.from({ length: 14 }, () => { const o = cilindru(0.045, 1, S.portocaliu, [0, 0, 0], 'y', 0.045, 8); o.castShadow = false; scena.add(o); return o; });
   B.vino(stecher, 14.2, 0.26, 9.4, 0, 1.7);
   const inel = corp(new T.TorusGeometry(0.3, 0.07, 10, 28), S.loc), loc = Object.assign(grup(inel, prinde(0.9, 0.9, 0.2)), { fel: 'stecher' });
@@ -108,11 +108,6 @@ const incarca = (A, auto, S1, casuta) => (gata) => {
     pas: () => B.pune(stecher, loc), proba: () => B.proba(),
   };
 };
-// Cutia de încărcat și cauciucul care oprește mașina, pe peretele din spate.
-function dinGaraj() {
-  const lampa = new T.MeshStandardMaterial({ color: '#3a4a44', emissive: '#45e06a', emissiveIntensity: 0 }), g = grup(topeste(grup(cutie(0.22, 0.7, 0.5, S.toc, [CUTIE.x, CUTIE.y, CUTIE.z]), cilindru(0.09, 0.06, S.negru, [CUTIE.x + 0.12, CUTIE.y - 0.2, CUTIE.z], 'x', 0.09, 14), corp(new T.TorusGeometry(0.28, 0.1, 10, 24), S.negru, [7.56, 0.75, GARAJ.z - 0.2], [0, Math.PI / 2, 0]))), cutie(0.03, 0.12, 0.3, lampa, [CUTIE.x + 0.12, CUTIE.y + 0.18, CUTIE.z]));
-  return Object.assign(g, { aprinde(k) { lampa.emissiveIntensity = 1.8 * k; } });
-}
 export function parcarea(A) {
   const { facut, scena } = A, u = facut.garaj.usa, auto = masinaFamiliei(), urs = ursul({ mic: true }), S1 = strat(A), casuta = dinGaraj();
   inceputGaraj(A, VEDE_USA);

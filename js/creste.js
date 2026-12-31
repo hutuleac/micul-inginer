@@ -1,5 +1,5 @@
 // „Casa mea crește”, fără DOM: ce se adaugă lângă casa gata. Întâi piscina: formele, locul ei, apa.
-export const RUNDE = 6;
+export const RUNDE = 7;
 
 // ---- piscina ---- `GOL`: dreptunghiul scos din iarbă, unde e groapa; `ADANC`: cât de adâncă e.
 export const GOL = { x: -14.5, z: 2.4, l: 7.6, a: 5.4 }, ADANC = 1.15;
@@ -96,3 +96,22 @@ export const vitezaParcare = (x) => Math.min(2.1, 0.32 + Math.max(0, x - PARCARE
 export const pauzaBip = (x) => (x <= PARCARE.bine ? 0 : 0.12 + ((x - PARCARE.bine) / (PARCARE.de - PARCARE.bine)) * 0.6);
 export const LINIUTE = 6;
 export const cateLiniute = (x) => Math.max(0, Math.min(LINIUTE, x <= PARCARE.bine ? LINIUTE : Math.floor((1 - (x - PARCARE.bine) / (PARCARE.de - PARCARE.bine)) * LINIUTE)));
+
+// ---- casa în copac ---- `COPAC_B`: copacul bun, mereu în același loc; ceilalți doi stau pe lângă el, în ordinea ținută în progres.
+export const COPAC_B = { x: 24, z: -6 }, INTRE_COPACI = 4.7;
+// `r`: raza trunchiului jos; `h`: cât e de înalt. Cel uscat e cel mai gros, iar cel subțire cel mai înalt: mărimea singură nu dă răspunsul.
+export const COPACI = { subtire: { r: 0.13, h: 7.6, viu: true }, uscat: { r: 0.62, h: 5.4, viu: false }, bun: { r: 0.44, h: 7.2, viu: true } };
+export const probaCopac = ({ r, viu }) => (!viu ? 'uscat' : r < 0.3 ? 'subtire' : 'bun');
+const FELURI_COPACI = Object.keys(COPACI);
+export const ordineaCopacilor = (l) => (Array.isArray(l) && l.length === 3 && FELURI_COPACI.every((f) => l.includes(f)) ? l : ['uscat', 'bun', 'subtire']);
+// Unde e fiecare, de la stânga la dreapta; `mijlocCopaci`: unde se uită camera.
+export const xCopac = (ordine, fel) => COPAC_B.x + (ordine.indexOf(fel) - ordine.indexOf('bun')) * INTRE_COPACI;
+export const mijlocCopaci = (ordine) => xCopac(ordine, ordine[1]);
+
+// ---- podeaua ---- `l`: cât e de lungă, `y`: cât de sus stă. Înclinarea e în radiani: > 0 = capătul din dreapta mai sus.
+export const PODEA = { l: 4.7, a: 2.7, y: 2.5, z: 0.45 }, STRAMB = 0.24, STRAMB_MAX = 0.32, DREAPTA = 0.06, PAS_PODEA = 0.08;
+export const eDreapta = (u) => Math.abs(u) < DREAPTA;
+// O atingere ridică un capăt (`s` = 1 dreapta, −1 stânga) cu un pas; ultimul pas se oprește drept.
+export const ridicaCapat = (u, s) => { const n = Math.max(-STRAMB_MAX, Math.min(STRAMB_MAX, u + s * PAS_PODEA)); return eDreapta(n) || n * u < 0 ? 0 : n; };
+// Mingea de pe podea, după `dt` secunde: fuge spre capătul mai jos, iar pe drept se oprește.
+export const mingeaPePodea = ({ x, v }, u, dt) => { const w = (v - 4.9 * Math.sin(u) * dt) * Math.exp(-(eDreapta(u) ? 3 : 0.4) * dt); return { x: x + w * dt, v: w }; };

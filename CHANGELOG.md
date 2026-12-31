@@ -12,6 +12,8 @@ Ce s-a schimbat în joc, cu cele mai noi sus. Între paranteze e commitul, pentr
 - Runda 4, garajul: mașina familiei, cu bagaje pe acoperiș, probează scheletul ales. La cel scurt rămâne cu botul afară, la cel scund bagajele se lovesc de grindă. Apoi copilul pune pereții și acoperișul.
 - Runda 5, ușa garajului: copilul montează șina, rolele și motorul. Telecomanda se poate apăsa oricând: fără motor ușa stă, fără șină cade, fără role se blochează la jumătate.
 - Runda 6, parcarea: mașina vine acasă, copilul deschide ușa și o dă înapoi cât ține degetul. Senzorul bipăie tot mai des și umple liniuțele; prea în spate, atinge cauciucul. Apoi cablul, bateria se umple și ușa se închide peste noapte.
+- Runda 7, casa în copac: ursul se agață de copacul ales. Cel subțire se îndoaie până jos, celui uscat îi trosnește creanga, cel zdravăn îl ține. Podeaua vine strâmbă, iar mingea cade de pe ea până o îndreaptă copilul. La urmă urcă și căsuța.
+- Mașina rămâne la încărcat în garaj și după runda 6; se vede prin geam.
 - Pompa și filtrul legate de copil rămân în curte și după runda 3.
 - Reparat: pompa și filtrul se leagă și dintr-o mișcare iute; apa se umple și cu atingeri scurte aproape de dungă; jucăriile se leagănă pe apă.
 
