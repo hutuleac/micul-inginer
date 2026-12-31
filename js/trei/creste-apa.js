@@ -1,5 +1,5 @@
 // Runda 3 a piscinei: apa s-a înverzit. Frunzele se strâng cu plasa, apa trece prin pompă și prin filtru, apoi urșii fac baie.
-import { S, T, grup, corp, cutie, cilindru, sir, topeste } from './santier.js';
+import { S, T, grup, corp, cilindru, sir, topeste } from './santier.js';
 import { teava } from './unelte.js';
 import { insira } from './bloc-banc.js';
 import { inceput, privitor } from './creste-piscina.js';

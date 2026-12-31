@@ -17,7 +17,7 @@ function semnul(S1, unde) {
   const el = S1.el.lastElementChild; S1.lista.push({ el, unde });
   return { scrie(h) { el.innerHTML = h; }, sterge() { el.remove(); } };
 }
-const senzorul = (n) => `<rect x="-104" y="-28" width="208" height="56" rx="16" fill="${n === LINIUTE ? '#45e06a' : '#fff'}" stroke="#23404a" stroke-width="4"/>${Array.from({ length: LINIUTE }, (_, i) => { const h = 16 + i * 4; return `<rect x="${-88 + i * 30}" y="${-h / 2}" width="22" height="${h}" rx="5" fill="${i < n ? (n === LINIUTE ? '#fff' : '#f2a01c') : '#d5dadb'}"/>`; }).join('')}`;
+const senzorul = (n, rosu) => `<rect x="-104" y="-28" width="208" height="56" rx="16" fill="${rosu ? '#e2402f' : n === LINIUTE ? '#45e06a' : '#fff'}" stroke="#23404a" stroke-width="4"/>${Array.from({ length: LINIUTE }, (_, i) => { const h = 16 + i * 4; return `<rect x="${-88 + i * 30}" y="${-h / 2}" width="22" height="${h}" rx="5" fill="${i < n ? (n === LINIUTE ? '#fff' : '#f2a01c') : '#d5dadb'}"/>`; }).join('')}`;
 
 // Vine pe alee cu fața, întoarce pe iarbă și rămâne cu spatele spre garaj.
 const soseste = (A, auto, urs) => (gata) => {
@@ -37,6 +37,7 @@ const parcheaza = (A, auto, S1) => (gata) => {
   const cere = () => A.cere('parcheaza', 'creste-parcheaza');
   function parcata() {
     A.sta(); tine = singur = false; inca = 0;
+    semn.scrie(senzorul(LINIUTE));
     gsap.to(auto.position, { x: PARCARE.loc, duration: 0.35 });
     sunet.claxon(); A.bine(V(PARCARE.loc, 2.8, GARAJ.z));
     gsap.delayedCall(0.9, () => { semn.sterge(); gata(); });
@@ -45,6 +46,7 @@ const parcheaza = (A, auto, S1) => (gata) => {
   function bum() {
     A.sta(); tine = singur = false; inca = 0;
     sunet.boing(); lovituri++;
+    semn.scrie(senzorul(LINIUTE, true)); n = -1;
     gsap.fromTo(auto.bagaje.position, { x: 0 }, { x: -0.18, duration: 0.12, repeat: 3, yoyo: true });
     gsap.delayedCall(0.3, () => { A.voce.spune('creste-bum', false); sunet.hihi(); });
     if (lovituri > 1) { gsap.delayedCall(0.8, () => { x = PARCARE.loc; parcata(); }); return; }
@@ -61,8 +63,8 @@ const parcheaza = (A, auto, S1) => (gata) => {
         sunet.bucla('electric', 0.35);
         ceas -= s;
         if (ceas <= 0) { const p = pauzaBip(x); sunet.ton(p ? 940 : 1180); ceas = p || 0.09; }
-        if (cumParcheaza(x) === 'bum') bum();
-        else if (singur && x <= PARCARE.loc) parcata();
+        if (cumParcheaza(x) === 'bum') { bum(); return; }
+        if (singur && x <= PARCARE.loc) parcata();
       } else if (cumParcheaza(x) === 'bine') parcata();
       const c = cateLiniute(auto.position.x);
       if (c !== n) semn.scrie(senzorul(n = c));

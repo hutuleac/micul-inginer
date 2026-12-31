@@ -32,6 +32,6 @@ paths:
 - Peretele dinspre noi al garajului coboară cât se lucrează înăuntru (`garaj.arata(false)`) și se ridică la sfârșit. Ce trebuie văzut înăuntru stă sub y = 2,4: mai sus îl acoperă streașina.
 - Ușa deschisă stă toată sub tavan, peste bagaje (`panoul`, test).
 - Lângă perete mașina încetinește, ca degetul să apuce să se ridice în locul bun (peste 1,2 s, test). La a doua lovitură se așază singură.
-- După runda 6 mașina rămâne în garajul închis, deci rundele următoare n-o încarcă; dacă se deschide ușa, trebuie pusă înăuntru.
+- După runda 6 mașina rămâne în garajul închis, dar se vede prin geam: runda 7 pune în `gataPana(n > 5)` mașina, cablul, cutia și cauciucul din `dinGaraj()`, când garajul e în cadru. Runda 6 are deja 374 de desenări din 430.
 - Cu un singur loc rămas, `banc` trimite locul null la atingere.
 - Proba: `handoffs/probe/jocuri/creste.mjs` (`FORMA=rotunda|lunga|fasole`).

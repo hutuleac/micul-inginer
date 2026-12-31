@@ -5,7 +5,7 @@ import { banc, insira } from './bloc-banc.js';
 import { macara } from './macara.js';
 import { locuita } from './casa-stare.js';
 import { schelet, lateral, spatele, acoperisGaraj, masinaFamiliei, PARTI } from './creste-garaj-forme.js';
-import { GARAJ, GARAJE, MASINA, probaGaraj, opreste } from '../creste.js';
+import { GARAJ, GARAJE, probaGaraj, opreste } from '../creste.js';
 import { amesteca } from '../logica.js';
 import { arataMana } from '../mana.js';
 import * as sunet from '../sunet.js';
