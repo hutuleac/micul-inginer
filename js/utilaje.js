@@ -1,7 +1,7 @@
 // Jocul „Șantierul”, fără DOM: ce unghiuri poate face fiecare articulație, unde ajunge cupa, pozele de săpat și grămezile împinse.
 import { BRAT, EXCAVATOR } from './santier.js';
 
-export const RUNDE = 6;
+export const RUNDE = 8;
 // Unghiurile articulațiilor, față de poza din model. La toate, tijele rămân în cămăși (test).
 export const LIMITE = { brat: [-0.75, 0.62], cot: [-0.88, 0.48], cupa: [-0.45, 1.65] };
 export const PARTI = Object.keys(LIMITE);
@@ -39,3 +39,14 @@ export const DEPARTE = 10.9, LANGA = 8.2, PLINA = 3, INCAP = 5;
 export const ramas = (k) => Math.max(0, Math.min(1, 1 - (k - 0.3) / 0.65));
 // Cu câte cupe pleacă: goală nu pleacă, cu puține mai încape, cu prea multe se varsă la hop.
 export const incarcata = (cupe) => (cupe === 0 ? 'goala' : cupe < PLINA ? 'mai' : cupe === PLINA ? 'plina' : 'varsa');
+
+// Betonul: trei fâșii de turnat peste piatră. Ce curge peste o fâșie plină trece în vecina cea mai goală, deci nimic nu se pierde.
+export const FASII = [-2.05, 0, 2.05], TURE = 12;
+export function toarna(nivele, z, cat) {
+  const aproape = FASII.map((f, i) => ({ i, d: Math.abs(f - z) })).sort((a, b) => a.d - b.d).map((o) => o.i);
+  let i = aproape[0];
+  if (nivele[i] >= 1) i = nivele.indexOf(Math.min(...nivele));
+  const noi = [...nivele];
+  noi[i] = Math.min(1, noi[i] + cat);
+  return noi;
+}

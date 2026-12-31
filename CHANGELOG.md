@@ -4,8 +4,12 @@ Ce s-a schimbat în joc, cu cele mai noi sus. Între paranteze e commitul, pentr
 
 ## 31 decembrie 2026
 
+### Șantierul: betoniera, rundele 7 și 8
+- Runda 7: pui în betonieră piatră, nisip, ciment și apă, apoi învârți toba cu degetul până se amestecă.
+- Runda 8: torni betonul peste piatra din groapă. Curge cât ții degetul, acolo unde duci jgheabul, până e gata fundația.
+
 ### Șantierul: rundele spun o singură poveste
-- Până acum copilul umplea groapa, apoi o săpa la loc. Acum fiecare rundă continuă de unde s-a oprit cealaltă: teren curățat, grămadă dusă, groapă săpată, piatră pe fund. Sunt șase runde.
+- Până acum copilul umplea groapa, apoi o săpa la loc. Acum fiecare rundă continuă de unde s-a oprit cealaltă: teren curățat, grămadă dusă, groapă săpată, piatră pe fund.
 - Runda 1: buldozerul strânge pământul la margine; la a doua grămadă coboară întâi lama (înainte, două runde).
 - Runda 2: brațul, cotul și cupa, pe rând, la grămada strânsă.
 - Runda 3, nouă: tu hotărăști câte cupe îi pui camionului. Cu puține, se întoarce: mai încape. Cu prea multe, pământul se varsă la hop, iar excavatorul curăță drumul.

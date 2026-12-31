@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { brat, CILINDRI, EXCAVATOR, GROAPA, ZONE } from '../js/santier.js';
-import { LIMITE, balamaua, inclinarea, dintii, departarea, SUS, STRANSA, DESCHISA, CAMION, LA_CAMION, TURA, sapa, ajuns, impinsa, PORNIRE, GRAMADA, CAPAT, OPRIRE, LANGA, ramas, incarcata } from '../js/utilaje.js';
+import { LIMITE, balamaua, inclinarea, dintii, departarea, SUS, STRANSA, DESCHISA, CAMION, LA_CAMION, TURA, sapa, ajuns, impinsa, PORNIRE, GRAMADA, CAPAT, OPRIRE, LANGA, ramas, incarcata, toarna } from '../js/utilaje.js';
 
 const aproape = (a, b, e = 1e-6) => assert.ok(Math.abs(a - b) < e, `${a} ≠ ${b}`);
 const pasi = ([a, b], n = 8) => Array.from({ length: n + 1 }, (_, i) => a + ((b - a) * i) / n);
@@ -55,4 +55,9 @@ test('bena: pământul stă până se ridică destul și curge tot până sus', 
 });
 test('camionul: trei cupe îl umplu; cu una mai mult se varsă', () => {
   assert.deepEqual([0, 1, 2, 3, 4, 5].map(incarcata), ['goala', 'mai', 'mai', 'plina', 'varsa', 'varsa']);
+});
+test('betonul: umple fâșia de sub jgheab; peste una plină curge în cea mai goală', () => {
+  assert.deepEqual(toarna([0, 0, 0], -1.9, 0.2), [0.2, 0, 0]);
+  assert.deepEqual(toarna([0.5, 1, 0.1], 0, 0.2), [0.5, 1, 0.1 + 0.2]);
+  assert.deepEqual(toarna([1, 0.95, 1], 2, 0.2), [1, 1, 1]);
 });

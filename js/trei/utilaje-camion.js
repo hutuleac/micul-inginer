@@ -106,8 +106,9 @@ export function catIncape(A) {
 }
 
 // ---- 6: piatra pentru fundul gropii: înapoi până la mal, apoi bena sus ----
+export const PATURI = [-1.55, 1.55];
 // Jumătate din patul de piatră; crește dinspre camion, `k` de la 0 la 1.
-function pat(z) {
+export function pat(z) {
   const l = GROAPA.l - 0.7, a = GROAPA.a / 2 - 0.25, m = [S.piatra, S.piatra2];
   const g = topeste(grup(cutie(l, 0.3, a, S.piatra, [-l / 2, 0, 0]), sir(210, (i) => { const r = 0.09 + (i % 5) * 0.022; return corp(new T.IcosahedronGeometry(r, 0), m[i % 2], [-((i * 0.7549) % 1) * (l - 0.3) - 0.15, 0.15, (((i * 0.5698) % 1) - 0.5) * (a - 0.2)], [i, i * 2, 0]); })));
   g.position.set(l / 2, -GROAPA.adanc + 0.12, z);
@@ -115,7 +116,7 @@ function pat(z) {
 }
 
 export function aducePiatra(A) {
-  const { L, scena, bucati } = A, camion = basculanta(26, ZONE[0].z, undefined, S.piatra), paturi = [0, 1].map((k) => pat(k ? 1.55 : -1.55)), x = { x: 26, v: 0 };
+  const { L, scena, bucati } = A, camion = basculanta(26, ZONE[0].z, undefined, S.piatra), paturi = PATURI.map(pat), x = { x: 26, v: 0 };
   paturi.forEach((p) => p.creste(0));
   scena.add(camion.tot, ...paturi);
   A.priveste([4.4, 10, 25], [4.9, 0.6, -0.4]);

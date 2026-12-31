@@ -14,7 +14,7 @@ export function gramada(raza = RAZA, inalt = 1.15, m = S.pamant) {
   g.computeVertexNormals();
   const o = corp(g, m);
   o.scale.set(raza, inalt, raza);
-  return grup(o, sir(9, (i) => { const u = i * 2.4, k = 0.45 + 0.07 * (i % 6), d = raza * k, h = Math.sqrt(1 - k * k), b = corp(new T.IcosahedronGeometry(0.1 + 0.035 * (i % 3), 0), m, [d * Math.cos(u), inalt * h * (0.75 + 0.25 * h), d * Math.sin(u)], [i, i * 2, 0]); return b; }));
+  return grup(o, sir(9, (i) => { const u = i * 2.4, k = 0.45 + 0.07 * (i % 6), d = raza * k, h = Math.sqrt(1 - k * k), b = corp(new T.IcosahedronGeometry((0.1 + 0.035 * (i % 3)) * Math.min(1, raza / RAZA), 0), m, [d * Math.cos(u), inalt * h * (0.75 + 0.25 * h), d * Math.sin(u)], [i, i * 2, 0]); return b; }));
 }
 
 export function curataTerenul(A) {
