@@ -1,5 +1,5 @@
 // „Casa mea crește”, fără DOM: ce se adaugă lângă casa gata. Întâi piscina: formele, locul ei, apa.
-export const RUNDE = 11;
+export const RUNDE = 12;
 
 // ---- piscina ---- `GOL`: dreptunghiul scos din iarbă, unde e groapa; `ADANC`: cât de adâncă e.
 export const GOL = { x: -14.5, z: 2.4, l: 7.6, a: 5.4 }, ADANC = 1.15;
@@ -169,3 +169,9 @@ export function peSir(t, r = FOISOR.acoperis) {
   return [a + (c - a) * k, b + (d - b) * k];
 }
 export const tBec = (i) => (i + 0.5) / BECURI;
+
+// ---- curtea liberă ---- Toată curtea nu încape în buget deodată: privirea merge de-a lungul ei. `STATII`: unde se oprește din săgeți.
+export const STATII = [-20, 4.5, 21.5];
+export const inCurte = (x) => Math.max(STATII[0], Math.min(STATII.at(-1), x));
+// Stația următoare spre `sens` (−1 stânga, 1 dreapta); null la capăt.
+export const statiaUrmatoare = (x, sens) => (sens > 0 ? STATII.find((s) => s > x + 0.5) : STATII.findLast((s) => s < x - 0.5)) ?? null;

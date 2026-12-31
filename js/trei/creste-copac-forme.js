@@ -126,7 +126,12 @@ export function casaInCopac(ordine, trepte, cuScripete) {
   sus.position.set(COPAC_B.x, PODEA.y, COPAC_B.z); p.position.set(COPAC_B.x, 0, COPAC_B.z);
   cas.position.set(CASUTA.x, 0, CASUTA.z); m.position.set(-1.9, 0.21, -0.5);
   if (trepte) { p.add(scaraGata(trepte)); sus.add(topeste(grup(LATURI.map(latura), LOCURI_GARD.filter((q) => q.bun).map((q) => latura([L_GARD, q.x, Z_GARD, 0]))))); }
-  if (cuScripete) { const s = scripetele(), a = gustarea(), b = ladaJucarii(); s.w2.visible = true; s.pune(0, 0, 0); a.position.set(...LOC_SUS.gustare); b.position.set(...LOC_SUS.lada); p.add(s); sus.add(a, b); }
-  g.add(sus, p);
-  return Object.assign(g, { sus, minge: m, casuta: cas });
+  if (!cuScripete) { g.add(sus, p); return Object.assign(g, { sus, minge: m, casuta: cas }); }
+  // De aici încolo nu se mai mișcă nimic, în afară de scripete: totul se topește, ca să se deseneze dintr-o dată.
+  const s = scripetele(), a = gustarea(), b = ladaJucarii(), q = grup(s);
+  s.w2.visible = true; s.pune(0, 0, 0); a.position.set(...LOC_SUS.gustare); b.position.set(...LOC_SUS.lada); sus.add(a, b);
+  // Frânghiile și roțile sunt subțiri: umbra lor nu se vede.
+  s.traverse((o) => { o.castShadow = false; });
+  q.position.copy(p.position); g.add(topeste(grup(sus, p)), q);
+  return Object.assign(g, { scripete: s });
 }

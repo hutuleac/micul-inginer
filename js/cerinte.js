@@ -460,6 +460,7 @@ export const CERINTE = {
   'creste-podea': `${la(-118, 0, 1, PODEA_MICA, 'balon-pleaca')}${sageata(-40)}${la(92, 0, 0.95, COPAC_MIC.bun)}`,
   'creste-drept': `${la(-104, 0, 0.92, podeaMica(-14, -34))}${sageata(-14)}${la(100, 0, 0.92, podeaMica(0, 28))}`,
   'creste-casuta': `${la(-118, 0, 1, CASUTA_MICA, 'balon-pleaca')}${sageata(-48)}${la(82, 0, 0.92, podeaMica(0, null))}`,
+  'creste-curte': `${la(-158, 4, 0.72, piscinaSus('fasole'), 'balon-sare')}${la(-54, 0, 0.72, usaMica(0.8))}${la(52, 0, 0.72, scripeteMic(2, URS_MIC), 'balon-sare')}${la(158, 0, 0.72, foisorMic([-38, -14, 14, 38], true))}`,
   'creste-scaune': `${la(-130, 0, 0.95, SCAUN_MIC, 'balon-pleaca')}${sageata(-74)}${la(20, 4, 0.8, URS_MIC)}${la(86, 4, 0.8, URS_MIC)}${la(152, 4, 0.8, URS_MIC)}`,
   'creste-farfurii': `${la(-160, 0, 0.9, tavaMica(4), 'balon-pleaca')}${la(-90, 0, 0.9, tavaMica(5), 'balon-pleaca')}${sageata(-36)}${[34, 90, 146].map((x) => `${la(x, -10, 0.62, URS_MIC)}${la(x, 30, 0.8, FARFURIE)}`).join('')}`,
   'creste-becuri': `${la(-150, 0, 0.95, BEC_MIC, 'balon-pleaca')}${sageata(-96)}${la(24, 0, 0.95, sirulMic([0, 2]))}`,

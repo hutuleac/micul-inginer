@@ -121,28 +121,35 @@ const circuitul = (A) => (gata) => {
   function drumFiltru() { return (prin.indexOf('filtru') + 1) / (prin.length + 1); }
 };
 
+// Un urs urcă scara, alunecă și sare în apă, la locul `i`; la urmă salută.
+export function peTobogan(A, u, i, laSfarsit) {
+  const tob = A.facut.tobogan, { bucati } = A;
+  const jos = tob.localToWorld(V(2.3, 0, 0)), sus = tob.localToWorld(V(1.75, 1.62, 0)), marg = V(GOL.x, 0, GOL.z - 3.1);
+  const t = u.mergi([[GOL.x + 3.4, 0, GOL.z - 2.7], [marg.x, 0, marg.z], [jos.x, 0, GOL.z - 1.6], [jos.x, 0, jos.z], [sus.x, sus.y, sus.z]], 6.5), k = { k: 0.05 }, [x, z] = LOC_URS[i];
+  gsap.delayedCall(t + 0.1, () => { sunet.fas(); gsap.to(u.rotation, { y: Math.PI / 2, x: -0.35, duration: 0.2 }); u.picioare.forEach((q) => { q.rotation.x = -1.3; }); u.brate.forEach((q, j) => { q.rotation.z = (j ? 1 : -1) * 2.4; }); });
+  gsap.to(k, { k: 1, duration: 0.9, delay: t + 0.25, ease: 'power1.in', onUpdate() { const q = tob.localToWorld(tob.drum.getPoint(k.k)); u.position.set(q.x, q.y - 0.12, q.z); }, onComplete() {
+    const la = inApa(x, z), de = u.position.clone(), v = { k: 0 };
+    gsap.to(v, { k: 1, duration: 0.45, ease: 'none', onUpdate() { u.position.lerpVectors(de, V(la.x, DUNGA - 0.62, la.z), v.k); u.position.y += Math.sin(v.k * Math.PI) * 0.45; }, onComplete() {
+      sunet.pleosc(); sunet.hihi();
+      for (let n = 0; n < 34; n++) bucati.arunca(S.apa, V(la.x, DUNGA + 0.1, la.z), V(la.x, DUNGA, la.z), { arc: 1.1, risipa: 3, durata: 0.7, marime: 1.4 });
+      u.rotation.set(0, i ? -0.3 : 0.3, 0); u.picioare.forEach((q) => { q.rotation.x = 0; });
+      u.saluta(); laSfarsit();
+    } });
+  } });
+}
 // ---- baia ---- Fiecare urs atins (sau tras) urcă scara, alunecă și rămâne în apă.
 const baia = (A, primul) => (gata) => {
-  const { L, scena, facut, bucati } = A, tob = facut.tobogan, ursi = [primul, privitor(A, GOL.x + 4.4, GOL.z + 3.4)], inauntru = [];
+  const { L, facut } = A, tob = facut.tobogan, ursi = [primul, privitor(A, GOL.x + 4.4, GOL.z + 3.4)], inauntru = [];
   ursi[1].scale.setScalar(0.8);
   let merge = false;
   const cere = () => A.cere('baie', 'creste-baie');
   function du(u) {
     if (!u || merge || inauntru.includes(u)) return;
     merge = true; A.sta();
-    const jos = tob.localToWorld(V(2.3, 0, 0)), sus = tob.localToWorld(V(1.75, 1.62, 0)), marg = V(GOL.x, 0, GOL.z - 3.1);
-    const t = u.mergi([[GOL.x + 3.4, 0, GOL.z - 2.7], [marg.x, 0, marg.z], [jos.x, 0, GOL.z - 1.6], [jos.x, 0, jos.z], [sus.x, sus.y, sus.z]], 6.5), k = { k: 0.05 }, i = inauntru.length, [x, z] = LOC_URS[i];
-    gsap.delayedCall(t + 0.1, () => { sunet.fas(); gsap.to(u.rotation, { y: Math.PI / 2, x: -0.35, duration: 0.2 }); u.picioare.forEach((q) => { q.rotation.x = -1.3; }); u.brate.forEach((q, j) => { q.rotation.z = (j ? 1 : -1) * 2.4; }); });
-    gsap.to(k, { k: 1, duration: 0.9, delay: t + 0.25, ease: 'power1.in', onUpdate() { const q = tob.localToWorld(tob.drum.getPoint(k.k)); u.position.set(q.x, q.y - 0.12, q.z); }, onComplete() {
-      const la = inApa(x, z), de = u.position.clone(), v = { k: 0 };
-      gsap.to(v, { k: 1, duration: 0.45, ease: 'none', onUpdate() { u.position.lerpVectors(de, V(la.x, DUNGA - 0.62, la.z), v.k); u.position.y += Math.sin(v.k * Math.PI) * 0.45; }, onComplete() {
-        sunet.pleosc(); sunet.hihi();
-        for (let n = 0; n < 34; n++) bucati.arunca(S.apa, V(la.x, DUNGA + 0.1, la.z), V(la.x, DUNGA, la.z), { arc: 1.1, risipa: 3, durata: 0.7, marime: 1.4 });
-        u.rotation.set(0, i ? -0.3 : 0.3, 0); u.picioare.forEach((q) => { q.rotation.x = 0; });
-        u.saluta(); inauntru.push(u); merge = false;
-        if (inauntru.length === ursi.length) { A.bine(V(GOL.x, 1, GOL.z)); gsap.delayedCall(0.5, gata); } else gsap.delayedCall(0.4, cere);
-      } });
-    } });
+    peTobogan(A, u, inauntru.length, () => {
+      inauntru.push(u); merge = false;
+      if (inauntru.length === ursi.length) { A.bine(V(GOL.x, 1, GOL.z)); gsap.delayedCall(0.5, gata); } else gsap.delayedCall(0.4, cere);
+    });
   }
   const urmatorul = () => ursi.find((u) => !inauntru.includes(u));
   let prins = null;

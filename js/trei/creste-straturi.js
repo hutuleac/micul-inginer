@@ -106,7 +106,7 @@ export function teavaIntre(nod, de, la) {
 function circuitulGata(forma, prin) {
   const nod = noduri(forma), drum = ['bazin', ...prin, 'bazin'], f = filtrul();
   f.strange(1);
-  return grup(pompa(), f, gura(nod.bazin.la), gura(nod.bazin.de), drum.slice(1).map((la, i) => teavaIntre(nod, drum[i], la)));
+  return topeste(grup(pompa(), f, gura(nod.bazin.la), gura(nod.bazin.de), drum.slice(1).map((la, i) => teavaIntre(nod, drum[i], la))));
 }
 
 export function gataPana(n) {
@@ -121,9 +121,9 @@ export function gataPana(n) {
   }
   if (n > 2) g.add(circuitulGata(forma, ordineaPompei(progres.tinut('creste')?.prin)), placaGarajului());
   if (n > 3) g.add(g.garaj = garajulGata(n > 4));
-  if (n > 5) g.add(masinaParcata());
+  if (n > 5) g.add(g.parcata = masinaParcata());
   if (n > 6) g.add(g.copac = casaInCopac(ordineaCopacilor(progres.tinut('creste')?.copaci), n > 7 && trepteleBune(progres.tinut('creste')?.trepte), n > 8));
   if (n > 9) g.add(g.foisor = foisorul(stalpiiBuni(progres.tinut('creste')?.stalpi)));
-  if (n > 10) g.add(petrecereaGata(musafiriBuni(progres.tinut('creste')?.musafiri)));
+  if (n > 10) g.add(g.petrecere = petrecereaGata(musafiriBuni(progres.tinut('creste')?.musafiri)));
   return g;
 }

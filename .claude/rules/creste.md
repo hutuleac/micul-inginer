@@ -24,6 +24,7 @@ paths:
 | `js/trei/creste-scripete.js` | runda 9: coșul, frânghia, a doua roată (`poateRidica`, `urcaCosul`) |
 | `js/trei/creste-foisor-forme.js`, `js/trei/creste-foisor.js` | runda 10: stâlpii (`golul`, `staDrept`), acoperișul, ploaia; stă în stânga piscinei (`FOISOR`) |
 | `js/trei/creste-petrecere-forme.js`, `js/trei/creste-petrecere.js` | runda 11: scaunele, tava potrivită (`cumAjung`), șirul de becuri (`panaUnde`) |
+| `js/trei/creste-curte.js` | runda 12, liberă: privirea (`STATII`), ce răspunde la atingere (`LUCRU`) |
 | `js/desen-creste.js` | desenele pentru card și cerințe |
 
 - Povestea nu se întoarce, ca la Șantierul: nimic făcut de copil nu se desface la runda următoare. Groapa e gata săpată dinadins: copilul a săpat deja la casă și la Șantierul.
@@ -46,6 +47,8 @@ paths:
 - Coșul gol, gustarea și lada rămân în `casaInCopac(…, cuScripete)`, pentru rundele de după 9.
 - Acoperișul foișorului stă doar dacă mijlocul lui e între stâlpi: din 15 așezări, cad cele șase cu toți patru la rând (test). Se apleacă spre gol, iar copilul mută un singur stâlp, nu o ia de la capăt. Locurile se țin în progres (`stalpi`).
 - Becurile sunt pe un singur fir, altceva decât cercul cu fir roșu și albastru de la „Casa”: un loc gol le ține pe toate stinse. Numărul de musafiri se ține în progres (`musafiri`).
+- **Curtea liberă e ultima rundă și trebuie să rămână ultima**, ca la Șantierul. `A.sta()` se cheamă doar la sfârșit; fiecare lucru are steagul lui de ocupat.
+- Toată curtea deodată cere peste 500 de desenări, deci privirea merge de-a lungul ei. Cel mai aglomerat loc, lângă piscină, stă puțin sub 430: ce se adaugă și nu se mișcă se topește (`topeste`), iar umbrele care nu se văd se opresc. Măsurat cu `handoffs/probe/jocuri/creste-max.mjs`.
 - Podeaua stă într-un cui: orice jumătate de ecran ridică de capătul ei, tras sau cu atingeri. Se acceptă la ridicarea degetului (`eDreapta`).
 - Cu un singur loc rămas, `banc` trimite locul null la atingere: `loc ??= B.goale()[0]`. Proba prin atingere, cu toate piesele puse, o prinde.
 - Proba: `handoffs/probe/jocuri/creste.mjs` (`FORMA=rotunda|lunga|fasole`).

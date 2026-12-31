@@ -19,7 +19,9 @@ export function acoperisFoisor() {
 }
 // Foișorul gata, cu stâlpii la locurile din `stalpi`.
 export function foisorul(stalpi) {
-  const g = grup(podeaFoisor(), topeste(grup(stalpi.map((i) => { const o = stalpul(), [x, z] = locStalp(i); o.position.set(x, JOS + 0.05, z); return o; }))), acoperisFoisor());
-  g.children[2].position.y = JOS + 0.05 + H; g.position.set(FOISOR.x, 0, FOISOR.z);
-  return g;
+  const a = acoperisFoisor(), g = grup(podeaFoisor(), stalpi.map((i) => { const o = stalpul(), [x, z] = locStalp(i); o.position.set(x, JOS + 0.05, z); return o; }), a);
+  a.position.y = JOS + 0.05 + H;
+  const o = topeste(g);
+  o.position.set(FOISOR.x, 0, FOISOR.z);
+  return o;
 }

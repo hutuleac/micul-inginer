@@ -35,9 +35,13 @@ export function sirul() {
     cutie(0.5, 0.5, 0.36, S.usa2, [x, 0.25, z]), cutie(0.36, 0.2, 0.02, S.galben, [x, 0.27, z + 0.19]), [-0.13, 0.13].map((k) => cilindru(0.05, 0.08, k < 0 ? S.rosu : S.tabla, [x + k, 0.54, z], 'y', 0.05, 12))));
 }
 export const laLoc = (o, i, n, r, y) => { const [x, z] = laMasa(i, n, r); o.position.set(x, y, z); o.rotation.y = -unghiScaun(i, n) - Math.PI / 2; return o; };
-// Tot ce rămâne după petrecere: masa pusă, scaunele și becurile aprinse.
+// Tot ce rămâne după petrecere: masa pusă, scaunele și becurile, stinse ziua.
 export function petrecereaGata(n) {
-  const m = masa(), b = sir(BECURI, (i) => { const o = becul(i); o.position.copy(punctSir(tBec(i))); o.aprinde(1); return o; }), g = grup(m, sir(n, (i) => laLoc(scaunul(), i, n, R_SCAUN, PE_JOS)), sir(n, (i) => laLoc(farfuria(), i, n, R_FARFURIE, BLAT)), b, sirul());
-  m.position.y = PE_JOS; g.position.set(FOISOR.x, 0, FOISOR.z);
-  return g;
+  const m = masa(), b = sir(BECURI, (i) => { const o = becul(i); o.position.copy(punctSir(tBec(i))); return o; }), farfurii = sir(n, (i) => { const f = farfuria(); f.remove(f.tort); return laLoc(f, i, n, R_FARFURIE, BLAT); });
+  m.position.y = PE_JOS;
+  // Doar becurile se mai schimbă; restul se desenează dintr-o dată.
+  const g = grup(topeste(grup(m, sir(n, (i) => laLoc(scaunul(), i, n, R_SCAUN, PE_JOS)), farfurii, sirul())), b);
+  b.forEach((o) => o.traverse((q) => { q.castShadow = false; }));
+  g.position.set(FOISOR.x, 0, FOISOR.z);
+  return Object.assign(g, { becuri: b, n });
 }

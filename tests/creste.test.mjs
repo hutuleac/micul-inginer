@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { FORME, GOL, UNGHIURI, raza, laGol, incape, formaBuna, nivelul, cumE, FUNDUL, DUNGA, LUCRURI, alegeLucruri, PE_APA, PE_FUND, jucariile, urmareApa, locFrunza, FRUNZE, LOC_URS, ordineaPompei, GARAJ, GARAJE, MASINA, probaGaraj, opreste, USA_G, peSina, panoul, urmareUsa, PARCARE, cumParcheaza, vitezaParcare, pauzaBip, cateLiniute, LINIUTE, COPAC_B, COPACI, probaCopac, ordineaCopacilor, xCopac, mijlocCopaci, PODEA, STRAMB, ridicaCapat, mingeaPePodea, TREPTE, urca, treaptaBuna, trepteleBune, locTreapta, LOCURI_GARD, L_GARD, SCARA_C, SUS_COS, poateRidica, urcaCosul, catTragi, LOCURI_STALPI, STALPI, golul, staDrept, stalpiiBuni, undeStalp, ceMut, MUSAFIRI, laMasa, tavile, cumAjung, BECURI, panaUnde, peSir, tBec } from '../js/creste.js';
+import { FORME, GOL, UNGHIURI, raza, laGol, incape, formaBuna, nivelul, cumE, FUNDUL, DUNGA, LUCRURI, alegeLucruri, PE_APA, PE_FUND, jucariile, urmareApa, locFrunza, FRUNZE, LOC_URS, ordineaPompei, GARAJ, GARAJE, MASINA, probaGaraj, opreste, USA_G, peSina, panoul, urmareUsa, PARCARE, cumParcheaza, vitezaParcare, pauzaBip, cateLiniute, LINIUTE, COPAC_B, COPACI, probaCopac, ordineaCopacilor, xCopac, mijlocCopaci, PODEA, STRAMB, ridicaCapat, mingeaPePodea, TREPTE, urca, treaptaBuna, trepteleBune, locTreapta, LOCURI_GARD, L_GARD, SCARA_C, SUS_COS, poateRidica, urcaCosul, catTragi, LOCURI_STALPI, STALPI, golul, staDrept, stalpiiBuni, undeStalp, ceMut, MUSAFIRI, laMasa, tavile, cumAjung, BECURI, panaUnde, peSir, tBec, STATII, inCurte, statiaUrmatoare } from '../js/creste.js';
 
 const aproape = (a, b, e = 0.01) => assert.ok(Math.abs(a - b) < e, `${a} ≠ ${b}`);
 
@@ -150,4 +150,10 @@ test('petrecerea: o singură tavă are câte farfurii sunt musafiri; scaunele nu
 test('becurile: curentul se oprește la primul loc gol; cu toate puse, trece până la capăt', () => {
   assert.equal(panaUnde([4, 1, 5]), 1); assert.equal(panaUnde([4]), 4); assert.equal(panaUnde([]), BECURI);
   const x = Array.from({ length: BECURI }, (_, i) => peSir(tBec(i))); x.forEach((p, i) => { assert.ok(p[1] > 0); if (i) assert.ok(p[0] > x[i - 1][0] + 0.5); });
+});
+
+test('curtea: săgețile trec prin toate stațiile și se opresc la capete', () => {
+  assert.equal(statiaUrmatoare(STATII[0], -1), null); assert.equal(statiaUrmatoare(STATII.at(-1), 1), null);
+  assert.equal(statiaUrmatoare(STATII[0], 1), STATII[1]); assert.equal(statiaUrmatoare(STATII[2], -1), STATII[1]); assert.equal(statiaUrmatoare(10, 1), STATII[2]); assert.equal(statiaUrmatoare(10, -1), STATII[1]);
+  assert.equal(inCurte(-99), STATII[0]); assert.equal(inCurte(99), STATII.at(-1)); assert.equal(inCurte(3), 3);
 });

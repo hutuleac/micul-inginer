@@ -65,7 +65,9 @@ export function dinGaraj() {
 export function masinaParcata() {
   const m = masinaFamiliei(), c = dinGaraj(), s = stecherul(), x = PARCARE.loc + PRIZA_M[0], y = 0.05 + PRIZA_M[1], z = GARAJ.z + PRIZA_M[2] + 0.12;
   m.position.set(PARCARE.loc, 0.05, GARAJ.z); s.position.set(x, y, z); c.aprinde(1);
-  return grup(m, c, s, teava([[CUTIE.x + 0.12, CUTIE.y - 0.3, CUTIE.z], [CUTIE.x + 0.9, 0.35, CUTIE.z + 0.12], [x - 0.9, 0.35, z + 0.4], [x, y, z + 0.3]], 0.045, S.portocaliu, 30, 8));
+  const fir = teava([[CUTIE.x + 0.12, CUTIE.y - 0.3, CUTIE.z], [CUTIE.x + 0.9, 0.35, CUTIE.z + 0.12], [x - 0.9, 0.35, z + 0.4], [x, y, z + 0.3]], 0.045, S.portocaliu, 30, 8);
+  // `leaga(da)`: cablul e pus sau scos.
+  return Object.assign(grup(m, c, s, fir), { masina: m, leaga(da) { s.visible = fir.visible = da; c.aprinde(da ? 1 : 0); } });
 }
 
 // ---- ușa ---- `deschide(k)`: 0 = închisă, 1 = sub tavan. Șina, rolele și motorul se văd abia montate (`are`).
