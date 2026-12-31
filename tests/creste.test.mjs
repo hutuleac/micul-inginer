@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { FORME, GOL, UNGHIURI, raza, laGol, incape, formaBuna, nivelul, cumE, FUNDUL, DUNGA, LUCRURI, alegeLucruri, PE_APA, PE_FUND, jucariile, urmareApa, locFrunza, FRUNZE, LOC_URS, ordineaPompei, GARAJ, GARAJE, MASINA, probaGaraj, opreste, USA_G, peSina, panoul, urmareUsa, PARCARE, cumParcheaza, vitezaParcare, pauzaBip, cateLiniute, LINIUTE, COPAC_B, COPACI, probaCopac, ordineaCopacilor, xCopac, mijlocCopaci, PODEA, STRAMB, ridicaCapat, mingeaPePodea } from '../js/creste.js';
+import { FORME, GOL, UNGHIURI, raza, laGol, incape, formaBuna, nivelul, cumE, FUNDUL, DUNGA, LUCRURI, alegeLucruri, PE_APA, PE_FUND, jucariile, urmareApa, locFrunza, FRUNZE, LOC_URS, ordineaPompei, GARAJ, GARAJE, MASINA, probaGaraj, opreste, USA_G, peSina, panoul, urmareUsa, PARCARE, cumParcheaza, vitezaParcare, pauzaBip, cateLiniute, LINIUTE, COPAC_B, COPACI, probaCopac, ordineaCopacilor, xCopac, mijlocCopaci, PODEA, STRAMB, ridicaCapat, mingeaPePodea, TREPTE, urca, treaptaBuna, trepteleBune, locTreapta, LOCURI_GARD, L_GARD, SCARA_C } from '../js/creste.js';
 
 const aproape = (a, b, e = 0.01) => assert.ok(Math.abs(a - b) < e, `${a} ≠ ${b}`);
 
@@ -108,4 +108,20 @@ test('podeaua: din orice colț strâmb, atingerile pe capătul de jos o fac drea
 test('podeaua: strâmbă, mingea cade la capătul de jos; dreaptă, stă', () => {
   const dupa = (u, s) => { let m = { x: 0, v: 0 }; for (let i = 0; i < s * 60; i++) m = mingeaPePodea(m, u, 1 / 60); return m.x; };
   assert.ok(dupa(STRAMB, 3) < -PODEA.l / 2); assert.ok(dupa(-STRAMB, 3) > PODEA.l / 2); assert.equal(Math.abs(dupa(0, 3)), 0);
+});
+
+test('scara: ursul urcă până la primul gol prea mare', () => {
+  assert.deepEqual(urca([]), []); assert.deepEqual(urca([3]), []); assert.deepEqual(urca([1]), [1]);
+  assert.deepEqual(urca([2, 5]), [2]); assert.deepEqual(urca([2, 4, 5]), [2, 4, 5, 7]); assert.deepEqual(urca([2, 4, 6], 2), [4, 6, 7]);
+  assert.deepEqual(urca([1, 2, 3, 4, 5, 6]), [1, 2, 3, 4, 5, 6, 7]);
+});
+test('scara: oricum ar pune treptele, cu toate puse ajunge sus; cele mai puține sunt trei', () => {
+  let k = 0, n = 0; const puse = []; while (k <= TREPTE) { puse.push(treaptaBuna(k)); n++; k = urca(puse, k).at(-1); } assert.equal(n, 3);
+  for (const rau of [undefined, [], [1], [2, 6], [2, 4, 9], 'x']) assert.deepEqual(trepteleBune(rau), [2, 4, 6]);
+  assert.deepEqual(trepteleBune([5, 1, 3]), [5, 1, 3]);
+  assert.ok(locTreapta(TREPTE + 1).y === PODEA.y && locTreapta(2).y - locTreapta(0).y < 0.8);
+});
+test('balustrada: locul scării e singurul greșit, iar panourile încap pe podea', () => {
+  assert.deepEqual(LOCURI_GARD.filter((q) => !q.bun).map((q) => q.x), [SCARA_C.x]);
+  LOCURI_GARD.forEach((q, i) => { assert.ok(Math.abs(q.x) + L_GARD / 2 <= PODEA.l / 2 + 0.02); if (i) assert.ok(q.x - LOCURI_GARD[i - 1].x >= L_GARD); });
 });

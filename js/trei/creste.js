@@ -7,10 +7,11 @@ import { garajul } from './creste-garaj.js';
 import { usaGarajului } from './creste-usa.js';
 import { parcarea } from './creste-parcare.js';
 import { copacul } from './creste-copac.js';
+import { scaraCopacului } from './creste-scara.js';
 import { GOL } from '../creste.js';
 
 export const porneste = santierul({
-  pasi: [alegePiscina, apaSiJucarii, baiaUrsilor, garajul, usaGarajului, parcarea, copacul], gataPana, gol: GOL, zid: () => true, lucruri: () => true,
+  pasi: [alegePiscina, apaSiJucarii, baiaUrsilor, garajul, usaGarajului, parcarea, copacul, scaraCopacului], gataPana, gol: GOL, zid: () => true, lucruri: () => true,
   // Fără pietre și smocuri prin curte și prin piscină.
   liber: () => (z, x) => z < -9 || z > 13 || x < -24 || x > 35,
 });

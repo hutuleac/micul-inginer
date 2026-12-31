@@ -20,6 +20,7 @@ paths:
 | `js/trei/creste-parcare.js` | runda 6: sosirea, datul înapoi cu senzor (`vitezaParcare`, `pauzaBip`, `cateLiniute`), încărcatul |
 | `js/trei/creste-copac-forme.js` | cei trei copaci, podeaua, proptelele, căsuța; `casaInCopac(ordine)` = tot ce e gata după runda 7 |
 | `js/trei/creste-copac.js` | runda 7: ursul încearcă copacul (`probaCopac`), podeaua se îndreaptă (`ridicaCapat`, `mingeaPePodea`), căsuța |
+| `js/trei/creste-scara.js` | runda 8: treptele (`urca`, `locTreapta`), apoi gardul (`LOCURI_GARD`) |
 | `js/desen-creste.js` | desenele pentru card și cerințe |
 
 - Povestea nu se întoarce, ca la Șantierul: nimic făcut de copil nu se desface la runda următoare. Groapa e gata săpată dinadins: copilul a săpat deja la casă și la Șantierul.
@@ -37,6 +38,7 @@ paths:
 - După runda 6 mașina rămâne la încărcat (`masinaParcata`, în `gataPana(n > 5)`) și se vede prin geam.
 - Copacul bun stă mereu în `COPAC_B`; se amestecă doar ceilalți doi, iar camera se mută după grup. Ordinea se ține în progres (`tinut('creste').copaci`), iar rundele următoare o citesc prin `ordineaCopacilor`.
 - Cel uscat e cel mai gros, iar cel subțire cel mai înalt, ca mărimea să nu dea răspunsul (test).
+- La scară nu există treaptă greșită: ursul urcă după fiecare cât ajunge (`AJUNGE_URS` locuri). Sunt trepte pentru toate locurile, deci runda nu se blochează. Cele puse de copil rămân (`tinut('creste').trepte`). Scara e lată, ca ursul să nu acopere locurile.
 - Podeaua stă într-un cui: orice jumătate de ecran ridică de capătul ei, tras sau cu atingeri. Se acceptă la ridicarea degetului (`eDreapta`).
 - Cu un singur loc rămas, `banc` trimite locul null la atingere.
 - Proba: `handoffs/probe/jocuri/creste.mjs` (`FORMA=rotunda|lunga|fasole`).

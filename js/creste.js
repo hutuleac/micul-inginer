@@ -1,5 +1,5 @@
 // „Casa mea crește”, fără DOM: ce se adaugă lângă casa gata. Întâi piscina: formele, locul ei, apa.
-export const RUNDE = 7;
+export const RUNDE = 8;
 
 // ---- piscina ---- `GOL`: dreptunghiul scos din iarbă, unde e groapa; `ADANC`: cât de adâncă e.
 export const GOL = { x: -14.5, z: 2.4, l: 7.6, a: 5.4 }, ADANC = 1.15;
@@ -115,3 +115,18 @@ export const eDreapta = (u) => Math.abs(u) < DREAPTA;
 export const ridicaCapat = (u, s) => { const n = Math.max(-STRAMB_MAX, Math.min(STRAMB_MAX, u + s * PAS_PODEA)); return eDreapta(n) || n * u < 0 ? 0 : n; };
 // Mingea de pe podea, după `dt` secunde: fuge spre capătul mai jos, iar pe drept se oprește.
 export const mingeaPePodea = ({ x, v }, u, dt) => { const w = (v - 4.9 * Math.sin(u) * dt) * Math.exp(-(eDreapta(u) ? 3 : 0.4) * dt); return { x: x + w * dt, v: w }; };
+
+// ---- scara ---- `TREPTE` locuri pe scară, de jos în sus; după ultimul vine podeaua. Ursul ajunge cu cel mult `AJUNGE_URS` locuri mai sus.
+export const TREPTE = 6, AJUNGE_URS = 2, SCARA_C = { x: -1.4, l: 1.5, jos: 2.65, sus: 1.88 };
+export const locTreapta = (k) => { const u = k / (TREPTE + 1); return { y: PODEA.y * u, z: SCARA_C.jos + (SCARA_C.sus - SCARA_C.jos) * u }; };
+// Pe unde trece ursul, pornit de la locul `de`, până unde golul e prea mare.
+export function urca(trepte, de = 0) {
+  const drum = [];
+  for (let k = de, n; k <= TREPTE; k = n) { n = Math.min(TREPTE + 1, ...trepte.filter((t) => t > k)); if (n - k > AJUNGE_URS) break; drum.push(n); }
+  return drum;
+}
+// Treapta care îl duce pe urs cel mai sus.
+export const treaptaBuna = (de) => Math.min(TREPTE, de + AJUNGE_URS);
+export const trepteleBune = (l) => (Array.isArray(l) && l.every((k) => Number.isInteger(k) && k > 0 && k <= TREPTE) && urca(l).at(-1) === TREPTE + 1 ? l : [2, 4, 6]);
+// ---- balustrada ---- Locurile din față, de la stânga: în dreptul scării trebuie să rămână liber.
+export const LOCURI_GARD = [{ x: SCARA_C.x, bun: false }, { x: 0.12, bun: true }, { x: 1.58, bun: true }], L_GARD = 1.42;

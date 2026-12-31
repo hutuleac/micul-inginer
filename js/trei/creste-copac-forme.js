@@ -1,6 +1,6 @@
 // Casa în copac: doar formele. Originea fiecărui copac e jos, la mijlocul trunchiului; a podelei și a căsuței, pe fața de sus a podelei.
 import { T, S, grup, cutie, cilindru, corp, sir, topeste, suprafata } from './santier.js';
-import { COPACI, COPAC_B, PODEA, xCopac } from '../creste.js';
+import { COPACI, COPAC_B, PODEA, SCARA_C, LOCURI_GARD, L_GARD, xCopac, locTreapta } from '../creste.js';
 
 const V = (x, y, z) => new T.Vector3(x, y, z), SUS = V(0, 1, 0);
 const vopsea = (c, r = 0.9) => new T.MeshStandardMaterial({ color: c, roughness: r });
@@ -85,11 +85,22 @@ export function casuta() {
     [-1, 1].map((k) => [cutie(0.05, 0.62, 0.62, S.toc, [k * (l / 2 + 0.04), 0.82, 0]), cutie(0.05, 0.48, 0.48, M.geam, [k * (l / 2 + 0.06), 0.82, 0])]),
     [-1, 1].map((k) => sir(4, (i) => { const s = (i + 0.5) / 4; return cutie(lung / 4 + 0.07, 0.06, a + 0.5, i % 2 ? S.tigla : S.tigla2, [k * z * s, h + u * (1 - s) + 0.03, 0], [0, 0, -k * (p + 0.06)]); })), cilindru(0.08, a + 0.52, S.tigla, [0, h + u + 0.05, 0], 'z', 0.08, 10)));
 }
-// Tot ce e gata după runda 7: copacii, podeaua dreaptă, proptelele, căsuța și mingea.
-export function casaInCopac(ordine) {
+// ---- scara ---- Stâlpii ei, sprijiniți de podea și ridicați puțin peste ea; treptele se pun separat. Originea e la copac, jos.
+export const stalpiiScarii = () => { const { x, l, jos, sus } = SCARA_C, y = 3.25, z = jos + ((sus - jos) * y) / PODEA.y; return topeste(grup([-1, 1].map((k) => creanga([x + (k * l) / 2, 0, jos], [x + (k * l) / 2, y, z], 0.065, 0.06, S.scandura2, 10)))); };
+export const treapta = (m = S.scandura) => grup(cilindru(0.06, SCARA_C.l + 0.12, m, [0, 0, 0], 'x', 0.06, 12));
+export const scaraGata = (trepte) => topeste(grup(stalpiiScarii(), trepte.map((k) => { const o = treapta(), q = locTreapta(k); o.position.set(SCARA_C.x, q.y, q.z); return o; })));
+// ---- balustrada ---- Un panou de lungimea `l`; originea e la mijloc, pe podea.
+export const gardut = (l = L_GARD, m = S.toc) => { const n = Math.max(2, Math.round(l / 0.36)); return grup(topeste(grup([-1, 1].map((k) => cutie(0.1, 0.84, 0.1, m, [k * (l / 2 - 0.05), 0.42, 0])), [0.16, 0.74].map((y) => cutie(l - 0.1, 0.08, 0.06, m, [0, y, 0])), sir(n - 1, (i) => cutie(0.05, 0.6, 0.04, m, [-l / 2 + ((i + 1) * l) / n, 0.45, 0]))))); };
+export const Z_GARD = PODEA.z + PODEA.a / 2 - 0.07;
+// Laturile și spatele: le pune ursul.
+export const LATURI = [[PODEA.l - 0.1, 0, PODEA.z - PODEA.a / 2 + 0.07, 0], [PODEA.a - 0.2, -PODEA.l / 2 + 0.07, PODEA.z, Math.PI / 2], [PODEA.a - 0.2, PODEA.l / 2 - 0.07, PODEA.z, Math.PI / 2]];
+export const latura = ([l, x, z, u]) => { const o = gardut(l); o.position.set(x, 0, z); o.rotation.y = u; return o; };
+// Tot ce e gata după runda 7: copacii, podeaua dreaptă, proptelele, căsuța și mingea; cu `trepte`, și ce s-a pus la runda 8.
+export function casaInCopac(ordine, trepte) {
   const g = copacii(ordine), sus = grup(podeaua(), casuta(), mingea()), [, cas, m] = sus.children, p = grup(proptele());
   sus.position.set(COPAC_B.x, PODEA.y, COPAC_B.z); p.position.set(COPAC_B.x, 0, COPAC_B.z);
   cas.position.set(CASUTA.x, 0, CASUTA.z); m.position.set(-1.9, 0.21, -0.5);
+  if (trepte) { p.add(scaraGata(trepte)); sus.add(topeste(grup(LATURI.map(latura), LOCURI_GARD.filter((q) => q.bun).map((q) => latura([L_GARD, q.x, Z_GARD, 0]))))); }
   g.add(sus, p);
   return Object.assign(g, { sus, minge: m, casuta: cas });
 }

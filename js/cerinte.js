@@ -26,7 +26,7 @@ import { blocMic, sageataEtaj, placa } from './desen-lift.js';
 import { MASINUTA, MANETA_MICA, SEMNE, OAIE, indicator } from './desen-masina.js';
 import * as bl from './cerinte-bloc.js';
 import * as ca from './cerinte-casa.js';
-import { FRUNZA, PLASA, POMPA_MICA, FILTRU_MIC, piscinaTaiata, MINGE, piscinaSus, TOBOGAN, SCARITA, MASINA_BAGAJE, cadru, PERETE_GEAM, ACOPERIS_MIC, usaMica, TELE, SINA_MICA, ROLE_MICI, MOTOR_MIC, GARAJ_DESCHIS, STECHER, baterieMasina, COPAC_MIC, URS_MIC, podeaMica, PODEA_MICA, CASUTA_MICA } from './desen-creste.js';
+import { FRUNZA, PLASA, POMPA_MICA, FILTRU_MIC, piscinaTaiata, MINGE, piscinaSus, TOBOGAN, SCARITA, MASINA_BAGAJE, cadru, PERETE_GEAM, ACOPERIS_MIC, usaMica, TELE, SINA_MICA, ROLE_MICI, MOTOR_MIC, GARAJ_DESCHIS, STECHER, baterieMasina, COPAC_MIC, URS_MIC, podeaMica, PODEA_MICA, CASUTA_MICA, SCARA_MICA, GARD_MIC } from './desen-creste.js';
 import { DESENE_FERMA } from './cerinte-ferma.js';
 import { excavatorul, buldozerul, basculantaMica, betonieraMica, SAC, GRAMADA } from './desen-utilaje.js';
 // Bidonul albastru e de apă, cel roșu de benzină.
@@ -460,6 +460,8 @@ export const CERINTE = {
   'creste-podea': `${la(-118, 0, 1, PODEA_MICA, 'balon-pleaca')}${sageata(-40)}${la(92, 0, 0.95, COPAC_MIC.bun)}`,
   'creste-drept': `${la(-104, 0, 0.92, podeaMica(-14, -34))}${sageata(-14)}${la(100, 0, 0.92, podeaMica(0, 28))}`,
   'creste-casuta': `${la(-118, 0, 1, CASUTA_MICA, 'balon-pleaca')}${sageata(-48)}${la(82, 0, 0.92, podeaMica(0, null))}`,
+  'creste-trepte': `${la(-150, 0, 1, '<path stroke="#23404a" stroke-width="15" stroke-linecap="round" d="M-30 0H30"/><path stroke="#eeb01c" stroke-width="7" stroke-linecap="round" d="M-30 0H30"/>', 'balon-pleaca')}${sageata(-88)}${la(4, 0, 0.92, SCARA_MICA([]))}${la(88, 4, 0.8, URS_MIC)}${b.susJos(150, true)}`,
+  'creste-gard': `${la(-140, 0, 1, GARD_MIC, 'balon-pleaca')}${sageata(-72)}${la(62, 0, 1, `<path fill="#c89150" stroke="#23404a" stroke-width="4" d="M-70 -4H104V10H-70Z"/>`)}${la(28, 22, 0.55, SCARA_MICA([-24, 0, 24]))}${golul(120, -22, 84, 36)}`,
   'creste-pune': `${la(-150, 0, 0.9, SCARITA, 'balon-pleaca')}${la(-70, 0, 0.9, TOBOGAN, 'balon-pleaca')}${sageata(4)}${la(116, 4, 1, piscinaSus('fasole'))}`,
   'utilaje-liber': `${la(-158, 4, 0.72, excavatorul(), 'balon-sare')}${la(-48, 4, 0.72, basculantaMica())}${la(56, 4, 0.72, buldozerul(), 'balon-sare')}${la(156, 4, 0.72, betonieraMica)}`,
   'utilaje-incarca': `${la(-100, 4, 0.95, excavatorul('', true), 'balon-pleaca')}${sageata(12)}${la(126, 4, 1, b.BASCULANTA)}`,
