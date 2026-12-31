@@ -4,6 +4,14 @@ Ce s-a schimbat în joc, cu cele mai noi sus. Între paranteze e commitul, pentr
 
 ## 31 decembrie 2026
 
+### Șantierul: rundele spun o singură poveste
+- Până acum copilul umplea groapa, apoi o săpa la loc. Acum fiecare rundă continuă de unde s-a oprit cealaltă: teren curățat, grămadă dusă, groapă săpată, piatră pe fund. Sunt șase runde.
+- Runda 1: buldozerul strânge pământul la margine; la a doua grămadă coboară întâi lama (înainte, două runde).
+- Runda 2: brațul, cotul și cupa, pe rând, la grămada strânsă.
+- Runda 3, nouă: tu hotărăști câte cupe îi pui camionului. Cu puține, se întoarce: mai încape. Cu prea multe, pământul se varsă la hop, iar excavatorul curăță drumul.
+- Rundele 4 și 5: sapi groapa, întâi pas cu pas, apoi singur restul.
+- Runda 6, nouă: basculanta aduce piatră. O duci cu spatele la groapă, apoi tragi bena în sus.
+
 ### Joc nou: „Șantierul”
 - În dosarul „Construim”, primul. Copilul conduce el utilajele; sunt cinci runde, urmează altele.
 - Rundele 1–2, buldozerul: împinge două grămezi de pământ în groapă. La a doua coboară întâi lama; cu lama sus, buldozerul trece peste grămadă.

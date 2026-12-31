@@ -5,7 +5,8 @@ import { RUNDE } from '../utilaje.js';
 export default scena3d({
   id: 'utilaje',
   runde: RUNDE,
-  replici: ['utilaje-impinge', 'utilaje-lama', 'utilaje-peste', 'utilaje-neted', 'utilaje-brat', 'utilaje-cot', 'utilaje-cupa', 'utilaje-intoarce', 'utilaje-goleste', 'utilaje-gata', 'utilaje-sapa', 'utilaje-incarca', 'utilaje-singur'],
+  replici: ['utilaje-impinge', 'utilaje-lama', 'utilaje-peste', 'utilaje-neted', 'utilaje-brat', 'utilaje-cot', 'utilaje-cupa', 'utilaje-intoarce', 'utilaje-goleste', 'utilaje-gata', 'utilaje-sapa', 'utilaje-incarca', 'utilaje-singur',
+    'utilaje-inapoi', 'utilaje-bena', 'utilaje-umple', 'utilaje-mai', 'utilaje-varsa', 'utilaje-plin', 'utilaje-piatra'],
   incarca: () => import('../trei/utilaje.js'),
-  modele: (runda) => import('../trei/santier.js').then((m) => m.incarcaUtilajele(runda < 2 ? ['buldozer'] : ['excavator', 'basculanta'])),
+  modele: (runda) => import('../trei/santier.js').then((m) => m.incarcaUtilajele(runda < 1 ? ['buldozer'] : runda === 5 ? ['basculanta'] : ['excavator', 'basculanta'])),
 });

@@ -1,6 +1,6 @@
-// Rundele 1 și 2: buldozerul împinge grămezile în groapă. La a doua, lama se coboară întâi.
+// Runda 1: buldozerul strânge pământul la marginea șantierului. La a doua grămadă, lama se coboară întâi.
 import { T, S, buldozer, grup, corp, sir } from './santier.js';
-import { BENZI, PORNIRE, GRAMADA, OPRIRE, LAMA, RAZA, impinsa, umplut } from '../utilaje.js';
+import { BENZI, PORNIRE, GRAMADA, OPRIRE, CAPAT, MOVILA, LAMA, RAZA, impinsa } from '../utilaje.js';
 import { apropie } from '../dinamica.js';
 import { arataMana } from '../mana.js';
 import * as sunet from '../sunet.js';
@@ -17,12 +17,13 @@ export function gramada(raza = RAZA, inalt = 1.15, m = S.pamant) {
   return grup(o, sir(9, (i) => { const u = i * 2.4, k = 0.45 + 0.07 * (i % 6), d = raza * k, h = Math.sqrt(1 - k * k), b = corp(new T.IcosahedronGeometry(0.1 + 0.035 * (i % 3), 0), m, [d * Math.cos(u), inalt * h * (0.75 + 0.25 * h), d * Math.sin(u)], [i, i * 2, 0]); return b; }));
 }
 
-function dozerul(A, { lama }) {
-  const { L, scena, sol, bucati } = A, d = buldozer(PORNIRE, BENZI[0]), facut = [0, 0, 1, 1], gramezi = BENZI.map((z) => { const g = gramada(); g.position.set(GRAMADA, 0, z); return g; });
-  scena.add(d.tot, ...gramezi);
-  A.priveste([-3, 7.8, 23], [-3.9, 0.9, 0]);
+export function curataTerenul(A) {
+  const { L, scena, bucati } = A, d = buldozer(PORNIRE, BENZI[0]), movila = gramada(2, 1.4), gramezi = BENZI.map((z) => { const g = gramada(); g.position.set(GRAMADA, 0, z); return g; });
+  movila.position.set(MOVILA, 0, 0);
+  scena.add(d.tot, movila, ...gramezi);
+  A.priveste([-1.3, 8.6, 26.5], [-1.9, 1, 0]);
   // `x`: unde e, `la`: unde îl duce degetul; `sus`: cât e ridicată lama.
-  const x = { x: PORNIRE, v: 0 }, sus = { k: lama ? 1 : 0 };
+  const x = { x: PORNIRE, v: 0 }, sus = { k: 0 };
   let banda = 0, la = PORNIRE, prins = null, urcat = false, ceas = 0;
   d.lama(sus.k);
   const intrebare = () => (sus.k > 0.5 ? A.cere('lama', 'utilaje-lama') : A.cere('impinge', 'utilaje-impinge'));
@@ -38,16 +39,20 @@ function dozerul(A, { lama }) {
     // Cu spatele, drept, apoi se răsucește pe loc, ca orice utilaj cu șenile, și trece pe banda cealaltă.
     const z0 = BENZI[banda], u = { x: x.x, z: z0, u: 0 }, asaza = () => { x.x = u.x; d.pune(u.x, u.z); d.tot.rotation.y = u.u; };
     banda++;
-    if (lama) gsap.to(sus, { k: 1, duration: 0.5, onUpdate: () => d.lama(sus.k) });
+    gsap.to(sus, { k: 1, duration: 0.5, onUpdate: () => d.lama(sus.k) });
     gsap.timeline({ delay: 0.4, onStart: () => sunet.camion(3), onUpdate: asaza, onComplete() { x.v = 0; la = PORNIRE; intrebare(); } })
       .to(u, { x: PORNIRE, duration: 1.4, ease: 'sine.inOut' }).to(u, { u: -Math.PI / 2, duration: 0.5, ease: 'sine.inOut' }).to(u, { z: BENZI[banda], duration: 0.6, ease: 'sine.inOut' }).to(u, { u: 0, duration: 0.5, ease: 'sine.inOut' });
   }
-  function umple() {
+  // Grămada se lipește de movilă, care crește.
+  function strange() {
     A.sta(); prins = null;
-    const g = gramezi[banda], u = { k: facut[2 + banda] }, z = BENZI[banda];
+    const g = gramezi[banda], z = BENZI[banda], k = banda ? 1.3 : 1.15;
     sunet.buf();
-    A.bine(V(1.8, 0.8, z));
-    gsap.to(u, { k: 0, duration: 0.5, onUpdate() { facut[2 + banda] = u.k; sol.pune(facut); }, onComplete: () => { g.visible = false; } });
+    A.bine(V(MOVILA, 1.6, z));
+    bucati.praf(V(CAPAT + 0.8, 0.5, z), { cat: 12, raza: 1, marime: 1.4, culoare: '#8a6446' });
+    gsap.to(g.position, { x: MOVILA, z: z * 0.4, duration: 0.5 });
+    gsap.to(g.scale, { x: 0.6, y: 0.6, z: 0.6, duration: 0.5, onComplete: () => { g.visible = false; } });
+    gsap.to(movila.scale, { x: k, y: k, z: k, duration: 0.6, ease: 'back.out(2)' });
     if (banda) { sunet.claxonMare(); A.bravo('utilaje-neted', 3); } else inapoi();
   }
   // Cu lama sus trece peste grămadă: urcă, coboară, iar pământul rămâne.
@@ -56,7 +61,7 @@ function dozerul(A, { lama }) {
     const u = { x: x.x }, varf = GRAMADA;
     A.voce.spune('utilaje-peste', false);
     gsap.timeline({ onUpdate() { x.x = u.x; const p = (u.x - varf) / 3.2, h = Math.max(0, 1 - p * p); d.tot.position.y = 0.85 * h; d.tot.rotation.z = Math.abs(p) < 1 ? -0.2 * p * h * 2 : 0; d.mergi(u.x); }, onComplete() { x.x = la = PORNIRE; x.v = 0; urcat = false; d.pune(PORNIRE, BENZI[banda]); d.tot.rotation.z = 0; intrebare(); } })
-      .to(u, { x: -4.4, duration: 1.4, ease: 'sine.inOut', onComplete: sunet.boing }).to(u, { x: PORNIRE, duration: 1.7, ease: 'sine.inOut' }, '+=0.5');
+      .to(u, { x: GRAMADA, duration: 1.4, ease: 'sine.inOut', onComplete: sunet.boing }).to(u, { x: PORNIRE, duration: 1.7, ease: 'sine.inOut' }, '+=0.5');
   }
   const singur = () => { prins = null; la = OPRIRE; };
   let de = null;
@@ -70,18 +75,13 @@ function dozerul(A, { lama }) {
       d.mergi(x.x);
       d.tot.position.y = v > 0.2 ? Math.sin(timp * 38) * 0.012 : 0;
       if (v > 0.15) { sunet.bucla('motor', 0.2 + Math.min(0.5, v * 0.12), 0.7); if ((ceas += s) > 0.12) { ceas = 0; bucati.praf(V(x.x - 2.4, 0.1, BENZI[banda] + 1.2), { cat: 1, raza: 0.4, marime: 1.5, tare: 0.4 }); } }
-      if (sus.k > 0.4) { if (x.x > -8.1) peste(); return; }
+      if (sus.k > 0.4) { if (x.x > PORNIRE + 2.3) peste(); return; }
       const nou = impinsa(g.position.x, x.x), mers = nou - g.position.x;
       if (mers > 0) {
         g.position.x = nou;
         g.children[0].rotation.y += mers * 0.1;
-        const k = umplut(nou);
-        facut[2 + banda] = 1 - k;
-        sol.pune(facut);
-        g.scale.setScalar(Math.max(0.05, 1 - 0.92 * k));
-        g.position.y = -0.45 * k * (1 - k) * 2;
-        if (Math.random() < 0.35) bucati.arunca(S.pamant, V(nou, 0.9, BENZI[banda]), V(nou + 1.2, 0.05 - 0.6 * (nou > 0), BENZI[banda]), { arc: 0.35, risipa: 1.4, durata: 0.5 });
-        if (k > 0.94) umple();
+        if (Math.random() < 0.35) bucati.arunca(S.pamant, V(nou, 0.9, BENZI[banda]), V(nou + 1.2, 0.05, BENZI[banda]), { arc: 0.35, risipa: 1.4, durata: 0.5 });
+        if (nou > CAPAT - 0.12) strange();
       }
     },
     jos(e) {
@@ -109,11 +109,9 @@ function dozerul(A, { lama }) {
     },
     arata(stare) {
       const l = L.peEcran(varfLama());
-      if (stare === 'lama') arataMana(L.peEcran(varfLama().setY(1.6)), { x: l.x, y: l.y + 70 }); else arataMana(L.peEcran(V(x.x, 1.4, BENZI[banda])), L.peEcran(V(1.5, 0.3, BENZI[banda])));
+      if (stare === 'lama') arataMana(L.peEcran(varfLama().setY(1.6)), { x: l.x, y: l.y + 70 }); else arataMana(L.peEcran(V(x.x, 1.4, BENZI[banda])), L.peEcran(V(CAPAT, 0.6, BENZI[banda])));
     },
     pas(stare) { if (stare === 'lama') coboara(); else singur(); },
-    proba: () => ({ banda, sus: sus.k, dozer: L.peEcran(V(x.x, 1.4, BENZI[banda])), lama: L.peEcran(varfLama()), groapa: L.peEcran(V(2.6, 0, BENZI[banda])) }),
+    proba: () => ({ banda, sus: sus.k, dozer: L.peEcran(V(x.x, 1.4, BENZI[banda])), lama: L.peEcran(varfLama()), margine: L.peEcran(V(MOVILA, 0.8, BENZI[banda])) }),
   };
 }
-export const impinge = (A) => dozerul(A, { lama: false });
-export const cuLama = (A) => dozerul(A, { lama: true });

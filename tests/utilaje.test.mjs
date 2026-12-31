@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { brat, CILINDRI, EXCAVATOR, ZONE } from '../js/santier.js';
-import { LIMITE, balamaua, inclinarea, dintii, departarea, SUS, STRANSA, DESCHISA, CAMION, LA_CAMION, TURA, sapa, ajuns, impinsa, umplut, PORNIRE, GRAMADA, CAPAT, OPRIRE, LAMA } from '../js/utilaje.js';
+import { brat, CILINDRI, EXCAVATOR, GROAPA, ZONE } from '../js/santier.js';
+import { LIMITE, balamaua, inclinarea, dintii, departarea, SUS, STRANSA, DESCHISA, CAMION, LA_CAMION, TURA, sapa, ajuns, impinsa, PORNIRE, GRAMADA, CAPAT, OPRIRE, LANGA, ramas, incarcata } from '../js/utilaje.js';
 
 const aproape = (a, b, e = 1e-6) => assert.ok(Math.abs(a - b) < e, `${a} ≠ ${b}`);
 const pasi = ([a, b], n = 8) => Array.from({ length: n + 1 }, (_, i) => a + ((b - a) * i) / n);
@@ -38,12 +38,21 @@ test('o articulație ajunge în orice sens', () => {
   assert.ok(ajuns(-0.69, 0.1, -0.7) && !ajuns(-0.2, 0.1, -0.7));
   assert.ok(ajuns(1.4, 0, 1.5) && !ajuns(0.5, 0, 1.5));
 });
-test('buldozerul: grămada stă până o atinge lama, nu vine înapoi și umple groapa la capăt', () => {
+test('buldozerul: grămada stă până o atinge lama, nu vine înapoi și ajunge la margine', () => {
   assert.equal(impinsa(GRAMADA, PORNIRE), GRAMADA);
-  assert.ok(impinsa(GRAMADA, -5) > GRAMADA);
+  assert.ok(impinsa(GRAMADA, -3) > GRAMADA);
   assert.equal(impinsa(1, PORNIRE), 1);
-  assert.equal(umplut(GRAMADA), 0);
   aproape(impinsa(GRAMADA, OPRIRE), CAPAT);
-  assert.equal(umplut(CAPAT), 1);
-  assert.ok(OPRIRE + LAMA < CAPAT);
+});
+test('basculanta se oprește la marginea gropii, nu în ea', () => {
+  const spate = LANGA - 3.95 * 0.86;
+  assert.ok(spate > GROAPA.l / 2 && spate < GROAPA.l / 2 + 1, String(spate));
+});
+test('bena: pământul stă până se ridică destul și curge tot până sus', () => {
+  assert.equal(ramas(0), 1); assert.equal(ramas(0.3), 1);
+  aproape(ramas(0.625), 0.5);
+  assert.equal(ramas(1), 0);
+});
+test('camionul: trei cupe îl umplu; cu una mai mult se varsă', () => {
+  assert.deepEqual([0, 1, 2, 3, 4, 5].map(incarcata), ['goala', 'mai', 'mai', 'plina', 'varsa', 'varsa']);
 });

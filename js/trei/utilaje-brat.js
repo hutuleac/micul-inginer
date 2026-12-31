@@ -1,4 +1,4 @@
-// Rundele 3–5: excavatorul se conduce trăgând de braț, de cot și de cupă, pe rând; la a cincea, cum vrea copilul.
+// Rundele 2, 4 și 5: excavatorul se conduce trăgând de braț, de cot și de cupă, pe rând; la a cincea, cum vrea copilul.
 import { T, S, excavator, basculanta } from './santier.js';
 import { gramada } from './utilaje-lama.js';
 import { EXCAVATOR, GROAPA, ZONE, zonaLibera } from '../santier.js';
@@ -7,13 +7,15 @@ import { apropie } from '../dinamica.js';
 import { arataMana } from '../mana.js';
 import * as sunet from '../sunet.js';
 
+// Grămada strânsă la runda 1: raza și înălțimea.
+export const MOVILA_MARE = [2.1, 1.5];
 const V = (x, y, z) => new T.Vector3(x, y, z), NODURI = { brat: 'boom', cot: 'arm', cupa: 'bucket' }, SENS = { brat: 1, cot: 1, cupa: -1 };
 const CERE = { brat: 'utilaje-brat', cot: 'utilaje-cot', cupa: 'utilaje-cupa', tura: 'utilaje-intoarce', goleste: 'utilaje-goleste', sapa: 'utilaje-sapa', incarca: 'utilaje-incarca' };
 const departeDe = (p, a, b) => { const x = b.x - a.x, y = b.y - a.y, k = Math.max(0, Math.min(1, ((p.x - a.x) * x + (p.y - a.y) * y) / (x * x + y * y || 1))); return Math.hypot(p.x - a.x - x * k, p.y - a.y - y * k); };
 
 // Brațul pe articulații: `tinta` e unde merge fiecare, iar `cadru` le duce lin.
-function bratul(A, pamant) {
-  const { L, scena } = A, ex = excavator(0, pamant), acum = {}, tinta = { ...SUS, tura: 0 };
+function bratul(A) {
+  const { L, scena } = A, ex = excavator(), acum = {}, tinta = { ...SUS, tura: 0 };
   for (const k in tinta) acum[k] = { x: tinta[k], v: 0 };
   scena.add(ex.tot);
   const poza = () => ({ brat: acum.brat.x, cot: acum.cot.x, cupa: acum.cupa.x }), aseaza = () => ex.pune(...balamaua(poza()), inclinarea(poza()), acum.tura.x);
@@ -59,23 +61,21 @@ function fantoma(B, parte, la) {
   return o;
 }
 
-function lucrul(A, { nisip = false, cupe }) {
-  const { L, scena, sol, bucati } = A, pamant = nisip ? S.nisip : S.pamant, B = bratul(A, pamant), { ex, tinta } = B, camion = basculanta(CAMION.x, CAMION.z, undefined, pamant), facut = [0, 0, 0, 0];
+export function lucrul(A, { gramada: laGramada = false, cupe, facut = [0, 0, 0, 0] }) {
+  const { L, scena, sol, bucati } = A, B = bratul(A), { ex, tinta } = B, camion = basculanta(CAMION.x, CAMION.z);
   scena.add(camion.tot);
   A.priveste([-1.6, 8.2, 21.5], [-3.9, 2.1, -1.2]);
-  const cupa = () => ex.p.bucket.localToWorld(V(0, -0.45, 0.1)), praf = (p, cat = 12) => bucati.praf(p, { cat, raza: 1, marime: 1.4, culoare: nisip ? '#c9a262' : '#8a6446' });
-  const movila = nisip && gramada(1.75, 1.05, S.nisip);
-  if (movila) { movila.position.set(-0.4, 0, 0); scena.add(movila); }
+  const cupa = () => ex.p.bucket.localToWorld(V(0, -0.45, 0.1)), praf = (p, cat = 12) => bucati.praf(p, { cat, raza: 1, marime: 1.4, culoare: '#8a6446' });
+  const movila = laGramada && gramada(...MOVILA_MARE);
+  if (movila) { movila.position.set(-0.7, 0, 0); scena.add(movila); }
   let n = 0;
   // Zona săpată scade odată cu cupa.
-  function scade(zona, k) {
-    if (nisip) { const cat = 1 - (n + k) / cupe; movila.scale.set(0.35 + 0.65 * cat, Math.max(0.03, cat), 0.35 + 0.65 * cat); movila.visible = cat > 0.02; } else { facut[zona] = k; sol.pune(facut); }
-  }
+  function scade(zona, k) { if (laGramada) movila.scale.setScalar(1 - (0.25 * (n + k)) / cupe); else { facut[zona] = k; sol.pune(facut); } }
   function varsa() {
     sunet.poc();
     const p = cupa(), { y, z } = camion.bena;
     ex.incarcat(false);
-    for (let i = 0; i < 16; i++) gsap.delayedCall(i * 0.025, () => bucati.arunca(pamant, p, V(p.x, y - 0.8, z), { arc: 0.1, risipa: 1.6, durata: 0.4, marime: 1.3 }));
+    for (let i = 0; i < 16; i++) gsap.delayedCall(i * 0.025, () => bucati.arunca(S.pamant, p, V(p.x, y - 0.8, z), { arc: 0.1, risipa: 1.6, durata: 0.4, marime: 1.3 }));
     n++;
     gsap.delayedCall(0.35, () => { camion.plin(n / cupe); sunet.buf(); praf(V(camion.bena.x, y - 0.3, z)); });
   }
@@ -86,14 +86,14 @@ function lucrul(A, { nisip = false, cupe }) {
     gsap.to(u, { x: 17, duration: 2.6, delay: 0.7, ease: 'power2.in', onStart: () => sunet.camion(2.6), onUpdate() { camion.mergi(u.x); bucati.praf(V(u.x - 2, 0.1, CAMION.z + 1), { cat: 1, raza: 0.4, marime: 1.7, tare: 0.4 }); }, onComplete: () => { camion.tot.visible = false; } });
     A.bravo(id, 3.1);
   }
-  return { B, ex, tinta, camion, facut, cupa, praf, pamant, scade, varsa, pleaca, cate: () => n };
+  return { B, ex, tinta, camion, facut, cupa, praf, scade, varsa, pleaca, cate: () => n, dinNou() { n = 0; } };
 }
 
-// ---- 3 și 4: câte o articulație pe rând ----
-function peRand(A, { nisip, pasi, semn }) {
-  const W = lucrul(A, { nisip, cupe: 2 }), { B, ex, tinta, camion, praf } = W, { L, bucati } = A, POZA = sapa(!nisip), LA = { brat: POZA.brat, cot: POZA.cot, cupa: STRANSA };
+// ---- 2 și 4: câte o articulație pe rând ----
+function peRand(A, { laGramada, pasi, semn }) {
+  const W = lucrul(A, { gramada: laGramada, cupe: 2 }), { B, ex, tinta, camion, praf } = W, { L, bucati } = A, POZA = sapa(!laGramada), LA = { brat: POZA.brat, cot: POZA.cot, cupa: STRANSA };
   let i = 0, umbra = null, prins = null, de = null, inceput = 0;
-  const zona = () => 1 - W.cate(), spreZona = () => (nisip ? 0 : Math.atan2(-ZONE[zona()].z, 5.4));
+  const zona = () => 1 - W.cate(), spreZona = () => (laGramada ? 0 : Math.atan2(-ZONE[zona()].z, 5.4));
   const pasul = () => pasi[i], areUnghi = () => pasul() in LA;
   function cere() {
     const p = pasul();
@@ -153,7 +153,7 @@ function peRand(A, { nisip, pasi, semn }) {
       d = Math.atan2(Math.sin(d), Math.cos(d));
       const la = p === 'goleste' ? DESCHISA : LA[parte], u = prins.de + SENS[parte] * d, [a, b] = [Math.min(inceput, la) - 0.12, Math.max(inceput, la) + 0.04];
       tinta[parte] = tine(parte, Math.max(a, Math.min(b, u)));
-      if (parte === 'cot') { const k = Math.max(0, Math.min(1, (tinta.cot - inceput) / (la - inceput))); W.scade(zona(), Math.max(W.facut[zona()], 0.7 * k)); if (Math.random() < 0.4) bucati.arunca(W.pamant, W.cupa(), W.cupa().setY(0.1), { arc: 0.5, risipa: 1.6, durata: 0.5 }); }
+      if (parte === 'cot') { const k = Math.max(0, Math.min(1, (tinta.cot - inceput) / (la - inceput))); W.scade(zona(), Math.max(W.facut[zona()], 0.7 * k)); if (Math.random() < 0.4) bucati.arunca(S.pamant, W.cupa(), W.cupa().setY(0.1), { arc: 0.5, risipa: 1.6, durata: 0.5 }); }
       if (ajuns(tinta[parte], inceput, la)) gata();
     },
     sus(e) {
@@ -171,12 +171,12 @@ function peRand(A, { nisip, pasi, semn }) {
     proba() { const parte = pasul() === 'goleste' ? 'cupa' : pasul(), la = pasul() === 'goleste' ? DESCHISA : LA[parte]; return { pas: pasul(), cupe: W.cate(), parti: Object.fromEntries(PARTI.map((id) => [id, { ...B.mijloc(id), nod: B.nod(id) }])), rotire: parte in tinta && la !== undefined ? SENS[parte] * (tinta[parte] - la) : 0, camion: L.peEcran(camion.bena) }; },
   };
 }
-export const nisipul = (A) => peRand(A, { nisip: true, semn: true, pasi: ['brat', 'cot', 'cupa'] });
-export const primaGroapa = (A) => peRand(A, { nisip: false, semn: false, pasi: ['brat', 'cot', 'cupa', 'tura', 'goleste'] });
+export const prinGramada = (A) => peRand(A, { laGramada: true, semn: true, pasi: ['brat', 'cot', 'cupa'] });
+export const primaGroapa = (A) => peRand(A, { laGramada: false, semn: false, pasi: ['brat', 'cot', 'cupa', 'tura', 'goleste'] });
 
 // ---- 5: copilul conduce tot, în ce ordine vrea ----
 export function singurPeSantier(A) {
-  const W = lucrul(A, { cupe: 4 }), { B, ex, tinta, camion, facut, praf } = W, { L, sol, bucati } = A;
+  const W = lucrul(A, { cupe: 2, facut: [1, 1, 0, 0] }), { B, ex, tinta, camion, facut, praf } = W, { L, sol, bucati } = A;
   let plina = false, deschisa = true, prins = null, de = null, zona = 0, singur = false;
   const cere = () => A.cere(plina ? 'incarca' : 'sapa', CERE[plina ? 'incarca' : 'sapa']);
   gsap.delayedCall(0.3, cere);
@@ -195,7 +195,7 @@ export function singurPeSantier(A) {
     plina = false; deschisa = true;
     if (B.acum.tura.x > 0.6) {
       W.varsa();
-      if (W.cate() === 4) { A.sta(); prins = null; gsap.delayedCall(0.8, () => { B.muta({ ...SUS, tura: 0 }); W.pleaca('utilaje-singur'); }); return; }
+      if (W.cate() === 2) { A.sta(); prins = null; gsap.delayedCall(0.8, () => { B.muta({ ...SUS, tura: 0 }); W.pleaca('utilaje-singur'); }); return; }
     } else {
       // Vărsat înapoi: pământul cade în groapă, iar zona se umple la loc.
       const p = W.cupa(), u = { k: 1 }, i = zona;
@@ -231,7 +231,7 @@ export function singurPeSantier(A) {
     gsap.delayedCall(0.5, () => { tinta.tura = TURA; });
     gsap.delayedCall(1.7, () => { tinta.cupa = DESCHISA; });
     gsap.delayedCall(2, () => { if (plina) goleste(); });
-    gsap.delayedCall(3, () => { singur = false; if (W.cate() < 4) cere(); });
+    gsap.delayedCall(3, () => { singur = false; if (W.cate() < 2) cere(); });
   }
   return {
     cadru(s) {
@@ -268,9 +268,9 @@ export function singurPeSantier(A) {
     },
     arata(stare) {
       if (stare === 'incarca') { const a = L.peEcran(V(EXCAVATOR.x, 3, 0)); arataMana(a, L.peEcran(camion.bena)); return; }
-      const m = B.mijloc('cupa'); arataMana(m, L.peEcran(V(-1.6, 0, 1)));
+      const m = B.mijloc('cupa'); arataMana(m, L.peEcran(V(1.6, 0, 1)));
     },
     pas: () => (plina ? duSingur() : sapaSingur()),
-    proba: () => ({ pas: plina ? 'incarca' : 'sapa', cupe: W.cate(), facut: [...facut], poza: B.poza(), tura: B.acum.tura.x, dinti: dintii(B.poza()), cabina: L.peEcran(V(EXCAVATOR.x - 0.6, 3, 0.8)), parti: Object.fromEntries(PARTI.map((id) => [id, { ...B.mijloc(id), nod: B.nod(id) }])), camion: L.peEcran(camion.bena), groapa: L.peEcran(V(-1.7, 0, 1.35)) }),
+    proba: () => ({ pas: plina ? 'incarca' : 'sapa', cupe: W.cate(), facut: [...facut], poza: B.poza(), tura: B.acum.tura.x, dinti: dintii(B.poza()), cabina: L.peEcran(V(EXCAVATOR.x - 0.6, 3, 0.8)), parti: Object.fromEntries(PARTI.map((id) => [id, { ...B.mijloc(id), nod: B.nod(id) }])), camion: L.peEcran(camion.bena), groapa: L.peEcran(V(1.7, 0, 1.35)) }),
   };
 }
