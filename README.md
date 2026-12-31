@@ -25,28 +25,28 @@ Copilul alege, apoi vede ce urmează. Roțile pătrate chiar se rostogolesc ca n
 
 <table>
 <tr>
-<td width="50%" align="center"><img src="docs/img/curse.gif" width="100%" alt="Cursă 3D în care puii sunt luați acasă"><br><b>Curse:</b> ține degetul unde vrea să meargă</td>
-<td width="50%" align="center"><img src="docs/img/bloc.gif" width="100%" alt="Macaraua ridică etajele blocului"><br><b>Construim un bloc:</b> etaj cu etaj, numărate</td>
+<td width="50%" align="center"><img src="docs/img/curse.gif" width="290" alt="Cursă 3D în care puii sunt luați acasă"><br><b>Curse:</b> ține degetul unde vrea să meargă</td>
+<td width="50%" align="center"><img src="docs/img/bloc.gif" width="290" alt="Macaraua ridică etajele blocului"><br><b>Construim un bloc:</b> etaj cu etaj, numărate</td>
 </tr>
 <tr>
-<td width="50%" align="center"><img src="docs/img/masina.gif" width="100%" alt="Mașina merge pe drum, cu motorul tăiat lângă ea"><br><b>Mașina mea:</b> motorul tăiat merge odată cu pedala</td>
-<td width="50%" align="center"><img src="docs/img/motor.jpg" width="100%" alt="Motor turbo secționat"><br><b>Cum merge motorul?</b> Pistoane, curele și turbină</td>
+<td width="50%" align="center"><img src="docs/img/masina.gif" width="290" alt="Mașina merge pe drum, cu motorul tăiat lângă ea"><br><b>Mașina mea:</b> motorul tăiat merge odată cu pedala</td>
+<td width="50%" align="center"><img src="docs/img/motor.jpg" width="290" alt="Motor turbo secționat"><br><b>Cum merge motorul?</b> Pistoane, curele și turbină</td>
 </tr>
 <tr>
-<td width="50%" align="center"><img src="docs/img/casa.jpg" width="100%" alt="Casă secționată, cu țevi și centrală"><br><b>Construim o casă:</b> de la groapă la mobilă</td>
-<td width="50%" align="center"><img src="docs/img/ferma.jpg" width="100%" alt="Ferma cu grajd, siloz, seră și animale"><br><b>Ferma noastră:</b> de unde vine mâncarea</td>
+<td width="50%" align="center"><img src="docs/img/casa.jpg" width="290" alt="Casă secționată, cu țevi și centrală"><br><b>Construim o casă:</b> de la groapă la mobilă</td>
+<td width="50%" align="center"><img src="docs/img/ferma.jpg" width="290" alt="Ferma cu grajd, siloz, seră și animale"><br><b>Ferma noastră:</b> de unde vine mâncarea</td>
 </tr>
 <tr>
-<td width="50%" align="center"><img src="docs/img/desfa.jpg" width="100%" alt="Motor desfăcut piesă cu piesă"><br><b>Desfă motorul:</b> șuruburi, capac, pistoane</td>
-<td width="50%" align="center"><img src="docs/img/lift.jpg" width="100%" alt="Liftul și numărul de etaje"><br><b>Liftul:</b> adunare și scădere pe etaje</td>
+<td width="50%" align="center"><img src="docs/img/desfa.jpg" width="290" alt="Motor desfăcut piesă cu piesă"><br><b>Desfă motorul:</b> șuruburi, capac, pistoane</td>
+<td width="50%" align="center"><img src="docs/img/lift.jpg" width="290" alt="Liftul și numărul de etaje"><br><b>Liftul:</b> adunare și scădere pe etaje</td>
 </tr>
 <tr>
-<td width="50%" align="center"><img src="docs/img/drum.jpg" width="100%" alt="Drum construit din bucăți peste un râu"><br><b>Construiește drumul:</b> poduri, tuneluri, bariere</td>
-<td width="50%" align="center"><img src="docs/img/robot.jpg" width="100%" alt="Robot programat cu săgeți"><br><b>Robotul șofer:</b> primii pași în programare</td>
+<td width="50%" align="center"><img src="docs/img/drum.jpg" width="290" alt="Drum construit din bucăți peste un râu"><br><b>Construiește drumul:</b> poduri, tuneluri, bariere</td>
+<td width="50%" align="center"><img src="docs/img/robot.jpg" width="290" alt="Robot programat cu săgeți"><br><b>Robotul șofer:</b> primii pași în programare</td>
 </tr>
 <tr>
-<td width="50%" align="center"><img src="docs/img/oras.jpg" width="100%" alt="Oraș cu semafoare și vehicule"><br><b>Orașul meu:</b> joc liber</td>
-<td width="50%" align="center"><img src="docs/img/forme.jpg" width="100%" alt="Forme plate devenite o minge"><br><b>Din plat în 3D:</b> formele devin corpuri</td>
+<td width="50%" align="center"><img src="docs/img/oras.jpg" width="290" alt="Oraș cu semafoare și vehicule"><br><b>Orașul meu:</b> joc liber</td>
+<td width="50%" align="center"><img src="docs/img/forme.jpg" width="290" alt="Forme plate devenite o minge"><br><b>Din plat în 3D:</b> formele devin corpuri</td>
 </tr>
 </table>
 
