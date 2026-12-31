@@ -7,7 +7,9 @@ export default scena3d({
   runde: RUNDE,
   replici: ['creste-forma', 'creste-nu-incape', 'creste-pune', 'creste-piscina',
     'creste-umple', 'creste-varsa', 'creste-pluteste', 'creste-fund', 'creste-plutesc',
-    'creste-frunze', 'creste-circuit', 'creste-verde', 'creste-sta', 'creste-baie', 'creste-curata'],
+    'creste-frunze', 'creste-circuit', 'creste-verde', 'creste-sta', 'creste-baie', 'creste-curata',
+    'creste-garaj', 'creste-garaj-scurt', 'creste-garaj-scund', 'creste-pereti', 'creste-garaj-gata'],
   incarca: () => import('../trei/creste.js'),
-  modele: () => import('../trei/santier.js').then((m) => m.incarcaUtilajele([])),
+  // Mașina familiei vine de la runda garajului.
+  modele: (runda) => Promise.all([import('../trei/santier.js').then((m) => m.incarcaUtilajele([])), runda > 2 && import('../trei/masini.js').then((m) => m.incarcaMasinile(['bronco']))]),
 });

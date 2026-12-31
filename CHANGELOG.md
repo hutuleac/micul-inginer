@@ -9,6 +9,8 @@ Ce s-a schimbat în joc, cu cele mai noi sus. Între paranteze e commitul, pentr
 - Runda 1: groapa are altă formă de fiecare dată, iar macaraua coboară piscina care încape în ea. Una nepotrivită rămâne pe mal și se leagănă. Apoi scara și toboganul, la locul lor.
 - Runda 2: apa curge din furtun cât ții degetul; te oprești la dunga roșie, altfel dă pe dinafară. Apoi încerci ce plutește: bușteanul mare da, moneda mică nu.
 - Runda 3: apa s-a înverzit. Strângi frunzele cu plasa, apoi duci apa prin pompă și filtru; fără pompă stă, fără filtru rămâne verde. La urmă, urșii se dau pe tobogan.
+- Runda 4, garajul: mașina familiei, cu bagaje pe acoperiș, probează scheletul ales. La cel scurt rămâne cu botul afară, la cel scund bagajele se lovesc de grindă. Apoi copilul pune pereții și acoperișul.
+- Pompa și filtrul legate de copil rămân în curte și după runda 3.
 - Reparat: pompa și filtrul se leagă și dintr-o mișcare iute; apa se umple și cu atingeri scurte aproape de dungă; jucăriile se leagănă pe apă.
 
 ### Șantierul liber, runda 9

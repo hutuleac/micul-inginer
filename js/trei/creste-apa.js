@@ -3,15 +3,14 @@ import { S, T, grup, corp, cutie, cilindru, sir, topeste } from './santier.js';
 import { teava } from './unelte.js';
 import { insira } from './bloc-banc.js';
 import { inceput, privitor } from './creste-piscina.js';
-import { leagana } from './creste-straturi.js';
+import { leagana, inverzeste, pompa, filtrul, noduri, gura, teavaIntre } from './creste-straturi.js';
 import { GOL, DUNGA, LUCRURI, raza, urmareApa, FRUNZE, locFrunza, LOC_URS } from '../creste.js';
 import { arataMana } from '../mana.js';
+import * as progres from '../progres.js';
 import * as sunet from '../sunet.js';
 
-const V = (x, y, z) => new T.Vector3(x, y, z), VERDE = new T.Color('#5f8f2c'), ALBASTRU = new T.Color('#3fb2ff');
+const V = (x, y, z) => new T.Vector3(x, y, z), VERDE = new T.Color('#5f8f2c');
 const inApa = (x, z) => V(GOL.x + x, DUNGA, GOL.z + z);
-// Cât de verde e apa: 1 = plină de alge, 0 = curată.
-const inverzeste = (apa, k) => { apa.m.color.copy(ALBASTRU).lerp(VERDE, k); apa.m.emissive.set('#1b7fd0').lerp(new T.Color('#2c4a10'), k); apa.m.opacity = 0.62 + 0.3 * k; };
 
 // ---- plasa ---- Urmează degetul pe apă și ia frunzele peste care trece.
 const frunzele = (A) => (gata) => {
@@ -56,46 +55,21 @@ const frunzele = (A) => (gata) => {
 };
 
 // ---- pompa și filtrul ----
-export const POMPA_P = V(GOL.x - 2.3, 0, GOL.z + 4), FILTRU = V(GOL.x + 2.1, 0, GOL.z + 4);
-export function pompa() {
-  const elice = topeste(grup(sir(3, (i) => { const o = cutie(0.12, 0.52, 0.03, S.rosu); o.rotation.z = (i * Math.PI) / 3; return o; })));
-  elice.position.set(0, 0.62, 0.47); elice.userData.invarte = true;
-  const g = grup(topeste(grup(cutie(1.5, 0.12, 0.9, S.beton, [0, 0.06, 0]), cilindru(0.42, 0.85, S.usa2, [0, 0.62, 0], 'z', 0.42, 24), cilindru(0.33, 0.04, S.toc, [0, 0.62, 0.43], 'z', 0.33, 24), [-1, 1].map((k) => cilindru(0.13, 0.4, S.tabla, [k * 0.55, 0.55, 0], 'x', 0.13, 14)))), elice);
-  g.position.copy(POMPA_P);
-  return Object.assign(g, { elice });
-}
-// Filtrul: apa trece prin nisip, iar mizeria rămâne sus.
-export function filtrul() {
-  const sticla = new T.MeshStandardMaterial({ color: '#d8eef4', roughness: 0.1, transparent: true, opacity: 0.35 }), murdar = new T.MeshStandardMaterial({ color: '#4f6b26', roughness: 1 });
-  const mal = cilindru(0.5, 0.16, murdar, [0, 0, 0], 'y', 0.5, 24);
-  mal.position.y = 0.98; mal.scale.y = 0.01;
-  const g = grup(topeste(grup(cilindru(0.66, 0.12, S.beton, [0, 0.06, 0], 'y', 0.66, 28), cilindru(0.5, 0.78, S.nisip, [0, 0.52, 0], 'y', 0.5, 28), cilindru(0.56, 0.12, S.usa2, [0, 1.46, 0], 'y', 0.5, 28), cilindru(0.57, 0.1, S.usa2, [0, 0.17, 0], 'y', 0.57, 28), [-1, 1].map((k) => cilindru(0.12, 0.3, S.tabla, [k * 0.62, k < 0 ? 1.2 : 0.35, 0], 'x', 0.12, 14)))), cilindru(0.55, 1.25, sticla, [0, 0.8, 0], 'y', 0.55, 28), mal);
-  g.position.copy(FILTRU);
-  return Object.assign(g, { strange(k) { mal.scale.y = Math.max(0.01, k); } });
-}
 const CURAT = new T.Color('#3fb2ff');
 // Apa pleacă din piscină, trece pe unde o duce copilul și se întoarce. Fără pompă nu se mișcă; fără filtru rămâne verde.
 const circuitul = (A) => (gata) => {
   const { L, scena, facut } = A, { forma, apa } = facut, p = facut.pompa = pompa(), f = facut.filtru = filtrul();
-  const mal = (u, afara) => { const r = raza(forma, u) + afara; return [GOL.x + r * Math.cos(u), GOL.z + r * Math.sin(u)]; }, [ox, oz] = mal(2.35, 0.12), [ix, iz] = mal(0.8, 0.12);
-  // Pe unde intră (`de`) și iese (`la`) apa din fiecare; piscina are gura din stânga și pe cea din dreapta.
-  const NOD = { bazin: { la: V(ox, 0.2, oz), de: V(ix, 0.2, iz), arata: V(ix, 0.2, iz) }, pompa: { de: POMPA_P.clone().add(V(-0.75, 0.55, 0)), la: POMPA_P.clone().add(V(0.75, 0.55, 0)), arata: POMPA_P.clone().add(V(0, 0.6, 0)) }, filtru: { de: FILTRU.clone().add(V(-0.77, 1.2, 0)), la: FILTRU.clone().add(V(0.77, 0.35, 0)), arata: FILTRU.clone().add(V(0, 0.8, 0)) } };
-  const gura = (v) => topeste(grup(cilindru(0.17, 0.34, S.tabla, [v.x, 0.16, v.z], 'y', 0.17, 18), corp(new T.TorusGeometry(0.2, 0.05, 8, 20), S.galben, [v.x, 0.33, v.z], [Math.PI / 2, 0, 0])));
+  const NOD = noduri(forma);
   for (const o of [p, f]) { scena.add(o); gsap.from(o.scale, { x: 0.01, y: 0.01, z: 0.01, duration: 0.5, ease: 'back.out(1.8)' }); }
-  const iesire = gura(NOD.bazin.la), intrare = gura(NOD.bazin.de);
-  scena.add(iesire, intrare);
+  scena.add(gura(NOD.bazin.la), gura(NOD.bazin.de));
   const prin = [], tevi = [], bobite = sir(18, () => { const o = new T.Mesh(new T.SphereGeometry(0.12, 12, 8), new T.MeshBasicMaterial({ toneMapped: false })); o.visible = false; scena.add(o); return o; });
   let mers = -1, drum = null, trece = 0, tras = false, ultim = null, apasat = null;
-  function teavaNoua(de, la) {
-    const a = NOD[de].la, b = NOD[la].de, h = Math.max(a.y, b.y) + 0.12, m = new T.MeshStandardMaterial({ color: '#e9ecec', roughness: 0.4 }), pct = [a.toArray(), [a.x + (b.x - a.x) * 0.3, h, a.z + (b.z - a.z) * 0.3 + 0.1], [a.x + (b.x - a.x) * 0.7, h, a.z + (b.z - a.z) * 0.7 + 0.1], b.toArray()], o = teava(pct, 0.1, m, 30, 10);
-    scena.add(o); o.pct = pct;
-    return o;
-  }
   const cere = () => A.cere('circuit', 'creste-circuit');
   function leaga(id) {
     const ce = urmareApa(prin, id);
     if (ce === 'nimic') { A.atins(); return; }
-    const t = teavaNoua(prin.at(-1) ?? 'bazin', id);
+    const t = teavaIntre(NOD, prin.at(-1) ?? 'bazin', id);
+    scena.add(t);
     tevi.push(t);
     sunet.prinde();
     // Fără pauză între noduri: un deget iute trece prin toate dintr-o mișcare.
@@ -113,6 +87,7 @@ const circuitul = (A) => (gata) => {
     }
     mers = 0; sunet.pompa();
     if (ce === 'verde') { gsap.delayedCall(1.6, () => { A.voce.spune('creste-verde', false); sunet.hihi(); }); gsap.delayedCall(3.6, desfa); return; }
+    progres.tine('creste', { ...progres.tinut('creste'), forma, prin: [...prin] });
     const u = { k: 1 };
     gsap.to(u, { k: 0, duration: 3, delay: 1.1, ease: 'sine.inOut', onUpdate() { inverzeste(apa, u.k); f.strange(1 - u.k); } });
     gsap.delayedCall(4.2, () => { A.bine(V(GOL.x, 0.8, GOL.z)); });

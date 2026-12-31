@@ -14,6 +14,8 @@ paths:
 | `js/trei/creste-straturi.js` | `gataPana(n)`: casa locuită (`casaPana(18)`) plus ce s-a adăugat; groapa, piscina, scărița, toboganul |
 | `js/trei/creste-piscina.js` | rundele 1–2: forma, umplutul, ce plutește; `inceput`, `privitor` |
 | `js/trei/creste-apa.js` | runda 3: plasa, pompa și filtrul (`urmareApa`), baia |
+| `js/trei/creste-garaj-forme.js` | garajul (schelet, pereți, acoperiș) și mașina familiei cu bagaje (`masinaFamiliei`) |
+| `js/trei/creste-garaj.js` | runda 4: ce garaj încape (`probaGaraj`), pereții și acoperișul; `inceputGaraj`, `condu` |
 | `js/desen-creste.js` | desenele pentru card și cerințe |
 
 - Povestea nu se întoarce, ca la Șantierul: nimic făcut de copil nu se desface la runda următoare. Groapa e gata săpată dinadins: copilul a săpat deja la casă și la Șantierul.
@@ -22,6 +24,8 @@ paths:
 - Ce a pus copilul în apă la runda 2 rămâne acolo (`tinut('creste').lucruri`), și ce s-a dus la fund. Locurile din apă (`PE_APA`, `PE_FUND`) sunt testate la toate formele.
 - Ordinea pompă/filtru nu contează (merge și în realitate); contează să fie amândouă.
 - Legatul pompei n-are pauză între noduri (`A.sta()` doar la închiderea cercului): altfel un deget iute sare filtrul și gestul bun iese greșit.
-- Următoarea rundă (4) trebuie să pună în `gataPana(n > 2)` pompa, filtrul și țevile, cu apa curată: acum le face doar runda 3, deci ar dispărea.
+- Pompa, filtrul și țevile stau în `gataPana(n > 2)`, în ordinea aleasă de copil (`tinut('creste').prin`).
+- Garajul are pragul ușii la `GARAJ.x`, spre dreapta, și se întinde spre casă: așa se vede din profil. Cel scurt e cel mai înalt, iar cel scund cel mai lung, ca mărimea singură să nu dea răspunsul (test).
+- Mașina familiei e `bronco`, electrică: la runda 6 se încarcă, deci sună cu `bucla('electric')`, nu cu `vruum`.
 - Cu un singur loc rămas, `banc` trimite locul null la atingere.
 - Proba: `handoffs/probe/jocuri/creste.mjs` (`FORMA=rotunda|lunga|fasole`).

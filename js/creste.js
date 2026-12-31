@@ -1,5 +1,5 @@
 // „Casa mea crește”, fără DOM: ce se adaugă lângă casa gata. Întâi piscina: formele, locul ei, apa.
-export const RUNDE = 3;
+export const RUNDE = 4;
 
 // ---- piscina ---- `GOL`: dreptunghiul scos din iarbă, unde e groapa; `ADANC`: cât de adâncă e.
 export const GOL = { x: -14.5, z: 2.4, l: 7.6, a: 5.4 }, ADANC = 1.15;
@@ -52,8 +52,21 @@ export function urmareApa(prin, id) {
   if (!prin.length) return 'nimic';
   return !prin.includes('pompa') ? 'sta' : prin.includes('filtru') ? 'bun' : 'verde';
 }
+// Ordinea aleasă de copil, ținută în progres; amândouă trebuie să fie acolo.
+export const ordineaPompei = (l) => (Array.isArray(l) && l.length === 2 && l.includes('pompa') && l.includes('filtru') ? l : ['pompa', 'filtru']);
 export const FRUNZE = 6;
 // Frunzele stau în jumătatea din față, unde nu le acoperă jucăriile; la orice formă, pe apă.
 export const locFrunza = (forma, i) => { const u = 0.12 + (i * (Math.PI - 0.24)) / (FRUNZE - 1), r = raza(forma, u) * (i % 2 ? 0.55 : 0.74); return [r * Math.cos(u), r * Math.sin(u)]; };
 // Unde rămân urșii în apă: în fața jucăriilor.
 export const LOC_URS = [[-1.25, 0.35], [1.25, 0.35]];
+
+// ---- garajul ---- `x`: pragul ușii, spre dreapta; garajul se întinde de acolo spre casă. `a`: cât e de lat, pe dinăuntru.
+export const GARAJ = { x: 12.6, z: 6, a: 2.9 };
+// Mașina familiei: `l` = lungimea, `h` = înălțimea cu bagaje; bagajele încep la `spate` metri în spatele mijlocului.
+export const MASINA = { l: 4.1, h: 2.36, spate: 1.5 };
+// Cel scurt e cel mai înalt, iar cel scund e cel mai lung: nu „cel mai mare” e răspunsul.
+export const GARAJE = { bun: { l: 5.2, h: 2.95 }, scurt: { l: 3.3, h: 3.6 }, scund: { l: 6.3, h: 2.05 } };
+// Ce se întâmplă când intră mașina: încape, îi rămâne botul afară sau se lovesc bagajele de grindă.
+export const probaGaraj = ({ l, h }, m = MASINA) => (h < m.h + 0.15 ? 'scund' : l < m.l + 0.6 ? 'scurt' : 'bun');
+// Unde se oprește mijlocul mașinii, care intră cu spatele.
+export const opreste = (fel) => ({ bun: GARAJ.x - 0.45 - MASINA.l / 2, scurt: GARAJ.x - GARAJE.scurt.l + 0.2 + MASINA.l / 2, scund: GARAJ.x + MASINA.spate + 0.12 }[fel]);

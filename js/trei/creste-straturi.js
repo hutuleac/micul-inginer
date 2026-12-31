@@ -2,7 +2,8 @@
 import { T, S, grup, corp, cutie, cilindru, suprafata, sir, topeste } from './santier.js';
 import { teava } from './unelte.js';
 import { gataPana as casaPana } from './casa-straturi.js';
-import { GOL, ADANC, UNGHIURI, FORME, raza, laGol, formaBuna, FUNDUL, DUNGA, nivelul, LUCRURI, PE_APA, PE_FUND, jucariile } from '../creste.js';
+import { placaGarajului, garajulGata } from './creste-garaj-forme.js';
+import { GOL, ADANC, UNGHIURI, FORME, raza, laGol, formaBuna, FUNDUL, DUNGA, nivelul, LUCRURI, PE_APA, PE_FUND, jucariile, ordineaPompei } from '../creste.js';
 import { amesteca } from '../logica.js';
 import * as progres from '../progres.js';
 
@@ -68,6 +69,43 @@ export const lucrul = (fel) => Object.assign(grup(topeste(grup(FEL[fel]()))), { 
 export const locIn = (fel, i) => { const [x, z] = (LUCRURI[fel] ? PE_APA : PE_FUND)[i]; return new T.Vector3(GOL.x + x, LUCRURI[fel] ? DUNGA : FUNDUL, GOL.z + z); };
 export function leagana(lista, timp) { lista.forEach((o, i) => { o.position.y = DUNGA + 0.04 * Math.sin(timp * 1.7 + i * 2); o.rotation.z = 0.07 * Math.sin(timp * 1.3 + i); o.rotation.x = 0.06 * Math.cos(timp * 1.1 + i * 1.7); }); }
 
+// ---- pompa și filtrul ---- `k`: cât de verde e apa; 1 = plină de alge, 0 = curată.
+const V3 = (x, y, z) => new T.Vector3(x, y, z), ALBASTRU = new T.Color('#3fb2ff'), ALGE = new T.Color('#5f8f2c');
+export const inverzeste = (apa, k) => { apa.m.color.copy(ALBASTRU).lerp(ALGE, k); apa.m.emissive.set('#1b7fd0').lerp(new T.Color('#2c4a10'), k); apa.m.opacity = 0.62 + 0.3 * k; };
+const POMPA_P = V3(GOL.x - 2.3, 0, GOL.z + 4), FILTRU = V3(GOL.x + 2.1, 0, GOL.z + 4);
+export function pompa() {
+  const elice = topeste(grup(sir(3, (i) => { const o = cutie(0.12, 0.52, 0.03, S.rosu); o.rotation.z = (i * Math.PI) / 3; return o; })));
+  elice.position.set(0, 0.62, 0.47); elice.userData.invarte = true;
+  const g = grup(topeste(grup(cutie(1.5, 0.12, 0.9, S.beton, [0, 0.06, 0]), cilindru(0.42, 0.85, S.usa2, [0, 0.62, 0], 'z', 0.42, 24), cilindru(0.33, 0.04, S.toc, [0, 0.62, 0.43], 'z', 0.33, 24), [-1, 1].map((k) => cilindru(0.13, 0.4, S.tabla, [k * 0.55, 0.55, 0], 'x', 0.13, 14)))), elice);
+  g.position.copy(POMPA_P);
+  return Object.assign(g, { elice });
+}
+// Filtrul: apa trece prin nisip, iar mizeria rămâne sus.
+export function filtrul() {
+  const sticla = new T.MeshStandardMaterial({ color: '#d8eef4', roughness: 0.1, transparent: true, opacity: 0.35 }), murdar = new T.MeshStandardMaterial({ color: '#4f6b26', roughness: 1 });
+  const mal = cilindru(0.5, 0.16, murdar, [0, 0, 0], 'y', 0.5, 24);
+  mal.position.y = 0.98; mal.scale.y = 0.01;
+  const g = grup(topeste(grup(cilindru(0.66, 0.12, S.beton, [0, 0.06, 0], 'y', 0.66, 28), cilindru(0.5, 0.78, S.nisip, [0, 0.52, 0], 'y', 0.5, 28), cilindru(0.56, 0.12, S.usa2, [0, 1.46, 0], 'y', 0.5, 28), cilindru(0.57, 0.1, S.usa2, [0, 0.17, 0], 'y', 0.57, 28), [-1, 1].map((k) => cilindru(0.12, 0.3, S.tabla, [k * 0.62, k < 0 ? 1.2 : 0.35, 0], 'x', 0.12, 14)))), cilindru(0.55, 1.25, sticla, [0, 0.8, 0], 'y', 0.55, 28), mal);
+  g.position.copy(FILTRU);
+  return Object.assign(g, { strange(k) { mal.scale.y = Math.max(0.01, k); } });
+}
+// Pe unde intră (`de`) și iese (`la`) apa din fiecare; piscina are gura din stânga și pe cea din dreapta.
+export function noduri(forma) {
+  const mal = (u) => { const r = raza(forma, u) + 0.12; return V3(GOL.x + r * Math.cos(u), 0.2, GOL.z + r * Math.sin(u)); }, p = (q, x, y) => q.clone().add(V3(x, y, 0));
+  return { bazin: { la: mal(2.35), de: mal(0.8), arata: mal(0.8) }, pompa: { de: p(POMPA_P, -0.75, 0.55), la: p(POMPA_P, 0.75, 0.55), arata: p(POMPA_P, 0, 0.6) }, filtru: { de: p(FILTRU, -0.77, 1.2), la: p(FILTRU, 0.77, 0.35), arata: p(FILTRU, 0, 0.8) } };
+}
+export const gura = (v) => topeste(grup(cilindru(0.17, 0.34, S.tabla, [v.x, 0.16, v.z], 'y', 0.17, 18), corp(new T.TorusGeometry(0.2, 0.05, 8, 20), S.galben, [v.x, 0.33, v.z], [Math.PI / 2, 0, 0])));
+export function teavaIntre(nod, de, la) {
+  const a = nod[de].la, b = nod[la].de, h = Math.max(a.y, b.y) + 0.12, m = new T.MeshStandardMaterial({ color: '#e9ecec', roughness: 0.4 }), pct = [a.toArray(), [a.x + (b.x - a.x) * 0.3, h, a.z + (b.z - a.z) * 0.3 + 0.1], [a.x + (b.x - a.x) * 0.7, h, a.z + (b.z - a.z) * 0.7 + 0.1], b.toArray()];
+  return Object.assign(teava(pct, 0.1, m, 30, 10), { pct });
+}
+// Circuitul legat de copil la runda 3, în ordinea lui.
+function circuitulGata(forma, prin) {
+  const nod = noduri(forma), drum = ['bazin', ...prin, 'bazin'], f = filtrul();
+  f.strange(1);
+  return grup(pompa(), f, gura(nod.bazin.la), gura(nod.bazin.de), drum.slice(1).map((la, i) => teavaIntre(nod, drum[i], la)));
+}
+
 export function gataPana(n) {
   const g = casaPana(18), forma = n ? formaBuna(progres.tinut('creste')?.forma) : amesteca(FORME)[0];
   g.forma = forma;
@@ -78,5 +116,7 @@ export function gataPana(n) {
     const cate = { true: 0, false: 0 };
     g.lucruri = jucariile(progres.tinut('creste')?.lucruri ?? ['minge', 'ratusca', 'bustean', 'piatra']).map((f) => { const o = lucrul(f); o.position.copy(locIn(f, cate[LUCRURI[f]]++)); g.add(o); return o; });
   }
+  if (n > 2) g.add(circuitulGata(forma, ordineaPompei(progres.tinut('creste')?.prin)), placaGarajului());
+  if (n > 3) g.add(g.garaj = garajulGata());
   return g;
 }

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { FORME, GOL, UNGHIURI, raza, laGol, incape, formaBuna, nivelul, cumE, FUNDUL, DUNGA, LUCRURI, alegeLucruri, PE_APA, PE_FUND, jucariile, urmareApa, locFrunza, FRUNZE, LOC_URS } from '../js/creste.js';
+import { FORME, GOL, UNGHIURI, raza, laGol, incape, formaBuna, nivelul, cumE, FUNDUL, DUNGA, LUCRURI, alegeLucruri, PE_APA, PE_FUND, jucariile, urmareApa, locFrunza, FRUNZE, LOC_URS, ordineaPompei, GARAJ, GARAJE, MASINA, probaGaraj, opreste } from '../js/creste.js';
 
 const aproape = (a, b, e = 0.01) => assert.ok(Math.abs(a - b) < e, `${a} ≠ ${b}`);
 
@@ -36,4 +36,22 @@ test('apa curată: fără pompă stă, fără filtru rămâne verde, iar ordinea
 });
 test('frunzele și urșii stau pe apă la orice formă', () => {
   for (const f of FORME) for (const [x, z] of [...Array.from({ length: FRUNZE }, (_, i) => locFrunza(f, i)), ...LOC_URS]) assert.ok(Math.hypot(x, z) + 0.15 < raza(f, Math.atan2(z, x)), `${f} ${x},${z}`);
+});
+
+test('pompa: ordinea copilului rămâne, una stricată nu', () => {
+  assert.deepEqual(ordineaPompei(['filtru', 'pompa']), ['filtru', 'pompa']);
+  for (const rau of [undefined, null, ['pompa'], ['pompa', 'pompa'], 'pompa']) assert.deepEqual(ordineaPompei(rau), ['pompa', 'filtru']);
+});
+test('garajul: încape doar într-unul, iar cel mai mare nu e răspunsul', () => {
+  for (const [id, g] of Object.entries(GARAJE)) assert.equal(probaGaraj(g), id);
+  const { bun, scurt, scund } = GARAJE;
+  assert.ok(scurt.h > bun.h && scund.l > bun.l);
+  assert.ok(scurt.h > MASINA.h && scurt.l < MASINA.l); // scurtul greșește doar la lungime
+  assert.ok(scund.l > MASINA.l && scund.h < MASINA.h); // scundul, doar la înălțime
+});
+test('garajul: unde se oprește mașina', () => {
+  const bot = (f) => opreste(f) + MASINA.l / 2, coada = (f) => opreste(f) - MASINA.l / 2;
+  assert.ok(bot('bun') < GARAJ.x && coada('bun') > GARAJ.x - GARAJE.bun.l);
+  assert.ok(bot('scurt') > GARAJ.x + 0.8 && coada('scurt') > GARAJ.x - GARAJE.scurt.l);
+  assert.ok(opreste('scund') - MASINA.spate > GARAJ.x); // bagajele rămân afară
 });
