@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { FORME, GOL, UNGHIURI, raza, laGol, incape, formaBuna } from '../js/creste.js';
+import { FORME, GOL, UNGHIURI, raza, laGol, incape, formaBuna, nivelul, cumE, FUNDUL, DUNGA, LUCRURI, alegeLucruri, PE_APA, PE_FUND, jucariile } from '../js/creste.js';
 
 const aproape = (a, b, e = 0.01) => assert.ok(Math.abs(a - b) < e, `${a} ≠ ${b}`);
 
@@ -16,3 +16,15 @@ test('piscina: orice groapă stă în golul din iarbă, cu loc de margine', () =
   aproape(laGol(0)[0], GOL.l / 2);
 });
 test('piscina: o formă necunoscută din memorie nu strică runda', () => { assert.equal(formaBuna('patrat'), 'fasole'); assert.equal(formaBuna(undefined), 'fasole'); assert.equal(formaBuna('lunga'), 'lunga'); });
+
+test('apa: urcă de la fund la dungă, iar prea multă dă pe dinafară', () => {
+  assert.ok(nivelul(0) > FUNDUL); aproape(nivelul(1), DUNGA); assert.ok(nivelul(1.22) < 0.05);
+  assert.deepEqual([0.5, 1, 1.3].map(cumE), ['putina', 'plina', 'varsa']);
+});
+test('ce plutește: mereu trei din cinci', () => {
+  for (const f of [(l) => l, (l) => [...l].reverse()]) { const l = alegeLucruri(f); assert.equal(l.length, 5); assert.equal(l.filter((q) => LUCRURI[q]).length, 3); }
+  assert.deepEqual(jucariile(['minge', 'elefant']), ['minge']); assert.deepEqual(jucariile(null), []);
+});
+test('ce plutește: locurile din apă sunt în piscină la orice formă', () => {
+  for (const f of FORME) for (const [x, z] of [...PE_APA, ...PE_FUND]) assert.ok(Math.hypot(x, z) + 0.45 < raza(f, Math.atan2(z, x)), `${f} ${x},${z}`);
+});

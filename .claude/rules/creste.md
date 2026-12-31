@@ -18,5 +18,6 @@ paths:
 - Povestea nu se întoarce, ca la Șantierul: nimic făcut de copil nu se desface la runda următoare. Groapa e gata săpată dinadins: copilul a săpat deja la casă și la Șantierul.
 - Forma gropii se alege la întâmplare la runda 1 și se ține în progres (`tinut('creste').forma`); rundele următoare o citesc prin `formaBuna`. Orice desen nou se probează pe toate trei.
 - Iarba din jurul gropii se face în coordonate de lume: textura terenului se așază după poziție. Marginea trece prin colțurile golului (`UNGHIURI`), altfel rămân găuri.
+- Ce a pus copilul în apă la runda 2 rămâne acolo (`tinut('creste').lucruri`), și ce s-a dus la fund. Locurile din apă (`PE_APA`, `PE_FUND`) sunt testate la toate formele.
 - Cu un singur loc rămas, `banc` trimite locul null la atingere.
 - Proba: `handoffs/probe/jocuri/creste.mjs`.

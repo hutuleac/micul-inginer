@@ -7,6 +7,7 @@ Ce s-a schimbat în joc, cu cele mai noi sus. Între paranteze e commitul, pentr
 ### Joc nou: „Casa mea crește”
 - Card nou în „Construim”, lângă casă. Curtea casei gata primește, pe rând, lucruri noi; prima e piscina.
 - Runda 1: groapa are altă formă de fiecare dată, iar macaraua coboară piscina care încape în ea. Una nepotrivită rămâne pe mal și se leagănă. Apoi scara și toboganul, la locul lor.
+- Runda 2: apa curge din furtun cât ții degetul; te oprești la dunga roșie, altfel dă pe dinafară. Apoi încerci ce plutește: bușteanul mare da, moneda mică nu.
 
 ### Șantierul liber, runda 9
 - Ultima rundă n-are cerință: copilul conduce, când vrea, excavatorul, basculanta, buldozerul și betoniera. Fundația făcută de el rămâne întreagă, în spate.

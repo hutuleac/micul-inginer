@@ -2,5 +2,8 @@
 const LINIE = 'stroke="#23404a" stroke-width="4" stroke-linejoin="round"';
 const CONTUR = { rotunda: 'M0 -34A34 34 0 1 1 0 34A34 34 0 1 1 0 -34Z', lunga: 'M-46 -22H46Q56 -22 56 -12V12Q56 22 46 22H-46Q-56 22 -56 12V-12Q-56 -22 -46 -22Z', fasole: 'M-30 -30Q0 -38 30 -30Q58 -20 52 10Q44 34 22 28Q0 8 -22 28Q-44 34 -52 10Q-58 -20 -30 -30Z' };
 export const piscinaSus = (forma, apa = '#5cc4e8') => `<path fill="${apa}" stroke="#23404a" stroke-width="15" stroke-linejoin="round" d="${CONTUR[forma]}"/><path fill="none" stroke="#f4efe2" stroke-width="8" stroke-linejoin="round" d="${CONTUR[forma]}"/>`;
+// Piscina din lateral, tăiată: apa până la `k` (0…1) și dunga roșie.
+export const piscinaTaiata = (k) => `<path fill="#e8f4f6" ${LINIE} d="M-62 -30V34H62V-30"/><path fill="#5cc4e8" d="M-60 ${32 - 46 * k}H60V32H-60Z"/><path stroke="#e2402f" stroke-width="7" stroke-dasharray="13 7" d="M-60 -14H60"/>`;
+export const MINGE = `<circle r="24" fill="#fbf7ee" ${LINIE}/><path fill="#e2402f" d="M-22 -8Q0 -30 22 -8Q0 2 -22 -8Z"/><circle r="24" fill="none" ${LINIE}/>`;
 export const TOBOGAN = `<path stroke="#23404a" stroke-width="8" stroke-linecap="round" d="M34 -34V40M14 -20V40M14 -2H34M14 18H34"/><path fill="none" stroke="#23404a" stroke-width="17" stroke-linecap="round" d="M30 -34Q8 -30 -8 0T-52 28"/><path fill="none" stroke="#e2402f" stroke-width="10" stroke-linecap="round" d="M30 -34Q8 -30 -8 0T-52 28"/>`;
 export const SCARITA = '<path fill="none" stroke="#23404a" stroke-width="13" stroke-linecap="round" d="M-16 40V-18Q-16 -36 4 -36M16 40V-18Q16 -36 36 -36M-16 -4H16M-16 18H16"/><path fill="none" stroke="#c9d2d5" stroke-width="6" stroke-linecap="round" d="M-16 40V-18Q-16 -36 4 -36M16 40V-18Q16 -36 36 -36M-16 -4H16M-16 18H16"/>';

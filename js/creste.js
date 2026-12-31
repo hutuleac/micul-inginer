@@ -1,5 +1,5 @@
 // „Casa mea crește”, fără DOM: ce se adaugă lângă casa gata. Întâi piscina: formele, locul ei, apa.
-export const RUNDE = 1;
+export const RUNDE = 2;
 
 // ---- piscina ---- `GOL`: dreptunghiul scos din iarbă, unde e groapa; `ADANC`: cât de adâncă e.
 export const GOL = { x: -14.5, z: 2.4, l: 7.6, a: 5.4 }, ADANC = 1.15;
@@ -29,3 +29,19 @@ export const laGol = (u) => { const c = Math.cos(u), s = Math.sin(u), k = Math.m
 // Încape doar forma gropii: oricare alta iese undeva peste mal.
 export const incape = (forma, groapa) => UNGHIURI.every((u) => raza(forma, u) <= raza(groapa, u) + 0.05);
 export const formaBuna = (f) => (FORME.includes(f) ? f : 'fasole');
+
+// ---- apa ---- Nivelul: 0 = goală, 1 = la dungă, `VARF` = dă pe dinafară. Între `AJUNGE` și `VARF`, piscina e plină.
+export const AJUNGE = 0.92, VARF = 1.22, FUNDUL = -ADANC + 0.12, DUNGA = -0.3;
+export const nivelul = (k) => FUNDUL + 0.03 + (DUNGA - FUNDUL - 0.03) * k;
+export const cumE = (k) => (k < AJUNGE ? 'putina' : k < VARF ? 'plina' : 'varsa');
+
+// ---- ce plutește ---- Lucruri mari care plutesc și mici care se duc la fund: nu mărimea hotărăște.
+export const LUCRURI = { bustean: true, minge: true, ratusca: true, mar: true, barcuta: true, piatra: false, cheie: false, moneda: false };
+export const DE_PLUTIT = 3, DE_SCUFUNDAT = 2;
+export function alegeLucruri(amesteca) {
+  const p = amesteca(Object.keys(LUCRURI)), bune = p.filter((f) => LUCRURI[f]).slice(0, DE_PLUTIT), rele = p.filter((f) => !LUCRURI[f]).slice(0, DE_SCUFUNDAT);
+  return amesteca([...bune, ...rele]);
+}
+// Locurile din apă, față de mijloc: bune la toate cele trei forme (adâncitura fasolei e în față).
+export const PE_APA = [[-1.35, -0.45], [0.05, -0.85], [1.3, -0.4]], PE_FUND = [[-0.65, -0.35], [0.7, -0.6]];
+export const jucariile = (l) => (Array.isArray(l) ? l.filter((f) => LUCRURI[f] !== undefined).slice(0, DE_PLUTIT + DE_SCUFUNDAT) : []);
