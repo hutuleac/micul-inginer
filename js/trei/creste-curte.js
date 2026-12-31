@@ -1,5 +1,5 @@
 // Runda 12, liberă: toată curtea făcută de copil. Privirea merge de-a lungul ei, iar ce e atins se mișcă. Se încheie din săgeată.
-import { T } from './santier.js';
+import { T, prinde } from './santier.js';
 import { ursul } from './casa-urs.js';
 import { locuita } from './casa-stare.js';
 import { pornesteUsa } from './creste-usa.js';
@@ -85,10 +85,13 @@ export function curtea(A) {
   let suna = false;
   const casa = () => { if (suna) return; suna = true; sunet.sonerie(); gazda.sare(2); gsap.delayedCall(1.4, () => gazda.saluta()); gsap.delayedCall(3.4, () => { suna = false; }); };
 
+  // Casa și pompa se ating oriunde, nu doar la mijloc.
+  const zidurile = prinde(8.8, 10, 6.6, [0, 5, 0]), pompa = prinde(6.4, 1.7, 1.6, [GOL.x, 0.85, GOL.z + 4]);
+  scena.add(zidurile, pompa);
   const LUCRU = {
     foisor: { fa: foisorul, unde: V(FOISOR.x, 1.8, FOISOR.z), ce: [facut.foisor, petrecere, ...mesenii] },
-    piscina: { fa: piscina, unde: V(GOL.x - 0.4, 0.4, GOL.z), ce: [tobogan, apa, ...inotatori.map((q) => q.u)] },
-    casa: { fa: casa, unde: V(-1.2, 2.6, 4.4), ce: [gazda] },
+    piscina: { fa: piscina, unde: V(GOL.x - 0.4, 0.4, GOL.z), ce: [tobogan, apa, pompa, ...inotatori.map((q) => q.u)] },
+    casa: { fa: casa, unde: V(-1.2, 2.6, 4.4), ce: [gazda, zidurile] },
     garaj: { fa: garajul, unde: V(GARAJ.x - 2.6, 1.8, GARAJ.z + 1.5), ce: [garaj, auto] },
     copac: { fa: casaDinCopac, unde: V(COPAC_B.x - 1.6, 2.3, COPAC_B.z + 1), ce: [copac, sus] },
   }, NUME = Object.keys(LUCRU), facute = new Set();
