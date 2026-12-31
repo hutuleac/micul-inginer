@@ -21,5 +21,7 @@ paths:
 - Iarba din jurul gropii se face în coordonate de lume: textura terenului se așază după poziție. Marginea trece prin colțurile golului (`UNGHIURI`), altfel rămân găuri.
 - Ce a pus copilul în apă la runda 2 rămâne acolo (`tinut('creste').lucruri`), și ce s-a dus la fund. Locurile din apă (`PE_APA`, `PE_FUND`) sunt testate la toate formele.
 - Ordinea pompă/filtru nu contează (merge și în realitate); contează să fie amândouă.
+- Legatul pompei n-are pauză între noduri (`A.sta()` doar la închiderea cercului): altfel un deget iute sare filtrul și gestul bun iese greșit.
+- Următoarea rundă (4) trebuie să pună în `gataPana(n > 2)` pompa, filtrul și țevile, cu apa curată: acum le face doar runda 3, deci ar dispărea.
 - Cu un singur loc rămas, `banc` trimite locul null la atingere.
 - Proba: `handoffs/probe/jocuri/creste.mjs` (`FORMA=rotunda|lunga|fasole`).

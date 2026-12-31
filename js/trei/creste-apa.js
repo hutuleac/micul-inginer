@@ -85,7 +85,7 @@ const circuitul = (A) => (gata) => {
   const iesire = gura(NOD.bazin.la), intrare = gura(NOD.bazin.de);
   scena.add(iesire, intrare);
   const prin = [], tevi = [], bobite = sir(18, () => { const o = new T.Mesh(new T.SphereGeometry(0.12, 12, 8), new T.MeshBasicMaterial({ toneMapped: false })); o.visible = false; scena.add(o); return o; });
-  let mers = -1, drum = null, trece = 0, tras = false, ultim = null;
+  let mers = -1, drum = null, trece = 0, tras = false, ultim = null, apasat = null;
   function teavaNoua(de, la) {
     const a = NOD[de].la, b = NOD[la].de, h = Math.max(a.y, b.y) + 0.12, m = new T.MeshStandardMaterial({ color: '#e9ecec', roughness: 0.4 }), pct = [a.toArray(), [a.x + (b.x - a.x) * 0.3, h, a.z + (b.z - a.z) * 0.3 + 0.1], [a.x + (b.x - a.x) * 0.7, h, a.z + (b.z - a.z) * 0.7 + 0.1], b.toArray()], o = teava(pct, 0.1, m, 30, 10);
     scena.add(o); o.pct = pct;
@@ -95,11 +95,12 @@ const circuitul = (A) => (gata) => {
   function leaga(id) {
     const ce = urmareApa(prin, id);
     if (ce === 'nimic') { A.atins(); return; }
-    A.sta();
     const t = teavaNoua(prin.at(-1) ?? 'bazin', id);
     tevi.push(t);
     sunet.prinde();
-    if (ce === 'leaga') { prin.push(id); A.bucati.scantei(NOD[id].arata); gsap.delayedCall(0.25, () => { A.stare = 'circuit'; cere(); }); return; }
+    // Fără pauză între noduri: un deget iute trece prin toate dintr-o mișcare.
+    if (ce === 'leaga') { prin.push(id); A.bucati.scantei(NOD[id].arata); A.cere('circuit', 'creste-circuit', false); return; }
+    A.sta();
     tras = false;
     const c = tevi.flatMap((q) => q.pct.map((v) => V(...v)));
     drum = new T.CatmullRomCurve3(c); trece = prin.includes('filtru') ? NOD.filtru.arata.x : Infinity;
@@ -132,9 +133,10 @@ const circuitul = (A) => (gata) => {
       sunet.bucla('apa', 0.4);
       bobite.forEach((o, i) => { const k = (mers * 0.24 - i / bobite.length + 1) % 1, q = drum.getPoint(k); o.visible = mers * 0.24 > i / bobite.length; o.position.copy(q); o.position.y += 0.02; o.scale.setScalar(1.15); o.material.color.copy(prin.includes('filtru') && k > drumFiltru() ? CURAT : VERDE); });
     },
-    jos(e) { ultim = null; tras = true; const id = langa(e, 95); if (id && id !== (prin.at(-1) ?? 'bazin')) { ultim = id; leaga(id); } else if (!id && L.ceAtinge(e, [apa], 0)) { if (prin.length) leaga('bazin'); } },
-    misca(e) { if (!tras || A.stare !== 'circuit') return; const id = langa(e, 70); if (id && id !== ultim && id !== (prin.at(-1) ?? 'bazin')) { ultim = id; leaga(id); } },
-    sus() { tras = false; ultim = null; },
+    jos(e) { ultim = null; tras = true; apasat = null; const id = langa(e, 95); if (id === 'bazin' && prin.length < 2) apasat = { x: e.clientX, y: e.clientY }; else if (id && id !== (prin.at(-1) ?? 'bazin')) { ultim = id; leaga(id); } else if (!id && L.ceAtinge(e, [apa], 0)) apasat = { x: e.clientX, y: e.clientY }; },
+    misca(e) { if (!tras || A.stare !== 'circuit') return; const id = langa(e, 70); if (id === 'bazin' && prin.length < 2) return; if (id && id !== ultim && id !== (prin.at(-1) ?? 'bazin')) { ultim = id; leaga(id); } },
+    // Apa atinsă închide cercul abia la ridicare: din ea poate începe și o tragere. La fel gura piscinei, cât lipsește ceva: drumul spre filtru trece pe lângă ea.
+    sus(e) { const a = apasat, trasese = tras; tras = false; ultim = apasat = null; if (a && e.type !== 'pointercancel' && A.stare === 'circuit' && prin.length && Math.hypot(e.clientX - a.x, e.clientY - a.y) < 12) leaga('bazin'); else if (trasese && e.type !== 'pointercancel' && A.stare === 'circuit' && prin.length === 1 && langa(e, 70) === 'bazin') leaga('bazin'); },
     arata() { const ramas = ['pompa', 'filtru'].find((id) => !prin.includes(id)); arataMana(L.peEcran(prin.length ? NOD[prin.at(-1)].la : NOD.bazin.la), L.peEcran(ramas ? L_MIJ(ramas) : NOD.bazin.arata)); },
     pas() { leaga(['pompa', 'filtru'].find((id) => !prin.includes(id)) ?? 'bazin'); },
     proba: () => ({ prin: [...prin], noduri: Object.fromEntries(Object.entries(NOD).map(([id, n]) => [id, L.peEcran(n.arata)])) }),

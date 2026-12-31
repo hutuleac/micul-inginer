@@ -87,7 +87,9 @@ export function alegePiscina(A) {
     A.cere('pune', 'creste-pune');
   }
   return {
-    cadru: B.cadru, jos: (e) => B.muta.jos(e), misca: (e) => B.muta.misca(e), sus: (e) => B.muta.sus(e), arata: B.arata,
+    cadru: B.cadru, jos: (e) => B.muta.jos(e), misca: (e) => B.muta.misca(e), sus: (e) => B.muta.sus(e),
+    // La scară și tobogan, mâna arată doar piesa: locul îl găsește copilul.
+    arata() { if (A.stare === 'forma') B.arata(); else if (B.libere()[0]) arataMana(A.L.peEcran(B.libere()[0])); },
     pas(stare) { const p = stare === 'forma' ? piscine.find((o) => o.fel === forma) : B.libere()[0]; B.pune(p, stare === 'forma' ? loc : B.goale().find((t) => t.fel === p.fel)); },
     proba: () => ({ ...B.proba(), bun: forma }),
   };
@@ -133,7 +135,7 @@ const umple = (A, urs) => (gata) => {
       } else if (A.stare === 'umple' && cumE(k) === 'plina') plina();
     },
     jos() { if (A.stare === 'umple') { tine = true; singur = false; } }, misca() {},
-    sus(e) { if (tine && e.type !== 'pointercancel' && k < AJUNGE - 0.15) inca = 1.1; tine = false; },
+    sus(e) { if (tine && e.type !== 'pointercancel' && k < AJUNGE) inca = 1.1; tine = false; },
     arata: () => arataMana(L.peEcran(gura)),
     pas() { singur = true; },
     proba: () => ({ k, gura: L.peEcran(gura) }),
@@ -176,7 +178,7 @@ const pluteste = (A, urs) => (gata) => {
   });
   gsap.delayedCall(0.8, cere);
   return {
-    cadru(s, t) { B.cadru(s, t); leagana(plutesc(), t / 1000 || t); },
+    cadru(s, t) { B.cadru(s, t); leagana(plutesc(), t); },
     jos: (e) => B.muta.jos(e), misca: (e) => B.muta.misca(e), sus: (e) => B.muta.sus(e), arata: B.arata,
     pas() { B.pune(B.libere().find((p) => LUCRURI[p.fel]), loc); },
     proba: () => ({ ...B.proba(), bune: lista.filter((f) => LUCRURI[f]) }),
