@@ -17,6 +17,7 @@ paths:
 | `js/trei/creste-garaj-forme.js` | garajul (schelet, pereți, acoperiș) și mașina familiei cu bagaje (`masinaFamiliei`) |
 | `js/trei/creste-garaj.js` | runda 4: ce garaj încape (`probaGaraj`), pereții și acoperișul; `inceputGaraj`, `condu` |
 | `js/trei/creste-usa.js` | runda 5: șina, rolele, motorul și telecomanda (`urmareUsa`); `peTelecomanda`, `pornesteUsa` |
+| `js/trei/creste-parcare.js` | runda 6: sosirea, datul înapoi cu senzor (`vitezaParcare`, `pauzaBip`, `cateLiniute`), încărcatul |
 | `js/desen-creste.js` | desenele pentru card și cerințe |
 
 - Povestea nu se întoarce, ca la Șantierul: nimic făcut de copil nu se desface la runda următoare. Groapa e gata săpată dinadins: copilul a săpat deja la casă și la Șantierul.
@@ -30,5 +31,7 @@ paths:
 - Mașina familiei e `bronco`, electrică: la runda 6 se încarcă, deci sună cu `bucla('electric')`, nu cu `vruum`.
 - Peretele dinspre noi al garajului coboară cât se lucrează înăuntru (`garaj.arata(false)`) și se ridică la sfârșit. Ce trebuie văzut înăuntru stă sub y = 2,4: mai sus îl acoperă streașina.
 - Ușa deschisă stă toată sub tavan, peste bagaje (`panoul`, test).
+- Lângă perete mașina încetinește, ca degetul să apuce să se ridice în locul bun (peste 1,2 s, test). La a doua lovitură se așază singură.
+- După runda 6 mașina rămâne în garajul închis, deci rundele următoare n-o încarcă; dacă se deschide ușa, trebuie pusă înăuntru.
 - Cu un singur loc rămas, `banc` trimite locul null la atingere.
 - Proba: `handoffs/probe/jocuri/creste.mjs` (`FORMA=rotunda|lunga|fasole`).

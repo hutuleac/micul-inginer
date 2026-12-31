@@ -39,6 +39,8 @@ export function garajulGata(cuUsa) {
   // Peretele dinspre noi coboară, ca să se vadă înăuntru; la sfârșit se ridică la loc.
   return Object.assign(g, { aproape, arata(da, durata = 0.8) { if (da) aproape.visible = true; gsap.to(aproape.position, { y: da ? 0 : -3.3, duration: durata, ease: 'power2.inOut', onComplete: () => { aproape.visible = da; } }); } });
 }
+// Priza mașinii, pe aripa din față, spre noi.
+export const PRIZA_M = [1.2, 1, 0.93];
 // ---- mașina ---- Botul spre +x. `la(x)` o mută și învârte roțile; `bagaje` sar separat.
 export function masinaFamiliei(fel = 'bronco') {
   const m = masina(fel), roti = [], sus = MASINA.h - 0.5, s = -MASINA.spate;
@@ -46,8 +48,9 @@ export function masinaFamiliei(fel = 'bronco') {
   const valiza = (l, h, a, mat, x, z) => [cutie(l, h, a, mat, [x, h / 2 + 0.06, z]), [-1, 1].map((k) => cutie(0.05, h + 0.02, a + 0.02, S.galben, [x + k * l * 0.28, h / 2 + 0.06, z])), cutie(0.2, 0.05, 0.05, S.negru, [x, h + 0.08, z])];
   const bagaje = topeste(grup([-1, 1].map((k) => cutie(1.75, 0.05, 0.06, S.negru, [s + 0.86, 0.02, k * 0.55])), valiza(0.8, 0.4, 0.62, S.maro, s + 0.42, -0.3), valiza(0.62, 0.32, 0.5, S.rosu, s + 0.35, 0.35), valiza(0.66, 0.3, 1, S.usa2, s + 1.25, 0)));
   bagaje.position.y = sus;
-  const o = grup(m, bagaje); let x = null;
-  return Object.assign(o, { bagaje, corpul: m, cadru() { const d = x === null ? 0 : (o.position.x - x) * Math.cos(o.rotation.y); x = o.position.x; roti.forEach((r) => { r.rotation.z -= d / r.userData.roata; }); } });
+  const o = grup(m, bagaje); let x = null, z = 0;
+  o.add(cilindru(0.13, 0.05, S.negru, PRIZA_M, 'z', 0.13, 20), cilindru(0.08, 0.06, S.toc, PRIZA_M, 'z', 0.08, 16));
+  return Object.assign(o, { bagaje, corpul: m, cadru() { const u = o.rotation.y, d = x === null ? 0 : (o.position.x - x) * Math.cos(u) - (o.position.z - z) * Math.sin(u); x = o.position.x; z = o.position.z; roti.forEach((r) => { r.rotation.z -= d / r.userData.roata; }); } });
 }
 
 // ---- ușa ---- `deschide(k)`: 0 = închisă, 1 = sub tavan. Șina, rolele și motorul se văd abia montate (`are`).

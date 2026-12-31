@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { FORME, GOL, UNGHIURI, raza, laGol, incape, formaBuna, nivelul, cumE, FUNDUL, DUNGA, LUCRURI, alegeLucruri, PE_APA, PE_FUND, jucariile, urmareApa, locFrunza, FRUNZE, LOC_URS, ordineaPompei, GARAJ, GARAJE, MASINA, probaGaraj, opreste, USA_G, peSina, panoul, urmareUsa } from '../js/creste.js';
+import { FORME, GOL, UNGHIURI, raza, laGol, incape, formaBuna, nivelul, cumE, FUNDUL, DUNGA, LUCRURI, alegeLucruri, PE_APA, PE_FUND, jucariile, urmareApa, locFrunza, FRUNZE, LOC_URS, ordineaPompei, GARAJ, GARAJE, MASINA, probaGaraj, opreste, USA_G, peSina, panoul, urmareUsa, PARCARE, cumParcheaza, vitezaParcare, pauzaBip, cateLiniute, LINIUTE } from '../js/creste.js';
 
 const aproape = (a, b, e = 0.01) => assert.ok(Math.abs(a - b) < e, `${a} ≠ ${b}`);
 
@@ -72,4 +72,19 @@ test('ușa: fiecare piesă lipsă are urmarea ei', () => {
   assert.equal(urmareUsa([]), 'nimic'); assert.equal(urmareUsa(['sina', 'role']), 'nimic');
   assert.equal(urmareUsa(['motor', 'role']), 'cade'); assert.equal(urmareUsa(['motor', 'sina']), 'freaca');
   assert.equal(urmareUsa(['role', 'motor', 'sina']), 'bun');
+});
+
+test('parcarea: toată înăuntru înseamnă că ușa se poate închide', () => {
+  assert.equal(cumParcheaza(PARCARE.de), 'afara'); assert.equal(cumParcheaza(PARCARE.loc), 'bine'); assert.equal(cumParcheaza(PARCARE.bum), 'bum');
+  assert.ok(PARCARE.bine + MASINA.l / 2 < GARAJ.x + USA_G.x); // botul trece de ușă
+  assert.ok(PARCARE.bum - MASINA.l / 2 > GARAJ.x - GARAJE.bun.l); // spatele nu intră în perete
+});
+test('parcarea: ținută apăsat, mașina stă destul în locul bun ca degetul să se ridice', () => {
+  let x = PARCARE.de, total = 0, inBun = 0;
+  while (cumParcheaza(x) !== 'bum') { x -= vitezaParcare(x) / 60; total += 1 / 60; if (cumParcheaza(x) === 'bine') inBun += 1 / 60; }
+  assert.ok(inBun > 1.2, `${inBun}`); assert.ok(total > 4 && total < 14, `${total}`);
+});
+test('parcarea: bipurile se îndesesc, liniuțele se umplu', () => {
+  for (let x = PARCARE.de; x > PARCARE.bine; x -= 0.5) { assert.ok(pauzaBip(x - 0.4) < pauzaBip(x)); assert.ok(cateLiniute(x - 0.4) >= cateLiniute(x)); assert.ok(cateLiniute(x) < LINIUTE); }
+  assert.equal(pauzaBip(PARCARE.loc), 0); assert.equal(cateLiniute(PARCARE.loc), LINIUTE);
 });

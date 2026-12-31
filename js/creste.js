@@ -1,5 +1,5 @@
 // „Casa mea crește”, fără DOM: ce se adaugă lângă casa gata. Întâi piscina: formele, locul ei, apa.
-export const RUNDE = 5;
+export const RUNDE = 6;
 
 // ---- piscina ---- `GOL`: dreptunghiul scos din iarbă, unde e groapa; `ADANC`: cât de adâncă e.
 export const GOL = { x: -14.5, z: 2.4, l: 7.6, a: 5.4 }, ADANC = 1.15;
@@ -86,3 +86,13 @@ export const panoul = (i, k) => peSina((i + 0.5) * USA_G.pas + k * USA_G.panouri
 export const PIESE_USA = ['sina', 'role', 'motor'];
 // Ce face ușa la telecomandă, cu ce e montat: fără motor n-o trage nimeni, fără șină se strâmbă și cade, fără role se freacă și se oprește.
 export const urmareUsa = (puse) => (!puse.includes('motor') ? 'nimic' : !puse.includes('sina') ? 'cade' : !puse.includes('role') ? 'freaca' : 'bun');
+
+// ---- parcarea ---- Mijlocul mașinii: de unde pleacă, de unde e toată înăuntru, unde atinge cauciucul din spate, unde se oprește singură.
+export const PARCARE = { de: 18.4, bine: 10.2, bum: 9.7, loc: 10 };
+export const cumParcheaza = (x) => (x > PARCARE.bine ? 'afara' : x > PARCARE.bum ? 'bine' : 'bum');
+// Metri pe secundă: repede pe alee, tot mai încet lângă perete, ca degetul să apuce să se ridice.
+export const vitezaParcare = (x) => Math.min(2.1, 0.32 + Math.max(0, x - PARCARE.bine) * 0.75);
+// Pauza dintre bipuri, în secunde; 0 = sunet neîntrerupt.
+export const pauzaBip = (x) => (x <= PARCARE.bine ? 0 : 0.12 + ((x - PARCARE.bine) / (PARCARE.de - PARCARE.bine)) * 0.6);
+export const LINIUTE = 6;
+export const cateLiniute = (x) => Math.max(0, Math.min(LINIUTE, x <= PARCARE.bine ? LINIUTE : Math.floor((1 - (x - PARCARE.bine) / (PARCARE.de - PARCARE.bine)) * LINIUTE)));
