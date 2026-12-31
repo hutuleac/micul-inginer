@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { FORME, GOL, UNGHIURI, raza, laGol, incape, formaBuna, nivelul, cumE, FUNDUL, DUNGA, LUCRURI, alegeLucruri, PE_APA, PE_FUND, jucariile, urmareApa, locFrunza, FRUNZE, LOC_URS, ordineaPompei, GARAJ, GARAJE, MASINA, probaGaraj, opreste, USA_G, peSina, panoul, urmareUsa, PARCARE, cumParcheaza, vitezaParcare, pauzaBip, cateLiniute, LINIUTE, COPAC_B, COPACI, probaCopac, ordineaCopacilor, xCopac, mijlocCopaci, PODEA, STRAMB, ridicaCapat, mingeaPePodea, TREPTE, urca, treaptaBuna, trepteleBune, locTreapta, LOCURI_GARD, L_GARD, SCARA_C, SUS_COS, poateRidica, urcaCosul, catTragi } from '../js/creste.js';
+import { FORME, GOL, UNGHIURI, raza, laGol, incape, formaBuna, nivelul, cumE, FUNDUL, DUNGA, LUCRURI, alegeLucruri, PE_APA, PE_FUND, jucariile, urmareApa, locFrunza, FRUNZE, LOC_URS, ordineaPompei, GARAJ, GARAJE, MASINA, probaGaraj, opreste, USA_G, peSina, panoul, urmareUsa, PARCARE, cumParcheaza, vitezaParcare, pauzaBip, cateLiniute, LINIUTE, COPAC_B, COPACI, probaCopac, ordineaCopacilor, xCopac, mijlocCopaci, PODEA, STRAMB, ridicaCapat, mingeaPePodea, TREPTE, urca, treaptaBuna, trepteleBune, locTreapta, LOCURI_GARD, L_GARD, SCARA_C, SUS_COS, poateRidica, urcaCosul, catTragi, LOCURI_STALPI, STALPI, golul, staDrept, stalpiiBuni, undeStalp, ceMut } from '../js/creste.js';
 
 const aproape = (a, b, e = 0.01) => assert.ok(Math.abs(a - b) < e, `${a} ≠ ${b}`);
 
@@ -129,4 +129,14 @@ test('balustrada: locul scării e singurul greșit, iar panourile încap pe pode
 test('scripetele: lada cere două roți, iar atunci frânghia trasă e dublă', () => {
   assert.ok(poateRidica('gustare', 1)); assert.ok(!poateRidica('lada', 1)); assert.ok(poateRidica('lada', 2));
   assert.equal(urcaCosul(1, 1), 1); assert.equal(urcaCosul(1, 2), 0.5); assert.equal(catTragi(2), 2 * catTragi(1)); assert.equal(urcaCosul(catTragi(2), 2), SUS_COS); assert.equal(urcaCosul(99, 1), SUS_COS);
+});
+
+test('foișorul: patru stâlpi la rând îl lasă să se aplece spre golul lor; altfel stă', () => {
+  const toate = []; for (let m = 0; m < 1 << LOCURI_STALPI; m++) { const l = [...Array(LOCURI_STALPI).keys()].filter((i) => m & (1 << i)); if (l.length === STALPI) toate.push(l); }
+  assert.equal(toate.length, 15); assert.equal(toate.filter((l) => !staDrept(l)).length, 6); // doar cei șase „toți la rând”
+  assert.ok(!staDrept([0, 1, 2, 3])); aproape(golul([0, 1, 2, 3]).spre, (3 * Math.PI) / 2); // golul e în spate, între locurile 3 și 0
+  assert.ok(staDrept([0, 1, 3, 4])); assert.ok(staDrept([0, 2, 4])); assert.ok(!staDrept([0, 3]));
+  for (const l of toate.filter((q) => !staDrept(q))) { const { de, la } = ceMut(l); assert.ok(staDrept([...l.filter((i) => i !== de), la])); }
+  for (const start of [[], [0], [2, 3], [0, 1, 2], [5, 0, 1]]) { const l = [...start]; while (l.length < STALPI) l.push(undeStalp(l)); assert.ok(staDrept(l), l.join()); }
+  for (const rau of [undefined, [0, 1, 2, 3], [0, 0, 3, 4], [0, 1, 3], [0, 1, 3, 9]]) assert.deepEqual(stalpiiBuni(rau), [0, 1, 3, 4]);
 });

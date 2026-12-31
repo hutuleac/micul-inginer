@@ -3,8 +3,9 @@ import { T, S, grup, corp, cutie, cilindru, suprafata, sir, topeste } from './sa
 import { teava } from './unelte.js';
 import { gataPana as casaPana } from './casa-straturi.js';
 import { placaGarajului, garajulGata, masinaParcata } from './creste-garaj-forme.js';
+import { foisorul } from './creste-foisor-forme.js';
 import { casaInCopac } from './creste-copac-forme.js';
-import { GOL, ADANC, UNGHIURI, FORME, raza, laGol, formaBuna, FUNDUL, DUNGA, nivelul, LUCRURI, PE_APA, PE_FUND, jucariile, ordineaPompei, ordineaCopacilor, trepteleBune } from '../creste.js';
+import { GOL, ADANC, UNGHIURI, FORME, raza, laGol, formaBuna, FUNDUL, DUNGA, nivelul, LUCRURI, PE_APA, PE_FUND, jucariile, ordineaPompei, ordineaCopacilor, trepteleBune, stalpiiBuni } from '../creste.js';
 import { amesteca } from '../logica.js';
 import * as progres from '../progres.js';
 
@@ -121,5 +122,6 @@ export function gataPana(n) {
   if (n > 3) g.add(g.garaj = garajulGata(n > 4));
   if (n > 5) g.add(masinaParcata());
   if (n > 6) g.add(g.copac = casaInCopac(ordineaCopacilor(progres.tinut('creste')?.copaci), n > 7 && trepteleBune(progres.tinut('creste')?.trepte), n > 8));
+  if (n > 9) g.add(g.foisor = foisorul(stalpiiBuni(progres.tinut('creste')?.stalpi)));
   return g;
 }

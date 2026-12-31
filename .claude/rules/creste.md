@@ -22,6 +22,7 @@ paths:
 | `js/trei/creste-copac.js` | runda 7: ursul încearcă copacul (`probaCopac`), podeaua se îndreaptă (`ridicaCapat`, `mingeaPePodea`), căsuța |
 | `js/trei/creste-scara.js` | runda 8: treptele (`urca`, `locTreapta`), apoi gardul (`LOCURI_GARD`) |
 | `js/trei/creste-scripete.js` | runda 9: coșul, frânghia, a doua roată (`poateRidica`, `urcaCosul`) |
+| `js/trei/creste-foisor-forme.js`, `js/trei/creste-foisor.js` | runda 10: stâlpii (`golul`, `staDrept`), acoperișul, ploaia; stă în stânga piscinei (`FOISOR`) |
 | `js/desen-creste.js` | desenele pentru card și cerințe |
 
 - Povestea nu se întoarce, ca la Șantierul: nimic făcut de copil nu se desface la runda următoare. Groapa e gata săpată dinadins: copilul a săpat deja la casă și la Șantierul.
@@ -42,6 +43,7 @@ paths:
 - La scară nu există treaptă greșită: ursul urcă după fiecare cât ajunge (`AJUNGE_URS` locuri). Sunt trepte pentru toate locurile, deci runda nu se blochează. Cele puse de copil rămân (`tinut('creste').trepte`). Scara e lată, ca ursul să nu acopere locurile.
 - Scripetele e adevărat: cu două roți, coșul urcă jumătate din frânghia trasă (test). Frânghia rămâne prinsă când se ridică degetul; mânerul se întoarce singur sus. A doua roată se poate pune și înainte de prima încercare.
 - Coșul gol, gustarea și lada rămân în `casaInCopac(…, cuScripete)`, pentru rundele de după 9.
+- Acoperișul foișorului stă doar dacă mijlocul lui e între stâlpi: din 15 așezări, cad cele șase cu toți patru la rând (test). Se apleacă spre gol, iar copilul mută un singur stâlp, nu o ia de la capăt. Locurile se țin în progres (`stalpi`).
 - Podeaua stă într-un cui: orice jumătate de ecran ridică de capătul ei, tras sau cu atingeri. Se acceptă la ridicarea degetului (`eDreapta`).
 - Cu un singur loc rămas, `banc` trimite locul null la atingere.
 - Proba: `handoffs/probe/jocuri/creste.mjs` (`FORMA=rotunda|lunga|fasole`).

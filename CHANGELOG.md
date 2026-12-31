@@ -15,6 +15,7 @@ Ce s-a schimbat în joc, cu cele mai noi sus. Între paranteze e commitul, pentr
 - Runda 7, casa în copac: ursul se agață de copacul ales. Cel subțire se îndoaie până jos, celui uscat îi trosnește creanga, cel zdravăn îl ține. Podeaua vine strâmbă, iar mingea cade de pe ea până o îndreaptă copilul. La urmă urcă și căsuța.
 - Runda 8, scara: copilul pune trepte unde vrea, iar ursul urcă după fiecare, cât ajunge. Dacă golul e prea mare, se întinde și așteaptă o treaptă între ele. Apoi gardul de pe margine; pus în dreptul scării, ursul dă cu burta în el. Mingea nu mai cade.
 - Runda 9, scripetele: copilul trage de frânghie, iar gustarea urcă în casa din copac. Lada cu jucării abia se mișcă; cu încă o roată la frânghie urcă, dar trage de două ori mai mult. La urmă urcă și ursul, pe scara făcută de copil.
+- Runda 10, foișorul: copilul alege unde stau cei patru stâlpi. Dacă au rămas toți pe o parte, acoperișul se apleacă spre golul lor, iar copilul mută unul. Apoi vine ploaia, iar urșii fug la adăpost.
 - Mașina rămâne la încărcat în garaj și după runda 6; se vede prin geam.
 - Pompa și filtrul legate de copil rămân în curte și după runda 3.
 - Reparat: pompa și filtrul se leagă și dintr-o mișcare iute; apa se umple și cu atingeri scurte aproape de dungă; jucăriile se leagănă pe apă.

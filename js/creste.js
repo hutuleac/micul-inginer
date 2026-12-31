@@ -1,5 +1,5 @@
 // „Casa mea crește”, fără DOM: ce se adaugă lângă casa gata. Întâi piscina: formele, locul ei, apa.
-export const RUNDE = 9;
+export const RUNDE = 10;
 
 // ---- piscina ---- `GOL`: dreptunghiul scos din iarbă, unde e groapa; `ADANC`: cât de adâncă e.
 export const GOL = { x: -14.5, z: 2.4, l: 7.6, a: 5.4 }, ADANC = 1.15;
@@ -136,3 +136,19 @@ export const SUS_COS = 2.5, GREUTATI = { gustare: 1, lada: 2 }, TRAGE_ATINS = 0.
 export const poateRidica = (ce, roti) => GREUTATI[ce] / roti <= 1;
 export const urcaCosul = (franghie, roti) => Math.min(SUS_COS, franghie / roti);
 export const catTragi = (roti) => SUS_COS * roti;
+
+// ---- foișorul ---- Șase locuri de stâlpi, de jur împrejur; copilul are patru stâlpi. `h`: cât sunt de înalți, `rs`: cât de departe de mijloc.
+export const FOISOR = { x: -25, z: -4, r: 2.35, rs: 1.95, h: 2.35, jos: 0.16, acoperis: 2.65, coama: 1.15 }, LOCURI_STALPI = 6, STALPI = 4;
+export const unghiStalp = (i) => (i * 2 * Math.PI) / LOCURI_STALPI;
+export const locStalp = (i, r = FOISOR.rs) => [r * Math.cos(unghiStalp(i)), r * Math.sin(unghiStalp(i))];
+// Cel mai mare gol dintre doi stâlpi vecini și încotro e el. De la o jumătate de cerc în sus, mijlocul acoperișului nu mai e între stâlpi și el se apleacă într-acolo.
+export function golul(stalpi) {
+  const u = stalpi.map(unghiStalp).sort((a, b) => a - b), g = u.map((a, i) => ({ de: a, cat: (u[(i + 1) % u.length] - a + 2 * Math.PI) % (2 * Math.PI) || 2 * Math.PI })).sort((a, b) => b.cat - a.cat)[0];
+  return { cat: g.cat, spre: g.de + g.cat / 2 };
+}
+export const staDrept = (stalpi) => stalpi.length > 2 && golul(stalpi).cat < Math.PI - 1e-6;
+export const stalpiiBuni = (l) => (Array.isArray(l) && l.length === STALPI && new Set(l).size === STALPI && l.every((i) => Number.isInteger(i) && i >= 0 && i < LOCURI_STALPI) && staDrept(l) ? l : [0, 1, 3, 4]);
+const LIBERE = (stalpi) => Array.from({ length: LOCURI_STALPI }, (_, i) => i).filter((i) => !stalpi.includes(i));
+// Locul care umple cel mai bine golul; ce stâlp, mutat unde, îl face să stea drept.
+export const undeStalp = (stalpi) => (stalpi.length ? LIBERE(stalpi).sort((a, b) => golul([...stalpi, a]).cat - golul([...stalpi, b]).cat)[0] : 0);
+export const ceMut = (stalpi) => stalpi.flatMap((de) => LIBERE(stalpi).map((la) => ({ de, la }))).find(({ de, la }) => staDrept([...stalpi.filter((i) => i !== de), la]));
