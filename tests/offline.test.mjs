@@ -21,7 +21,7 @@ test('intră tot ce cere jocul, nimic din ce nu e public', { timeout: 5000 }, ()
 // sw.js rulat cu rețea și cutie de mână.
 const porneste = (retea) => {
   const cutii = new Map(), ascultatori = {};
-  const BAZA = 'https://x.test/cum-merge/';
+  const BAZA = 'https://x.test/micul-inginer/';
   const cheie = (r) => new URL(r.url ?? r, BAZA).href.split('?')[0];
   const cutie = (m) => ({
     match: async (r) => m.get(cheie(r)),
@@ -78,9 +78,9 @@ test('salvarea e totul sau nimic, iar versiunile vechi se șterg fără să atin
   assert.equal([...s.cutii.values()][0].size, 0);
   net = async () => ok('x');
   await s.eveniment('install');
-  s.cutii.set('cum-merge-vechi', new Map()).set('alt-proiect', new Map());
+  s.cutii.set('micul-inginer-vechi', new Map()).set('alt-proiect', new Map());
   await s.eveniment('activate');
-  assert.equal(s.cutii.has('cum-merge-vechi'), false);
+  assert.equal(s.cutii.has('micul-inginer-vechi'), false);
   assert.equal(s.cutii.has('alt-proiect'), true);
   assert.equal(s.cutii.size, 2);
 });

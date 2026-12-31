@@ -1,4 +1,4 @@
-# Cum merge?
+# Micul inginer
 
 Joc ghidat de desene și sunete, pentru copii care încă nu citesc. Rulează pe iPad (orizontal, 1133 × 744) și în browser. Site static: HTML, SVG, module JavaScript, GSAP local. Fără npm, framework, build sau server.
 

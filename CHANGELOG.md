@@ -2,6 +2,11 @@
 
 Ce s-a schimbat în joc, cu cele mai noi sus. Între paranteze e commitul, pentru detalii: `git show <cod>`.
 
+## 31 decembrie 2026
+
+### Jocul se numește „Micul inginer”
+- Numele de sub iconiță și din filă e nou; adresa e acum hutuleac.github.io/micul-inginer/.
+
 ## 28 decembrie 2026
 
 ### Mașina ursului: se alege din nou, oricând

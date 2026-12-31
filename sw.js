@@ -1,7 +1,7 @@
 // Jocul fără internet: pornește mereu din ce s-a salvat. La o publicare nouă, versiunea ei se descarcă
 // în fundal și intră la următoarea deschidere, întreagă: fișiere vechi și noi nu se amestecă.
 // VERSIUNE și FISIERE le scrie tools/offline.mjs; testele pică dacă rămân în urmă.
-const VERSIUNE = '7f993f810ff7';
+const VERSIUNE = '851e7ae56220';
 const FISIERE = [
   './',
   'audio/replici.json',
@@ -487,7 +487,7 @@ const FISIERE = [
   'texturi/tencuiala.jpg',
 ];
 
-const NUME = `cum-merge-${VERSIUNE}`;
+const NUME = `micul-inginer-${VERSIUNE}`;
 const BAZA = new URL('./', self.location).href;
 
 // Totul sau nimic, dintr-o singură publicare: cache 'reload' sare peste copiile vechi din browser.
@@ -497,7 +497,7 @@ self.addEventListener('install', (e) => e.waitUntil(
 
 // Pe hutuleac.github.io stau și alte proiecte: ștergem doar cutiile noastre vechi.
 self.addEventListener('activate', (e) => e.waitUntil(caches.keys().then((toate) => Promise.all(
-  toate.filter((n) => n.startsWith('cum-merge-') && n !== NUME).map((n) => caches.delete(n))))));
+  toate.filter((n) => n.startsWith('micul-inginer-') && n !== NUME).map((n) => caches.delete(n))))));
 
 // Fără skipWaiting: versiunea nouă așteaptă să se închidă jocul, ca pagina deschisă să rămână pe a ei.
 async function raspunde(cerere) {

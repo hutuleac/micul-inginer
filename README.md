@@ -1,10 +1,56 @@
-# Cum merge?
+<div align="center">
 
-Joc ghidat de desene și sunete, despre mașini și camioane, pentru copii care încă nu citesc. Copilul pune roți, numără și vede ce se întâmplă. În lucru.
+# Micul inginer
 
-**Joacă:** https://hutuleac.github.io/cum-merge/ (cu sunete, fără voce)
+**Ce se întâmplă dacă pui roți triunghiulare la o mașină?**
 
-## Scenele
+26 de jocuri despre cum merg lucrurile, pentru copii care încă nu citesc.
+
+### [▶ Joacă acum](https://hutuleac.github.io/micul-inginer/)
+
+<img src="docs/img/roti.gif" width="760" alt="Mașina ursului merge pe roți triunghiulare și sare la fiecare colț">
+
+</div>
+
+> **In English:** *Micul inginer* ("The Little Engineer") is a set of 26 picture-and-sound games for children who can't read yet: fit wheels on cars, open up a running engine, build a house pipe by pipe, race, run a farm. No ads, no account, no score, no "wrong". Plain HTML, SVG, three.js and GSAP, with no build step. The game itself is in Romanian.
+
+Copilul alege, apoi vede ce urmează. Roțile pătrate chiar se rostogolesc ca niște pătrate, osiile sunt puse ca la vehiculele adevărate, iar pistoanele urcă și coboară în ordinea lor. Nu există „greșit”: o alegere nepotrivită are o urmare amuzantă, iar reușita e și mai și.
+
+- **Fără citit.** Desene, sunete și o mână care arată gestul. Un rând mic de text, sus, e pentru părinte.
+- **O singură cerință odată.** Orice piesă se poate trage sau doar atinge.
+- **Fără scor, cronometru, reclame sau cont.** Progresul rămâne pe dispozitiv.
+- **Merge și fără internet**, după prima deschidere.
+
+## Câteva clipe din joc
+
+| <img src="docs/img/curse.gif" width="400" alt="Cursă 3D în care puii sunt luați acasă"> | <img src="docs/img/bloc.gif" width="400" alt="Macaraua ridică etajele blocului"> |
+|:---:|:---:|
+| **Curse:** ține degetul unde vrea să meargă | **Construim un bloc:** etaj cu etaj, numărate |
+| <img src="docs/img/masina.gif" width="400" alt="Mașina merge pe drum, cu motorul tăiat lângă ea"> | <img src="docs/img/motor.jpg" width="400" alt="Motor turbo secționat"> |
+| **Mașina mea:** motorul tăiat merge odată cu pedala | **Cum merge motorul?** Pistoane, curele și turbină |
+| <img src="docs/img/casa.jpg" width="400" alt="Casă secționată, cu țevi și centrală"> | <img src="docs/img/ferma.jpg" width="400" alt="Ferma cu grajd, siloz, seră și animale"> |
+| **Construim o casă:** de la groapă la mobilă | **Ferma noastră:** de unde vine mâncarea |
+| <img src="docs/img/desfa.jpg" width="400" alt="Motor desfăcut piesă cu piesă"> | <img src="docs/img/lift.jpg" width="400" alt="Liftul și numărul de etaje"> |
+| **Desfă motorul:** șuruburi, capac, pistoane | **Liftul:** adunare și scădere pe etaje |
+| <img src="docs/img/drum.jpg" width="400" alt="Drum construit din bucăți peste un râu"> | <img src="docs/img/robot.jpg" width="400" alt="Robot programat cu săgeți"> |
+| **Construiește drumul:** poduri, tuneluri, bariere | **Robotul șofer:** primii pași în programare |
+| <img src="docs/img/oras.jpg" width="400" alt="Oraș cu semafoare și vehicule"> | <img src="docs/img/forme.jpg" width="400" alt="Forme plate devenite o minge"> |
+| **Orașul meu:** joc liber | **Din plat în 3D:** formele devin corpuri |
+
+## Ecranul de acasă
+
+<img src="docs/img/acasa.jpg" width="760" alt="Ecranul de acasă: jocurile se aleg după desen">
+
+Jocurile se aleg din ecranul de acasă, după desen; cele libere stau sus, într-un rând al lor, iar jos sunt două dosare: „Construim” (casa, blocul, ferma, atelierul și „Blocul meu”) și „Numere” (adunat și scăzut). Cele mai multe au 16 runde, tot mai grele; „Ce roți punem?” are 12, cursele 13, continuă șirul 26, motorul 14, ferma 24, casa, blocul și robotul 20, „Din plat în 3D” 17, iar drumul 32; „Desfă motorul” are câte 15–16 pentru fiecare dintre cele trei mașini. Jocurile libere nu au runde: ce construiește copilul rămâne salvat. În joc, butoanele stau sub unul singur, care le deschide. Butonul cu buline arată toate rundele și oricare se poate alege; săgeata face un pas înapoi, iar căsuța duce acasă. Butonul » sare peste o rundă, iar „?” explică și arată gestul; atins a doua oară, face pasul. Pentru alt copil, ține apăsat ↺ două secunde pe ecranul de acasă: toate jocurile o iau de la zero. Pe ecranul cu buline, același buton resetează doar jocul respectiv.
+
+Difuzorul mare arată din nou cerința și arată un slider de volum, care merge până la mut și ține minte alegerea.
+
+Nu există scor sau „greșit”. Dacă răspunsul nu se potrivește, copilul vede de ce și numărați împreună. Fiecare joc continuă de la runda la care a rămas.
+
+## Toate jocurile
+
+<details>
+<summary>Ce face copilul și ce exersează, joc cu joc</summary>
 
 | Scena | Ce face copilul | Ce exersează |
 |---|---|---|
@@ -35,11 +81,7 @@ Joc ghidat de desene și sunete, despre mașini și camioane, pentru copii care 
 | **Blocul meu** (3D) | Pune etaje cu macaraua, le vopsește, aprinde lumini, cheamă liftul și face curtea | Joc liber, numărat până la 7 |
 | **Orașul meu** | Pune clădiri și vehicule, schimbă semafoarele, umple stațiile și trimite pompierii | Joc liber, numărat până la 5 |
 
-Jocurile se aleg din ecranul de acasă, după desen; cele libere stau sus, într-un rând al lor, iar jos sunt două dosare: „Construim” (casa, blocul, ferma, atelierul și „Blocul meu”) și „Numere” (adunat și scăzut). Cele mai multe au 16 runde, tot mai grele; „Ce roți punem?” are 12, cursele 13, continuă șirul 26, motorul 14, ferma 24, casa, blocul și robotul 20, „Din plat în 3D” 17, iar drumul 32; „Desfă motorul” are câte 15–16 pentru fiecare dintre cele trei mașini. Jocurile libere nu au runde: ce construiește copilul rămâne salvat. În joc, butoanele stau sub unul singur, care le deschide. Butonul cu buline arată toate rundele și oricare se poate alege; săgeata face un pas înapoi, iar căsuța duce acasă. Butonul » sare peste o rundă, iar „?” explică și arată gestul; atins a doua oară, face pasul. Pentru alt copil, ține apăsat ↺ două secunde pe ecranul de acasă: toate jocurile o iau de la zero. Pe ecranul cu buline, același buton resetează doar jocul respectiv.
-
-Difuzorul mare arată din nou cerința și arată un slider de volum, care merge până la mut și ține minte alegerea.
-
-Nu există scor sau „greșit”. Dacă răspunsul nu se potrivește, copilul vede de ce și numărați împreună. Fiecare joc continuă de la runda la care a rămas.
+</details>
 
 ## Pe iPad
 
