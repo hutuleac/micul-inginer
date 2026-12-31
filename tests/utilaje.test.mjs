@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { brat, CILINDRI, EXCAVATOR, GROAPA, ZONE } from '../js/santier.js';
-import { LIMITE, balamaua, inclinarea, dintii, departarea, SUS, STRANSA, DESCHISA, CAMION, LA_CAMION, TURA, sapa, ajuns, impinsa, PORNIRE, GRAMADA, CAPAT, OPRIRE, LANGA, ramas, incarcata, toarna } from '../js/utilaje.js';
+import { LIMITE, balamaua, inclinarea, dintii, departarea, SUS, STRANSA, DESCHISA, CAMION, LA_CAMION, TURA, sapa, ajuns, impinsa, PORNIRE, GRAMADA, CAPAT, OPRIRE, LANGA, ramas, incarcata, toarna, impinge, cadeInGroapa, razaLui, LAMA, CURTE, LOC_GRAMADA } from '../js/utilaje.js';
 
 const aproape = (a, b, e = 1e-6) => assert.ok(Math.abs(a - b) < e, `${a} ≠ ${b}`);
 const pasi = ([a, b], n = 8) => Array.from({ length: n + 1 }, (_, i) => a + ((b - a) * i) / n);
@@ -60,4 +60,25 @@ test('betonul: umple fâșia de sub jgheab; peste una plină curge în cea mai g
   assert.deepEqual(toarna([0, 0, 0], -1.9, 0.2), [0.2, 0, 0]);
   assert.deepEqual(toarna([0.5, 1, 0.1], 0, 0.2), [0.5, 1, 0.1 + 0.2]);
   assert.deepEqual(toarna([1, 0.95, 1], 2, 0.2), [1, 1, 1]);
+});
+
+test('liber: lama împinge grămada din fața ei, pe cea de alături nu', () => {
+  const g = { x: 8, z: 0, n: 1 }, dozer = { x: 11, z: 0, u: Math.PI }; // privește spre stânga, grămada e la 3 m
+  aproape(impinge(g, dozer, true).x, 11 - LAMA - razaLui(1) * 0.62);
+  assert.equal(impinge({ ...g, z: 2.1 }, dozer, true).x, 8);
+  assert.equal(impinge({ ...g, x: 14 }, dozer, true).x, 14); // în spatele lui
+  aproape(impinge({ x: 10, z: 0.5, n: 1 }, dozer, true).z, 2); // lângă șenile: iese pe partea ei
+});
+test('liber: cu groapa plină, grămada se oprește la mal și ține buldozerul pe loc', () => {
+  const g = { x: 5.1, z: 0, n: 1 }, dozer = { x: 8.2, z: 0, u: Math.PI }; // lama ajunge la 4,95 m, grămada ar veni la 4,26
+  assert.equal(impinge(g, dozer, false), null);
+  assert.ok(impinge(g, dozer, true).x < 5.1);
+});
+test('liber: pământul nu se pierde, nici când nu încape tot', () => {
+  const cat = (f) => f.reduce((a, b) => a + b, 0);
+  for (const facut of [[1, 1, 1, 1], [0, 0, 1, 0], [1, 0, 0, 1], [0, 0, 0, 0]]) for (const n of [1, 2, 3, 4]) { const r = cadeInGroapa({ x: 4.3, z: -1, n }, facut); assert.equal(cat(facut) - cat(r.facut), n - r.n); assert.ok(r.n === 0 || cat(r.facut) === 0); }
+  assert.deepEqual(cadeInGroapa({ x: 4.3, z: 1.4, n: 1 }, [1, 1, 1, 1]).facut, [1, 1, 1, 0]); // întâi lângă mal, în față
+});
+test('liber: în spatele oricărei grămezi e loc de buldozer', () => {
+  assert.ok(CURTE.x[1] >= LOC_GRAMADA.x[1] + LAMA + razaLui(4) * 0.62 && CURTE.z[0] <= LOC_GRAMADA.z[0] && CURTE.z[1] >= LOC_GRAMADA.z[1]);
 });

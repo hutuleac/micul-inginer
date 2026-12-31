@@ -442,6 +442,7 @@ export const CERINTE = {
   'utilaje-amesteca': `${la(-176, 0, 0.62, GRAMADA.replace('#8a6446', '#a59f90'), 'balon-pleaca')}${la(-124, 0, 0.62, GRAMADA.replace('#8a6446', '#d3ad6d'), 'balon-pleaca')}${la(-72, 4, 0.8, SAC, 'balon-pleaca')}${la(-30, 6, 1.4, b.PIC, 'balon-pleaca')}${sageata(18)}${la(130, 0, 0.95, betonieraMica)}`,
   'utilaje-invarte': `${la(-50, 0, 1.05, betonieraMica, 'balon-sare')}${deget(-56, 0)}${la(110, 0, 0.8, b.invarte(40))}`,
   'utilaje-toarna': `${la(116, -6, 0.95, betonieraMica)}<path fill="none" stroke="#aab4b8" stroke-width="10" stroke-linecap="round" d="M52 -10L4 6"/><path fill="none" stroke="#6d716e" stroke-width="9" stroke-linecap="round" d="M0 8V26"/>${la(-60, 4, 1, b.GROAPA)}<path fill="#6d716e" d="M-108 20H-12V35H-108Z"/>`,
+  'utilaje-liber': `${la(-158, 4, 0.72, excavatorul(), 'balon-sare')}${la(-48, 4, 0.72, basculantaMica())}${la(56, 4, 0.72, buldozerul(), 'balon-sare')}${la(156, 4, 0.72, betonieraMica)}`,
   'utilaje-incarca': `${la(-100, 4, 0.95, excavatorul('', true), 'balon-pleaca')}${sageata(12)}${la(126, 4, 1, b.BASCULANTA)}`,
   ...DESENE_FERMA,
   'robot-cere': robotel(['stanga', 'inainte', 'dreapta'], CASA),

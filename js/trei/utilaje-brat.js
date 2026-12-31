@@ -9,12 +9,13 @@ import * as sunet from '../sunet.js';
 
 // Grămada strânsă la runda 1: raza și înălțimea.
 export const MOVILA_MARE = [2.1, 1.5];
-const V = (x, y, z) => new T.Vector3(x, y, z), NODURI = { brat: 'boom', cot: 'arm', cupa: 'bucket' }, SENS = { brat: 1, cot: 1, cupa: -1 };
+const V = (x, y, z) => new T.Vector3(x, y, z), NODURI = { brat: 'boom', cot: 'arm', cupa: 'bucket' };
+export const SENS = { brat: 1, cot: 1, cupa: -1 };
 const CERE = { brat: 'utilaje-brat', cot: 'utilaje-cot', cupa: 'utilaje-cupa', tura: 'utilaje-intoarce', goleste: 'utilaje-goleste', sapa: 'utilaje-sapa', incarca: 'utilaje-incarca' };
 const departeDe = (p, a, b) => { const x = b.x - a.x, y = b.y - a.y, k = Math.max(0, Math.min(1, ((p.x - a.x) * x + (p.y - a.y) * y) / (x * x + y * y || 1))); return Math.hypot(p.x - a.x - x * k, p.y - a.y - y * k); };
 
 // Brațul pe articulații: `tinta` e unde merge fiecare, iar `cadru` le duce lin.
-function bratul(A) {
+export function bratul(A) {
   const { L, scena } = A, ex = excavator(), acum = {}, tinta = { ...SUS, tura: 0 };
   for (const k in tinta) acum[k] = { x: tinta[k], v: 0 };
   scena.add(ex.tot);

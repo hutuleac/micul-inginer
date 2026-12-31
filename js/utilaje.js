@@ -1,7 +1,7 @@
 // Jocul „Șantierul”, fără DOM: ce unghiuri poate face fiecare articulație, unde ajunge cupa, pozele de săpat și grămezile împinse.
-import { BRAT, EXCAVATOR } from './santier.js';
+import { BRAT, EXCAVATOR, GROAPA, zonaLibera } from './santier.js';
 
-export const RUNDE = 8;
+export const RUNDE = 9;
 // Unghiurile articulațiilor, față de poza din model. La toate, tijele rămân în cămăși (test).
 export const LIMITE = { brat: [-0.75, 0.62], cot: [-0.88, 0.48], cupa: [-0.45, 1.65] };
 export const PARTI = Object.keys(LIMITE);
@@ -49,4 +49,28 @@ export function toarna(nivele, z, cat) {
   const noi = [...nivele];
   noi[i] = Math.min(1, noi[i] + cat);
   return noi;
+}
+
+// Șantierul liber: pământul se plimbă în cerc, groapă → camion → grămadă → groapă, deci nu se termină și nu se pierde.
+// `CURTE`: pe unde merge buldozerul; `LOC_GRAMADA`: pe unde pot sta grămezile, ca lama să ajungă în spatele oricăreia.
+export const CURTE = { x: [6.7, 15.8], z: [-2.9, 4.2] }, LOC_GRAMADA = { x: [5.1, 10.6], z: [-2.6, 2.9] }, LATIME = 2;
+export const razaLui = (n) => 0.95 + 0.17 * n;
+const intre = (v, [a, b]) => Math.max(a, Math.min(b, v));
+// Încotro arată botul: `u` e rotirea buldozerului.
+export const bot = (u) => ({ x: Math.cos(u), z: -Math.sin(u) });
+// Unde ajunge o grămadă atinsă de lamă; null = nu se poate, deci buldozerul se oprește. `gol`: e loc în groapă.
+export function impinge(g, { x, z, u }, gol) {
+  const d = bot(u), f = (g.x - x) * d.x + (g.z - z) * d.z, l = (g.z - z) * d.x - (g.x - x) * d.z, vrea = LAMA + razaLui(g.n) * 0.62;
+  if (Math.abs(l) > LATIME || f < -2.6 || f >= vrea) return g;
+  // Pe lângă șenile, grămada se dă la o parte.
+  if (f < 1.5) { const k = (l < 0 ? -1 : 1) * LATIME - l; return { ...g, x: intre(g.x - d.z * k, LOC_GRAMADA.x), z: intre(g.z + d.x * k, LOC_GRAMADA.z) }; }
+  const la = { x: g.x + d.x * (vrea - f), z: g.z + d.z * (vrea - f) }, bun = { x: intre(la.x, [gol ? GROAPA.l / 2 : LOC_GRAMADA.x[0], LOC_GRAMADA.x[1]]), z: intre(la.z, LOC_GRAMADA.z) };
+  return Math.hypot(la.x - bun.x, la.z - bun.z) > 0.3 ? null : { ...g, ...bun };
+}
+// O grămadă ajunsă la mal cade în zonele goale cele mai apropiate; ce nu încape rămâne grămadă.
+export function cadeInGroapa(g, facut) {
+  const noi = [...facut];
+  let n = g.n;
+  for (let i; n && (i = zonaLibera(g.x, g.z, noi.map((k) => 1 - k))) >= 0; n--) noi[i] = 0;
+  return { facut: noi, n };
 }

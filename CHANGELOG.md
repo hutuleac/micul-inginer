@@ -4,6 +4,11 @@ Ce s-a schimbat în joc, cu cele mai noi sus. Între paranteze e commitul, pentr
 
 ## 31 decembrie 2026
 
+### Șantierul liber, runda 9
+- Ultima rundă n-are cerință: copilul conduce, când vrea, excavatorul, basculanta, buldozerul și betoniera. Fundația făcută de el rămâne întreagă, în spate.
+- Pământul se plimbă în cerc: excavatorul îl pune în camion, camionul îl varsă lângă groapă, buldozerul îl împinge la loc. Betoniera toarnă blocuri mari, care se așază la gard.
+- Săgeata verde încheie runda.
+
 ### Șantierul: betoniera, rundele 7 și 8
 - Runda 7: pui în betonieră piatră, nisip, ciment și apă, apoi învârți toba cu degetul până se amestecă.
 - Runda 8: torni betonul peste piatra din groapă. Curge cât ții degetul, acolo unde duci jgheabul, până e gata fundația.
