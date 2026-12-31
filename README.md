@@ -23,19 +23,32 @@ Copilul alege, apoi vede ce urmează. Roțile pătrate chiar se rostogolesc ca n
 
 ## Câteva clipe din joc
 
-| <img src="docs/img/curse.gif" width="400" alt="Cursă 3D în care puii sunt luați acasă"> | <img src="docs/img/bloc.gif" width="400" alt="Macaraua ridică etajele blocului"> |
-|:---:|:---:|
-| **Curse:** ține degetul unde vrea să meargă | **Construim un bloc:** etaj cu etaj, numărate |
-| <img src="docs/img/masina.gif" width="400" alt="Mașina merge pe drum, cu motorul tăiat lângă ea"> | <img src="docs/img/motor.jpg" width="400" alt="Motor turbo secționat"> |
-| **Mașina mea:** motorul tăiat merge odată cu pedala | **Cum merge motorul?** Pistoane, curele și turbină |
-| <img src="docs/img/casa.jpg" width="400" alt="Casă secționată, cu țevi și centrală"> | <img src="docs/img/ferma.jpg" width="400" alt="Ferma cu grajd, siloz, seră și animale"> |
-| **Construim o casă:** de la groapă la mobilă | **Ferma noastră:** de unde vine mâncarea |
-| <img src="docs/img/desfa.jpg" width="400" alt="Motor desfăcut piesă cu piesă"> | <img src="docs/img/lift.jpg" width="400" alt="Liftul și numărul de etaje"> |
-| **Desfă motorul:** șuruburi, capac, pistoane | **Liftul:** adunare și scădere pe etaje |
-| <img src="docs/img/drum.jpg" width="400" alt="Drum construit din bucăți peste un râu"> | <img src="docs/img/robot.jpg" width="400" alt="Robot programat cu săgeți"> |
-| **Construiește drumul:** poduri, tuneluri, bariere | **Robotul șofer:** primii pași în programare |
-| <img src="docs/img/oras.jpg" width="400" alt="Oraș cu semafoare și vehicule"> | <img src="docs/img/forme.jpg" width="400" alt="Forme plate devenite o minge"> |
-| **Orașul meu:** joc liber | **Din plat în 3D:** formele devin corpuri |
+<table>
+<tr>
+<td width="50%" align="center"><img src="docs/img/curse.gif" width="100%" alt="Cursă 3D în care puii sunt luați acasă"><br><b>Curse:</b> ține degetul unde vrea să meargă</td>
+<td width="50%" align="center"><img src="docs/img/bloc.gif" width="100%" alt="Macaraua ridică etajele blocului"><br><b>Construim un bloc:</b> etaj cu etaj, numărate</td>
+</tr>
+<tr>
+<td width="50%" align="center"><img src="docs/img/masina.gif" width="100%" alt="Mașina merge pe drum, cu motorul tăiat lângă ea"><br><b>Mașina mea:</b> motorul tăiat merge odată cu pedala</td>
+<td width="50%" align="center"><img src="docs/img/motor.jpg" width="100%" alt="Motor turbo secționat"><br><b>Cum merge motorul?</b> Pistoane, curele și turbină</td>
+</tr>
+<tr>
+<td width="50%" align="center"><img src="docs/img/casa.jpg" width="100%" alt="Casă secționată, cu țevi și centrală"><br><b>Construim o casă:</b> de la groapă la mobilă</td>
+<td width="50%" align="center"><img src="docs/img/ferma.jpg" width="100%" alt="Ferma cu grajd, siloz, seră și animale"><br><b>Ferma noastră:</b> de unde vine mâncarea</td>
+</tr>
+<tr>
+<td width="50%" align="center"><img src="docs/img/desfa.jpg" width="100%" alt="Motor desfăcut piesă cu piesă"><br><b>Desfă motorul:</b> șuruburi, capac, pistoane</td>
+<td width="50%" align="center"><img src="docs/img/lift.jpg" width="100%" alt="Liftul și numărul de etaje"><br><b>Liftul:</b> adunare și scădere pe etaje</td>
+</tr>
+<tr>
+<td width="50%" align="center"><img src="docs/img/drum.jpg" width="100%" alt="Drum construit din bucăți peste un râu"><br><b>Construiește drumul:</b> poduri, tuneluri, bariere</td>
+<td width="50%" align="center"><img src="docs/img/robot.jpg" width="100%" alt="Robot programat cu săgeți"><br><b>Robotul șofer:</b> primii pași în programare</td>
+</tr>
+<tr>
+<td width="50%" align="center"><img src="docs/img/oras.jpg" width="100%" alt="Oraș cu semafoare și vehicule"><br><b>Orașul meu:</b> joc liber</td>
+<td width="50%" align="center"><img src="docs/img/forme.jpg" width="100%" alt="Forme plate devenite o minge"><br><b>Din plat în 3D:</b> formele devin corpuri</td>
+</tr>
+</table>
 
 ## Ecranul de acasă
 
