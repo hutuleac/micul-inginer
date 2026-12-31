@@ -71,7 +71,7 @@ test('straturile: piatră, folie, plasă; altfel se vede de ce', () => {
 // Utilajele: piesele care se mișcă stau pe articulații, iar brațul e un lanț.
 const surse = readFileSync(new URL('../modele/SURSE.md', import.meta.url), 'utf8');
 const citeste = (id) => { const b = readFileSync(new URL(`../modele/${id}.glb`, import.meta.url)); return { b, j: JSON.parse(b.subarray(20, 20 + b.readUInt32LE(12))) }; };
-for (const [id, piese] of [['excavator', ['upper', 'boom', 'arm', 'bucket']], ['basculanta', ['tipper']], ['betoniera', ['drum']]]) test(`utilajul „${id}” are articulațiile, licența și mărimea bune`, () => {
+for (const [id, piese] of [['excavator', ['upper', 'boom', 'arm', 'bucket']], ['basculanta', ['tipper']], ['betoniera', ['drum']], ['buldozer', ['blade']]]) test(`utilajul „${id}” are articulațiile, licența și mărimea bune`, () => {
   const { b, j } = citeste(id);
   for (const p of piese) assert.equal(j.nodes.filter((n) => n.extras?.piesa === p).length, 1, p);
   assert.ok(b.length < 300_000);

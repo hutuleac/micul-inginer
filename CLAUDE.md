@@ -40,6 +40,7 @@ Regulile fiecărui joc, cu fișierele, capcanele și măsurile lui, sunt în `.c
 | `masina` | `masina.md` + `trei.md` |
 | `desfa` | `desfa.md` + `trei.md` |
 | `curse` | `curse.md` + `trei.md` |
+| `utilaje` („Șantierul”) | `utilaje.md` + `trei.md` |
 | `casa`, `bloc` | `casa-bloc.md` + `trei.md` |
 | `forme`, `construiesc` | `forme.md` + `trei.md` |
 | `blocul` | `blocul.md` + `trei.md` |

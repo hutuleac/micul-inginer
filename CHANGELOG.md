@@ -4,6 +4,12 @@ Ce s-a schimbat în joc, cu cele mai noi sus. Între paranteze e commitul, pentr
 
 ## 31 decembrie 2026
 
+### Joc nou: „Șantierul”
+- În dosarul „Construim”, primul. Copilul conduce el utilajele; sunt cinci runde, urmează altele.
+- Rundele 1–2, buldozerul: împinge două grămezi de pământ în groapă. La a doua coboară întâi lama; cu lama sus, buldozerul trece peste grămadă.
+- Rundele 3–4, excavatorul: tragi pe rând de braț, de cot și de cupă, apoi îl întorci spre camion și golești cupa.
+- Runda 5: sapă singur toată groapa, în ce ordine vrea. Pământul vărsat înapoi umple groapa la loc.
+
 ### Jocul se numește „Micul inginer”
 - Numele de sub iconiță și din filă e nou; adresa e acum hutuleac.github.io/micul-inginer/.
 

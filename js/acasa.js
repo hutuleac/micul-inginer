@@ -12,6 +12,7 @@ import { MASINUTA, MANETA_MICA } from './desen-masina.js';
 import { SEMNE_BLOC } from './desen-blocul.js';
 import { INTERSECTIE, cladire, vehicul as dinOras } from './desen-oras.js';
 import { blocMic, sageataEtaj } from './desen-lift.js';
+import { excavatorul } from './desen-utilaje.js';
 import * as sunet from './sunet.js';
 
 export const REPLICI = ['acasa-cere'];
@@ -20,7 +21,7 @@ const LAT = 176, INALT = 188, PE_RAND = 6, SUS = 240, RAND = 163, PAS = 178, MAR
 const LIBERE = ['liber', 'masina', 'oras'], LARG = { l: 230, h: 134, y: 78, pas: 268 };
 // Jocurile de același fel stau în dosare: două carduri late, jos, care se deschid. Lățimea vine din câte jocuri are fiecare.
 export const DOSARE = {
-  construim: { nume: 'Construim', fond: '#ffd2c4', jocuri: ['casa', 'bloc', 'ferma', 'construiesc', 'blocul'] },
+  construim: { nume: 'Construim', fond: '#ffd2c4', jocuri: ['utilaje', 'casa', 'bloc', 'ferma', 'construiesc', 'blocul'] },
   numere: { nume: 'Numere', fond: '#cfe6f7', jocuri: ['lift', 'statia', 'cate', 'scade', 'remorca', 'perechi', 'ridica'] },
 };
 export const dosarulLui = (id) => Object.keys(DOSARE).find((d) => DOSARE[d].jocuri.includes(id));
@@ -51,6 +52,7 @@ const CARDURI = [
   { id: 'statia', nume: 'Stația de autobuz', fond: '#cfe6f5', desen: `<g transform="translate(0 -44) scale(1.15)">${autobuzMic(3)}</g><g transform="translate(34 38) scale(.46)">${om(4)}</g><g transform="translate(-34 38) scale(.46)">${om(5)}</g>` },
   { id: 'convoi', nume: 'Continuă șirul', fond: '#cfe6f5', desen: `${['tractor:#2f9e58', 'camion:#e2402f', 'tractor:#2f9e58'].map((v, i) => `<g transform="translate(${-46 + (i % 2) * 96} ${i < 2 ? -14 : 78}) scale(.86)">${convoiul(v)}</g>`).join('')}<rect fill="none" stroke="#23404a" stroke-width="6" stroke-dasharray="13 10" stroke-linecap="round" x="8" y="8" width="84" height="74" rx="14"/>` },
   { id: 'curse', nume: 'Curse', fond: '#ffd2c4', desen: `<g transform="translate(-8 44) scale(.4)">${MASINA_MICA}</g><path d="M-96 74H100" stroke="#4d5459" stroke-width="12" stroke-linecap="round"/><path d="M58 70V-92" stroke="#23404a" stroke-width="8" stroke-linecap="round"/>${Array.from({ length: 12 }, (_, i) => `<rect x="${-14 + (i % 4) * 18}" y="${-92 + Math.floor(i / 4) * 18}" width="18" height="18" fill="${(i + Math.floor(i / 4)) % 2 ? '#fff' : '#23404a'}"/>`).join('')}` },
+  { id: 'utilaje', nume: 'Șantierul', fond: '#ffd2c4', desen: `<path fill="#8a6446" d="M10 92Q30 44 62 42Q96 46 108 92Z"/><path fill="#8fbf63" d="M-108 78H30V96H-108Z"/><g transform="translate(2 22) scale(1.22)">${excavatorul()}</g>` },
   { id: 'casa', nume: 'Construim o casă', fond: '#ffd2c4', desen: `<path d="M-104 -8L0 -92L104 -8Z" fill="#b8432c" stroke="#23404a" stroke-width="6" stroke-linejoin="round"/><rect x="-84" y="-8" width="168" height="88" fill="#cfc8b8"/><g fill="#c4643c">${Array.from({ length: 4 }, (_, r) => Array.from({ length: r % 2 ? 5 : 4 }, (_, i) => { const a = Math.max(-82, -82 + i * 42 - (r % 2 ? 21 : 0)), b = Math.min(82, -82 + i * 42 - (r % 2 ? 21 : 0) + 38); return `<rect x="${a}" y="${-5 + r * 21.5}" width="${b - a}" height="18" rx="2"/>`; }).join('')).join('')}</g><rect x="-60" y="16" width="42" height="64" fill="#2f7fc1" stroke="#23404a" stroke-width="5"/><rect x="14" y="16" width="46" height="34" fill="#cfe6f5" stroke="#23404a" stroke-width="5"/><path d="M-104 82H104" stroke="#80593a" stroke-width="10" stroke-linecap="round"/>` },
   { id: 'bloc', nume: 'Construim un bloc', fond: '#ffd2c4', desen: '<path fill="#c3c8c6" stroke="#23404a" stroke-width="5" d="M-20 -52H70V92H-20Z"/><path stroke="#23404a" stroke-width="5" d="M-20 -16H70M-20 20H70M-20 56H70"/><path fill="#8ed0ef" d="M-8 -42H16V-24H-8ZM34 -42H58V-24H34ZM-8 -6H16V12H-8ZM34 -6H58V12H34ZM-8 30H16V48H-8ZM34 30H58V48H34Z"/><path fill="#24609f" d="M12 64H38V92H12Z"/><path fill="none" stroke="#e0a011" stroke-width="8" stroke-linejoin="round" d="M-60 92V-92L70 -76H-92L-60 -92"/><path stroke="#23404a" stroke-width="4" d="M44 -74V-58"/><path fill="none" stroke="#5d666a" stroke-width="6" d="M-96 92H88"/>' },
   { id: 'ferma', nume: 'Ferma noastră', fond: '#ffd2c4', desen: `<path fill="#8fbf63" d="M-108 20Q0 0 108 20V96H-108Z"/><g transform="translate(-28 -34) scale(1.35)">${GRAJD_MIC}</g><g transform="translate(56 26) scale(.85)">${TRACTOR}</g><g transform="translate(-42 56) scale(.85)">${VACUTA}</g>` },

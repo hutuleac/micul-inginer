@@ -1,7 +1,7 @@
 // Jocul fără internet: pornește mereu din ce s-a salvat. La o publicare nouă, versiunea ei se descarcă
 // în fundal și intră la următoarea deschidere, întreagă: fișiere vechi și noi nu se amestecă.
 // VERSIUNE și FISIERE le scrie tools/offline.mjs; testele pică dacă rămân în urmă.
-const VERSIUNE = '851e7ae56220';
+const VERSIUNE = '1fa7009f9f10';
 const FISIERE = [
   './',
   'audio/replici.json',
@@ -49,6 +49,7 @@ const FISIERE = [
   'js/desen-sir.js',
   'js/desen-statie.js',
   'js/desen-sus.js',
+  'js/desen-utilaje.js',
   'js/desen.js',
   'js/dinamica.js',
   'js/explica.js',
@@ -111,6 +112,7 @@ const FISIERE = [
   'js/scene/scade.js',
   'js/scene/semafor.js',
   'js/scene/statia.js',
+  'js/scene/utilaje.js',
   'js/sir.js',
   'js/statie.js',
   'js/sunet.js',
@@ -221,8 +223,12 @@ const FISIERE = [
   'js/trei/stive.js',
   'js/trei/umbra.js',
   'js/trei/unelte.js',
+  'js/trei/utilaje-brat.js',
+  'js/trei/utilaje-lama.js',
+  'js/trei/utilaje.js',
   'js/trenuri.js',
   'js/turatie.js',
+  'js/utilaje.js',
   'js/vehicule.js',
   'js/viu.js',
   'js/voce.js',
@@ -235,6 +241,7 @@ const FISIERE = [
   'modele/berlina.glb',
   'modele/betoniera.glb',
   'modele/bronco.glb',
+  'modele/buldozer.glb',
   'modele/ccx.glb',
   'modele/chiron.glb',
   'modele/clasic.glb',
@@ -287,6 +294,7 @@ const FISIERE = [
   'poze/scade.webp',
   'poze/semafor.webp',
   'poze/statia.webp',
+  'poze/utilaje.webp',
   'stil.css',
   'sunete/aer-1.m4a',
   'sunete/boing-1.m4a',

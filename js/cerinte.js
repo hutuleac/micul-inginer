@@ -27,6 +27,7 @@ import { MASINUTA, MANETA_MICA, SEMNE, OAIE, indicator } from './desen-masina.js
 import * as bl from './cerinte-bloc.js';
 import * as ca from './cerinte-casa.js';
 import { DESENE_FERMA } from './cerinte-ferma.js';
+import { excavatorul, buldozerul, GRAMADA } from './desen-utilaje.js';
 // Bidonul albastru e de apă, cel roșu de benzină.
 const BENZINA = BIDON.replace('class="bidon"', 'fill="#c4261c"').replace('class="picatura"', 'fill="#ffc42e"');
 
@@ -427,6 +428,15 @@ export const CERINTE = {
   'oras-cere': `${la(-130, 0, 0.95, dinOras('casa'))}${deget(-118, 14)}${sageata(-40)}${la(80, 0, 0.62, INTERSECTIE)}${la(48, -32, 0.42, dinOras('bloc'), 'balon-sare')}${la(112, 32, 0.42, dinOras('casa'), 'balon-sare')}`,
   'blocul-cere': `${la(-130, 0, 0.95, SEMNE_BLOC.albastru)}${deget(-118, 14)}${sageata(-40)}${la(80, 22, 0.8, SEMNE_BLOC.crem, 'balon-sare')}${la(80, -20, 0.8, SEMNE_BLOC.caramiziu, 'balon-sare')}`,
   'construiesc-cere': `${la(-130, 10, 0.9, PLATA)}${sageata(-46)}${la(56, 26, 0.8, CUB)}${la(56, -34, 0.8, '<path fill="#e2402f" stroke="#23404a" stroke-width="5" stroke-linejoin="round" d="M-40 8L4 -58L44 6L-4 24Z"/><path fill="none" stroke="#23404a" stroke-width="5" d="M4 -58L-4 24"/>')}${deget(84, -30)}`,
+  'utilaje-impinge': `${la(-130, 0, 0.9, buldozerul(), 'balon-pleaca')}${la(-24, 0, 0.8, GRAMADA)}${sageata(46)}${la(150, 4, 0.75, b.GROAPA)}`,
+  'utilaje-lama': `${la(-96, 0, 0.95, buldozerul(true, true))}${deget(-34, -10)}${sageata(14)}${la(116, 0, 0.95, buldozerul(false, true))}`,
+  'utilaje-brat': `${la(-20, 4, 1.05, excavatorul('brat'), 'balon-sare')}${deget(10, -30)}`,
+  'utilaje-cot': `${la(-20, 4, 1.05, excavatorul('cot'), 'balon-sare')}${deget(52, -4)}`,
+  'utilaje-cupa': `${la(-20, 4, 1.05, excavatorul('cupa'), 'balon-sare')}${deget(48, 28)}`,
+  'utilaje-intoarce': `${la(-100, 4, 0.95, excavatorul('', true), 'balon-pleaca')}${sageata(12)}${la(126, 4, 1, b.BASCULANTA)}`,
+  'utilaje-goleste': `${la(-96, -4, 1, b.cupa(true), 'balon-sare')}${deget(-84, 18)}${sageata(-14)}${la(110, 4, 1.1, b.BASCULANTA)}`,
+  'utilaje-sapa': `${la(-80, 4, 0.95, excavatorul(), 'balon-pleaca')}${sageata(36)}${la(146, 0, 0.8, b.GROAPA)}`,
+  'utilaje-incarca': `${la(-100, 4, 0.95, excavatorul('', true), 'balon-pleaca')}${sageata(12)}${la(126, 4, 1, b.BASCULANTA)}`,
   ...DESENE_FERMA,
   'robot-cere': robotel(['stanga', 'inainte', 'dreapta'], CASA),
   'robot-ia': `${la(-170, 0, 0.62, ROBOT)}${sageata(-112)}${la(-40, 4, 0.8, LUCRURI.cadou, 'balon-sare')}${la(44, 0, 0.62, cartonas('ia'))}${sageata(104)}${la(174, 0, 0.66, CASA)}`,

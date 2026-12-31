@@ -38,6 +38,7 @@ Sunt sub [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) (domeniu 
 | excavator.glb | [Excavator](https://grab3d.com/models/vehicles/excavator/) |
 | basculanta.glb | [Dump truck](https://grab3d.com/kits/cozy-vehicles/) |
 | betoniera.glb | [Concrete mixer truck](https://grab3d.com/kits/cozy-vehicles/) |
+| buldozer.glb | [Bulldozer](https://grab3d.com/models/vehicles/bulldozer/) |
 
 # De unde vin animalele de la fermă
 

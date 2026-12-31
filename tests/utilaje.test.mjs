@@ -1,0 +1,49 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { brat, CILINDRI, EXCAVATOR, ZONE } from '../js/santier.js';
+import { LIMITE, balamaua, inclinarea, dintii, departarea, SUS, STRANSA, DESCHISA, CAMION, LA_CAMION, TURA, sapa, ajuns, impinsa, umplut, PORNIRE, GRAMADA, CAPAT, OPRIRE, LAMA } from '../js/utilaje.js';
+
+const aproape = (a, b, e = 1e-6) => assert.ok(Math.abs(a - b) < e, `${a} ≠ ${b}`);
+const pasi = ([a, b], n = 8) => Array.from({ length: n + 1 }, (_, i) => a + ((b - a) * i) / n);
+
+test('balamaua cupei, din măsurile modelului: 1 + 3,95 + 0,6 înainte și 1,5 + 1,45 − 1,97 în sus', () => {
+  const [x, y] = balamaua({ brat: 0, cot: 0 });
+  aproape(x, 5.55); aproape(y, 0.98);
+});
+test('orice unghi permis se poate face: cilindrii rămân în cămăși, iar brațul ajunge exact acolo', () => {
+  for (const b of pasi(LIMITE.brat)) for (const c of pasi(LIMITE.cot)) for (const k of pasi(LIMITE.cupa)) {
+    const j = { brat: b, cot: c, cupa: k }, q = brat(...balamaua(j), inclinarea(j));
+    aproape(q.ridicat, b, 1e-6); aproape(q.strans, c, 1e-6); aproape(q.intoarsa, k, 1e-6);
+    for (const [id, z] of Object.entries(CILINDRI)) assert.ok(q.lungimi[id] > Math.max(z.camasa, z.tija) + 0.02 && q.lungimi[id] < z.camasa + z.tija - 0.04, `${id}: ${JSON.stringify(j)}`);
+  }
+});
+test('pozele: cupa stă deasupra pământului, coboară la el, apoi vine spre cabină', () => {
+  assert.ok(dintii(SUS) > 2);
+  const jos = { ...SUS, brat: sapa(false).brat }, tras = { ...jos, cot: sapa(false).cot };
+  assert.ok(dintii(jos) > 0 && dintii(jos) < 0.6 && dintii(tras) > 0 && dintii(tras) < 0.6);
+  assert.ok(departarea(tras) < departarea(jos) - 1.5);
+  assert.ok(dintii({ ...SUS, brat: sapa(true).brat }) < -0.2);
+});
+test('la camion, cupa e deasupra benei', () => {
+  const d = departarea(LA_CAMION), x = EXCAVATOR.x + d * Math.cos(TURA), z = -d * Math.sin(TURA);
+  assert.ok(Math.abs(x - (CAMION.x - 0.86)) < 1 && Math.abs(z - CAMION.z) < 0.6, `${x} ${z}`);
+  assert.ok(dintii(LA_CAMION) > 3.4);
+});
+test('cupa strânsă ține pământul, cea deschisă îl varsă', () => {
+  assert.ok(inclinarea({ ...LA_CAMION, cupa: STRANSA }) > 0.4);
+  assert.ok(inclinarea({ ...LA_CAMION, cupa: DESCHISA }) < -1);
+  assert.ok(ZONE.every((z) => Math.abs(z.z) < 2));
+});
+test('o articulație ajunge în orice sens', () => {
+  assert.ok(ajuns(-0.69, 0.1, -0.7) && !ajuns(-0.2, 0.1, -0.7));
+  assert.ok(ajuns(1.4, 0, 1.5) && !ajuns(0.5, 0, 1.5));
+});
+test('buldozerul: grămada stă până o atinge lama, nu vine înapoi și umple groapa la capăt', () => {
+  assert.equal(impinsa(GRAMADA, PORNIRE), GRAMADA);
+  assert.ok(impinsa(GRAMADA, -5) > GRAMADA);
+  assert.equal(impinsa(1, PORNIRE), 1);
+  assert.equal(umplut(GRAMADA), 0);
+  aproape(impinsa(GRAMADA, OPRIRE), CAPAT);
+  assert.equal(umplut(CAPAT), 1);
+  assert.ok(OPRIRE + LAMA < CAPAT);
+});
