@@ -1,10 +1,10 @@
 // Garajul și mașina familiei: doar formele. Originea garajului e în prag, jos, la mijlocul ușii; el se întinde spre −x.
-import { T, S, grup, cutie, cilindru, corp, sir, topeste, suprafata } from './santier.js';
+import { T, S, grup, cutie, cilindru, corp, bila, sir, topeste, suprafata } from './santier.js';
 import { bara } from './macara.js';
 import { geamul } from './casa-straturi.js';
 import { culoareaCasei } from './casa-haina.js';
 import { masina } from './masini.js';
-import { GARAJ, GARAJE, MASINA } from '../creste.js';
+import { GARAJ, GARAJE, MASINA, USA_G, PIESE_USA, peSina, panoul } from '../creste.js';
 
 const { a: LAT } = GARAJ, Z = LAT / 2 + 0.08, { l: L0, h: H0 } = GARAJE.bun;
 // Scheletul de lemn: stâlpi, grinzi și câte o proptea pe fiecare parte.
@@ -32,10 +32,12 @@ export function acoperisGaraj() {
 // Unde vine fiecare parte, față de prag.
 export const PARTI = { lateral: [-L0 / 2, 0, Z + 0.08], departe: [-L0 / 2, 0, -Z - 0.08], spate: [-L0 - 0.02, 0, 0], acoperis: [-L0 / 2, H0, 0] };
 export const placaGarajului = () => { const o = topeste(grup(cutie(6.6, 0.08, 3.7, S.beton, [GARAJ.x - 3.25, 0.04, GARAJ.z]), cutie(15, 0.05, 2.5, S.piatra2, [GARAJ.x + 7.4, 0.026, GARAJ.z]))); return o; };
-export function garajulGata() {
+export function garajulGata(cuUsa) {
   const la = (o, p) => { o.position.set(...p); return o; }, aproape = la(lateral(), PARTI.lateral), g = grup(schelet(GARAJE.bun), aproape, la(lateral(), PARTI.departe), la(spatele(), PARTI.spate), la(acoperisGaraj(), PARTI.acoperis));
   g.position.set(GARAJ.x, 0.08, GARAJ.z);
-  return Object.assign(g, { aproape });
+  if (cuUsa) { g.usa = usaGaraj(); g.usa.are(PIESE_USA); g.usa.deschide(0); g.add(g.usa); }
+  // Peretele dinspre noi coboară, ca să se vadă înăuntru; la sfârșit se ridică la loc.
+  return Object.assign(g, { aproape, arata(da, durata = 0.8) { if (da) aproape.visible = true; gsap.to(aproape.position, { y: da ? 0 : -3.3, duration: durata, ease: 'power2.inOut', onComplete: () => { aproape.visible = da; } }); } });
 }
 // ---- mașina ---- Botul spre +x. `la(x)` o mută și învârte roțile; `bagaje` sar separat.
 export function masinaFamiliei(fel = 'bronco') {
@@ -46,4 +48,27 @@ export function masinaFamiliei(fel = 'bronco') {
   bagaje.position.y = sus;
   const o = grup(m, bagaje); let x = null;
   return Object.assign(o, { bagaje, corpul: m, cadru() { const d = x === null ? 0 : (o.position.x - x) * Math.cos(o.rotation.y); x = o.position.x; roti.forEach((r) => { r.rotation.z -= d / r.userData.roata; }); } });
+}
+
+// ---- ușa ---- `deschide(k)`: 0 = închisă, 1 = sub tavan. Șina, rolele și motorul se văd abia montate (`are`).
+const FATA_USA = 2.76, ZS = 1.47, SINA = 28;
+export const sina = () => { const fir = (z) => { const c = new T.CatmullRomCurve3(sir(SINA + 1, (i) => { const p = peSina((i * (USA_G.sus + USA_G.lung - 0.3)) / SINA); return new T.Vector3(p.x, p.y, z); })); return corp(new T.TubeGeometry(c, 60, 0.065, 8), S.tabla); }; return topeste(grup([-1, 1].map((k) => fir(k * ZS)), cutie(0.07, 0.07, 2 * ZS, S.tabla, [USA_G.x - USA_G.lung + 0.35, USA_G.sus, 0]))); };
+export const rola = () => grup(cilindru(0.1, 0.09, S.galben, [0, 0, 0], 'z', 0.1, 16), cilindru(0.035, 0.24, S.negru, [0, 0, 0], 'z', 0.035, 8));
+// Motorul stă sus, pe peretele din spate, unde nu-l acoperă streașina, și trage ușa cu un lanț, pe bara lui.
+export function motorul(scurt) {
+  const bec = new T.MeshStandardMaterial({ color: '#fff3c4', roughness: 0.4, emissive: '#ffd860', emissiveIntensity: 0 });
+  return Object.assign(grup(topeste(grup(cutie(0.5, 0.5, 0.8, S.usa2, [-4.8, 2.2, 0]), cilindru(0.16, 0.1, S.rosu, [-4.8, 2.2, 0.44], 'z', 0.16, 18), scurt ? cutie(0.8, 0.12, 0.14, S.negru, [-4.2, 2.3, 0]) : [cutie(0.1, 0.4, 0.12, S.negru, [-4.7, 2.6, 0]), cutie(4.5, 0.06, 0.1, S.negru, [-2.45, 2.76, 0])])), bila(0.12, bec, [-4.5, 2.05, 0.2])), { bec(k) { bec.emissiveIntensity = 2.2 * k; } });
+}
+export function usaGaraj(are = PIESE_USA) {
+  const P = sir(USA_G.panouri, (i) => { const role = grup([-1, 1].map((k) => { const o = rola(); o.position.set(0, 0, k * ZS); return o; })), o = grup(topeste(grup(cutie(0.07, USA_G.pas - 0.02, FATA_USA, S.usaPanou), sir(3, (j) => cutie(0.03, USA_G.pas - 0.2, FATA_USA / 3 - 0.2, S.usa, [0.04, 0, ((j - 1) * FATA_USA) / 3])), i ? [] : cutie(0.06, 0.05, 0.5, S.tabla, [0.08, 0, 0]))), role); return Object.assign(o, { role }); });
+  const parti = { sina: sina(), motor: motorul() }, foaie = grup(P), g = grup(foaie, parti.sina, parti.motor);
+  return Object.assign(g, { foaie, motor: parti.motor, panouri: P,
+    are(l) { parti.sina.visible = l.includes('sina'); parti.motor.visible = l.includes('motor'); P.forEach((p) => { p.role.visible = l.includes('role'); }); },
+    deschide(k) { P.forEach((p, i) => { const q = panoul(i, k); p.position.set(q.x, q.y, 0); p.rotation.z = q.u; p.role.rotation.z = -k * 14; }); } });
+}
+// Telecomanda: un singur buton mare. Originea e la mijlocul ei.
+export function telecomanda() {
+  const lampa = new T.MeshStandardMaterial({ color: '#7a1c14', emissive: '#ff3a20', emissiveIntensity: 0 }), buton = cilindru(0.34, 0.16, S.frunze2, [0, -0.12, 0.2], 'z', 0.34, 28);
+  const o = grup(topeste(grup(corp(new T.RoundedBoxGeometry(1.05, 1.6, 0.3, 3, 0.12), S.negru), cilindru(0.42, 0.04, S.toc, [0, -0.12, 0.16], 'z', 0.42, 28), cilindru(0.03, 0.4, S.tabla, [0.35, 0.95, 0], 'y', 0.03, 8))), buton, bila(0.08, lampa, [0, 0.55, 0.16]));
+  return Object.assign(o, { apasa() { gsap.fromTo(buton.position, { z: 0.2 }, { z: 0.12, duration: 0.1, repeat: 1, yoyo: true }); gsap.fromTo(lampa, { emissiveIntensity: 3 }, { emissiveIntensity: 0, duration: 0.7 }); } });
 }

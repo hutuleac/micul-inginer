@@ -1,5 +1,5 @@
 // „Casa mea crește”, fără DOM: ce se adaugă lângă casa gata. Întâi piscina: formele, locul ei, apa.
-export const RUNDE = 4;
+export const RUNDE = 5;
 
 // ---- piscina ---- `GOL`: dreptunghiul scos din iarbă, unde e groapa; `ADANC`: cât de adâncă e.
 export const GOL = { x: -14.5, z: 2.4, l: 7.6, a: 5.4 }, ADANC = 1.15;
@@ -70,3 +70,19 @@ export const GARAJE = { bun: { l: 5.2, h: 2.95 }, scurt: { l: 3.3, h: 3.6 }, scu
 export const probaGaraj = ({ l, h }, m = MASINA) => (h < m.h + 0.15 ? 'scund' : l < m.l + 0.6 ? 'scurt' : 'bun');
 // Unde se oprește mijlocul mașinii, care intră cu spatele.
 export const opreste = (fel) => ({ bun: GARAJ.x - 0.45 - MASINA.l / 2, scurt: GARAJ.x - GARAJE.scurt.l + 0.2 + MASINA.l / 2, scund: GARAJ.x + MASINA.spate + 0.12 }[fel]);
+
+// ---- ușa garajului ---- Panouri care urcă pe o șină: drept în sus, cotesc, apoi stau sub tavan. `x`, `y` față de prag.
+export const USA_G = { panouri: 5, pas: 0.52, x: -0.26, sus: 2.6, cot: 0.42, lung: 3.5 };
+const DREPT = USA_G.sus - USA_G.cot, ARC = (USA_G.cot * Math.PI) / 2;
+// Unde e pe șină un punct aflat la `s` metri de jos, și cât e de înclinat (0 = drept în sus, π/2 = culcat).
+export function peSina(s) {
+  const { x, sus, cot } = USA_G;
+  if (s <= DREPT) return { x, y: s, u: 0 };
+  if (s < DREPT + ARC) { const u = (s - DREPT) / cot; return { x: x - cot * (1 - Math.cos(u)), y: DREPT + cot * Math.sin(u), u }; }
+  return { x: x - cot - (s - DREPT - ARC), y: sus, u: Math.PI / 2 };
+}
+// Panoul `i` când ușa e deschisă cu `k` (0 = închisă, 1 = toată sub tavan).
+export const panoul = (i, k) => peSina((i + 0.5) * USA_G.pas + k * USA_G.panouri * USA_G.pas);
+export const PIESE_USA = ['sina', 'role', 'motor'];
+// Ce face ușa la telecomandă, cu ce e montat: fără motor n-o trage nimeni, fără șină se strâmbă și cade, fără role se freacă și se oprește.
+export const urmareUsa = (puse) => (!puse.includes('motor') ? 'nimic' : !puse.includes('sina') ? 'cade' : !puse.includes('role') ? 'freaca' : 'bun');

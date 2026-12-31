@@ -117,6 +117,6 @@ export function gataPana(n) {
     g.lucruri = jucariile(progres.tinut('creste')?.lucruri ?? ['minge', 'ratusca', 'bustean', 'piatra']).map((f) => { const o = lucrul(f); o.position.copy(locIn(f, cate[LUCRURI[f]]++)); g.add(o); return o; });
   }
   if (n > 2) g.add(circuitulGata(forma, ordineaPompei(progres.tinut('creste')?.prin)), placaGarajului());
-  if (n > 3) g.add(g.garaj = garajulGata());
+  if (n > 3) g.add(g.garaj = garajulGata(n > 4));
   return g;
 }

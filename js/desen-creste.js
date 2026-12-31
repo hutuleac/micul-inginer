@@ -17,3 +17,9 @@ export const cadru = (l, h) => `<path fill="none" stroke="#23404a" stroke-width=
 export const PERETE_GEAM = `<path fill="#f0bf4c" ${LINIE} d="M-44 -30H44V30H-44Z"/><path fill="#bfe3f2" ${LINIE} d="M-18 -16H18V8H-18Z"/>`;
 export const ACOPERIS_MIC = `<path fill="#b8432c" ${LINIE} d="M-52 18L-34 -18H34L52 18Z"/><path stroke="#23404a" stroke-width="3" d="M-46 6H46M-40 -6H40"/>`;
 export const GARAJ_MIC = `<path fill="#f0bf4c" ${LINIE} d="M-46 -14H46V40H-46Z"/><path fill="#b8432c" ${LINIE} d="M-60 -12L0 -46L60 -12Z"/><path fill="#6a4730" ${LINIE} d="M-32 0H32V40H-32Z"/>`;
+// ---- ușa ---- Garajul văzut din față, cu ușa ridicată cu `k` (0…1).
+export const usaMica = (k) => `<path fill="#f0bf4c" ${LINIE} d="M-50 -34H50V40H-50Z"/><path fill="#6a4730" ${LINIE} d="M-36 -20H36V40H-36Z"/>${k < 1 ? `<path fill="#2f74b8" ${LINIE} d="M-36 -20H36V${40 - 60 * k}H-36Z"/><path stroke="#23404a" stroke-width="3" d="${[0, 20, 40].filter((y) => y < 38 - 60 * k).map((y) => `M-36 ${y}H36`).join('')}"/>` : ''}`;
+export const TELE = `<path fill="#25292c" ${LINIE} d="M-22 -38H22Q28 -38 28 -32V34Q28 40 22 40H-22Q-28 40 -28 34V-32Q-28 -38 -22 -38Z"/><circle cy="8" r="17" fill="#5c9440" stroke="#f0ece0" stroke-width="5"/><circle cy="-24" r="5" fill="#ff3a20"/>`;
+export const SINA_MICA = '<path fill="none" stroke="#23404a" stroke-width="14" stroke-linecap="round" d="M26 32V-6Q26 -26 4 -26H-34"/><path fill="none" stroke="#c9d2d5" stroke-width="7" stroke-linecap="round" d="M26 32V-6Q26 -26 4 -26H-34"/>';
+export const ROLE_MICI = `<g fill="#eeb01c" ${LINIE}><circle cx="-16" cy="-10" r="15"/><circle cx="18" cy="12" r="15"/></g><g fill="#23404a"><circle cx="-16" cy="-10" r="4"/><circle cx="18" cy="12" r="4"/></g>`;
+export const MOTOR_MIC = `<path fill="#25292c" ${LINIE} d="M-2 -5H46V5H-2Z"/><path fill="#2f74b8" ${LINIE} d="M-40 -20H4V20H-40Z"/><circle cx="-18" cy="26" r="8" fill="#ffd860" stroke="#23404a" stroke-width="3"/>`;

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { FORME, GOL, UNGHIURI, raza, laGol, incape, formaBuna, nivelul, cumE, FUNDUL, DUNGA, LUCRURI, alegeLucruri, PE_APA, PE_FUND, jucariile, urmareApa, locFrunza, FRUNZE, LOC_URS, ordineaPompei, GARAJ, GARAJE, MASINA, probaGaraj, opreste } from '../js/creste.js';
+import { FORME, GOL, UNGHIURI, raza, laGol, incape, formaBuna, nivelul, cumE, FUNDUL, DUNGA, LUCRURI, alegeLucruri, PE_APA, PE_FUND, jucariile, urmareApa, locFrunza, FRUNZE, LOC_URS, ordineaPompei, GARAJ, GARAJE, MASINA, probaGaraj, opreste, USA_G, peSina, panoul, urmareUsa } from '../js/creste.js';
 
 const aproape = (a, b, e = 0.01) => assert.ok(Math.abs(a - b) < e, `${a} ≠ ${b}`);
 
@@ -54,4 +54,22 @@ test('garajul: unde se oprește mașina', () => {
   assert.ok(bot('bun') < GARAJ.x && coada('bun') > GARAJ.x - GARAJE.bun.l);
   assert.ok(bot('scurt') > GARAJ.x + 0.8 && coada('scurt') > GARAJ.x - GARAJE.scurt.l);
   assert.ok(opreste('scund') - MASINA.spate > GARAJ.x); // bagajele rămân afară
+});
+
+test('ușa: închisă stă dreaptă, deschisă stă toată sub tavan, peste bagaje', () => {
+  for (let i = 0; i < USA_G.panouri; i++) {
+    assert.deepEqual(panoul(i, 0).u < 0.9, true);
+    const p = panoul(i, 1);
+    aproape(p.u, Math.PI / 2); aproape(p.y, USA_G.sus);
+    assert.ok(p.x > -GARAJE.bun.l + 0.3);
+  }
+  assert.ok(USA_G.sus - 0.05 > MASINA.h + 0.05 && USA_G.sus < GARAJE.bun.h - 0.2);
+});
+test('ușa: șina e neîntreruptă', () => {
+  for (let s = 0; s < 5; s += 0.05) { const a = peSina(s), b = peSina(s + 0.05); assert.ok(Math.abs(Math.hypot(a.x - b.x, a.y - b.y) - 0.05) < 0.002); }
+});
+test('ușa: fiecare piesă lipsă are urmarea ei', () => {
+  assert.equal(urmareUsa([]), 'nimic'); assert.equal(urmareUsa(['sina', 'role']), 'nimic');
+  assert.equal(urmareUsa(['motor', 'role']), 'cade'); assert.equal(urmareUsa(['motor', 'sina']), 'freaca');
+  assert.equal(urmareUsa(['role', 'motor', 'sina']), 'bun');
 });

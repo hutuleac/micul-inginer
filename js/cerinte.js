@@ -26,7 +26,7 @@ import { blocMic, sageataEtaj, placa } from './desen-lift.js';
 import { MASINUTA, MANETA_MICA, SEMNE, OAIE, indicator } from './desen-masina.js';
 import * as bl from './cerinte-bloc.js';
 import * as ca from './cerinte-casa.js';
-import { FRUNZA, PLASA, POMPA_MICA, FILTRU_MIC, piscinaTaiata, MINGE, piscinaSus, TOBOGAN, SCARITA, MASINA_BAGAJE, cadru, PERETE_GEAM, ACOPERIS_MIC } from './desen-creste.js';
+import { FRUNZA, PLASA, POMPA_MICA, FILTRU_MIC, piscinaTaiata, MINGE, piscinaSus, TOBOGAN, SCARITA, MASINA_BAGAJE, cadru, PERETE_GEAM, ACOPERIS_MIC, usaMica, TELE, SINA_MICA, ROLE_MICI, MOTOR_MIC } from './desen-creste.js';
 import { DESENE_FERMA } from './cerinte-ferma.js';
 import { excavatorul, buldozerul, basculantaMica, betonieraMica, SAC, GRAMADA } from './desen-utilaje.js';
 // Bidonul albastru e de apă, cel roșu de benzină.
@@ -451,6 +451,8 @@ export const CERINTE = {
   'creste-baie': `${la(-130, 4, 0.9, '<circle cy="-6" r="26" fill="#8f5a30" stroke="#23404a" stroke-width="4"/><circle cx="-20" cy="-28" r="9" fill="#8f5a30" stroke="#23404a" stroke-width="4"/><circle cx="20" cy="-28" r="9" fill="#8f5a30" stroke="#23404a" stroke-width="4"/><ellipse cy="4" rx="12" ry="9" fill="#dcb384"/><path stroke="#23404a" stroke-width="6" stroke-linecap="round" d="M-9 -11V-10M9 -11V-10M0 1V2"/>', 'balon-sare')}${sageata(-56)}${la(76, 0, 0.95, TOBOGAN)}${la(4, 34, 0.5, piscinaTaiata(1))}`,
   'creste-garaj': `${la(-122, 6, 0.98, MASINA_BAGAJE, 'balon-pleaca')}${sageata(-46)}${la(16, 6, 0.8, cadru(48, 84))}${la(86, 6, 0.8, cadru(78, 64))}${la(172, 6, 0.8, cadru(92, 44))}`,
   'creste-pereti': `${la(-152, 0, 0.8, PERETE_GEAM, 'balon-pleaca')}${la(-68, 0, 0.75, ACOPERIS_MIC, 'balon-pleaca')}${sageata(0)}${la(112, 4, 1.1, cadru(92, 64))}`,
+  'creste-usa': `${la(-184, 0, 0.7, SINA_MICA, 'balon-pleaca')}${la(-122, 0, 0.7, ROLE_MICI, 'balon-pleaca')}${la(-60, 0, 0.7, MOTOR_MIC, 'balon-pleaca')}${sageata(-14)}${la(62, 0, 0.85, usaMica(0))}${sageata(112)}${la(172, 0, 0.85, TELE, 'balon-sare')}`,
+  'creste-usa-inchide': `${la(-128, 0, 0.95, TELE, 'balon-sare')}${deget(-124, 16)}${sageata(-44)}${la(34, 0, 0.85, usaMica(0.8))}${la(142, 0, 0.85, usaMica(0))}`,
   'creste-pune': `${la(-150, 0, 0.9, SCARITA, 'balon-pleaca')}${la(-70, 0, 0.9, TOBOGAN, 'balon-pleaca')}${sageata(4)}${la(116, 4, 1, piscinaSus('fasole'))}`,
   'utilaje-liber': `${la(-158, 4, 0.72, excavatorul(), 'balon-sare')}${la(-48, 4, 0.72, basculantaMica())}${la(56, 4, 0.72, buldozerul(), 'balon-sare')}${la(156, 4, 0.72, betonieraMica)}`,
   'utilaje-incarca': `${la(-100, 4, 0.95, excavatorul('', true), 'balon-pleaca')}${sageata(12)}${la(126, 4, 1, b.BASCULANTA)}`,
