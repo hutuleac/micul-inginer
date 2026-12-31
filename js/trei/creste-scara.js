@@ -12,8 +12,16 @@ import * as sunet from '../sunet.js';
 const V = (x, y, z) => new T.Vector3(x, y, z), { x: X, z: Z } = COPAC_B, URS_X = X + SCARA_C.x - 0.36;
 const VEDE_SCARA = [[X - 0.55, 3.1, 5.8], [X - 0.55, 1.72, Z + 1.6]];
 // Unde stau picioarele ursului la locul `k`: 0 = pe iarbă, ultimul = pe podea.
-const peLoc = (k) => { const q = locTreapta(k); return k > TREPTE ? V(URS_X, PODEA.y, Z + 1.1) : V(URS_X, q.y, Z + q.z + (k ? 0.24 : 0.5)); };
+export const peLoc = (k) => { const q = locTreapta(k); return k > TREPTE ? V(URS_X, PODEA.y, Z + 1.1) : V(URS_X, q.y, Z + q.z + (k ? 0.24 : 0.5)); };
 
+// Urcă treptele din `drum`; întoarce cronologia, ca să se poată lega ceva de sfârșit.
+export function suie(urs, drum) {
+  const t = gsap.timeline();
+  if (drum.length) { gsap.to(urs.rotation, { y: Math.PI, duration: 0.2 }); brate(urs, 2.3); }
+  drum.forEach((n) => { const p = peLoc(n); t.to(urs.position, { x: p.x, y: p.y + 0.07, z: n > TREPTE ? p.z + 0.5 : p.z, duration: 0.34, ease: 'power1.inOut', onStart: () => { gsap.fromTo(urs.picioare[n % 2].rotation, { x: -0.9 }, { x: 0, duration: 0.34 }); } }).to(urs.position, { y: p.y, z: p.z, duration: 0.12, onComplete: () => sunet.lemn() }); });
+  return t;
+}
+const brate = (urs, z) => urs.brate.forEach((b, i) => gsap.to(b.rotation, { z: (i ? 1 : -1) * z, duration: 0.2 }));
 const treptele = (A, urs) => (gata) => {
   const { L, scena } = A, B = banc(A, { tavan: 3.4, sus: 0.3, perete: Z + 2.9, aproape: 150, rezerva: 150 }), puse = [];
   let k = 0;
@@ -21,7 +29,7 @@ const treptele = (A, urs) => (gata) => {
   // O grămadă din care se ia mereu cea de deasupra.
   const gramada = [[0, 0], [0.16, 0], [0.32, 0], [0.08, 0.13], [0.24, 0.13], [0.16, 0.26]].map(([z, y], i) => { const o = B.vino(grup(treapta(S.galben), prinde(1.7, 0.5, 0.4, [0, 0, 0])), X + 1.15, 0.07 + y, Z + 2.5 + z, i, 1); return Object.assign(o, { fel: 'treapta' }); });
   const cere = (nou = true) => { locuri.forEach((o) => { o.visible = !o.plin; }); A.cere('trepte', 'creste-trepte', nou); };
-  const bratele = (z) => urs.brate.forEach((b, i) => gsap.to(b.rotation, { z: (i ? 1 : -1) * z, duration: 0.2 }));
+  const bratele = (z) => brate(urs, z);
   // Se întinde după treapta prea sus, nu ajunge și se lasă la loc.
   function intinde() {
     bratele(2.9);
@@ -30,9 +38,7 @@ const treptele = (A, urs) => (gata) => {
     gsap.delayedCall(1.2, () => { bratele(k ? 2.3 : 0.35); cere(false); });
   }
   function merge() {
-    const drum = urca(puse, k), t = gsap.timeline();
-    if (drum.length) { gsap.to(urs.rotation, { y: Math.PI, duration: 0.2 }); bratele(2.3); }
-    drum.forEach((n) => { const p = peLoc(n); t.to(urs.position, { y: p.y + 0.07, z: n > TREPTE ? p.z + 0.5 : p.z, duration: 0.34, ease: 'power1.inOut', onStart: () => { gsap.fromTo(urs.picioare[n % 2].rotation, { x: -0.9 }, { x: 0, duration: 0.34 }); } }).to(urs.position, { y: p.y, z: p.z, duration: 0.12, onComplete: () => sunet.lemn() }); });
+    const drum = urca(puse, k), t = suie(urs, drum);
     t.call(() => {
       if (drum.length) k = drum.at(-1);
       if (k > TREPTE) { sus(); return; }

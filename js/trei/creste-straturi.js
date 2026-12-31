@@ -120,6 +120,6 @@ export function gataPana(n) {
   if (n > 2) g.add(circuitulGata(forma, ordineaPompei(progres.tinut('creste')?.prin)), placaGarajului());
   if (n > 3) g.add(g.garaj = garajulGata(n > 4));
   if (n > 5) g.add(masinaParcata());
-  if (n > 6) g.add(g.copac = casaInCopac(ordineaCopacilor(progres.tinut('creste')?.copaci), n > 7 && trepteleBune(progres.tinut('creste')?.trepte)));
+  if (n > 6) g.add(g.copac = casaInCopac(ordineaCopacilor(progres.tinut('creste')?.copaci), n > 7 && trepteleBune(progres.tinut('creste')?.trepte), n > 8));
   return g;
 }

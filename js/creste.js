@@ -1,5 +1,5 @@
 // „Casa mea crește”, fără DOM: ce se adaugă lângă casa gata. Întâi piscina: formele, locul ei, apa.
-export const RUNDE = 8;
+export const RUNDE = 9;
 
 // ---- piscina ---- `GOL`: dreptunghiul scos din iarbă, unde e groapa; `ADANC`: cât de adâncă e.
 export const GOL = { x: -14.5, z: 2.4, l: 7.6, a: 5.4 }, ADANC = 1.15;
@@ -130,3 +130,9 @@ export const treaptaBuna = (de) => Math.min(TREPTE, de + AJUNGE_URS);
 export const trepteleBune = (l) => (Array.isArray(l) && l.every((k) => Number.isInteger(k) && k > 0 && k <= TREPTE) && urca(l).at(-1) === TREPTE + 1 ? l : [2, 4, 6]);
 // ---- balustrada ---- Locurile din față, de la stânga: în dreptul scării trebuie să rămână liber.
 export const LOCURI_GARD = [{ x: SCARA_C.x, bun: false }, { x: 0.12, bun: true }, { x: 1.58, bun: true }], L_GARD = 1.42;
+
+// ---- scripetele ---- `SUS_COS`: cât urcă coșul, în metri. Cu două roți, efortul e pe jumătate, iar frânghia trasă, dublă.
+export const SUS_COS = 2.5, GREUTATI = { gustare: 1, lada: 2 }, TRAGE_ATINS = 0.7, ABIA = 0.22;
+export const poateRidica = (ce, roti) => GREUTATI[ce] / roti <= 1;
+export const urcaCosul = (franghie, roti) => Math.min(SUS_COS, franghie / roti);
+export const catTragi = (roti) => SUS_COS * roti;

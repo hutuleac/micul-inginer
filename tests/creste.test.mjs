@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { FORME, GOL, UNGHIURI, raza, laGol, incape, formaBuna, nivelul, cumE, FUNDUL, DUNGA, LUCRURI, alegeLucruri, PE_APA, PE_FUND, jucariile, urmareApa, locFrunza, FRUNZE, LOC_URS, ordineaPompei, GARAJ, GARAJE, MASINA, probaGaraj, opreste, USA_G, peSina, panoul, urmareUsa, PARCARE, cumParcheaza, vitezaParcare, pauzaBip, cateLiniute, LINIUTE, COPAC_B, COPACI, probaCopac, ordineaCopacilor, xCopac, mijlocCopaci, PODEA, STRAMB, ridicaCapat, mingeaPePodea, TREPTE, urca, treaptaBuna, trepteleBune, locTreapta, LOCURI_GARD, L_GARD, SCARA_C } from '../js/creste.js';
+import { FORME, GOL, UNGHIURI, raza, laGol, incape, formaBuna, nivelul, cumE, FUNDUL, DUNGA, LUCRURI, alegeLucruri, PE_APA, PE_FUND, jucariile, urmareApa, locFrunza, FRUNZE, LOC_URS, ordineaPompei, GARAJ, GARAJE, MASINA, probaGaraj, opreste, USA_G, peSina, panoul, urmareUsa, PARCARE, cumParcheaza, vitezaParcare, pauzaBip, cateLiniute, LINIUTE, COPAC_B, COPACI, probaCopac, ordineaCopacilor, xCopac, mijlocCopaci, PODEA, STRAMB, ridicaCapat, mingeaPePodea, TREPTE, urca, treaptaBuna, trepteleBune, locTreapta, LOCURI_GARD, L_GARD, SCARA_C, SUS_COS, poateRidica, urcaCosul, catTragi } from '../js/creste.js';
 
 const aproape = (a, b, e = 0.01) => assert.ok(Math.abs(a - b) < e, `${a} ≠ ${b}`);
 
@@ -124,4 +124,9 @@ test('scara: oricum ar pune treptele, cu toate puse ajunge sus; cele mai puține
 test('balustrada: locul scării e singurul greșit, iar panourile încap pe podea', () => {
   assert.deepEqual(LOCURI_GARD.filter((q) => !q.bun).map((q) => q.x), [SCARA_C.x]);
   LOCURI_GARD.forEach((q, i) => { assert.ok(Math.abs(q.x) + L_GARD / 2 <= PODEA.l / 2 + 0.02); if (i) assert.ok(q.x - LOCURI_GARD[i - 1].x >= L_GARD); });
+});
+
+test('scripetele: lada cere două roți, iar atunci frânghia trasă e dublă', () => {
+  assert.ok(poateRidica('gustare', 1)); assert.ok(!poateRidica('lada', 1)); assert.ok(poateRidica('lada', 2));
+  assert.equal(urcaCosul(1, 1), 1); assert.equal(urcaCosul(1, 2), 0.5); assert.equal(catTragi(2), 2 * catTragi(1)); assert.equal(urcaCosul(catTragi(2), 2), SUS_COS); assert.equal(urcaCosul(99, 1), SUS_COS);
 });

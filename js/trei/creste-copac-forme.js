@@ -13,8 +13,8 @@ export function creanga(a, b, r1, r2, m = S.trunchi, laturi = 10) {
   return o;
 }
 const smoc = (r, m, loc) => corp(new T.IcosahedronGeometry(r, 3), m, loc);
-// De unde se agață ursul, față de jos; `scripete`: unde se prinde scripetele, pe creanga din stânga a copacului bun.
-export const AGAT = { bun: [-1.9, 4.3, 0.55], uscat: [-1.75, 3.45, 0.5], subtire: [0, 3.2, 0.12] }, SCRIPETE = [-3, 4.66, 0.75];
+// De unde se agață ursul, față de jos.
+export const AGAT = { bun: [-1.9, 4.3, 0.55], uscat: [-1.75, 3.45, 0.5], subtire: [0, 3.2, 0.12] };
 
 function bunul() {
   const { r, h } = COPACI.bun;
@@ -95,12 +95,38 @@ export const Z_GARD = PODEA.z + PODEA.a / 2 - 0.07;
 // Laturile și spatele: le pune ursul.
 export const LATURI = [[PODEA.l - 0.1, 0, PODEA.z - PODEA.a / 2 + 0.07, 0], [PODEA.a - 0.2, -PODEA.l / 2 + 0.07, PODEA.z, Math.PI / 2], [PODEA.a - 0.2, PODEA.l / 2 - 0.07, PODEA.z, Math.PI / 2]];
 export const latura = ([l, x, z, u]) => { const o = gardut(l); o.position.set(x, 0, z); o.rotation.y = u; return o; };
+// ---- scripetele ---- Atârnă de creanga din stânga a copacului bun. Originea e la copac, jos.
+const F = { x: -3.3, y: 4.35, z: 1.35, r: 0.2 }, COS = { x: -3.05, carlig: 1.12 };
+export const MANER = [-4.1, 2.05, 2.1];
+export const roata = () => { const o = topeste(grup(corp(new T.TorusGeometry(0.2, 0.06, 10, 28), S.rosu), cilindru(0.18, 0.06, S.toc, [0, 0, 0], 'z', 0.18, 24), sir(3, (i) => cutie(0.36, 0.05, 0.08, S.rosu, [0, 0, 0], [0, 0, (i * Math.PI) / 3])), cilindru(0.05, 0.2, S.negru, [0, 0, 0], 'z', 0.05, 12))); return o; };
+const cosul = () => { const l = 0.84, a = 0.7, h = 0.42, z = a / 2; return topeste(grup(cutie(l, 0.06, a, S.scandura2, [0, 0.03, 0]), [0.14, 0.27, 0.4].map((y, i) => [[-1, 1].map((k) => [cutie(l + 0.04, 0.1, 0.05, i % 2 ? S.scandura2 : S.scandura, [0, y, k * z]), cutie(0.05, 0.1, a, i % 2 ? S.scandura2 : S.scandura, [(k * l) / 2, y, 0])])]), [-1, 1].map((k) => [-1, 1].map((j) => creanga([(k * l) / 2, h, j * z], [0, COS.carlig - 0.06, 0], 0.018, 0.018, S.sac, 6))), corp(new T.TorusGeometry(0.07, 0.025, 8, 16), S.tabla, [0, COS.carlig, 0]))); };
+// `pune(h, r, tras)`: coșul la înălțimea `h`, `r` metri de frânghie trecuți peste roți, mânerul tras în jos cu `tras`.
+export function scripetele() {
+  const w1 = roata(), w2 = roata(), cos = grup(cosul(), w2), fir = sir(3, () => cilindru(0.032, 1, S.sac, [0, 0, 0], 'y', 0.032, 7)), maner = grup(topeste(grup(corp(new T.TorusGeometry(0.21, 0.06, 10, 26), S.portocaliu, [0, -0.2, 0]), cilindru(0.07, 0.14, S.sac, [0, 0.05, 0], 'y', 0.05, 10))));
+  const g = grup(topeste(grup(creanga([-3.12, 4.7, 0.6], [-3.12, 4.72, 1.62], 0.075, 0.07, S.trunchi), creanga([F.x, 4.7, F.z], [F.x, F.y, F.z], 0.035, 0.035, S.tabla, 8), cutie(0.7, 0.09, 0.09, S.scandura2, [-3.07, 4.67, F.z]))), w1, cos, fir, maner);
+  w1.position.set(F.x, F.y, F.z); w2.position.y = COS.carlig + 0.25; w2.visible = false;
+  const intre = (o, a, b) => { const d = b.clone().sub(a); o.position.copy(a).addScaledVector(d, 0.5); o.scale.set(1, d.length(), 1); o.quaternion.setFromUnitVectors(SUS, d.normalize()); };
+  return Object.assign(g, { cos, maner, w2, carlig: () => V(COS.x, cos.position.y + COS.carlig + 0.25, F.z), pune(h, r, tras) {
+    const doua = w2.visible, y = h + COS.carlig;
+    cos.position.set(COS.x, h, F.z); maner.position.set(MANER[0], MANER[1] - tras, MANER[2]);
+    w1.rotation.z = r / F.r; w2.rotation.z = -r / 2 / F.r;
+    fir[1].visible = doua;
+    if (doua) { intre(fir[0], V(COS.x + F.r, y + 0.25, F.z), V(-2.85, 4.62, F.z)); intre(fir[1], V(COS.x - F.r, y + 0.25, F.z), V(F.x + F.r, F.y, F.z)); } else intre(fir[0], V(COS.x, y, F.z), V(F.x + F.r, F.y, F.z));
+    intre(fir[2], V(F.x - F.r, F.y, F.z), maner.position.clone().add(V(0, 0.1, 0)));
+  } });
+}
+const mic = (r, m, x, y, z) => corp(new T.SphereGeometry(r, 14, 10), m, [x, y, z]);
+export const gustarea = () => topeste(grup(cutie(0.6, 0.05, 0.46, S.usa2, [0, 0.03, 0]), [[-0.17, -0.08], [0.02, 0.1], [-0.12, 0.13]].map(([x, z]) => [mic(0.1, S.rosu, x, 0.15, z), cilindru(0.012, 0.07, S.trunchi, [x, 0.27, z], 'y', 0.012, 6)]), [0, 1, 2].map((i) => cutie(0.26, 0.055, 0.24, [S.scandura, S.frunze2, S.scandura][i], [0.16, 0.085 + i * 0.058, -0.06])), cilindru(0.055, 0.24, S.portocaliu, [0.18, 0.17, 0.15], 'y', 0.055, 14), cilindru(0.01, 0.14, S.toc, [0.18, 0.34, 0.15], 'y', 0.01, 6)));
+export const ladaJucarii = () => topeste(grup(cutie(0.72, 0.42, 0.56, S.usa2, [0, 0.21, 0]), [-0.26, 0.26].map((x) => cutie(0.07, 0.44, 0.58, S.galben, [x, 0.21, 0])), cutie(0.15, 0.13, 0.04, S.galben, [0, 0.28, 0.29]), cutie(0.22, 0.22, 0.22, S.rosu, [-0.2, 0.5, 0.05], [0, 0.5, 0.15]), cutie(0.2, 0.2, 0.2, S.frunze2, [0.05, 0.5, -0.1], [0.1, 0.2, 0]), corp(new T.CylinderGeometry(0, 0.13, 0.28, 16), S.portocaliu, [0.05, 0.54, 0.16]), mic(0.14, S.galben, 0.23, 0.52, 0.04)));
+// Unde rămân sus gustarea și lada, față de podea.
+export const LOC_SUS = { gustare: [0.35, 0, 1.3], lada: [-0.98, 0, -0.42] };
 // Tot ce e gata după runda 7: copacii, podeaua dreaptă, proptelele, căsuța și mingea; cu `trepte`, și ce s-a pus la runda 8.
-export function casaInCopac(ordine, trepte) {
+export function casaInCopac(ordine, trepte, cuScripete) {
   const g = copacii(ordine), sus = grup(podeaua(), casuta(), mingea()), [, cas, m] = sus.children, p = grup(proptele());
   sus.position.set(COPAC_B.x, PODEA.y, COPAC_B.z); p.position.set(COPAC_B.x, 0, COPAC_B.z);
   cas.position.set(CASUTA.x, 0, CASUTA.z); m.position.set(-1.9, 0.21, -0.5);
   if (trepte) { p.add(scaraGata(trepte)); sus.add(topeste(grup(LATURI.map(latura), LOCURI_GARD.filter((q) => q.bun).map((q) => latura([L_GARD, q.x, Z_GARD, 0]))))); }
+  if (cuScripete) { const s = scripetele(), a = gustarea(), b = ladaJucarii(); s.w2.visible = true; s.pune(0, 0, 0); a.position.set(...LOC_SUS.gustare); b.position.set(...LOC_SUS.lada); p.add(s); sus.add(a, b); }
   g.add(sus, p);
   return Object.assign(g, { sus, minge: m, casuta: cas });
 }
