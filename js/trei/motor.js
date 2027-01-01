@@ -185,7 +185,7 @@ export function porneste(svg, panza, { voce, gata, runda }) {
     if (M.stare === 'demaror') { sunet.bucla('demaror', 0.35 + 0.3 * Math.sin(timpul * 21)); }
     // La limită, motorul ține tonul cel mai înalt; că de acolo nu se mai poate, arată turometrul.
     laRosu = M.taie ? 0.25 : Math.max(0, laRosu - s);
-    if (M.stare === 'pornit') sunet.motorul(laRosu ? 1 : Math.max(0, Math.min(1, (M.n - 700) / (LIMITA - 700))));
+    if (M.stare === 'pornit') sunet.bucla('motor', laRosu ? 1 : Math.max(0, Math.min(1, (M.n - 700) / (LIMITA - 700))));
     if (M.turbo > 0.12) sunet.bucla('aspira', M.gaze * 1.4);
     if (cuFrana) {
       const iute = R.v / LIMITA;

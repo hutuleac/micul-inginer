@@ -109,7 +109,7 @@ export function scanteile(J) {
         const de = Math.floor((mana.u + AVANS) / 180), la = Math.floor((mana.u + iute * s + AVANS) / 180);
         if (la !== de && iute < 900) { const i = laOprire(la).plin; sunet.ton([523, 784, 659, 1047][i]); if (iute < 420) sunet.poc(); scapara(i); }
         mana.u += iute * s;
-        sunet.motorul(Math.max(0, (iute - 420) / 6000));
+        sunet.bucla('motor', Math.max(0, (iute - 420) / 6000));
         if (iute > peEcran(RALANTI)) { mana.gata = true; zone.forEach((z) => z.activa(false)); J.preia(mana.u); M.laRalanti(); sunet.vruum(); J.bord.start = J.bord.gaz = 1; J.dupa(1.2, J.reuseste); }
       }
       const merge = mana.gata ? 0.15 + 0.85 * (M.n / LIMITA) : curge > 0.05 ? curge * 0.6 : 0;

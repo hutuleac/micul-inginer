@@ -210,7 +210,8 @@ function susur() {
 
 // Sunete care țin cât se mișcă ceva. `volum`, `surse`: varianta din calcule, până se încarcă; `inreg`, `ritm`: volumul înregistrării și cât i se schimbă viteza. Se sting singure dacă nu mai primesc viteză (0…1).
 const BUCLE = {
-  motor: { surse: [['sawtooth', 48, 130], ['sawtooth', 73, 197]], filtru: 'lowpass', taie: 750, volum: 0.09, inreg: 0.09, ritm: [0.75, 2] },
+  // `tare`: și la ralanti motorul se aude aproape cât demarorul, altfel pare că s-a stins.
+  motor: { surse: [['sawtooth', 48, 130], ['sawtooth', 73, 197]], filtru: 'lowpass', taie: 750, volum: 0.09, inreg: 0.09, ritm: [0.75, 2], tare: [1.5, 2.1] },
   // Liftul: motor electric în perete, moale, la fel la urcat și la coborât.
   lift: { surse: [['sine', 96, 150], ['triangle', 192, 300]], filtru: 'lowpass', taie: 700, volum: 0.09, inreg: 0.45, ritm: [1, 1] },
   electric: { surse: [['sine', 180, 720], ['triangle', 362, 1452]], filtru: 'lowpass', taie: 2600, volum: 0.05, inreg: 0.25, ritm: [0.8, 1.4] },
@@ -233,8 +234,7 @@ function inregistrata(buffer) {
 }
 
 // `ton`: același motor, mai gros (camion) sau mai subțire.
-// `tare`: cât din volumul buclei; de obicei crește cu viteza.
-export function bucla(fel, viteza, ton = 1, tare = Math.min(1, 0.35 + viteza)) {
+export function bucla(fel, viteza, ton = 1) {
   if (ctx?.state !== 'running') return;
   const b = BUCLE[fel], t = ctx.currentTime;
   if (!pornite.has(fel)) {
@@ -253,12 +253,9 @@ export function bucla(fel, viteza, ton = 1, tare = Math.min(1, 0.35 + viteza)) {
   if (areMostra) { if (b.ritm) surse[0].playbackRate.setTargetAtTime((b.ritm[0] + (b.ritm[1] - b.ritm[0]) * viteza) * ton, t, 0.05); }
   else b.surse?.forEach(([, jos, sus], i) => surse[i].frequency.setTargetAtTime((jos + (sus - jos) * viteza) * ton, t, 0.05));
   vol.gain.cancelScheduledValues(t);
-  vol.gain.setTargetAtTime((areMostra ? b.inreg : b.volum) * tare, t, 0.04);
+  vol.gain.setTargetAtTime((areMostra && b.tare ? b.inreg * (b.tare[0] + (b.tare[1] - b.tare[0]) * viteza) : (areMostra ? b.inreg : b.volum) * Math.min(1, 0.35 + viteza)), t, 0.04);
   vol.gain.setTargetAtTime(0, t + 0.12, 0.08);
 }
-
-// Motorul pornit, acolo unde el e jocul: și la ralanti se aude aproape cât demarorul, altfel pare că s-a stins.
-export const motorul = (viteza, ton) => bucla('motor', viteza, ton, 1.5 + 0.6 * viteza);
 
 export function opresteTot() {
   for (const una of seAud) stinge(una, ctx.currentTime, 0.15);
