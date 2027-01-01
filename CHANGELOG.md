@@ -2,6 +2,16 @@
 
 Ce s-a schimbat în joc, cu cele mai noi sus. Între paranteze e commitul, pentru detalii: `git show <cod>`.
 
+## 1 ianuarie 2027
+
+### Acasă: o hartă, cu patru locuri
+- Toate jocurile stau acum în patru locuri: Atelier, Drumuri, Construim și Numere. Ursul merge cu mașina până la cel atins, apoi se deschid jocurile lui.
+- Fiecare loc are o gazdă: vulpea mecanic, iepurele de la trecere, castorul constructor și bufnița cu numărătoarea. Pe rând, și la atingere, li se întâmplă câte ceva: vulpea se stropește cu ulei, castorului îi cade casca pe ochi, iepurele suflă prea tare în fluier, bufnița amețește.
+- Pe hartă se mișcă macaraua, liftul, semaforul și un nor. Ursul claxonează când e atins și poartă ce s-a ales în jocuri.
+- Cardul galben de jos continuă ultimul joc, dintr-o atingere.
+- Seara, de la 19 la 7, harta și locurile se întunecă, iar geamurile se aprind.
+- „De la zero” și ecranul complet stau acasă după un buton mic, pentru părinte.
+
 ## 31 decembrie 2026
 
 ### Joc nou: „Casa mea crește”

@@ -16,12 +16,12 @@ svg { display: block; }
 /* Butoanele: mereu în stânga jos. Cât se joacă, strânse într-unul singur (#meniu), cu celelalte deasupra lui;
    pe ecranul de acasă și la alegerea rundei, pe un rând. `--col` și `--rand`: al câtelea loc, de la colț. */
 body { --m: min(72px, 6.4vw, 11vh); --jos: calc(max(8px, env(safe-area-inset-bottom)) + 1vh); --stanga: calc(12px + env(safe-area-inset-left)); }
-#meniu, #repeta, #ajutor, #runde, #inapoi, #sari, #acasa, #reset, #ecran {
+#meniu, #repeta, #ajutor, #runde, #inapoi, #sari, #acasa, #parinte, #reset, #ecran {
   --col: 0; --rand: 0;
   position: absolute; z-index: 1; width: var(--m); height: var(--m); padding: calc(var(--m) * .08); cursor: pointer;
   left: calc(var(--stanga) + var(--col) * var(--m)); bottom: calc(var(--jos) + var(--rand) * var(--m));
 }
-:is(#meniu, #repeta, #ajutor, #runde, #inapoi, #sari, #acasa, #ecran) svg { width: 100%; height: 100%; padding: 20%; border-radius: 50%; background: #fff; fill: none; stroke: #23404a; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+:is(#meniu, #repeta, #ajutor, #runde, #inapoi, #sari, #acasa, #parinte, #ecran) svg { width: 100%; height: 100%; padding: 20%; border-radius: 50%; background: #fff; fill: none; stroke: #23404a; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
 :is(#meniu, #repeta, #ajutor, #runde, #inapoi, #sari, #acasa, #ecran):active svg { transform: scale(.92); }
 #repeta svg, #runde svg { fill: #23404a; stroke-width: 2; }
 #repeta path + path, #runde .goala { fill: none; }
@@ -33,7 +33,9 @@ body { --m: min(72px, 6.4vw, 11vh); --jos: calc(max(8px, env(safe-area-inset-bot
 body { --cu-acasa: 1; --cu-reset: 1; --cu-sari: 1; }
 body:has(#acasa[hidden]) { --cu-acasa: 0; } body:has(#reset[hidden]) { --cu-reset: 0; } body:has(#sari[hidden]) { --cu-sari: 0; }
 #acasa { --col: 1; } #repeta { --col: calc(1 + var(--cu-acasa)); } #reset { --col: calc(2 + var(--cu-acasa)); } #ecran { --col: calc(2 + var(--cu-acasa) + var(--cu-reset)); }
-.la-acasa #repeta { --col: 0; } .la-acasa #reset { --col: 1; } .la-acasa #ecran { --col: 2; }
+.la-acasa #repeta { --col: 0; } .la-acasa #parinte { --col: 1; } .la-acasa #reset { --col: 2; } .la-acasa #ecran { --col: 3; }
+body:not(.la-acasa) #parinte, .la-acasa:not(.parinte) :is(#reset, #ecran) { display: none; }
+#parinte svg { opacity: .6; transform: scale(.78); } .parinte #parinte svg { opacity: 1; }
 .strans :is(#repeta, #ajutor, #runde, #inapoi, #sari, #acasa) { --col: 0; }
 .strans #repeta { --rand: 1.15; } .strans #ajutor { --rand: 2.15; } .strans #sari { --rand: 3.15; } .strans :is(#runde, #inapoi) { --rand: calc(3.15 + var(--cu-sari)); } .strans #acasa { --rand: calc(4.15 + var(--cu-sari)); }
 body:not(.strans) #meniu, .strans:not(.deschis) :is(#repeta, #ajutor, #runde, #inapoi, #sari, #acasa), .strans #ecran { display: none; }
@@ -134,7 +136,10 @@ body:has(#b-schimba) #proba { left: calc(var(--stanga) + var(--m) + 4px); bottom
 .felie { fill: none; stroke: #cfdadd; stroke-width: 8; } .felie.aici-acum { stroke: #ffb81c; } .felie.facuta { stroke: #2f9e58; }
 .stea { fill: #2f9e58; stroke: #fff; stroke-width: 5; stroke-linejoin: round; } .cat { font: 800 22px ui-rounded, "SF Pro Rounded", system-ui, sans-serif; fill: #23404a; text-anchor: middle; } .stea ~ .cat { font-size: 20px; fill: #fff; }
 .loc-garaj { stroke: transparent; stroke-width: 7; } .aleasa .loc-garaj { stroke: #ffb81c; } .bifa circle { fill: #2f9e58; stroke: #fff; stroke-width: 5; } .bifa path { fill: none; stroke: #fff; stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; }
-#libere { fill: #fff3cf; } .card-umbra { fill: #23404a; fill-opacity: .16; } .card-nume { font: 700 16.5px ui-rounded, "SF Pro Rounded", system-ui, sans-serif; fill: #23404a; text-anchor: middle; pointer-events: none; }
+.loc-nume { font: 800 52px ui-rounded, "SF Pro Rounded", system-ui, sans-serif; fill: #23404a; text-anchor: middle; } .loc-nume.seara { fill: #fff; } .gazda { cursor: pointer; }
+.loc-harta, .continua, #ursul { cursor: pointer; } .placuta > rect { fill: #fff; stroke: #23404a; stroke-width: 4; } .placuta .card-nume { font-size: 20px; }
+.continua > rect { fill: #ffd75e; stroke: #23404a; stroke-width: 4; } .mac-fier { fill: none; stroke: #e0a21a; stroke-width: 5; stroke-linecap: round; }
+.card-umbra { fill: #23404a; fill-opacity: .16; } .card-nume { font: 700 16.5px ui-rounded, "SF Pro Rounded", system-ui, sans-serif; fill: #23404a; text-anchor: middle; pointer-events: none; }
 .cheie { stroke: #7b8a90; stroke-width: 15; stroke-linecap: round; } .cheie-cap { fill: none; stroke: #7b8a90; stroke-width: 11; }
 
 /* „Proba pe rampă” */

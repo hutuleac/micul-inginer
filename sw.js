@@ -1,9 +1,19 @@
 // Jocul fără internet: pornește mereu din ce s-a salvat. La o publicare nouă, versiunea ei se descarcă
 // în fundal și intră la următoarea deschidere, întreagă: fișiere vechi și noi nu se amestecă.
 // VERSIUNE și FISIERE le scrie tools/offline.mjs; testele pică dacă rămân în urmă.
-const VERSIUNE = '6b62f17001f4';
+const VERSIUNE = '7a785d5abe33';
 const FISIERE = [
   './',
+  'acasa/bufnita-haios.webp',
+  'acasa/bufnita.webp',
+  'acasa/castor-haios.webp',
+  'acasa/castor.webp',
+  'acasa/iepure-haios.webp',
+  'acasa/iepure.webp',
+  'acasa/seara.webp',
+  'acasa/vulpe-haios.webp',
+  'acasa/vulpe.webp',
+  'acasa/zi.webp',
   'audio/replici.json',
   'icons/icon-180.png',
   'icons/icon-192.png',
@@ -60,6 +70,7 @@ const FISIERE = [
   'js/forme.js',
   'js/garaj.js',
   'js/glas.js',
+  'js/harta.js',
   'js/incarcate.js',
   'js/indiciu.js',
   'js/intersectie.js',

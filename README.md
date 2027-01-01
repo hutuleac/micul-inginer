@@ -52,12 +52,12 @@ Copilul alege, apoi vede ce urmează. Roțile pătrate chiar se rostogolesc ca n
 
 ## Ecranul de acasă
 
-<img src="docs/img/acasa.jpg" width="760" alt="Ecranul de acasă: jocurile se aleg după desen">
+<img src="docs/img/acasa.jpg" width="760" alt="Ecranul de acasă: o hartă cu patru locuri și gazdele lor">
 
 <details>
 <summary>Pentru părinți: runde, butoane, progres</summary>
 
-Jocurile se aleg din ecranul de acasă, după desen; cele libere stau sus, într-un rând al lor, iar jos sunt două dosare: „Construim” (șantierul, casa și curtea ei, blocul, ferma, atelierul și „Blocul meu”) și „Numere” (adunat și scăzut). Cele mai multe au 16 runde, tot mai grele; „Ce roți punem?” are 12, cursele 13, continuă șirul 26, motorul 14, ferma 24, casa, blocul și robotul 20, șantierul 9, „Casa mea crește” 12, „Din plat în 3D” 17, iar drumul 32; „Desfă motorul” are câte 15–16 pentru fiecare dintre cele trei mașini. Jocurile libere nu au runde: ce construiește copilul rămâne salvat. În joc, butoanele stau sub unul singur, care le deschide. Butonul cu buline arată toate rundele și oricare se poate alege; săgeata face un pas înapoi, iar căsuța duce acasă. Butonul » sare peste o rundă, iar „?” explică și arată gestul; atins a doua oară, face pasul. Pentru alt copil, ține apăsat ↺ două secunde pe ecranul de acasă: toate jocurile o iau de la zero. Pe ecranul cu buline, același buton resetează doar jocul respectiv.
+Ecranul de acasă e o hartă cu patru locuri, fiecare cu gazda lui: Atelier (vulpea), Drumuri (iepurele), Construim (castorul) și Numere (bufnița). Ursul merge cu mașina până la locul atins, apoi se aleg jocurile, după desen; cele libere sunt galbene. Cardul galben de pe hartă continuă ultimul joc. Seara, de la 19 la 7, harta se întunecă. „De la zero” și ecranul complet stau acolo după butonul mic, pentru părinte. Cele mai multe au 16 runde, tot mai grele; „Ce roți punem?” are 12, cursele 13, continuă șirul 26, motorul 14, ferma 24, casa, blocul și robotul 20, șantierul 9, „Casa mea crește” 12, „Din plat în 3D” 17, iar drumul 32; „Desfă motorul” are câte 15–16 pentru fiecare dintre cele trei mașini. Jocurile libere nu au runde: ce construiește copilul rămâne salvat. În joc, butoanele stau sub unul singur, care le deschide. Butonul cu buline arată toate rundele și oricare se poate alege; săgeata face un pas înapoi, iar căsuța duce acasă. Butonul » sare peste o rundă, iar „?” explică și arată gestul; atins a doua oară, face pasul. Pentru alt copil, ține apăsat ↺ două secunde pe ecranul de acasă: toate jocurile o iau de la zero. Pe ecranul cu buline, același buton resetează doar jocul respectiv.
 
 Difuzorul mare arată din nou cerința și arată un slider de volum, care merge până la mut și ține minte alegerea.
 
@@ -130,6 +130,8 @@ Fără reclame, fără cont. Progresul se ține doar pe dispozitiv.
 Sunetele sunt CC0 sau din domeniul public; sursele sunt în [sunete/SURSE.md](sunete/SURSE.md).
 
 Mașinile 3D sunt modele CC BY 4.0, modificate, iar utilajele și mobila sunt CC0. Autorii și sursele sunt în [modele/SURSE.md](modele/SURSE.md).
+
+Peisajul de acasă și cele patru gazde (`acasa/`) sunt imagini generate cu AI, prin Picsart.
 
 Jocul 3D folosește [three.js](https://threejs.org), licență MIT.
 

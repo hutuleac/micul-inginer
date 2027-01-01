@@ -5,6 +5,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const SINGURE = ['index.html', 'stil.css', 'manifest.webmanifest'];
 const DOSARE = {
+  acasa: /\.webp$/,
   icons: /\.png$/, js: /\.js$/, lib: /\.js$/, modele: /\.(glb|webp)$/, poze: /\.webp$/,
   texturi: /\.(jpg|hdr)$/, sunete: /\.(m4a|wav)$/,
 };

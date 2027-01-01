@@ -1,4 +1,4 @@
-// Ecranul de acasă: câte un desen pentru fiecare joc. Sus, cum merg lucrurile; jos, numerele.
+// Jocurile: câte un card pentru fiecare, strânse în cele patru locuri de pe hartă, și ecranul unui loc.
 import { vehicul as masinaSemafor } from './desen-semafor.js';
 import { VEHICULE, REMORCI, DUBLE } from './vehicule.js';
 import { desenVehicul, roataSus, roataMoaleSus } from './desen-sus.js';
@@ -17,18 +17,20 @@ import { piscinaSus, TOBOGAN } from './desen-creste.js';
 import * as sunet from './sunet.js';
 
 export const REPLICI = ['acasa-cere'];
-const LAT = 176, INALT = 188, PE_RAND = 6, SUS = 240, RAND = 163, PAS = 178, MARIME = 0.8; // cardul e desenat la 176 × 188 și micșorat
-// Jocurile libere stau toate sus, într-un rând al lor: carduri late, galbene, pe un fond comun. Dedesubt, cele cu runde.
-const LIBERE = ['liber', 'masina', 'oras'], LARG = { l: 230, h: 134, y: 78, pas: 268 };
-// Jocurile de același fel stau în dosare: două carduri late, jos, care se deschid. Lățimea vine din câte jocuri are fiecare.
+const LAT = 176, INALT = 188; // cardul e desenat la 176 × 188 și mărit sau micșorat după câte sunt
+// Cele patru locuri de pe hartă (`js/harta.js`). Fiecare joc stă într-unul singur; unul nou se adaugă aici, în `jocuri`.
 export const DOSARE = {
-  construim: { nume: 'Construim', fond: '#ffd2c4', jocuri: ['utilaje', 'casa', 'creste', 'bloc', 'ferma', 'construiesc', 'blocul'] },
-  numere: { nume: 'Numere', fond: '#cfe6f7', jocuri: ['lift', 'statia', 'cate', 'scade', 'remorca', 'perechi', 'ridica'] },
+  atelier: { nume: 'Atelier', fond: '#ffe2b8', gazda: 'vulpe', jocuri: ['roti', 'rampa', 'defect', 'motor', 'desfa', 'masina'] },
+  drumuri: { nume: 'Drumuri', fond: '#cfe9b9', gazda: 'iepure', jocuri: ['drum', 'robot', 'semafor', 'curse', 'liber', 'oras'] },
+  construim: { nume: 'Construim', fond: '#ffd2c4', gazda: 'castor', jocuri: ['utilaje', 'casa', 'creste', 'bloc', 'ferma', 'forme', 'construiesc', 'blocul'] },
+  numere: { nume: 'Numere', fond: '#cfe6f7', gazda: 'bufnita', jocuri: ['lift', 'statia', 'cate', 'scade', 'remorca', 'perechi', 'ridica', 'convoi'] },
 };
 export const dosarulLui = (id) => Object.keys(DOSARE).find((d) => DOSARE[d].jocuri.includes(id));
-const JOS = { l: 1074, h: 150, y: 570, gol: 16, margine: 42 }, IN_DOSAR = { pas: 244, sus: 210, rand: 252, marime: 1.22 };
-// Ultimul rând stă pe mijloc, oricâte carduri are.
-const loc = (i, n) => ({ x: 566 + ((i % PE_RAND) - (Math.min(PE_RAND, n - Math.floor(i / PE_RAND) * PE_RAND) - 1) / 2) * PAS, y: SUS + Math.floor(i / PE_RAND) * RAND });
+// Două rânduri, sub gazdă și deasupra butoanelor, oricâte jocuri vin (până la 12). Rândul mai scurt stă pe mijloc.
+export function locInDosar(i, n) {
+  const peRand = Math.max(3, Math.ceil(n / 2)), pas = Math.min(244, 1090 / peRand), marime = Math.min(1.2, (pas - 18) / LAT), rand = Math.floor(i / peRand), pe = Math.min(peRand, n - rand * peRand);
+  return { x: 566 + ((i % peRand) - (pe - 1) / 2) * pas, y: 276 + rand * 252, l: LAT * marime, h: INALT * marime, marime };
+}
 
 const deSus = (v, scara) => `<g transform="scale(${scara})">${v.osii.flatMap((o) => (o.dubla ? [-130, -100, 100, 130] : [-100, 100]).map((y) => `<g transform="translate(${o.x} ${y})">${roataSus()}</g>`)).join('')}${desenVehicul(v, [])}</g>`;
 const cifra = (n, x, y) => `<g transform="translate(${x} ${y})"><circle class="disc" r="27"/><text class="cifra mica" dy=".35em">${n}</text></g>`;
@@ -80,36 +82,32 @@ const card = (c, x, y, marime, restul) => `<g transform="translate(${x} ${y}) sc
 const fondul = (lat, inalt, culoare) => `<rect class="card-umbra" x="${-lat / 2}" y="${-inalt / 2 + 7}" width="${lat}" height="${inalt}" rx="32"/><rect fill="${culoare}" x="${-lat / 2}" y="${-inalt / 2}" width="${lat}" height="${inalt}" rx="32"/>`;
 const cardCuRunde = (c, { x, y }, marime, stadii) => card(c, x, y, marime, `${fondul(LAT, INALT, c.fond)}<g transform="translate(0 -13) scale(.66)">${c.desen}</g><text class="card-nume" y="${INALT / 2 - 11}">${c.nume}</text>${stadii[c.id] ? `<g transform="translate(62 -70)">${inel(stadii[c.id].total, stadii[c.id])}</g>` : ''}`);
 
-// `stadii[id]` = { total, facute, acum, gata }; jocul fără runde nu are. `alege(<dosar>)` îl deschide.
-export function arataAcasa(svg, alege, stadii) {
-  const libere = LIBERE.map((id) => CARDURI.find((c) => c.id === id)), cuRunde = CARDURI.filter((c) => !LIBERE.includes(c.id) && !dosarulLui(c.id)), { l, h, y, pas } = LARG;
-  svg.innerHTML = `<rect class="perete" x="-2000" y="-1500" width="5200" height="4000"/><rect id="libere" x="-2000" y="-1500" width="5200" height="1652"/>
-    ${libere.map((c, i) => card(c, 566 + (i - (libere.length - 1) / 2) * pas, y, 1, `${fondul(l, h, '#ffd75e')}<g transform="translate(0 -13) scale(.45)">${c.desen}</g><text class="card-nume" y="${h / 2 - 10}">${c.nume}</text>`)).join('')}
-    ${cuRunde.map((c, i) => cardCuRunde(c, loc(i, cuRunde.length), MARIME, stadii)).join('')}
-    ${dosarele(stadii)}`;
+// În dosar, un joc cu runde = o bucată de inel; e verde când toate rundele lui sunt jucate. Cele libere nu se numără.
+export function stadiulDosarului(dosar, stadii) {
+  const jocuri = DOSARE[dosar].jocuri.filter((id) => stadii[id]), facute = jocuri.flatMap((id, i) => (stadii[id].gata ? [i] : []));
+  return { total: jocuri.length, facute, acum: jocuri.findIndex((id) => !stadii[id].gata && stadii[id].facute.length), gata: facute.length === jocuri.length };
+}
+// Gazda unui loc are două înfățișări: liniștită și în plină năzbâtie. `y` e la tălpi.
+export const gazda = (cine, x, y, h) => `<g transform="translate(${x} ${y})"><g class="gazda" data-gazda="${cine}"><g class="leagan">${['', '-haios'].map((f) => `<image class="poza${f}" href="acasa/${cine}${f}.webp" x="${-h * 0.4125}" y="${-h}" width="${h * 0.825}" height="${h}"${f ? ' opacity="0"' : ''}/>`).join('')}</g></g></g>`;
+const SUNETE = { vulpe: 'tuse', castor: 'boing', iepure: 'sonerie', bufnita: 'hihi' };
+export function nazbatie(el, cuSunet = true) {
+  const [bun, haios] = el.querySelectorAll('image');
+  gsap.killTweensOf(el);
+  el.revine?.kill();
+  if (cuSunet) sunet[SUNETE[el.dataset.gazda]]();
+  gsap.set(bun, { opacity: 0 }); gsap.set(haios, { opacity: 1 });
+  gsap.fromTo(el, { scaleX: 1.18, scaleY: 0.82 }, { scaleX: 1, scaleY: 1, transformOrigin: '50% 100%', duration: 0.9, ease: 'elastic.out(1.1, .35)' });
+  el.revine = gsap.delayedCall(1.7, () => { gsap.set(bun, { opacity: 1 }); gsap.set(haios, { opacity: 0 }); gsap.fromTo(el, { scaleY: 0.92 }, { scaleY: 1, transformOrigin: '50% 100%', duration: 0.4, ease: 'back.out(3)' }); });
+}
+// Cele libere sunt galbene.
+export function arataDosar(svg, alege, stadii, dosar, seara = false) {
+  const { nume, fond, jocuri, gazda: cine } = DOSARE[dosar];
+  svg.innerHTML = `<rect x="-2000" y="-1500" width="5200" height="4000" fill="${fond}"/><rect x="-2000" y="-1500" width="5200" height="4000" ${seara ? 'fill="#22344a" opacity=".86"' : 'fill="#fff" opacity=".45"'}/>
+    <text class="loc-nume${seara ? ' seara' : ''}" x="566" y="92">${nume}</text>${gazda(cine, 566 - 78 - nume.length * 13, 146, 128)}
+    ${jocuri.map((id, i) => { const l = locInDosar(i, jocuri.length); return cardCuRunde(stadii[id] ? { ...DESENE[id], fond } : { ...DESENE[id], fond: '#ffd75e' }, l, l.marime, stadii); }).join('')}`;
   asculta(svg, alege);
-}
-
-function dosarele(stadii) {
-  const toate = Object.entries(DOSARE), { l, h, y, gol, margine } = JOS, pas = (l - gol * (toate.length - 1) - margine * toate.length) / toate.reduce((n, [, d]) => n + d.jocuri.length, 0);
-  let x = 566 - l / 2;
-  return toate.map(([id, { nume, fond, jocuri }]) => {
-    const lat = jocuri.length * pas + margine, mijloc = x + lat / 2, cuRunde = jocuri.filter((j) => stadii[j]);
-    x += lat + gol;
-    return card({ id, nume }, mijloc, y, 1, `${fondul(lat, h, fond)}${jocuri.map((j, i) => `<g transform="translate(${(i - (jocuri.length - 1) / 2) * pas} -8) scale(${pas / 232})">${DESENE[j].desen}</g>`).join('')}<text class="card-nume" y="${h / 2 - 11}">${nume}</text><g transform="translate(${lat / 2 - 30} ${-h / 2 + 24})">${inel(cuRunde.length, stadiulDosarului(cuRunde, stadii))}</g>`);
-  }).join('');
-}
-// În dosar, un joc cu runde = o bucată de inel; e verde când toate rundele lui sunt jucate.
-function stadiulDosarului(jocuri, stadii) {
-  const facute = jocuri.flatMap((id, i) => (stadii[id].gata ? [i] : []));
-  return { facute, acum: jocuri.findIndex((id) => !stadii[id].gata && stadii[id].facute.length), gata: facute.length === jocuri.length };
-}
-// Cele libere rămân galbene și în dosar.
-export function arataDosar(svg, alege, stadii, dosar) {
-  const { jocuri } = DOSARE[dosar], { pas, sus, rand, marime } = IN_DOSAR, n = jocuri.length, peRand = n > 6 ? 4 : 3;
-  const unde = (i) => ({ x: 566 + ((i % peRand) - (Math.min(peRand, n - Math.floor(i / peRand) * peRand) - 1) / 2) * pas, y: sus + Math.floor(i / peRand) * rand });
-  svg.innerHTML = `<rect class="perete" x="-2000" y="-1500" width="5200" height="4000"/>${jocuri.map((id, i) => cardCuRunde(stadii[id] ? DESENE[id] : { ...DESENE[id], fond: '#ffd75e' }, unde(i), marime, stadii)).join('')}`;
-  asculta(svg, alege);
+  const g = svg.querySelector('.gazda');
+  g?.addEventListener('pointerdown', () => nazbatie(g));
 }
 
 function asculta(svg, alege) {

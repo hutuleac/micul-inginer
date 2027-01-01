@@ -1,24 +1,43 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readdirSync } from 'node:fs';
-import { DESENE, DOSARE, dosarulLui, arataAcasa, arataDosar } from '../js/acasa.js';
+import { DESENE, DOSARE, dosarulLui, arataDosar, locInDosar } from '../js/acasa.js';
+import { arataAcasa, LOCURI, eSeara } from '../js/harta.js';
 
 const scene = await Promise.all(readdirSync(new URL('../js/scene/', import.meta.url)).map(async (f) => (await import(`../js/scene/${f}`)).default));
 // Remorca și roțile duble nu au fișier în js/scene: sunt făcute în js/aduna.js.
 const IDURI = [...scene.map((s) => s.id), 'remorca', 'perechi'];
 const LIBERE = ['liber', 'masina', 'construiesc', 'blocul', 'oras'];
-const stadii = Object.fromEntries(IDURI.filter((id) => !LIBERE.includes(id)).map((id) => [id, { total: 3, facute: [], acum: 0, gata: false }]));
-const carduri = (arata, ...rest) => { const svg = { innerHTML: '', querySelectorAll: () => [] }; arata(svg, () => {}, stadii, ...rest); return [...svg.innerHTML.matchAll(/data-joc="(\w+)"/g)].map((m) => m[1]); };
+const stadii = Object.fromEntries(IDURI.filter((id) => !LIBERE.includes(id)).map((id) => [id, { total: 3, facute: [], acum: null, gata: false }]));
+const ecran = (arata, ...rest) => { const svg = { innerHTML: '', querySelectorAll: () => [], querySelector: () => null }; arata(svg, ...rest); return svg.innerHTML; };
+const carduri = (html) => [...html.matchAll(/data-joc="(\w+)"/g)].map((m) => m[1]);
 
-test('fiecare joc se găsește o singură dată: acasă sau într-un dosar', () => {
-  const acasa = carduri(arataAcasa), dosare = Object.keys(DOSARE);
-  for (const d of dosare) assert.ok(acasa.includes(d), d);
-  const jocuri = [...acasa.filter((id) => !DOSARE[id]), ...dosare.flatMap((d) => carduri(arataDosar, d))];
+test('acasă sunt doar cele patru locuri, iar fiecare joc e într-unul singur', () => {
+  assert.deepEqual(carduri(ecran(arataAcasa, { stadii, ora: 12 })).sort(), ['atelier', 'construim', 'drumuri', 'numere']);
+  assert.deepEqual(Object.keys(LOCURI).sort(), Object.keys(DOSARE).sort());
+  const jocuri = Object.keys(DOSARE).flatMap((d) => carduri(ecran(arataDosar, () => {}, stadii, d)));
   assert.deepEqual(jocuri.sort(), [...IDURI].sort());
-  for (const d of dosare) assert.ok(!DESENE[d], `${d} e și joc`);
+  for (const d of Object.keys(DOSARE)) assert.ok(!DESENE[d], `${d} e și joc`);
+  assert.equal(dosarulLui('roti'), 'atelier');
+  assert.equal(dosarulLui('convoi'), 'numere');
 });
 
-test('jocurile de construit stau împreună', () => {
-  assert.deepEqual(['utilaje', 'casa', 'creste', 'bloc', 'ferma', 'construiesc', 'blocul'].map(dosarulLui), Array(7).fill('construim'));
-  assert.equal(dosarulLui('roti'), undefined);
+test('ultimul joc jucat apare acasă doar dacă există', () => {
+  assert.ok(!ecran(arataAcasa, { stadii, ora: 12 }).includes('data-continua'));
+  assert.ok(ecran(arataAcasa, { stadii, ora: 12, ultimul: 'casa' }).includes('data-continua="casa"'));
+});
+
+test('cardurile dintr-un loc încap pe ecran, deasupra butoanelor, și după ce vin jocuri noi', () => {
+  for (let n = 1; n <= 12; n++) {
+    const locuri = Array.from({ length: n }, (_, i) => locInDosar(i, n));
+    for (const [i, a] of locuri.entries()) {
+      assert.ok(a.l >= 128 && a.h >= 128, `${n}: card prea mic`);
+      assert.ok(a.x - a.l / 2 >= 10 && a.x + a.l / 2 <= 1123 && a.y - a.h / 2 >= 140 && a.y + a.h / 2 <= 655, `${n}/${i} iese din ecran`);
+      for (const b of locuri.slice(i + 1)) assert.ok(Math.abs(a.x - b.x) >= a.l + 8 || Math.abs(a.y - b.y) >= a.h + 8, `${n}/${i} se suprapune`);
+    }
+  }
+});
+
+test('seara ține de la 19 la 7', () => {
+  assert.deepEqual([0, 6, 7, 12, 18, 19, 23].map(eSeara), [true, true, false, false, false, true, true]);
 });

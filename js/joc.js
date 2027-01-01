@@ -38,7 +38,8 @@ import blocul from './scene/blocul.js';
 import oras from './scene/oras.js';
 import masina from './scene/masina.js';
 import lift from './scene/lift.js';
-import { arataAcasa, arataDosar, DOSARE, dosarulLui } from './acasa.js';
+import { arataDosar, dosarulLui } from './acasa.js';
+import { arataAcasa, eSeara } from './harta.js';
 
 progres.muta();
 
@@ -114,6 +115,7 @@ function porneste(aleasa, r, p = null) {
   if (totalul() > 1) planseaza(plansa());
   runda = r;
   progres.inceputa(cheie(), runda);
+  progres.tine('ultimul', { joc: scena.id, parte: parte?.id });
   strangeButoanele(true);
   $('proba').hidden = !PROBA;
   document.body.classList.remove('la-acasa');
@@ -205,22 +207,38 @@ function iese() {
   replici.uita();
   $('proba').hidden = $('ajutor').hidden = $('sari').hidden = true;
 }
+// Ultimul joc pornit, cu mașina lui la jocul cu garaj; null dacă nu e niciunul sau jocul nu mai există.
+function ultimul() {
+  const u = progres.tinut('ultimul'), s = SCENE.find((q) => q.id === u?.joc), p = s?.parti?.find((q) => q.id === u.parte);
+  return s && (!s.parti || p) ? { s, p } : null;
+}
+// Acasă, „de la zero” și ecranul complet stau după un buton mic, pentru părinte.
+let inchideParinte = null;
+function arataParintelui(da) {
+  clearTimeout(inchideParinte);
+  document.body.classList.toggle('parinte', da);
+  $('parinte').setAttribute('aria-expanded', da);
+  if (da) inchideParinte = setTimeout(() => arataParintelui(false), 9000);
+}
 function acasa() {
-  const venit = !!scena;
+  const venit = !!scena || peEcran === 'dosar';
   iese();
   ecranul('acasa');
   document.body.classList.add('la-acasa');
   arataReset(true);
-  arataAcasa(svg, (id) => (DOSARE[id] ? dosar(id) : intraIn(id)), toateStadiile());
+  if (venit) arataParintelui(false);
+  const u = ultimul();
+  arataAcasa(svg, { stadii: toateStadiile(), ora: new Date().getHours(), ultimul: u?.s.id, alege: dosar, continuaJocul: () => intra(u.s, progres.citeste(progres.cheia(u.s.id, u.p), (u.p ?? u.s).runde).urmatoarea, u.p) });
   if (venit) voce.spune('acasa-cere');
 }
-// Dosarele: construim, numere.
+// Un loc de pe hartă, cu jocurile lui.
 function dosar(id) {
   iese();
   document.body.classList.remove('la-acasa');
+  arataParintelui(false);
   ecranul('dosar');
   arataReset(false);
-  arataDosar(svg, intraIn, toateStadiile(), id);
+  arataDosar(svg, intraIn, toateStadiile(), id, eSeara(new Date().getHours()));
 }
 
 async function intra(aleasa, r, p) {
@@ -271,7 +289,9 @@ function arataReset(da) {
   $('reset').classList.remove('spune');
   $('reset').hidden = !da;
 }
+$('parinte').addEventListener('pointerup', () => arataParintelui(!document.body.classList.contains('parinte')));
 $('reset').addEventListener('pointerdown', () => {
+  if (document.body.classList.contains('parinte')) arataParintelui(true);
   lasaReset();
   vorbesteReset(parte ? 'Ține apăsat: mașina aceasta o ia de la zero' : scena ? 'Ține apăsat: jocul acesta o ia de la zero' : 'Ține apăsat: toate jocurile o iau de la zero');
   $('reset').classList.add('tine');
