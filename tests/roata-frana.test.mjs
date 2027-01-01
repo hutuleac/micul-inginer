@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { creeazaMotorul, creeazaRoata, RALANTI } from '../js/turatie.js';
+import { creeazaMotorul, creeazaRoata, REPEDE, ATINS, RALANTI } from '../js/turatie.js';
 import { creeazaCalitatea, TREPTE } from '../js/calitate.js';
 
 const S = 1 / 60;
@@ -38,6 +38,16 @@ test('discul se încălzește doar cât freacă; pe loc, frâna nu îl încălze
   assert.ok(varf > 0.4 && varf <= 1, String(varf));
   b.mers(4, 0, 1);
   assert.ok(b.r.cald < varf);
+});
+
+// Jucată doar cu „?” sau cu atingeri scurte, runda trebuie să se poată termina.
+test('o atingere a accelerației ajunge la viteza de frânat, iar una a frânei oprește roata', () => {
+  const b = banc();
+  b.mers(ATINS.gaz, 0.85, 0);
+  assert.ok(b.r.v > REPEDE, String(b.r.v));
+  b.mers(4, 1, 0); // și de la cea mai mare viteză
+  b.mers(ATINS.frana, 0, 0.9);
+  assert.ok(b.r.v < 60, String(b.r.v));
 });
 
 test('cu ambele pedale, frâna câștigă', () => {

@@ -6,7 +6,7 @@ import { motorul, bordul, BORD, Z } from './motor-piese.js';
 import { roata, ROATA } from './motor-roata.js';
 import { RUNDE } from './motor-runde.js';
 import { creeazaPraful } from './particule.js';
-import { creeazaMotorul, creeazaRoata, peEcran, LIMITA, RALANTI } from '../turatie.js';
+import { creeazaMotorul, creeazaRoata, peEcran, LIMITA, RALANTI, REPEDE, ATINS } from '../turatie.js';
 import { creeazaCalitatea } from '../calitate.js';
 import { apropie, arc } from '../dinamica.js';
 import { gest, punctSvg } from '../atinge.js';
@@ -16,7 +16,7 @@ import { arataMana, ascundeMana } from '../mana.js';
 import * as sunet from '../sunet.js';
 import { rundaGata } from '../sarbatoare.js';
 
-const MAI = { x: 1046, y: 640 }, DE_TURAT = 2.2, REPEDE = 3600; // câte secunde peste 3.500 rot/min; de unde roata merge destul de repede ca să se vadă frâna
+const MAI = { x: 1046, y: 640 }, DE_TURAT = 2.2; // câte secunde peste 3.500 rot/min
 const calitate = creeazaCalitatea(); // rămâne de la o rundă la alta
 // Camera: unghi în jurul motorului, înălțime, distanță și punctul privit. Mai aproape de 4, motorul trece prin bord.
 const CADRE = {
@@ -129,7 +129,7 @@ export function porneste(svg, panza, { voce, gata, runda }) {
   // ---- pedala: cât ții, cât tragi în jos ----
   const calca = (v) => { lasaFrana(); joacaFrana?.kill(); joaca?.kill(); joaca = null; tras = v; tinut = true; };
   const ridicaPiciorul = () => { if (tinut && M.turbo > 0.25) sunet.turbo(M.turbo); tinut = false; tras = null; };
-  function apasareScurta() { calca(0.9); joaca = gsap.delayedCall(E?.tap ?? 1.5, ridicaPiciorul); }
+  function apasareScurta() { calca(0.9); joaca = gsap.delayedCall(cuFrana ? ATINS.gaz : E?.tap ?? 1.5, ridicaPiciorul); }
   let y0 = 0, t0 = 0;
   gest(svg, $('#b-pedala'), {
     activ: () => stare !== 'asteapta' && J.bord.gaz > 0,
@@ -142,7 +142,7 @@ export function porneste(svg, panza, { voce, gata, runda }) {
   const calcaFrana = () => { joacaFrana?.kill(); joacaFrana = null; peFrana = true; ridicaPiciorul(); };
   const lasaFrana = () => { peFrana = false; };
   // O simplă atingere frânează cât să se vadă.
-  function franaScurta() { calcaFrana(); joacaFrana = gsap.delayedCall(1.3, lasaFrana); }
+  function franaScurta() { calcaFrana(); joacaFrana = gsap.delayedCall(ATINS.frana, lasaFrana); }
   let tf = 0;
   if (cuFrana) gest(svg, $('#b-frana'), { activ: () => stare !== 'asteapta', incepe() { tf = timpul; calcaFrana(); indiciu.atins(); }, atinge() { if (timpul - tf < 0.28) franaScurta(); else lasaFrana(); }, lasa: lasaFrana });
   // Întâi prinde viteză, apoi frânează; dacă roata s-a oprit singură, o ia de la capăt.

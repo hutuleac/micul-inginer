@@ -65,6 +65,9 @@ export function creeazaMotorul({ lin = false } = {}) {
   return m;
 }
 
+// De la ce viteză a roții se cere frâna și cât ține o simplă atingere a pedalelor (secunde): destul ca să ajungă acolo, apoi ca să oprească roata de tot.
+export const REPEDE = 3600, ATINS = { gaz: 3.5, frana: 2.8 };
+
 // Roata legată de motor printr-o cutie automată: motorul o trage după el, dar o lasă să stea când frânezi.
 // `v` = turația roții, în aceleași unități cu a motorului; `cald` = discul, 0…1.
 export function creeazaRoata(motor) {
