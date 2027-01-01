@@ -206,6 +206,9 @@ Din [FSD50K](https://zenodo.org/records/4060432), doar cele marcate CC0 de autor
 | bucla-cusut.wav | freesound.org/s/72674 · j1987 · sewing_machine.wav |
 | bucla-spalat.wav | freesound.org/s/94290 · higginsdj · WM_switch_fill_to_wash_cycle_24_96_mono.wav |
 | bucla-uscator.wav | freesound.org/s/256529 · tymorafarr · Dryer |
+| bucla-stivuitor.wav | freesound.org/s/340630 · mickyman5000 · Forklift_Engine_Start_2.wav |
+| lipici-1.m4a | freesound.org/s/119094 · domrodrig · Packing tape; quick_1-2.aif |
+| lipici-2.m4a | freesound.org/s/245200 · AlaskaRobotics · duct tape unroll 5 |
 | foarfeca-1.m4a | freesound.org/s/426819 · StarTowerStudio · scissors_cut_2.wav |
 | foarfeca-2.m4a | freesound.org/s/426826 · StarTowerStudio · scissors_cut_5.wav |
 | foarfeca-3.m4a | freesound.org/s/426826 · StarTowerStudio · scissors_cut_5.wav |

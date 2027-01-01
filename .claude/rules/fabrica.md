@@ -20,6 +20,11 @@ paths:
 | `js/trei/fabrica-cusut.js` | runda 5: ața, cusutul, întorsul la colț, gura; datele în `CUSUT` |
 | `js/trei/fabrica-spalat.js` | runda 6: ce se pune în mașină, toba învârtită, uscătorul |
 | `js/trei/fabrica-turn.js` | runda 7: turnul de sortat; cine trece îl spune `despartitura`, folosită și la test |
+| `js/trei/fabrica-umplut.js` | runda 8: cântarul, duza, buncărul; `butonul(A, stare, …)`: ținut sau atins, folosit și la 10 și 12 |
+| `js/trei/fabrica-proba.js` | runda 9: gura cusută cu acul, apoi gâsca sare pe perne |
+| `js/trei/fabrica-ambalat.js` | runda 10: cutiile, paletul, stivuitorul, camionul |
+| `js/trei/fabrica-comanda.js` | runda 11: tabloul și linia; mai multe perne deodată pe bandă |
+| `js/trei/fabrica-libera.js` | runda 12, liberă: alegerile (`PASI_LIBER`), raftul, săgeata de sfârșit |
 | `js/desen-fabrica.js` | desenele cerințelor |
 
 - **Ordinea rundelor e fixată** (progresul se ține după număr): recepția, croitul × 3, cusutul, spălatul, sortatul, umplutul, închisul, ambalatul, comanda, apoi fabrica liberă, mereu ultima.
@@ -32,6 +37,9 @@ paths:
 - **Spălatul:** penele au copii ale materialelor din `fabrica-puf.js`; colorate direct, ar rămâne murdare în toate rundele. Unde stă fiecare pană se calculează din starea mașinii, nu se simulează.
 - **Turnul:** o singură treaptă de aer din patru trece doar puful, alta la fiecare înălțime a pereților (test). Maneta nu se confirmă: rezultatul se vede singur. Runda se termină după timp, nu când se așază ultimul fulg. O pană aflată în aer când scade aerul se ia și ea de la capăt, altfel runda se blochează.
 - Culoarea sau starea dintr-o linie de timp GSAP se schimbă în `onStart`, nu când se scrie linia.
+- **Umplutul:** ținta crește cu cubul laturii (1, 2, 4 pe cântar; test), iar curgerea încetinește înainte de semn, ca degetul să aibă o secundă (test). Se judecă la 0,35 s după ce degetul s-a ridicat.
+- **Comanda** numără pernele când pleacă (`trimise`), dar tabloul se umple când ajung (`facute`): altfel copilul poate trimite una în plus cât sunt altele pe bandă. Una în plus trece prin toată linia, apoi sare din cutie.
+- **Fabrica liberă** nu are greșeli: umplutul se oprește singur. Pernele stau în `tinut('fabrica').perne` (ultimele opt, reparate cu `pernaBuna`). „?” face o pernă întreagă, apoi încheie runda.
 - Pernele și gâsca văzute de departe costă mult: `mic: true` la perne. Măsurat cu `greu.mjs fabrica 1`: cam 215.000 de triunghiuri la runda 1, 146.000 la croit.
 - Ce a croit copilul se ține în progres (`tinut('fabrica').croite`) și stă pe polița din spate la rundele următoare.
 - Proba: `handoffs/probe/jocuri/fabrica.mjs runda trage,atinge,gresit,intreaba`.

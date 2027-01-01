@@ -43,7 +43,7 @@ export const MOSTRE = {
   scrasnet: 2, pleosc: 7, fas: 3, tuse: 3, stranut: 1, tren: 6, treceTren: 2, treceMasina: 6, racheta: 1, broasca: 4, ciripit: 4,
   hihi: 1, sus: 2, jos: 7, scartie: 2, bravo: 8, lemn: 7, poc: 4, pompa: 1, mac: 4,
   vaca: 3, porc: 4, gaina: 3, iepure: 2, ragait: 3, oaie: 5,
-  foarfeca: 3, panza: 3,
+  foarfeca: 3, panza: 3, lipici: 2,
 };
 const mostre = new Map(), ultimaMostra = {}, cand = {};
 let seIncarca = false;
@@ -158,6 +158,7 @@ export const oaie = () => mostra('oaie', () => { for (let i = 0; i < 7; i++) not
 export const broasca = () => mostra('broasca', mac);
 export const foarfeca = () => mostra('foarfeca', () => suflu('bandpass', 3200, 5200, 0.2, 0.16), { rar: 0.16 });
 export const panza = () => mostra('panza', () => suflu('lowpass', 900, 300, 0.25, 0.3), { rar: 0.25 });
+export const lipici = () => mostra('lipici', () => suflu('bandpass', 2600, 1200, 0.3, 0.16), { rar: 0.25 });
 export const sus = () => mostra('sus', () => nota('sine', 500, 1500, 0.2, 0.4));
 export const jos = () => mostra('jos', () => nota('sine', 1400, 300, 0.2, 0.6));
 export const scartie = () => mostra('scartie', cioc);
@@ -231,6 +232,7 @@ const BUCLE = {
   cusut: { filtru: 'bandpass', taie: 1500, volum: 0.14, inreg: 0.42, ritm: [0.7, 1.1] },
   spalat: { filtru: 'bandpass', taie: 600, volum: 0.2, inreg: 0.45, ritm: [0.9, 1.3] },
   uscator: { filtru: 'lowpass', taie: 700, volum: 0.2, inreg: 0.4, ritm: [0.9, 1.05] },
+  stivuitor: { surse: [['sawtooth', 55, 95]], filtru: 'lowpass', taie: 700, volum: 0.07, inreg: 0.35, ritm: [0.85, 1.25] },
 };
 export const CU_BUCLA = Object.keys(BUCLE).filter((f) => BUCLE[f].inreg); // au înregistrare: sunete/bucla-<fel>.wav
 const pornite = new Map();

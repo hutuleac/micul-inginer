@@ -4,6 +4,14 @@ Ce s-a schimbat în joc, cu cele mai noi sus. Între paranteze e commitul, pentr
 
 ## 1 ianuarie 2027
 
+### Fabrica de perne: jocul e întreg, cu 12 runde
+- **Umplutul:** puful curge pe țeavă în pernă, iar acul cântarului urcă spre semnul verde. Perna mare cere de patru ori mai mult puf decât cea mică. La prea mult, puful iese pe gură afară.
+- **Proba gâștei:** copilul coase gura pernei, apoi alege pe care pernă să sară gâsca. Cea moale o lasă jos, din cea deschisă zboară penele, iar cea bună o aruncă tot mai sus.
+- **Ambalatul:** fiecare pernă merge în cutia pe măsura ei, apoi gâsca, la volanul stivuitorului, duce paletul în camion.
+- **Comanda:** un tablou arată ce perne trebuie, câte din fiecare formă, iar husele trec prin toată linia și ies perne gata.
+- **Fabrica mea, joc liber:** copilul alege forma, mărimea, pânza și umplutura (puf, pene sau vată), iar gâsca sare pe fiecare pernă altfel. Ultimele opt perne rămân pe raft.
+- Sunete reale noi: banda adezivă și stivuitorul.
+
 ### Fabrica de perne: încă trei runde
 - **Cusutul:** copilul alege ața, ține apăsat și mașina coase, iar la fiecare colț întoarce pânza. Pe ultima latură se oprește la bolduri, ca să rămână gura pe unde intră puful. Dacă o coase de tot, penele sar înapoi, iar cusătura se desface.
 - **Spălatul și uscatul:** penele murdare se văd prin geamul mașinii. Cu săpun se spală; cu vopsea ies mov, cu nămol ies maro. Copilul învârte toba cu degetul, apoi aerul cald usucă penele și le umflă.

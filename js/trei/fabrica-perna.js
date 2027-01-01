@@ -74,7 +74,7 @@ export function perna(forma, { panza: fel = 'alba', marime = 'medie', k = 1, mic
   const o = corp(g, panza(fel)), fire = LINII[forma].map((l) => snur(forma, l, 0.011, snurul(fel), mic ? 24 : 96)), miez = grup(o, fire.map((f) => f.o)), tot = grup(miez);
   tot.scale.setScalar(MARIMI[marime]);
   let plin = -1;
-  const P = Object.assign(tot, { forma, miez, get plin() { return plin; }, pune(nou) {
+  const P = Object.assign(tot, { forma, miez, pune(nou) {
     if (Math.abs(nou - plin) < 1e-4) return;
     plin = nou;
     for (let i = 0; i < n; i++) for (let j = 0; j < m; j++) loc.set(punctPerna(forma, ...la(i, j), plin), (i * m + j) * 3);
@@ -82,6 +82,8 @@ export function perna(forma, { panza: fel = 'alba', marime = 'medie', k = 1, mic
     if (forma !== 'patrata') coase(g.attributes.normal, n, m);
     fire.forEach((f) => f.pune(plin));
   } });
+  // `Object.assign` ar copia valoarea de acum, nu și schimbările ei.
+  Object.defineProperty(P, 'plin', { get: () => plin });
   P.pune(k);
   return P;
 }

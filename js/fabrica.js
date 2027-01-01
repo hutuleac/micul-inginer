@@ -1,5 +1,5 @@
 // „Fabrica de perne”, fără DOM: formele pernelor, cum se umflă, tiparele din care se croiesc.
-export const RUNDE = 7;
+export const RUNDE = 12;
 
 // ---- perna ---- `l`: latura, diametrul sau lungimea; `h`: cât e de groasă plină; `r`: raza celei cilindrice. În metri, mărimea medie.
 export const FORME = ['patrata', 'rotunda', 'cilindrica'];
@@ -142,3 +142,33 @@ export function sorteaza(aer, pereti) {
   const ultima = pereti.length, ajung = Object.keys(RIDICA).filter((f) => despartitura(f, aer, pereti) === ultima);
   return !ajung.includes('puf') ? 'slab' : ajung.length > 1 ? 'tare' : 'bun';
 }
+
+// ---- umplutul ---- Cântarul arată 1, 2 și 4: volumul crește cu cubul laturii, deci perna mare ia de patru ori cât cea mică.
+export const CANTAR = { mica: 1, medie: 2, mare: 4 }, CANTAR_PLIN = 5;
+const LARG = { jos: 0.2, sus: 0.4 };
+export const limite = (tinta) => [tinta - LARG.jos, tinta + LARG.sus];
+// Cât curge pe secundă: repede la început, apoi puțin câte puțin, ca degetul să aibă timp la semn.
+export const curgerea = (g, tinta) => (g < tinta - 0.3 ? 0.95 : 0.32);
+export const cumEUmpluta = (g, tinta) => { const [a, b] = limite(tinta); return g < a ? 'putin' : g <= b ? 'bun' : 'mult'; };
+// O atingere pune o treime; cea dinainte de semn se oprește chiar pe el.
+export const umpleAtins = (g, tinta) => (g < tinta - LARG.jos ? Math.min(tinta, g + Math.max(0.5, tinta / 3)) : g + 0.5);
+
+// ---- proba ---- Gâsca sare pe pernă: doar cea plină și cusută o aruncă în sus.
+export const DE_PROBAT = ['moale', 'deschisa', 'buna'];
+// ---- cutiile ---- Fiecare mărime are cutia ei: prea mică, perna nu intră; prea mare, se plimbă prin ea.
+const ORDINE = Object.keys(MARIMI);
+export const inCutie = (perna, cutia) => { const d = ORDINE.indexOf(cutia) - ORDINE.indexOf(perna); return d < 0 ? 'mica' : d > 0 ? 'mare' : 'bun'; };
+// Stivuitorul: furca trebuie să treacă de podeaua camionului. Ridicatul, în secunde de buton apăsat.
+export const PODEA = 1.05, SUS_FURCA = 1.25, RIDICAT = 2.6, RIDICAT_ATINS = 0.9;
+
+// ---- comanda ---- Câte perne din fiecare formă: întâi trei, din două forme, apoi șase, din toate.
+export function comanda(nr, amesteca) { const f = amesteca(FORME), n = nr ? [3, 2, 1] : [2, 1, 0]; return Object.fromEntries(f.map((x, i) => [x, n[i]])); }
+export const maiTrebuie = (com, facute, forma) => (facute[forma] ?? 0) < com[forma];
+export const comandaGata = (com, facute) => FORME.every((f) => !maiTrebuie(com, facute, f));
+
+// ---- fabrica mea ---- Ce se alege, pe rând. Umplutura schimbă cât de sus sare gâsca: vata e cea mai țeapănă, puful cel mai moale.
+export const UMPLUTURI = ['puf', 'pene', 'vata'], PASI_LIBER = ['forma', 'marimea', 'desenul', 'umplutura'], PE_RAFT = 8;
+export const SALT = { puf: { sus: 1.15, ori: 2, ritm: 0.5 }, pene: { sus: 0.8, ori: 3, ritm: 0.36 }, vata: { sus: 1.5, ori: 4, ritm: 0.4 } };
+export const umpluturaBuna = bun(UMPLUTURI, 'puf');
+export const pernaBuna = (p) => ({ forma: formaBuna(p?.forma), marime: marimeaBuna(p?.marime), panza: panzaBuna(p?.panza), umplutura: umpluturaBuna(p?.umplutura) });
+export const peRaft = (lista, noua) => [...(Array.isArray(lista) ? lista : []), noua].map(pernaBuna).slice(-PE_RAFT);

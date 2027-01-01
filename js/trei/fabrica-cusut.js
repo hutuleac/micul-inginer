@@ -53,6 +53,11 @@ function husa(m) {
   gsap.to(semn, { opacity: 0.35, duration: 0.6, repeat: -1, yoyo: true });
   return Object.assign(grup(jos, sus, linie, banda, ace), { banda, ace });
 }
+// Gura rămasă deschisă pe marginea din față a pernei pătrate; `pune(k, l)`: cât e de plină perna și cât din gură mai e deschis, de la dreapta.
+export function gura(fel) {
+  const G = grup(corp(new T.SphereGeometry(1, 24, 12), H.intuneric), inel(1, 0.07, panza(fel)));
+  return Object.assign(G, { pune(k, l = 1) { G.visible = l > 0.02; G.position.set(0.3 * (1 - l), 0.014 + 0.25 * k, L / 2 - 0.05); G.scale.set(Math.max(0.01, 0.3 * l), 0.02 + 0.16 * k * Math.sqrt(l), 0.045); } });
+}
 // Săgeata rotundă de pe pânză: încotro se întoarce.
 function intoarcere() {
   const m = new T.MeshBasicMaterial({ color: '#ffb300' }), n = 16, p = sir(n + 1, (i) => { const u = 2.75 - (i / n) * 1.5 + Math.PI / 2; return [Math.cos(u) * 0.95, 0, Math.sin(u) * 0.95]; }), o = grup(teava(p, 0.035, m, 40, 8));
@@ -171,13 +176,12 @@ export function cusutul(A) {
 
   function gataHusa() {
     // Husa se întoarce pe față, cu gura spre noi: se vede că e goală și deschisă.
-    const p = perna('patrata', { panza: fel, k: 0.03 }), u = { k: 0.03 }, gura = corp(new T.SphereGeometry(1, 24, 12), H.intuneric), buza = inel(1, 0.07, panza(fel)), G = grup(gura, buza);
-    G.position.set(0, 0.03, L / 2 - 0.05); G.scale.set(0.3, 0.02, 0.045); p.add(G);
+    const p = perna('patrata', { panza: fel, k: 0.03 }), u = { k: 0.03 }, G = gura(fel); p.add(G);
     A.priveste(...VEDE, 0.9); gsap.killTweensOf(semn);
     gsap.timeline().to(C.position, { x: -0.95, y: MASA + 0.9, z: 0.95, duration: 0.7, ease: 'sine.inOut' }).to(C.rotation, { z: '+=3.14', duration: 0.5, ease: 'sine.in' }, 0.35)
       .call(() => { C.visible = false; p.position.set(-0.95, MASA + 0.9, 0.95); scena.add(p); sunet.panza(); })
       .to(p.position, { y: MASA + 0.01, duration: 0.45, ease: 'bounce.out' })
-      .to(u, { k: 0.5, duration: 0.5, ease: 'back.out(1.5)', onStart: sunet.aer, onUpdate: () => { p.pune(u.k); G.position.y = 0.014 + 0.25 * u.k; G.scale.y = 0.02 + 0.16 * u.k; } })
+      .to(u, { k: 0.5, duration: 0.5, ease: 'back.out(1.5)', onStart: sunet.aer, onUpdate: () => { p.pune(u.k); G.pune(u.k); } })
       .call(() => { gazda.sare(2); progres.tine('fabrica', { ...tinut(), cusuta: { panza: fel, ata: W.ata } }); A.bravo('fabrica-cusuta', 2.8); });
   }
   const J = insira(A, [alegeAta, coaseHusa], gataHusa);

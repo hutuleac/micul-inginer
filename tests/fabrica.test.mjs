@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { FORME, PERNE, PANZE, PANZA, SETURI, DE_ALES, MARFA, SACI, ceIese, asezare, conturTipar, lungime, peContur, taiePana, taieAtins, punctPerna, sectiune, contur, undeMerge, formaBuna, panzaBuna, CUSUT, coase, laColt, peHusa, iuteala, cumEGura, coaseAtins, DE_SPALAT, spala, PERETI, TREPTE, sorteaza, despartitura } from '../js/fabrica.js';
+import { FORME, PERNE, PANZE, PANZA, SETURI, DE_ALES, MARFA, SACI, ceIese, asezare, conturTipar, lungime, peContur, taiePana, taieAtins, punctPerna, sectiune, contur, undeMerge, formaBuna, panzaBuna, CUSUT, coase, laColt, peHusa, iuteala, cumEGura, coaseAtins, DE_SPALAT, spala, PERETI, TREPTE, sorteaza, despartitura, MARIMI, CANTAR, limite, curgerea, cumEUmpluta, umpleAtins, inCutie, PODEA, SUS_FURCA, comanda, maiTrebuie, comandaGata, peRaft, PE_RAFT } from '../js/fabrica.js';
 
 const aproape = (a, b, e, m) => assert.ok(Math.abs(a - b) <= e, `${m ?? ''} ${a} ≠ ${b}`);
 
@@ -105,4 +105,38 @@ test('turnul: la fiecare perete, o singură treaptă de aer trece doar puful', (
   for (const p of Object.values(PERETI)) { assert.equal(sorteaza(0, p), 'slab'); assert.equal(sorteaza(1, p), 'slab'); assert.equal(sorteaza(4, p), 'tare'); }
   assert.deepEqual(['mare', 'mica', 'puf'].map((f) => despartitura(f, 2, PERETI.jos)), [0, 1, 2]);
   assert.deepEqual(['mare', 'mica', 'puf'].map((f) => despartitura(f, 3, PERETI.sus)), [0, 1, 2]);
+});
+
+test('cântarul: mărimile cer atât puf cât e volumul lor', () => {
+  for (const m of Object.keys(MARIMI)) aproape(CANTAR[m] / CANTAR.medie, MARIMI[m] ** 3, 0.06, m); // 0,47 · 1 · 1,95
+});
+
+test('umplutul: o secundă întreagă pe verde, iar atingerile nimeresc semnul', () => {
+  for (const t of Object.values(CANTAR)) {
+    let pe = 0;
+    for (let g = 0; g <= limite(t)[1]; g += curgerea(g, t) * 0.01) if (cumEUmpluta(g, t) === 'bun') pe += 0.01;
+    assert.ok(pe >= 1, `${t}: ${pe}`);
+    let g = 0, ori = 0; while (cumEUmpluta(g, t) === 'putin') { g = umpleAtins(g, t); ori++; }
+    assert.equal(cumEUmpluta(g, t), 'bun'); assert.ok(ori <= 4);
+  }
+});
+
+test('fiecare pernă are o singură cutie', () => {
+  const m = Object.keys(MARIMI);
+  for (const p of m) assert.deepEqual(m.filter((c) => inCutie(p, c) === 'bun'), [p]);
+  assert.equal(inCutie('mare', 'mica'), 'mica'); assert.equal(inCutie('mica', 'mare'), 'mare');
+  assert.ok(SUS_FURCA > PODEA);
+});
+
+test('comanda se încheie doar când are toate pernele', () => {
+  const c = comanda(1, (l) => [...l]), f = {};
+  assert.deepEqual(Object.values(comanda(0, (l) => [...l])), [2, 1, 0]); assert.deepEqual(Object.values(c), [3, 2, 1]);
+  for (const x of FORME) while (maiTrebuie(c, f, x)) { assert.ok(!comandaGata(c, f)); f[x] = (f[x] ?? 0) + 1; }
+  assert.ok(comandaGata(c, f)); assert.deepEqual(f, c);
+});
+
+test('raftul ține ultimele perne și le repară pe cele de neînțeles', () => {
+  let r; for (let i = 0; i < 11; i++) r = peRaft(r, { forma: 'rotunda', marime: 'mare', panza: 'flori', umplutura: 'vata' });
+  assert.equal(r.length, PE_RAFT);
+  assert.deepEqual(peRaft([{ forma: 'cub' }], null)[0], { forma: 'patrata', marime: 'medie', panza: 'dungi', umplutura: 'puf' });
 });

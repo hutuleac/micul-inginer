@@ -1,7 +1,7 @@
 // Jocul fără internet: pornește mereu din ce s-a salvat. La o publicare nouă, versiunea ei se descarcă
 // în fundal și intră la următoarea deschidere, întreagă: fișiere vechi și noi nu se amestecă.
 // VERSIUNE și FISIERE le scrie tools/offline.mjs; testele pică dacă rămân în urmă.
-const VERSIUNE = '906a69c84aa5';
+const VERSIUNE = 'e57744a284ca';
 const FISIERE = [
   './',
   'acasa/bufnita-fata.webp',
@@ -257,15 +257,20 @@ const FISIERE = [
   'js/trei/desfa-frana.js',
   'js/trei/desfa-roata.js',
   'js/trei/etape.js',
+  'js/trei/fabrica-ambalat.js',
+  'js/trei/fabrica-comanda.js',
   'js/trei/fabrica-croit.js',
   'js/trei/fabrica-cusut.js',
   'js/trei/fabrica-gasca.js',
   'js/trei/fabrica-hala.js',
+  'js/trei/fabrica-libera.js',
   'js/trei/fabrica-perna.js',
+  'js/trei/fabrica-proba.js',
   'js/trei/fabrica-puf.js',
   'js/trei/fabrica-receptia.js',
   'js/trei/fabrica-spalat.js',
   'js/trei/fabrica-turn.js',
+  'js/trei/fabrica-umplut.js',
   'js/trei/fabrica.js',
   'js/trei/ferma-ajutor.js',
   'js/trei/ferma-animale.js',
@@ -428,6 +433,7 @@ const FISIERE = [
   'sunete/bucla-motor.wav',
   'sunete/bucla-sirena.wav',
   'sunete/bucla-spalat.wav',
+  'sunete/bucla-stivuitor.wav',
   'sunete/bucla-suflanta.wav',
   'sunete/bucla-uscator.wav',
   'sunete/buf-1.m4a',
@@ -494,6 +500,8 @@ const FISIERE = [
   'sunete/lemn-5.m4a',
   'sunete/lemn-6.m4a',
   'sunete/lemn-7.m4a',
+  'sunete/lipici-1.m4a',
+  'sunete/lipici-2.m4a',
   'sunete/mac-1.m4a',
   'sunete/mac-2.m4a',
   'sunete/mac-3.m4a',
