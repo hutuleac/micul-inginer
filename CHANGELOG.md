@@ -25,6 +25,7 @@ Ce s-a schimbat în joc, cu cele mai noi sus. Între paranteze e commitul, pentr
 
 ### Sunete adevărate în locul celor din calcule
 - Sirena, liftul, ușa de garaj și mașina electrică, oaia, scânteile, aerul turbinei și locomotiva care pleacă sunt acum înregistrări. Claxonul slăbit și cel din tunel folosesc claxoane adevărate.
+- După ascultare, 20 de variante au fost scoase: scrâșnete, tuse, strănuturi, râsete, pompe și câte una de la altele. Ce a rămas se aude mai des.
 
 ## 31 decembrie 2026
 

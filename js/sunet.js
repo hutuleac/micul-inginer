@@ -39,9 +39,9 @@ function magistrala() {
 
 // Câte variante are fiecare sunet înregistrat: sunete/<fel>-<n>.m4a. Sursele sunt în sunete/SURSE.md.
 export const MOSTRE = {
-  ia: 7, prinde: 8, pistol: 4, boing: 9, buf: 4, claxon: 13, claxonMare: 5, vapor: 8, sonerie: 3, vruum: 7, camion: 5, porneste: 6, aprinde: 1, nupleaca: 1, aer: 1, supapa: 1, abur: 3, zap: 3,
-  scrasnet: 6, pleosc: 7, fas: 3, tuse: 5, stranut: 3, tren: 7, treceTren: 2, treceMasina: 6, racheta: 1, broasca: 4, ciripit: 4,
-  hihi: 5, sus: 4, jos: 7, scartie: 3, bravo: 8, lemn: 7, poc: 4, pompa: 4, mac: 4,
+  ia: 7, prinde: 8, pistol: 4, boing: 9, buf: 4, claxon: 13, claxonMare: 5, vapor: 8, sonerie: 3, vruum: 7, camion: 5, porneste: 5, aprinde: 1, nupleaca: 1, aer: 1, supapa: 1, abur: 3, zap: 3,
+  scrasnet: 2, pleosc: 7, fas: 3, tuse: 3, stranut: 1, tren: 6, treceTren: 2, treceMasina: 6, racheta: 1, broasca: 4, ciripit: 4,
+  hihi: 1, sus: 2, jos: 7, scartie: 2, bravo: 8, lemn: 7, poc: 4, pompa: 1, mac: 4,
   vaca: 3, porc: 4, gaina: 3, iepure: 2, ragait: 3, oaie: 5,
 };
 const mostre = new Map(), ultimaMostra = {}, cand = {};

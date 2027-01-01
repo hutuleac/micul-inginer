@@ -38,12 +38,8 @@ Căile `sounds/…` sunt din https://github.com/Robj1925/free-sfx-library, unde 
 | buf-2.m4a | sounds/plinkfx/hit/bonk-2.wav |
 | buf-3.m4a | sounds/plinkfx/hit/bonk-3.wav |
 | buf-4.m4a | sounds/plinkfx/hit/bonk-4.wav |
-| scrasnet-1.m4a | sounds/lavender-cc0-sounds/MMRetroArcadeSoundsPack1_0_5/Vehicles/m4a/Skid1.m4a |
-| scrasnet-2.m4a | sounds/lavender-cc0-sounds/MMRetroArcadeSoundsPack1_0_5/Vehicles/m4a/Skid4.m4a |
-| scrasnet-3.m4a | sounds/lavender-cc0-sounds/MMRetroArcadeSoundsPack1_0_5/Vehicles/m4a/Skid6.m4a |
-| scrasnet-4.m4a | sounds/lavender-cc0-sounds/MMRetroArcadeSoundsPack1_0_5/Vehicles/m4a/Skid8.m4a |
-| scrasnet-5.m4a | sounds/plinkfx/vehicle/tire-screech-1.wav |
-| scrasnet-6.m4a | sounds/plinkfx/vehicle/tire-screech-2.wav |
+| scrasnet-1.m4a | sounds/plinkfx/vehicle/tire-screech-1.wav |
+| scrasnet-2.m4a | sounds/plinkfx/vehicle/tire-screech-2.wav |
 | pleosc-1.m4a | sounds/sfx-kit/everyday-props/props-splash.wav |
 | pleosc-2.m4a | sounds/plinkfx/nature/dive-splash-1.wav |
 | pleosc-3.m4a | sounds/plinkfx/nature/dive-splash-2.wav |
@@ -54,11 +50,7 @@ Căile `sounds/…` sunt din https://github.com/Robj1925/free-sfx-library, unde 
 | tuse-1.m4a | sounds/lavender-cc0-sounds/80-CC0-creature-SFX/cough_01.ogg |
 | tuse-2.m4a | sounds/lavender-cc0-sounds/80-CC0-creature-SFX/cough_02.ogg |
 | tuse-3.m4a | sounds/lavender-cc0-sounds/80-CC0-creature-SFX/cough_03.ogg |
-| tuse-4.m4a | sounds/lavender-cc0-sounds/80-CC0-creature-SFX/burp_01.ogg |
-| tuse-5.m4a | sounds/lavender-cc0-sounds/80-CC0-creature-SFX/burp_02.ogg |
-| stranut-1.m4a | Wikimedia Commons, File:Sneeze.ogg |
-| stranut-2.m4a | Wikimedia Commons, File:Sneezing.ogg |
-| stranut-3.m4a | Wikimedia Commons, File:Sneezing 0.ogg |
+| stranut-1.m4a | Wikimedia Commons, File:Sneezing.ogg |
 | broasca-1.m4a | sounds/plinkfx/nature/frog-croak-1.wav |
 | broasca-2.m4a | sounds/plinkfx/nature/frog-croak-2.wav |
 | broasca-3.m4a | sounds/plinkfx/nature/frog-croak-3.wav |
@@ -67,15 +59,9 @@ Căile `sounds/…` sunt din https://github.com/Robj1925/free-sfx-library, unde 
 | ciripit-2.m4a | sounds/plinkfx/nature/bird-chirp-2.wav |
 | ciripit-3.m4a | sounds/plinkfx/nature/bird-chirp-3.wav |
 | ciripit-4.m4a | sounds/plinkfx/nature/bird-chirp-4.wav |
-| hihi-1.m4a | sounds/plinkfx/creature/voice-babble-1.wav |
-| hihi-2.m4a | sounds/plinkfx/creature/voice-babble-2.wav |
-| hihi-3.m4a | sounds/plinkfx/creature/voice-babble-3.wav |
-| hihi-4.m4a | sounds/plinkfx/creature/voice-babble-4.wav |
-| hihi-5.m4a | sounds/lavender-cc0-sounds/Micro Pack - MadameBerry - Stream Noises/Madameberry - Laugh.wav |
-| sus-1.m4a | sounds/lavender-cc0-sounds/ (Slide Whistle) Quick_Rise.wav |
-| sus-2.m4a | sounds/lavender-cc0-sounds/ (Slide Whistle) Quick_Rise_2.wav |
-| sus-3.m4a | sounds/lavender-cc0-sounds/ (Slide Whistle) Fast_Rise.wav |
-| sus-4.m4a | sounds/lavender-cc0-sounds/ (Slide Whistle) Wobble_Rise.wav |
+| hihi-1.m4a | sounds/lavender-cc0-sounds/Micro Pack - MadameBerry - Stream Noises/Madameberry - Laugh.wav |
+| sus-1.m4a | sounds/lavender-cc0-sounds/ (Slide Whistle) Fast_Rise.wav |
+| sus-2.m4a | sounds/lavender-cc0-sounds/ (Slide Whistle) Wobble_Rise.wav |
 | jos-1.m4a | sounds/plinkfx/jump/fall-whistle-1.wav |
 | jos-2.m4a | sounds/plinkfx/jump/fall-whistle-2.wav |
 | jos-3.m4a | sounds/plinkfx/jump/fall-whistle-3.wav |
@@ -85,7 +71,6 @@ Căile `sounds/…` sunt din https://github.com/Robj1925/free-sfx-library, unde 
 | jos-7.m4a | sounds/lavender-cc0-sounds/ (Slide Whistle) Tone_Drop_Fast.wav |
 | scartie-1.m4a | sounds/lavender-cc0-sounds/100-CC0-wood-metal-SFX/wood_squeak_01.ogg |
 | scartie-2.m4a | sounds/lavender-cc0-sounds/100-CC0-wood-metal-SFX/wood_squeak_02.ogg |
-| scartie-3.m4a | sounds/lavender-cc0-sounds/ (Slide Whistle) Drunk_1.wav |
 | bravo-1.m4a | sounds/plinkfx/jingle/achievement-1.wav |
 | bravo-2.m4a | sounds/plinkfx/jingle/achievement-2.wav |
 | bravo-3.m4a | sounds/plinkfx/jingle/level-complete-1.wav |
@@ -105,10 +90,7 @@ Căile `sounds/…` sunt din https://github.com/Robj1925/free-sfx-library, unde 
 | poc-2.m4a | sounds/soundkit/sfx/cartoon-balloon-pop.wav |
 | poc-3.m4a | sounds/plinkfx/explosion/explosion-small-1.wav |
 | poc-4.m4a | sounds/plinkfx/explosion/explosion-small-2.wav |
-| pompa-1.m4a | sounds/lavender-cc0-sounds/MMRetroArcadeSoundsPack1_0_5/Misc/m4a/Hydraulic1.m4a |
-| pompa-2.m4a | sounds/lavender-cc0-sounds/MMRetroArcadeSoundsPack1_0_5/Misc/m4a/Hydraulic2.m4a |
-| pompa-3.m4a | sounds/lavender-cc0-sounds/MMRetroArcadeSoundsPack1_0_5/Misc/m4a/Hydraulic4.m4a |
-| pompa-4.m4a | sounds/lavender-cc0-sounds/MMRetroArcadeSoundsPack1_0_5/Misc/m4a/Hydraulic6.m4a |
+| pompa-1.m4a | sounds/lavender-cc0-sounds/MMRetroArcadeSoundsPack1_0_5/Misc/m4a/Hydraulic6.m4a |
 | mac-1.m4a | făcut din calcule pentru acest joc |
 | mac-2.m4a | făcut din calcule pentru acest joc |
 | mac-3.m4a | făcut din calcule pentru acest joc |
@@ -118,7 +100,6 @@ Căile `sounds/…` sunt din https://github.com/Robj1925/free-sfx-library, unde 
 | vaca-3.m4a | făcut din calcule pentru acest joc |
 | treceTren-1.m4a | sounds/lavender-cc0-sounds/MMRetroArcadeSoundsPack1_0_5/Vehicles/m4a/TrainLoop1.m4a |
 | treceTren-2.m4a | sounds/lavender-cc0-sounds/MMRetroArcadeSoundsPack1_0_5/Vehicles/m4a/TrainLoop4.m4a |
-| tren-1.m4a | sounds/lavender-cc0-sounds/MMRetroArcadeSoundsPack1_0_5/Vehicles/m4a/TrainWhistle1.m4a |
 | fas-1.m4a | sounds/lavender-cc0-sounds/MMRetroArcadeSoundsPack1_0_5/Misc/m4a/Hiss1.m4a |
 | bucla-apa.wav | sounds/lavender-cc0-sounds/30-cc0-sfx-loops/water_flowing.ogg |
 
@@ -152,10 +133,9 @@ Din [FSD50K](https://zenodo.org/records/4060432), doar cele marcate CC0 de autor
 | vruum-7.m4a | freesound.org/s/331336 · razogrev · accelerating.wav |
 | porneste-1.m4a | freesound.org/s/371832 · Iamgiorgio · J2_Engine_Start.mp3 |
 | porneste-2.m4a | freesound.org/s/421000 · Eponn · Engine_Start.wav |
-| porneste-3.m4a | freesound.org/s/123022 · j1987 · carstart.wav |
-| porneste-4.m4a | freesound.org/s/36836 · csproductions · carstart.wav |
-| porneste-5.m4a | freesound.org/s/320096 · Paul368 · Auston Martin Rapide Start Engine, Engine Revs & Stut Off.wav |
-| porneste-6.m4a | freesound.org/s/50896 · RutgerMuller · Car Ignition Key - Engine Starting Running 3.wav |
+| porneste-3.m4a | freesound.org/s/36836 · csproductions · carstart.wav |
+| porneste-4.m4a | freesound.org/s/320096 · Paul368 · Auston Martin Rapide Start Engine, Engine Revs & Stut Off.wav |
+| porneste-5.m4a | freesound.org/s/50896 · RutgerMuller · Car Ignition Key - Engine Starting Running 3.wav |
 | camion-1.m4a | freesound.org/s/340685 · mickyman5000 · JCB_Engine_Revving_Up.wav |
 | camion-2.m4a | freesound.org/s/340681 · mickyman5000 · JCB_Engine_Throttle_Tapping.wav |
 | camion-3.m4a | freesound.org/s/369194 · Cribbler · Bus leaving busstop |
@@ -180,12 +160,12 @@ Din [FSD50K](https://zenodo.org/records/4060432), doar cele marcate CC0 de autor
 | treceMasina-4.m4a | freesound.org/s/241722 · addiofbaddi · MERCEDES passing fast.wav |
 | treceMasina-5.m4a | freesound.org/s/265992 · csmitty · single racing car passing by @ Nuerburg Ring.mp3 |
 | treceMasina-6.m4a | freesound.org/s/350674 · Dominik_W · Car race, Nordschleife, VLN, single car passing by |
-| tren-2.m4a | freesound.org/s/209970 · jrosin · Trainwhistle with natural delay.flac |
-| tren-3.m4a | freesound.org/s/71778 · Bidone · Steam Whistle.mp3 |
-| tren-4.m4a | freesound.org/s/162816 · timgormly · Toy Train Whistle1.aif |
-| tren-5.m4a | freesound.org/s/188240 · gadzooks · steam-train-whistle.wav |
-| tren-6.m4a | freesound.org/s/162803 · timgormly · Toy Train Whistle3.aif |
-| tren-7.m4a | freesound.org/s/162817 · timgormly · Toy Train Whistle Soft.aif |
+| tren-1.m4a | freesound.org/s/209970 · jrosin · Trainwhistle with natural delay.flac |
+| tren-2.m4a | freesound.org/s/71778 · Bidone · Steam Whistle.mp3 |
+| tren-3.m4a | freesound.org/s/162816 · timgormly · Toy Train Whistle1.aif |
+| tren-4.m4a | freesound.org/s/188240 · gadzooks · steam-train-whistle.wav |
+| tren-5.m4a | freesound.org/s/162803 · timgormly · Toy Train Whistle3.aif |
+| tren-6.m4a | freesound.org/s/162817 · timgormly · Toy Train Whistle Soft.aif |
 | sonerie-1.m4a | freesound.org/s/149270 · organicmanpl · ding 1.wav |
 | sonerie-2.m4a | freesound.org/s/434627 · Dr. Macak · ding.wav |
 | sonerie-3.m4a | freesound.org/s/182878 · LanDub · Elevator Arrives |
