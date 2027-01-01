@@ -17,7 +17,7 @@ const VEDERE = { trage: [1.05, 0.44], pliaza: [1.05, 0.5], invarte: [0.62, 0.46]
 const note = (t) => sunet.ton(330 * 2 ** (Math.round(t * 8) / 8));
 
 export function porneste(svg, panza, { voce, gata, runda }) {
-  const cer = RUNDE[runda], L = creeazaLumea(svg, panza, { podeaGoala: false }), { T, scena, ochi, tinta } = L;
+  const cer = RUNDE[runda], L = creeazaLumea(svg, panza, { podeaGoala: false, linistita: true }), { T, scena, ochi, tinta } = L;
   scena.add(rotunjit(13, 0.3, 8, 0.12, M.tava, [0, -0.25, -0.4]), planseta());
   scena.environmentIntensity = 0.45;
   let stare = 'asteapta', gest = null, vedere = (VEDERE[cer.forma] ?? VEDERE[cer.fel])[0], spre = vedere, aproape = DEPARTE[cer.fel], departe = aproape;

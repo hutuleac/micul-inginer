@@ -27,7 +27,7 @@ const TAVA = `<g id="tava">${Object.entries(LOC).map(([f, { x, y }]) => `<g tran
 const PRAG = 0.985, INCLINARE = 0.42;
 
 export function porneste(svg, panza, { voce }) {
-  const L = creeazaLumea(svg, panza, { podeaGoala: false }), { T, scena, ochi, tinta } = L;
+  const L = creeazaLumea(svg, panza, { podeaGoala: false, linistita: true }), { T, scena, ochi, tinta } = L;
   scena.add(rotunjit(13, 0.3, 8, 0.12, M.tava, [0, -0.25, -0.4]), planseta());
   scena.environmentIntensity = 0.45;
   svg.querySelector('#mana').insertAdjacentHTML('beforebegin', TAVA);

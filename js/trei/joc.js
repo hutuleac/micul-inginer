@@ -90,7 +90,7 @@ export function porneste(svg, panza, { voce, gata, runda, masina: masinaAleasa }
         sunet.bucla(ales.d.electric ? 'electric' : 'motor', merge);
       }
     }
-    L.deseneaza();
+    L.deseneaza(merge > 0 || Math.abs(viteza.y) > 0.02);
   }
 
   function cere(nou, id) { stare = nou; voce.spune(id); indiciu.asteapta(); }

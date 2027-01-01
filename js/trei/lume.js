@@ -3,6 +3,7 @@ import * as T from '../../lib/three.min.js';
 import { corp, cutie, grup } from './unelte.js';
 import { punctSvg } from '../atinge.js';
 import { creeazaCerul, mediuAfara } from './cer.js';
+import { cadenta, degetul, felul, inScena } from '../ritm.js';
 
 const PRIVIRE = 30, RAPORT = 1133 / 744;
 let randare = null, mediu = null, afaraMediu = null, atelierMediu = null;
@@ -28,8 +29,8 @@ function camera() {
   return s;
 }
 
-// `departe`: până unde vede camera; `umbre`: cât se întind umbrele în jurul punctului luminat, în metri. `afara`: cer adevărat, cu nori și vreme, în loc de încăpere. `atelier`: fotografia adusă de `incarcaAtelierul()` luminează scena și se vede neclar în spate.
-export function creeazaLumea(svg, panza, { departe = 60, umbre = 6, cer = '#d8ebe9', podeaGoala = true, afara = false, atelier: inAtelier = false } = {}) {
+// `departe`: până unde vede camera; `umbre`: cât se întind umbrele în jurul punctului luminat, în metri. `afara`: cer adevărat, cu nori și vreme, în loc de încăpere. `linistita`: o scenă în care, cât nu o atinge nimeni, nu se mișcă nimic. `atelier`: fotografia adusă de `incarcaAtelierul()` luminează scena și se vede neclar în spate.
+export function creeazaLumea(svg, panza, { departe = 60, umbre = 6, cer = '#d8ebe9', podeaGoala = true, afara = false, atelier: inAtelier = false, linistita = false } = {}) {
   if (!randare) {
     randare = new T.WebGLRenderer({ canvas: panza, antialias: true });
     randare.toneMapping = 7; // neutru: culorile lacului rămân pline, nu se spală spre alb
@@ -69,7 +70,7 @@ export function creeazaLumea(svg, panza, { departe = 60, umbre = 6, cer = '#d8eb
   ochi.position.set(0, 2.3, 9.4);
   const tinta = new T.Vector3(0, 1, 0);
 
-  let pixeli = 2;
+  let pixeli = 2, desenat = -Infinity; // când s-a desenat ultima dată
   function masoara() {
     const l = innerWidth, h = innerHeight, a = l / h;
     randare.setPixelRatio(Math.min(devicePixelRatio, pixeli));
@@ -78,10 +79,22 @@ export function creeazaLumea(svg, panza, { departe = 60, umbre = 6, cer = '#d8eb
     // Aceeași parte din scenă încape ca în desenul SVG, orice formă are ecranul.
     ochi.fov = a >= RAPORT ? PRIVIRE : (2 * Math.atan(Math.tan((PRIVIRE * Math.PI) / 360) * (RAPORT / a)) * 180) / Math.PI;
     ochi.updateProjectionMatrix();
+    desenat = -Infinity; // pânza s-a golit
   }
   masoara();
   addEventListener('resize', masoara);
-  const deseneaza = () => { ochi.lookAt(tinta); randare.render(scena, ochi); };
+  // Se cheamă la fiecare cadru, dar desenează doar cât e nevoie (js/ritm.js). `activ`: se mișcă ceva ce nu e nici animație, nici deget (mașina merge, motorul e pornit).
+  const ochiVechi = new T.Vector3(), tintaVeche = new T.Vector3();
+  let vazut = 0;
+  function deseneaza(activ = false) {
+    ochi.lookAt(tinta);
+    const acum = performance.now(), prag = 0.02 * Math.max(0.001, (acum - vazut) / 1000); // camera: peste 2 cm pe secundă
+    const misca = activ || ochi.position.distanceTo(ochiVechi) > prag || tinta.distanceTo(tintaVeche) > prag;
+    vazut = acum; ochiVechi.copy(ochi.position); tintaVeche.copy(tinta);
+    if (acum - desenat < cadenta({ deget: degetul.aici(acum), misca, linistita, animatii: felul(gsap.globalTimeline.getChildren(false), inScena) })) return;
+    desenat = acum;
+    randare.render(scena, ochi);
+  }
 
   const raza = new T.Raycaster(), v2 = new T.Vector2();
   const spre = (e) => { v2.set((e.clientX / innerWidth) * 2 - 1, 1 - (e.clientY / innerHeight) * 2); ochi.updateMatrixWorld(); raza.setFromCamera(v2, ochi); return raza; };

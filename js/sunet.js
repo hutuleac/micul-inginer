@@ -12,6 +12,9 @@ export async function deblocheaza() {
   incarcaMostre();
 }
 
+// Cu jocul ascuns sau ecranul stins, sunetul se oprește de tot; altfel iPad-ul îl ține treaz. Dacă Safari nu-l repornește singur, o face prima atingere.
+globalThis.document?.addEventListener('visibilitychange', () => { (document.hidden ? ctx?.suspend() : ctx?.resume())?.catch(() => {}); });
+
 // Volumul întregului joc, voce și sunete, de la 0 (mut) la 1. Se ține minte pe dispozitiv.
 const CHEIE = 'cum-merge-sunet';
 let nivel = 1, general;

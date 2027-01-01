@@ -1,5 +1,6 @@
 import { arataAcum, arataDevreme, arataSemne } from './indiciu.js';
 import { arataCerinta, ascundeCerinta } from './cerinte.js';
+import { degetul, felul } from './ritm.js';
 import { deblocheaza, opresteTot, bravo, ia, volum, puneVolumul } from './sunet.js';
 import * as voce from './voce.js';
 import * as text from './text.js';
@@ -88,6 +89,12 @@ function pasulInapoi() {
   const d = scena && dosarulLui(scena.id);
   return d ? () => dosar(d) : acasa;
 }
+// Pe hartă, în locuri și la buline totul se leagănă fără sfârșit: 30 de cadre ajung cât nu atinge nimeni și nu pleacă nimic.
+let cadre = 60;
+gsap.ticker.add(() => {
+  const vrea = peEcran === 'joc' || degetul.aici(performance.now()) || felul(gsap.globalTimeline.getChildren(false)) === 'viu' ? 60 : 30;
+  if (vrea !== cadre) gsap.ticker.fps(cadre = vrea);
+});
 function ecranul(care) {
   peEcran = care;
   const laRunde = pasulInapoi() === alegeRunda;

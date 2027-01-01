@@ -534,7 +534,7 @@ export function porneste(svg, panza, { voce, gata, runda }) {
     const u = K && stare !== 'alege' ? peCircuit(W.c, K.eu.s + 8).p : camera.l.toArray();
     soare.target.position.set(...u); soare.position.set(u[0] + 13, u[1] + 28, u[2] + 16);
     const c = calitate.pas(dt); if (c) L.calitate(c);
-    L.deseneaza();
+    L.deseneaza(stare === 'cursa');
   }
 
   // ---- degetele: ultimul pus conduce ----

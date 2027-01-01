@@ -1,7 +1,7 @@
 // Jocul fără internet: pornește mereu din ce s-a salvat. La o publicare nouă, versiunea ei se descarcă
 // în fundal și intră la următoarea deschidere, întreagă: fișiere vechi și noi nu se amestecă.
 // VERSIUNE și FISIERE le scrie tools/offline.mjs; testele pică dacă rămân în urmă.
-const VERSIUNE = 'e57744a284ca';
+const VERSIUNE = 'a931859a70bf';
 const FISIERE = [
   './',
   'acasa/bufnita-fata.webp',
@@ -146,6 +146,7 @@ const FISIERE = [
   'js/reparatii.js',
   'js/replici.js',
   'js/ridica-pod.js',
+  'js/ritm.js',
   'js/roata.js',
   'js/robot.js',
   'js/runde.js',

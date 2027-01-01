@@ -265,7 +265,7 @@ export function porneste(svg, panza, { voce, gata, runda }) {
     iesFumul(s);
     camera(s);
     for (const z of zone) { const p = L.peEcran(z.punct()); z.el.setAttribute('transform', `translate(${p.x} ${p.y})`); if (z.peMotor) z.el.style.pointerEvents = dinFata() ? '' : 'none'; }
-    L.deseneaza();
+    L.deseneaza(M.n > 0 || pedala > 0.01);
     const treapta = calitate.pas(dt);
     if (treapta) L.calitate(treapta);
     // Pentru proba pe tabletă (`?proba`): cadre pe secundă.

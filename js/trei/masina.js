@@ -830,7 +830,7 @@ export function porneste(svg, panza, { voce }) {
     camera(s);
     ochi.lookAt(tinta);
     semnele(s);
-    L.deseneaza();
+    L.deseneaza(dx !== 0 || cut.n > 0);
     const treapta = calitate.pas(dt);
     if (treapta) L.calitate(treapta);
   }
