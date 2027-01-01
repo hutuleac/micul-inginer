@@ -67,7 +67,7 @@ export function arataAcasa(svg, { stadii, ora, ultimul = null, alege, continuaJo
 function misca(svg) {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const q = (s) => svg.querySelector(s), gazde = [...svg.querySelectorAll('.gazda')], becuri = svg.querySelectorAll('.bec-harta');
-  gazde.forEach((g, i) => gsap.fromTo(g.querySelector('.leagan'), { rotation: -1.6 }, { rotation: 1.6, transformOrigin: '50% 100%', duration: 1.5 + i * 0.2, repeat: -1, yoyo: true, ease: 'sine.inOut' }));
+  gazde.forEach((g, i) => gsap.fromTo(g.querySelector('.leagan'), { rotation: -1.6 }, { rotation: 1.6, transformOrigin: '50% 100%', smoothOrigin: false, duration: 1.5 + i * 0.2, repeat: -1, yoyo: true, ease: 'sine.inOut' }));
   // Câte o năzbâtie, pe rând, fără sunet.
   let rand = 0;
   const urmatoarea = () => { nazbatie(gazde[rand++ % gazde.length], false); gsap.delayedCall(5, urmatoarea); };

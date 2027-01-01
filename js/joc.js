@@ -328,8 +328,8 @@ $('volum').addEventListener('keydown', (e) => {
   if (pas) { arataVolumul(puneVolumul(volum() + pas)); tineVolumul(); }
 });
 svg.addEventListener('pointerdown', ascundeVolumul, true);
-// Repornește sunetul după blocarea ecranului, la orice ridicare de deget.
-addEventListener('pointerup', () => { if (scena) deblocheaza(); }, true);
+// Pornește sunetul de la prima atingere, și pe hartă, și îl repornește după blocarea ecranului.
+addEventListener('pointerup', () => { deblocheaza().catch(() => {}); }, true);
 
 // Safari poate ignora touch-action și user-scalable; oprim derularea și zoomul și de aici.
 document.addEventListener('touchmove', (e) => e.preventDefault(), { passive: false });

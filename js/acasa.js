@@ -96,8 +96,8 @@ export function nazbatie(el, cuSunet = true) {
   el.revine?.kill();
   if (cuSunet) sunet[SUNETE[el.dataset.gazda]]();
   gsap.set(bun, { opacity: 0 }); gsap.set(haios, { opacity: 1 });
-  gsap.fromTo(el, { scaleX: 1.18, scaleY: 0.82 }, { scaleX: 1, scaleY: 1, transformOrigin: '50% 100%', duration: 0.9, ease: 'elastic.out(1.1, .35)' });
-  el.revine = gsap.delayedCall(1.7, () => { gsap.set(bun, { opacity: 1 }); gsap.set(haios, { opacity: 0 }); gsap.fromTo(el, { scaleY: 0.92 }, { scaleY: 1, transformOrigin: '50% 100%', duration: 0.4, ease: 'back.out(3)' }); });
+  gsap.fromTo(el, { scaleX: 1.18, scaleY: 0.82 }, { scaleX: 1, scaleY: 1, transformOrigin: '50% 100%', smoothOrigin: false, duration: 0.9, ease: 'elastic.out(1.1, .35)' });
+  el.revine = gsap.delayedCall(1.7, () => { gsap.set(bun, { opacity: 1 }); gsap.set(haios, { opacity: 0 }); gsap.fromTo(el, { scaleY: 0.92 }, { scaleY: 1, transformOrigin: '50% 100%', smoothOrigin: false, duration: 0.4, ease: 'back.out(3)' }); });
 }
 // Cele libere sunt galbene.
 export function arataDosar(svg, alege, stadii, dosar, seara = false) {
