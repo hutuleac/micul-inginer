@@ -26,13 +26,13 @@ export function creeazaTava(J, piese, { activ, lasata, tine }) {
     p.o.scale.setScalar(0.001);
     p.mod = 'acasa'; p.k = 0; p.deget = new T.Vector3();
     L.scena.add(p.o);
-    p.loculTavii = J.zona(p.nume, () => L.masa.localToWorld(v.copy(p.acasa)), 180, 164, {
+    p.loculTavii = Object.assign(J.zona(p.nume, () => L.masa.localToWorld(v.copy(p.acasa)), 180, 164, {
       activ: () => p.tras || (p.mod === 'acasa' && activ(p)),
-      incepe() { p.tras = true; p.punct = null; sunet.ia(); J.atins(); },
+      incepe() { J.inFata(); p.tras = true; p.punct = null; sunet.ia(); J.atins(); },
       misca(q) { if (p.mod === 'dus') return; p.mod = 'deget'; p.punct = q; tine?.(p, q); },
       atinge() { p.tras = false; lasata(p, null); },
       lasa() { if (!p.tras) return; p.tras = false; if (p.mod === 'dus') return; p.mod = 'acasa'; if (p.punct) lasata(p, p.punct); },
-    });
+    }), { peMotor: false });
   });
   return {
     piese,

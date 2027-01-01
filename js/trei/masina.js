@@ -514,9 +514,9 @@ export function porneste(svg, panza, { voce }) {
     for (aburit += cat > 0.25 ? s * 16 * cat : 0; aburit > 1; aburit--) fum.pune(langaMasina(d.motor[0], d.motor[1] + 0.18, (Math.random() - 0.5) * 0.7), { cat: 1, raza: 0.12, marime: 0.7, culoare: '#f4f7f8', tare: 0.6, sus: 1.1, iute: 0.12, durata: 1.3, spre: spre.set(-m.v * PE_SECUNDA * 0.3, 0.3, 0) });
   }
 
-  function sunete(nVechi) {
+  function sunete() {
     const M = m.M;
-    if (M.stare === 'demaror') { sunet.bucla('demaror', 0.35 + 0.3 * Math.sin(timpul * 21)); if (M.n > 450 && nVechi <= 450) sunet.pufait(); }
+    if (M.stare === 'demaror') { sunet.bucla('demaror', 0.35 + 0.3 * Math.sin(timpul * 21)); }
     if (M.stare === 'pornit') sunet.bucla('motor', Math.max(0, Math.min(1, (cut.n - 700) / (LIMITA - 700))), d.ton);
     if (cut.schimbat) sunet.viteza();
     if (M.turbo > 0.12 && pedala > 0.15) sunet.bucla('aspira', M.gaze * 1.1);
@@ -763,7 +763,7 @@ export function porneste(svg, panza, { voce }) {
   }
 
   function cadru(_, dt) {
-    const s = Math.min(0.05, dt / 1000), M = m.M, nVechi = M.n, drumVechi = m.drum;
+    const s = Math.min(0.05, dt / 1000), M = m.M, drumVechi = m.drum;
     timpul += s;
     tine = tinut ? tine + s : 0;
     const vrea = !tinut ? 0 : tras ?? Math.min(1, 0.4 + tine * 0.45);
@@ -777,7 +777,7 @@ export function porneste(svg, panza, { voce }) {
     m.pas(s, gaz, frana);
     cut.pas(s, M, m.v, gaz, m.treapta === 'D');
     const dx = m.drum - drumVechi, vx = m.sens * m.v * PE_SECUNDA;
-    if (dinainte === 'demaror' && M.stare === 'pornit') { sunet.vruum(); gata('masina-cere'); if (m.vrea === 'P') gsap.delayedCall(0.8, () => { if (!alim && m.vrea === 'P') cere('masina-mergi'); }); }
+    if (dinainte === 'demaror' && M.stare === 'pornit') { sunet.aprinde(); gata('masina-cere'); if (m.vrea === 'P') gsap.delayedCall(0.8, () => { if (!alim && m.vrea === 'P') cere('masina-mergi'); }); }
     if (dinainte !== 'oprit' && M.stare === 'oprit' && M.lipsa) { sunet.nuPorneste(); if (!alim) cere('masina-benzina', true); }
     dinainte = M.stare;
 
@@ -823,7 +823,7 @@ export function porneste(svg, panza, { voce }) {
     drumulCuObstacole(s, dx);
     bord.arata(cut.n, pedala, apasat, M.stare === 'oprit' ? '#ff2a12' : '#ff8a1a', m.frana);
     bord.pulsLumina(M.stare === 'oprit' && !alim && m.benzina && (!rep || rep.faza === 'start') ? 0.9 + 0.8 * Math.sin(timpul * 5) : 0.8);
-    sunete(nVechi);
+    sunete();
     abur(s);
     fum.cadru(s);
     L.cerul.cadru(timpul);

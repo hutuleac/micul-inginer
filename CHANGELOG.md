@@ -17,6 +17,14 @@ Ce s-a schimbat în joc, cu cele mai noi sus. Între paranteze e commitul, pentr
 - Gazda locului cere ea, lângă balonul cu desenul, în toate cele 28 de jocuri. Stă și pe ecranul cu runde și în garaj, unde răspunde la atingere, iar între runde se bucură lângă imaginea care urmează.
 - În bloc, la casă și în curte, vecinii și musafirii sunt acum vulpea, castorul, iepurele și bufnița, cu urechi, coadă și dinți. Pe semnele de la lift se vede cine cheamă.
 
+### „Cum merge motorul?”: văzut din toate părțile
+- Motorul se rotește cu degetul de jur împrejur, și puțin în sus și în jos: din spate se văd galeriile, evacuarea și injectoarele. La prima rundă vine singur din spate, cu o tură aproape întreagă. Când are ceva de făcut, se întoarce cu fața.
+- Pornirea are un demaror adevărat, înregistrat lângă motor, apoi clipa în care motorul prinde. La fel la „Mașina mea”.
+- La turația maximă nu mai pocnește și nu mai fluieră: se aprind zona roșie și un cerc de lumină în jurul turometrului, iar acul bate în capăt.
+
+### Sunete adevărate în locul celor din calcule
+- Sirena, liftul, ușa de garaj și mașina electrică, oaia, scânteile, aerul turbinei și locomotiva care pleacă sunt acum înregistrări. Claxonul slăbit și cel din tunel folosesc claxoane adevărate.
+
 ## 31 decembrie 2026
 
 ### Joc nou: „Casa mea crește”

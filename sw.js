@@ -1,7 +1,7 @@
 // Jocul fără internet: pornește mereu din ce s-a salvat. La o publicare nouă, versiunea ei se descarcă
 // în fundal și intră la următoarea deschidere, întreagă: fișiere vechi și noi nu se amestecă.
 // VERSIUNE și FISIERE le scrie tools/offline.mjs; testele pică dacă rămân în urmă.
-const VERSIUNE = '1a33bc73be13';
+const VERSIUNE = 'a9eaac007afc';
 const FISIERE = [
   './',
   'acasa/bufnita-fata.webp',
@@ -339,7 +339,11 @@ const FISIERE = [
   'poze/statia.webp',
   'poze/utilaje.webp',
   'stil.css',
+  'sunete/abur-1.m4a',
+  'sunete/abur-2.m4a',
+  'sunete/abur-3.m4a',
   'sunete/aer-1.m4a',
+  'sunete/aprinde-1.m4a',
   'sunete/boing-1.m4a',
   'sunete/boing-2.m4a',
   'sunete/boing-3.m4a',
@@ -362,7 +366,11 @@ const FISIERE = [
   'sunete/broasca-3.m4a',
   'sunete/broasca-4.m4a',
   'sunete/bucla-apa.wav',
+  'sunete/bucla-demaror.wav',
+  'sunete/bucla-electric.wav',
+  'sunete/bucla-lift.wav',
   'sunete/bucla-motor.wav',
+  'sunete/bucla-sirena.wav',
   'sunete/buf-1.m4a',
   'sunete/buf-2.m4a',
   'sunete/buf-3.m4a',
@@ -433,6 +441,11 @@ const FISIERE = [
   'sunete/mac-3.m4a',
   'sunete/mac-4.m4a',
   'sunete/nupleaca-1.m4a',
+  'sunete/oaie-1.m4a',
+  'sunete/oaie-2.m4a',
+  'sunete/oaie-3.m4a',
+  'sunete/oaie-4.m4a',
+  'sunete/oaie-5.m4a',
   'sunete/pistol-1.m4a',
   'sunete/pistol-2.m4a',
   'sunete/pistol-3.m4a',
@@ -489,6 +502,7 @@ const FISIERE = [
   'sunete/stranut-1.m4a',
   'sunete/stranut-2.m4a',
   'sunete/stranut-3.m4a',
+  'sunete/supapa-1.m4a',
   'sunete/sus-1.m4a',
   'sunete/sus-2.m4a',
   'sunete/sus-3.m4a',
@@ -531,6 +545,9 @@ const FISIERE = [
   'sunete/vruum-5.m4a',
   'sunete/vruum-6.m4a',
   'sunete/vruum-7.m4a',
+  'sunete/zap-1.m4a',
+  'sunete/zap-2.m4a',
+  'sunete/zap-3.m4a',
   'texturi/atelier.hdr',
   'texturi/beton.jpg',
   'texturi/iarba.jpg',

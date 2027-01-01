@@ -39,10 +39,10 @@ function magistrala() {
 
 // Câte variante are fiecare sunet înregistrat: sunete/<fel>-<n>.m4a. Sursele sunt în sunete/SURSE.md.
 export const MOSTRE = {
-  ia: 7, prinde: 8, pistol: 4, boing: 9, buf: 4, claxon: 13, claxonMare: 5, vapor: 8, sonerie: 3, vruum: 7, camion: 5, porneste: 6, nupleaca: 1, aer: 1,
+  ia: 7, prinde: 8, pistol: 4, boing: 9, buf: 4, claxon: 13, claxonMare: 5, vapor: 8, sonerie: 3, vruum: 7, camion: 5, porneste: 6, aprinde: 1, nupleaca: 1, aer: 1, supapa: 1, abur: 3, zap: 3,
   scrasnet: 6, pleosc: 7, fas: 3, tuse: 5, stranut: 3, tren: 7, treceTren: 2, treceMasina: 6, racheta: 1, broasca: 4, ciripit: 4,
   hihi: 5, sus: 4, jos: 7, scartie: 3, bravo: 8, lemn: 7, poc: 4, pompa: 4, mac: 4,
-  vaca: 3, porc: 4, gaina: 3, iepure: 2, ragait: 3,
+  vaca: 3, porc: 4, gaina: 3, iepure: 2, ragait: 3, oaie: 5,
 };
 const mostre = new Map(), ultimaMostra = {}, cand = {};
 let seIncarca = false;
@@ -61,7 +61,7 @@ function incarcaMostre() {
     }
   };
   for (let k = 0; k < 4; k++) urmatoarea();
-  for (const fel of ['motor', 'apa']) incarca(`sunete/bucla-${fel}.wav`).then((b) => { if (b) BUCLE[fel].mostra = b; }).catch(() => {});
+  for (const fel of CU_BUCLA) incarca(`sunete/bucla-${fel}.wav`).then((b) => { if (b) BUCLE[fel].mostra = b; }).catch(() => {});
 }
 
 // Ce se aude acum din înregistrări: la schimbarea rundei se stinge, ca fluierul trenului să nu treacă peste mașina următoare.
@@ -72,23 +72,25 @@ function stinge({ s, vol }, cand, cat) {
 }
 
 // O variantă la întâmplare, alta decât cea dinainte. `rar`: câte secunde trec cel puțin între două la fel.
-// `durata`: cât ține mișcarea; sunetul se stinge odată cu ea.
-function mostra(fel, altfel, { rar = 0.07, viteza = 1, durata } = {}) {
+// `durata`: cât ține mișcarea; sunetul se stinge odată cu ea. `cade`: viteza la care ajunge până atunci, ca la o baterie slabă.
+function mostra(fel, altfel, { rar = 0.07, viteza = 1, durata, volum = 1, dupa = 0, cade, aceeasi } = {}) {
   if (ctx?.state !== 'running') return;
   const t = ctx.currentTime, lista = mostre.get(fel);
   if (t - (cand[fel] ?? -9) < rar) return;
   cand[fel] = t;
   if (!lista) { altfel?.(); return; }
   let i = Math.floor(Math.random() * lista.length);
-  if (i === ultimaMostra[fel]) i = (i + 1) % lista.length;
+  if (aceeasi) i = ultimaMostra[fel] ?? i; else if (i === ultimaMostra[fel]) i = (i + 1) % lista.length;
   ultimaMostra[fel] = i;
   const s = ctx.createBufferSource();
   s.buffer = lista[i];
-  s.playbackRate.value = viteza * (0.96 + Math.random() * 0.08);
+  s.playbackRate.value = viteza * (aceeasi ? 1 : 0.96 + Math.random() * 0.08);
+  if (cade) s.playbackRate.linearRampToValueAtTime(cade, t + durata);
   const vol = ctx.createGain(), una = { s, vol };
+  vol.gain.value = volum;
   s.connect(vol).connect(magistrala());
   s.onended = () => { seAud.delete(una); vol.disconnect(); };
-  s.start();
+  s.start(t + dupa);
   jurnal?.push({ fel, i: i + 1 });
   seAud.add(una);
   if (durata < s.buffer.duration) stinge(una, t + durata, 0.3);
@@ -140,6 +142,10 @@ const nupleaca = () => mostra('nupleaca', tuse, { rar: 1 });
 export const boing = () => mostra('boing', () => { nota('sine', 160, 420, 0.4, 0.12); nota('sine', 420, 180, 0.3, 0.2, 0.12); });
 export const stranut = () => mostra('stranut', tuse, { rar: 1 });
 export const porneste = () => mostra('porneste', vruum, { rar: 0.5 });
+// Motorul a prins: turația sare, apoi se așază la ralanti. Demarorul dinainte e bucla `demaror`.
+export const aprinde = () => mostra('aprinde', vruum, { rar: 0.5, volum: 0.5 });
+// Locomotiva cu abur pleacă din loc.
+export const abur = () => mostra('abur', pufait, { rar: 0.6 });
 export const scrasnet = () => mostra('scrasnet', frane, { rar: 0.5 });
 export const vaca = () => mostra('vaca', () => nota('sawtooth', 150, 105, 0.12, 0.9), { rar: 0.6 });
 export const porc = () => mostra('porc', () => nota('sawtooth', 170, 95, 0.1, 0.25), { rar: 0.4 });
@@ -147,7 +153,7 @@ export const gaina = () => mostra('gaina', () => { for (let i = 0; i < 3; i++) n
 // Iepurele nu prea are glas: se aude cum ronțăie.
 export const iepure = () => mostra('iepure', () => poc(), { rar: 0.6 });
 export const ragait = () => mostra('ragait', () => nota('sawtooth', 110, 60, 0.12, 0.5), { rar: 0.5 });
-export const oaie = () => { for (let i = 0; i < 7; i++) nota('sawtooth', 350 - 9 * i, 318 - 9 * i, 0.07, 0.09, i * 0.075); };
+export const oaie = () => mostra('oaie', () => { for (let i = 0; i < 7; i++) nota('sawtooth', 350 - 9 * i, 318 - 9 * i, 0.07, 0.09, i * 0.075); }, { rar: 0.5 });
 export const broasca = () => mostra('broasca', mac);
 export const sus = () => mostra('sus', () => nota('sine', 500, 1500, 0.2, 0.4));
 export const jos = () => mostra('jos', () => nota('sine', 1400, 300, 0.2, 0.6));
@@ -162,16 +168,16 @@ export const nuPorneste = () => unul(nupleaca, tuse, tuse, stranut);
 export const frane = () => suflu('highpass', 2500, 5000, 0.12, 0.45);
 export const cioc = () => nota('triangle', 240, 150, 0.12, 0.05);
 // Când se ridică piciorul de pe accelerație: aerul strâns de turbină iese în câteva pufnituri scurte, tot mai slabe. `cat`: 0…1.
-export const turbo = (cat) => { jurnal?.push({ fel: 'turbo' }); for (let i = 0; i < 5; i++) suflu('bandpass', 1500 - 130 * i, 700, 0.3 * cat * 0.72 ** i, 0.075, i * 0.07); suflu('lowpass', 900, 250, 0.12 * cat, 0.4); };
+export const turbo = (cat) => mostra('supapa', () => suflu('bandpass', 1500, 700, 0.3 * cat, 0.3), { rar: 0.3, volum: 0.35 + 0.5 * cat });
 // Cutia a schimbat viteza: o bufnitură moale.
 export const viteza = () => { jurnal?.push({ fel: 'viteza' }); nota('sine', 95, 55, 0.22, 0.11); suflu('lowpass', 500, 180, 0.12, 0.09); };
 export const pufait = () => suflu('lowpass', 1300, 350, 0.22, 0.14);
 export const clopot = () => { nota('sine', 1180, 1170, 0.14, 0.4); nota('sine', 1770, 1760, 0.07, 0.3); };
 export const clic = () => nota('square', 1500, 900, 0.05, 0.03);
-export const zap = () => { nota('square', 1900, 300, 0.05, 0.12); suflu('highpass', 6000, 3000, 0.15, 0.12); };
+export const zap = () => mostra('zap', () => { nota('square', 1900, 300, 0.05, 0.12); suflu('highpass', 6000, 3000, 0.15, 0.12); });
 // Claxonul într-un tunel: se întoarce de trei ori, tot mai slab.
-export const ecou = () => { for (const i of [0, 1, 2, 3]) { nota('square', 392, 388, 0.05 / 2 ** i, 0.16, i * 0.24); nota('square', 494, 490, 0.05 / 2 ** i, 0.16, i * 0.24); } };
-export const claxonSlab = () => nota('square', 300, 150, 0.03, 0.5);
+export const ecou = () => { for (const i of [0, 1, 2, 3]) mostra('claxon', undefined, { rar: 0, aceeasi: true, volum: 1 / 2 ** i, dupa: i * 0.3, durata: 0.28 + i * 0.3 }); };
+export const claxonSlab = () => mostra('claxon', () => nota('square', 300, 150, 0.03, 0.5), { rar: 0.2, viteza: 0.8, volum: 0.3, durata: 0.55, cade: 0.45 });
 export const lumina = () => nota('sine', 700, 1400, 0.15, 0.25);
 
 let zgomot;
@@ -202,21 +208,21 @@ function susur() {
   return s;
 }
 
-// Sunete care țin cât se mișcă ceva. Se sting singure dacă nu mai primesc viteză (0…1).
+// Sunete care țin cât se mișcă ceva. `volum`, `surse`: varianta din calcule, până se încarcă; `inreg`, `ritm`: volumul înregistrării și cât i se schimbă viteza. Se sting singure dacă nu mai primesc viteză (0…1).
 const BUCLE = {
-  motor: { surse: [['sawtooth', 48, 130], ['sawtooth', 73, 197]], filtru: 'lowpass', taie: 750, volum: 0.09 },
+  motor: { surse: [['sawtooth', 48, 130], ['sawtooth', 73, 197]], filtru: 'lowpass', taie: 750, volum: 0.09, inreg: 0.09, ritm: [0.75, 2] },
   // Liftul: motor electric în perete, moale, la fel la urcat și la coborât.
-  lift: { surse: [['sine', 96, 150], ['triangle', 192, 300]], filtru: 'lowpass', taie: 700, volum: 0.09 },
-  electric: { surse: [['sine', 180, 720], ['triangle', 362, 1452]], filtru: 'lowpass', taie: 2600, volum: 0.05 },
-  // Demarorul: un motoraș electric care se îngreunează la fiecare compresie. Turbina: un fluierat subțire, plus aerul tras prin filtru.
-  demaror: { surse: [['sawtooth', 70, 150], ['square', 210, 450]], filtru: 'lowpass', taie: 900, volum: 0.11 },
-  turbina: { surse: [['sine', 1500, 6800], ['sine', 1512, 6850]], filtru: 'lowpass', taie: 9000, volum: 0.014 },
+  lift: { surse: [['sine', 96, 150], ['triangle', 192, 300]], filtru: 'lowpass', taie: 700, volum: 0.09, inreg: 0.45, ritm: [1, 1] },
+  electric: { surse: [['sine', 180, 720], ['triangle', 362, 1452]], filtru: 'lowpass', taie: 2600, volum: 0.05, inreg: 0.25, ritm: [0.8, 1.4] },
+  // Demarorul: un motoraș electric care se îngreunează la fiecare compresie (în înregistrare, pulsul e deja acolo). Turbina se aude doar ca aer tras prin filtru (`aspira`): un fluierat din tonuri pure zgârie urechea.
+  demaror: { surse: [['sawtooth', 70, 150], ['square', 210, 450]], filtru: 'lowpass', taie: 900, volum: 0.11, inreg: 0.3, ritm: [0.96, 1.04] },
   aspira: { filtru: 'bandpass', taie: 900, volum: 0.16 },
   placute: { filtru: 'bandpass', taie: 2700, volum: 0.13 },
-  sirena: { surse: [['triangle', 200, 960]], filtru: 'lowpass', taie: 3000, volum: 0.05 },
+  sirena: { surse: [['triangle', 200, 960]], filtru: 'lowpass', taie: 3000, volum: 0.05, inreg: 0.2, ritm: [1, 1] },
   rulare: { filtru: 'lowpass', taie: 420, volum: 0.3 },
-  apa: { filtru: 'bandpass', taie: 1100, volum: 0.3 },
+  apa: { filtru: 'bandpass', taie: 1100, volum: 0.3, inreg: 0.3 },
 };
+export const CU_BUCLA = Object.keys(BUCLE).filter((f) => BUCLE[f].inreg); // au înregistrare: sunete/bucla-<fel>.wav
 const pornite = new Map();
 
 function inregistrata(buffer) {
@@ -243,10 +249,10 @@ export function bucla(fel, viteza, ton = 1) {
     pornite.set(fel, { surse, vol, areMostra: !!b.mostra });
   }
   const { surse, vol, areMostra } = pornite.get(fel);
-  if (areMostra) { if (b.surse) surse[0].playbackRate.setTargetAtTime((0.75 + 1.25 * viteza) * ton, t, 0.05); }
+  if (areMostra) { if (b.ritm) surse[0].playbackRate.setTargetAtTime((b.ritm[0] + (b.ritm[1] - b.ritm[0]) * viteza) * ton, t, 0.05); }
   else b.surse?.forEach(([, jos, sus], i) => surse[i].frequency.setTargetAtTime((jos + (sus - jos) * viteza) * ton, t, 0.05));
   vol.gain.cancelScheduledValues(t);
-  vol.gain.setTargetAtTime(b.volum * Math.min(1, 0.35 + viteza), t, 0.04);
+  vol.gain.setTargetAtTime((areMostra ? b.inreg : b.volum) * Math.min(1, 0.35 + viteza), t, 0.04);
   vol.gain.setTargetAtTime(0, t + 0.12, 0.08);
 }
 

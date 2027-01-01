@@ -21,7 +21,6 @@ const calitate = creeazaCalitatea(); // rămâne de la o rundă la alta
 // Camera: unghi în jurul motorului, înălțime, distanță și punctul privit. Mai aproape de 4, motorul trece prin bord.
 const CADRE = {
   tot: { a: 0.12, h: 1.35, d: 9.3, x: 0.3, y: 0.42 },
-  intrare: { a: -0.75, h: 0.5, d: 5.2, x: 0, y: 0.5 },
   aproape: { a: 0.3, h: 0.9, d: 6.4, x: 0.45, y: 0.5 },
   drum: { a: 0.1, h: 1.1, d: 9.6, x: 2.55, y: 0.36 },
   frana: { a: 0.5, h: 0.8, d: 5.4, x: ROATA.x - 0.15, y: -0.32 },
@@ -34,6 +33,9 @@ const CADRE = {
   cutie: { a: 0.08, h: 1.15, d: 9.9, x: 4.5, y: 0.26 },
   turat: { a: 0.16, h: 1.15, d: 9.5, x: 0.62, y: 0.42 },
 };
+// Înclinarea camerei când tragi în sus sau în jos; de la ce unghi motorul nu mai stă cu fața și zonele de pe el nu se ating.
+const INCLINAT = [-0.1, 0.7], DIN_FATA = 0.75, TUR = 2 * Math.PI;
+const ture = (a) => a - TUR * Math.round(a / TUR), lin = (k) => k * k * (3 - 2 * k);
 
 export function porneste(svg, panza, { voce, gata, runda }) {
   const cuFrana = runda === 2, alta = RUNDE[runda], lat = cuFrana || !!alta?.lat;
@@ -49,6 +51,8 @@ export function porneste(svg, panza, { voce, gata, runda }) {
   podium.position.set(alta?.lat ? (alta.lat - 7.9) / 2 : cuFrana ? 1.75 : 0.35, -1.13, -0.1);
   podium.receiveShadow = true;
   scena.add(podium);
+  // Văzut din jur, motorul se rotește în mijlocul standului, de destul de departe ca niciun capăt să nu treacă prin cameră.
+  const IMPREJUR = { h: 1.4, d: 0.8 * podium.geometry.parameters.width + 3.5, x: podium.position.x, y: 0.42 };
   masa.add(b.g);
   L.lumineaza(alta?.lat ? 4.3 : cuFrana ? 2.4 : 0.3, 0);
 
@@ -58,9 +62,10 @@ export function porneste(svg, panza, { voce, gata, runda }) {
   const $ = (s) => svg.querySelector(s);
   gsap.set('#mai', { autoAlpha: 0 });
 
-  let stare = 'asteapta', u = 200, tinut = false, tras = null, pedala = 0, tine = 0, apasat = 0, inchis = 0, rotit = 0, palete = 0, prins = 0, cald = 0, fumat = 0, flacara = 0, timpul = 0, reusit = false, cate = 0, sumaMs = 0, joaca = null, frana = 0, peFrana = false, joacaFrana = null, rotitRoata = 0, dinainte = 'oprit', taiatInainte = false;
-  const tremur = arc(26, 0.16), cam = Object.fromEntries(Object.entries(CADRE[cuFrana ? 'drum' : runda ? 'tot' : 'intrare']).map(([k, x]) => [k, { x, v: 0 }]));
-  let cadrul = 'tot';
+  let stare = 'asteapta', u = 200, tinut = false, tras = null, pedala = 0, tine = 0, apasat = 0, inchis = 0, rotit = 0, palete = 0, prins = 0, cald = 0, fumat = 0, intoarce = false, inclinat = 0, iuteala = 0, laRosu = 0, timpul = 0, reusit = false, cate = 0, sumaMs = 0, joaca = null, frana = 0, peFrana = false, joacaFrana = null, rotitRoata = 0, dinainte = 'oprit';
+  const tremur = arc(26, 0.16), cam = Object.fromEntries(Object.entries(CADRE[cuFrana ? 'drum' : 'tot']).map(([k, x]) => [k, { x, v: 0 }]));
+  let cadrul = 'tot', prezentarea = null;
+  const aplecat = { x: 0, v: 0 };
 
   // Unde se văd butoanele 3D pe ecran, la orice proporție.
   const locuri = {};
@@ -75,15 +80,15 @@ export function porneste(svg, panza, { voce, gata, runda }) {
   const zone = [];
   function zona(nume, punct, l, h, gesturi) {
     $('#comenzi').insertAdjacentHTML('beforeend', `<rect class="piesa atins" x="${-l / 2}" y="${-h / 2}" width="${l}" height="${h}" role="button" aria-label="${nume}"/>`);
-    const el = $('#comenzi').lastElementChild, z = { punct, el, activa(da) { el.style.display = da ? '' : 'none'; } };
+    const el = $('#comenzi').lastElementChild, z = { punct, el, peMotor: true, activa(da) { el.style.display = da ? '' : 'none'; } };
     zone.push(z);
     gest(svg, el, gesturi);
     return z;
   }
-  const cere = (nou, id) => { if (reusit) return; stare = nou; voce.spune(id); indiciu.asteapta(); };
+  const cere = (nou, id) => { if (reusit) return; stare = nou; if (E && nou !== 'pedala' && nou !== 'start') inFata(); voce.spune(id); indiciu.asteapta(); };
   // Ce văd și ce pot conduce rundele din motor-runde.js.
   const J = {
-    L, m, M, fum, cere, zona, bord: { start: 1, gaz: 1 }, palete: 0, smucitura: 0, cadrul: 'tot', bordul: b,
+    L, m, M, fum, cere, zona, inFata: () => inFata(), bord: { start: 1, gaz: 1 }, palete: 0, smucitura: 0, cadrul: 'tot', bordul: b,
     get stare() { return stare; }, get timpul() { return timpul; }, get indiciu() { return indiciu; },
     reuseste: () => reuseste(), preia(unghi) { u = unghi; }, spune: (id) => voce.spune(id, false), atins: () => indiciu.atins(),
     asteapta() { stare = 'asteapta'; indiciu.opreste(); }, dupa: (t, f) => gsap.delayedCall(t, f),
@@ -156,18 +161,32 @@ export function porneste(svg, panza, { voce, gata, runda }) {
 
   // ---- te uiți în jur: tragi de motor ----
   let deget = null;
-  const rasucit = alta?.lat || runda === 9 ? 0.35 : 0.85; // la cutia de viteze se vede capătul standului; la scântei, cilindrii s-ar înghesui sub deget
-  svg.onpointerdown = (e) => { indiciu.atins(); if (!e.target.closest?.('.piesa')) deget = { id: e.pointerId, x: punctSvg(svg, e.clientX, e.clientY).x, de: rotit }; };
-  svg.onpointermove = (e) => { if (deget?.id === e.pointerId) rotit = Math.max(-rasucit, Math.min(rasucit, deget.de - (punctSvg(svg, e.clientX, e.clientY).x - deget.x) / 260)); };
-  svg.onpointerup = svg.onpointercancel = (e) => { if (deget?.id === e.pointerId) deget = null; };
+  let deFata = null;
+  const dinFata = () => Math.abs(ture(rotit)) < DIN_FATA;
+  // Înapoi cu fața, pe drumul cel mai scurt; cât timp degetul rotește motorul, așteaptă să se ridice.
+  function inFata() {
+    if (deget) { intoarce = true; return; }
+    intoarce = false; iuteala = 0;
+    rotit = TUR * Math.round(rotit / TUR); inclinat = 0;
+  }
+  svg.onpointerdown = (e) => { indiciu.atins(); deFata?.kill(); if (!e.target.closest?.('.piesa')) { const q = punctSvg(svg, e.clientX, e.clientY); prezentarea?.kill(); deget = { id: e.pointerId, x: q.x, y: q.y, t: e.timeStamp }; iuteala = 0; } };
+  svg.onpointermove = (e) => {
+    if (deget?.id !== e.pointerId) return;
+    const q = punctSvg(svg, e.clientX, e.clientY), d = (deget.x - q.x) / 230, dt = Math.max(4, e.timeStamp - deget.t) / 1000;
+    rotit += d;
+    inclinat = Math.max(INCLINAT[0], Math.min(INCLINAT[1], inclinat + (q.y - deget.y) / 330));
+    iuteala += (Math.max(-7, Math.min(7, d / dt)) - iuteala) * 0.4;
+    Object.assign(deget, { x: q.x, y: q.y, t: e.timeStamp });
+  };
+  svg.onpointerup = svg.onpointercancel = (e) => { if (deget?.id !== e.pointerId) return; if (e.timeStamp - deget.t > 90) iuteala = 0; deget = null; if (intoarce) inFata(); };
 
   let scartait = false;
-  function sunete(s, nVechi) {
-    if (M.stare === 'demaror') { sunet.bucla('demaror', 0.35 + 0.3 * Math.sin(timpul * 21)); if (M.n > 450 && nVechi <= 450) sunet.pufait(); }
-    if (M.stare === 'pornit') sunet.bucla('motor', Math.max(0, Math.min(1, (M.n - 700) / (LIMITA - 700))));
-    if (M.turbo > 0.12) { if (tinut) sunet.bucla('turbina', M.turbo); sunet.bucla('aspira', M.gaze * 1.4); }
-    if (M.taie && !taiatInainte) { sunet.poc(); flacara = 1; }
-    taiatInainte = M.taie;
+  function sunete(s) {
+    if (M.stare === 'demaror') { sunet.bucla('demaror', 0.35 + 0.3 * Math.sin(timpul * 21)); }
+    // La limită, motorul ține tonul cel mai înalt; că de acolo nu se mai poate, arată turometrul.
+    laRosu = M.taie ? 0.25 : Math.max(0, laRosu - s);
+    if (M.stare === 'pornit') sunet.bucla('motor', laRosu ? 1 : Math.max(0, Math.min(1, (M.n - 700) / (LIMITA - 700))));
+    if (M.turbo > 0.12) sunet.bucla('aspira', M.gaze * 1.4);
     if (cuFrana) {
       const iute = R.v / LIMITA;
       if (iute > 0.03) sunet.bucla('rulare', iute * 0.7);
@@ -175,22 +194,26 @@ export function porneste(svg, panza, { voce, gata, runda }) {
       if (frana > 0.4 && iute > 0.45 && !scartait) { sunet.scrasnet(); scartait = true; }
       if (!peFrana) scartait = false;
     }
-    flacara = Math.max(0, flacara - s * 9);
   }
   // Fumul iese cât gazele: puțin la ralanti, mult și mai închis când accelerezi.
   function iesFumul(s) {
     fumat += s * (M.stare === 'pornit' ? 5 + 95 * M.gaze : 0);
     const des = Math.min(1, M.gaze * 1.8);
     for (; fumat > 1; fumat--) fum.pune(m.teava, { cat: 1, raza: 0.06, marime: 0.6 + 0.75 * des, culoare: des > 0.45 ? '#55585b' : des > 0.2 ? '#9a9da0' : '#d3d6d8', tare: 0.42 + 0.14 * des, sus: 0.45, iute: 0.06 + 0.16 * Math.random(), durata: 1.5, spre: new T.Vector3((0.55 + 1.15 * des) * (0.6 + 0.6 * Math.random()), 0.1 + 0.5 * des * Math.random(), lat ? -0.9 : 0.3) });
-    if (flacara === 1) fum.pune(m.teava, { cat: 9, raza: 0.05, marime: 0.42, culoare: '#ffa53a', tare: 1, sus: 0.1, iute: 0.2, durata: 0.16, spre: new T.Vector3(4.5, 0, 0) });
     fum.cadru(s);
   }
   function camera(s) {
     const c = CADRE[cadrul], w = 2.4;
-    for (const k of Object.keys(c)) apropie(cam[k], k === 'a' ? c.a + rotit : c[k], k === 'a' && deget ? 9 : w, s);
+    // Lăsat din deget, motorul se mai învârte puțin, apoi se oprește.
+    if (!deget) { rotit += iuteala * s; iuteala *= Math.exp(-3.2 * s); }
+    const f = lin(Math.max(0, Math.min(1, (Math.abs(ture(rotit)) - 0.3) / 0.9)));
+    for (const k of Object.keys(c)) apropie(cam[k], k === 'a' ? c.a + rotit : c[k] + (IMPREJUR[k] - c[k]) * f, k === 'a' && (deget || Math.abs(iuteala) > 0.05) ? 9 : f ? 4 : w, s);
+    apropie(aplecat, inclinat, deget ? 9 : w, s);
     const zg = 0.006 * Math.max(0, M.n / LIMITA - 0.3);
-    ochi.position.set(cam.x.x + cam.d.x * Math.sin(cam.a.x) + zg * Math.sin(timpul * 71), cam.h.x + zg * Math.sin(timpul * 83), cam.d.x * Math.cos(cam.a.x));
+    const sus = cam.h.x - cam.y.x, raza = Math.hypot(cam.d.x, sus) * (1 + 0.3 * Math.max(0, aplecat.x)), e = Math.atan2(sus, cam.d.x) + aplecat.x;
+    ochi.position.set(cam.x.x + raza * Math.cos(e) * Math.sin(cam.a.x) + zg * Math.sin(timpul * 71), cam.y.x + raza * Math.sin(e) + zg * Math.sin(timpul * 83), raza * Math.cos(e) * Math.cos(cam.a.x));
     tinta.set(cam.x.x, cam.y.x, -0.15);
+    L.faraReflexie();
   }
 
   function cadru(_, dt) {
@@ -209,7 +232,7 @@ export function porneste(svg, panza, { voce, gata, runda }) {
       if (frana > 0.5 && R.v > 1200 && Math.random() < s * 26) fum.pune(Rm.freaca, { cat: 1, raza: 0.05, marime: 0.4, culoare: '#c9cccf', tare: 0.3, sus: 0.7, iute: 0.1, durata: 1 });
       urmaresteFrana(s);
     } else if (E?.mers) E.mers(s, pedala); else M.pas(s, pedala);
-    if (dinainte === 'demaror' && M.stare === 'pornit') { sunet.vruum(); aPornit(); }
+    if (dinainte === 'demaror' && M.stare === 'pornit') { sunet.aprinde(); aPornit(); }
     if (E && dinainte !== 'oprit' && M.stare === 'oprit' && M.lipsa) E.ratat();
     dinainte = M.stare;
     u += (E?.peEcran ?? peEcran)(M.n) * s;
@@ -237,10 +260,11 @@ export function porneste(svg, panza, { voce, gata, runda }) {
     if (!E && !cuFrana && stare === 'pedala' && M.n > 3500) { inchis += s; if (inchis > DE_TURAT) { indiciu.opreste(); reuseste(); } }
     b.arata(M.n, J.pedala ?? pedala, apasat, M.stare === 'oprit' ? '#ff2a12' : '#ff8a1a', frana);
     b.pulsLumina(stare === 'start' ? 0.9 + 0.8 * Math.sin(timpul * 5) : 0.8);
-    sunete(s, inainte);
+    b.limita(M.stare === 'pornit' ? laRosu * 4 : 0, timpul);
+    sunete(s);
     iesFumul(s);
     camera(s);
-    for (const z of zone) { const p = L.peEcran(z.punct()); z.el.setAttribute('transform', `translate(${p.x} ${p.y})`); }
+    for (const z of zone) { const p = L.peEcran(z.punct()); z.el.setAttribute('transform', `translate(${p.x} ${p.y})`); if (z.peMotor) z.el.style.pointerEvents = dinFata() ? '' : 'none'; }
     L.deseneaza();
     const treapta = calitate.pas(dt);
     if (treapta) L.calitate(treapta);
@@ -250,15 +274,25 @@ export function porneste(svg, panza, { voce, gata, runda }) {
 
   const indiciu = creeazaIndiciu({
     repeta: voce.repeta, ascunde: ascundeMana,
-    arata() { if (reusit || !E?.arata()) arataMana(reusit ? MAI : locuri[locuri[stare] ? stare : 'start']); },
+    arata() {
+      const mana = () => { if (reusit || !E?.arata()) arataMana(reusit ? MAI : locuri[locuri[stare] ? stare : 'start']); };
+      if (reusit || !E || dinFata()) mana(); else { inFata(); deFata = gsap.delayedCall(1.3, mana); }
+    },
   });
   if (runda && !E) M.laRalanti();
   u = 200;
+  // Prima dată motorul vine din spate și face aproape o tură: așa se vede că e întreg și că se poate roti.
+  if (!runda) {
+    const q = { a: -0.72 * TUR };
+    rotit = q.a;
+    Object.assign(cam.a, { x: CADRE.tot.a + q.a }); for (const k of ['h', 'd', 'x', 'y']) cam[k].x = IMPREJUR[k];
+    prezentarea = gsap.to(q, { a: 0, duration: 3, ease: 'sine.inOut', onUpdate() { rotit = q.a; } });
+  }
   camera(0);
   asazaZonele();
   addEventListener('resize', asazaZonele);
   gsap.ticker.add(cadru);
-  gsap.delayedCall(runda ? 1 : 1.8, () => (E ? E.porneste() : runda ? cere('pedala', cuFrana ? 'motor-roata' : 'motor-pedala') : cere('start', 'motor-start')));
+  gsap.delayedCall(runda ? 1 : 3.2, () => (E ? E.porneste() : runda ? cere('pedala', cuFrana ? 'motor-roata' : 'motor-pedala') : cere('start', 'motor-start')));
   return {
     pas() {
       if (reusit) gata();
@@ -271,11 +305,12 @@ export function porneste(svg, panza, { voce, gata, runda }) {
       gsap.ticker.remove(cadru);
       removeEventListener('resize', asazaZonele);
       indiciu.opreste();
+      prezentarea?.kill(); deFata?.kill();
       svg.onpointerdown = svg.onpointermove = svg.onpointerup = svg.onpointercancel = null;
       L.inchide();
     },
     desenate: L.desenate,
     // Pentru probe automate.
-    stare: () => ({ stare, motor: M.stare, n: Math.round(M.n), turbo: M.turbo, gaze: M.gaze, pedala, frana, v: R ? Math.round(R.v) : 0, cald: R ? R.cald : 0, pixeli: calitate.acum.pixeli, reusit, locuri, ralanti: RALANTI, ...E?.stare?.() }),
+    stare: () => ({ stare, motor: M.stare, n: Math.round(M.n), turbo: M.turbo, gaze: M.gaze, pedala, frana, v: R ? Math.round(R.v) : 0, cald: R ? R.cald : 0, pixeli: calitate.acum.pixeli, rotit, inclinat, rosu: laRosu > 0, reusit, locuri, ralanti: RALANTI, ...E?.stare?.() }),
   };
 }

@@ -382,10 +382,16 @@ export function bordul(cuFrana, fel) {
     x.fillStyle = '#f2f2ee'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.font = `600 ${r * 0.2}px -apple-system, Helvetica, sans-serif`;
     for (let i = 0; i <= 8; i++) { const a = unghi(i); x.fillText(i, r * 0.6 * Math.cos(a), -r * 0.6 * Math.sin(a)); }
     x.fillStyle = '#8b9296'; x.font = `500 ${r * 0.09}px -apple-system, Helvetica, sans-serif`; x.fillText('x1000 r/min', 0, r * 0.42);
-  }), { emissive: '#ffffff', emissiveIntensity: 0.25 });
+  }), { emissive: '#ffffff', emissiveIntensity: 0.25, envMapIntensity: 0.3 });
   fata.material.emissiveMap = fata.material.map;
   const ac = grup(rotunjit(0.135, 0.007, 0.004, 0.002, new T.MeshStandardMaterial({ color: '#ff3a1c', emissive: '#ff2a10', emissiveIntensity: 0.9 }), [0.048, 0, 0.012]), cilindru(0.018, 0.014, M.lucios, [0, 0, 0.012], 'z'));
   const cadran = grup(strunjit([[0.156, 0], [0.156, 0.02], [0.172, 0.026], [0.182, 0.014], [0.184, 0]], copie(M.crom, { side: 2 }), [0, 0, 0], 'z', 64), fata, ac);
+  // Peste limită se aprinde zona roșie, cu un cerc de lumină în jurul cadranului.
+  const rosu = () => new T.MeshBasicMaterial({ color: '#ff1a08', transparent: true, opacity: 0, toneMapped: false });
+  const arcRosu = new T.Mesh(new T.TorusGeometry(0.139, 0.013, 8, 40, unghi(6.5) - unghi(8)), rosu()), halou = new T.Mesh(new T.TorusGeometry(0.2, 0.02, 8, 64), rosu());
+  arcRosu.rotation.z = unghi(8); arcRosu.position.z = 0.004; halou.position.z = 0.012;
+  arcRosu.visible = halou.visible = false;
+  cadran.add(arcRosu, halou);
   cadran.position.set(...(fel === 'cutie' ? BORD.start : fel === 'termometru' ? [0.2, -0.585] : cuFrana ? CADRAN_CU_FRANA : BORD.cadran), Z);
   const termometru = fel === 'termometru' && cadranulApei(disc);
   // Pedala de aluminiu, cu crampoane de cauciuc; se apleacă din balamaua de jos.
@@ -411,6 +417,14 @@ export function bordul(cuFrana, fel) {
       buton.position.y = BORD.start[1] - 0.6 * (1 - start);
       if (fel !== 'cutie') cadran.position.y = BORD.cadran[1] - 0.6 * (1 - gaz);
       brat.position.y = BORD.pedala[1] - 0.16 - 0.6 * (1 - gaz);
+    },
+    // `k`: 0…1, cât de la limită e. Acul bate în capăt, lumina pulsează.
+    limita(k, t) {
+      const q = Math.min(1, k), p = 0.75 + 0.25 * Math.sin(t * 16);
+      arcRosu.visible = halou.visible = q > 0;
+      arcRosu.material.opacity = q; halou.material.opacity = q * p;
+      cadran.scale.setScalar(1 + 0.05 * q * p);
+      if (q) ac.rotation.z = unghi(6.56 + 0.07 * Math.sin(t * 55) * q);
     },
     temperatura(t) { termometru.pune(t); },
     pulsLumina(v) { inelLumina.emissiveIntensity = v; },

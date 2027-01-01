@@ -205,3 +205,20 @@ Din [FSD50K](https://zenodo.org/records/4060432), doar cele marcate CC0 de autor
 | ragait-2.m4a | freesound.org/s/201722 · JakesterTV · Short Burp |
 | ragait-3.m4a | freesound.org/s/674087 · EverydayEldritch · Burp 2.wav |
 | bucla-motor.wav | freesound.org/s/386792 · RichieMcMullen · engine_idle_loop_2.wav |
+| bucla-demaror.wav | freesound.org/s/32416 · KRAFTWERK2K1 · car_engine_won't start.wav |
+| aprinde-1.m4a | freesound.org/s/405322 · tberger2168 · Car Engine Start.wav |
+| bucla-sirena.wav | freesound.org/s/159753 · conleec · MISC_Police_Siren_Wailer_Static_001.wav |
+| bucla-lift.wav | freesound.org/s/166698 · Bradovic · Elevator |
+| bucla-electric.wav | freesound.org/s/327900 · cartoonrob · Animation Rostrum 001.WAV |
+| oaie-1.m4a | freesound.org/s/428103 · Garuda1982 · sheep bleat sound |
+| oaie-2.m4a | freesound.org/s/428103 · Garuda1982 · sheep bleat sound |
+| oaie-3.m4a | freesound.org/s/428103 · Garuda1982 · sheep bleat sound |
+| oaie-4.m4a | freesound.org/s/428103 · Garuda1982 · sheep bleat sound |
+| oaie-5.m4a | freesound.org/s/428103 · Garuda1982 · sheep bleat sound |
+| zap-1.m4a | freesound.org/s/396240 · weaveofkev · Welding_Electric Sparks.wav |
+| zap-2.m4a | freesound.org/s/396240 · weaveofkev · Welding_Electric Sparks.wav |
+| zap-3.m4a | freesound.org/s/396240 · weaveofkev · Welding_Electric Sparks.wav |
+| abur-1.m4a | freesound.org/s/203175 · BenNevis · Jacobite Steam Train.wav |
+| abur-2.m4a | freesound.org/s/203175 · BenNevis · Jacobite Steam Train.wav |
+| abur-3.m4a | freesound.org/s/203175 · BenNevis · Jacobite Steam Train.wav |
+| supapa-1.m4a | freesound.org/s/379368 · 13FPanska_Sychra_Petr · bus_air bleed.wav |

@@ -4,7 +4,7 @@ import * as sunet from './sunet.js';
 export const GLASURI = {
   masina: { claxon: sunet.claxon, pleaca: sunet.vruum },
   greu: { claxon: sunet.claxonMare, pleaca: sunet.camion },
-  tren: { claxon: sunet.tren, pleaca: sunet.pufait },
+  tren: { claxon: sunet.tren, pleaca: sunet.abur },
   vapor: { claxon: sunet.vapor, pleaca: sunet.vapor },
 };
 const GREI = /^(camion|autobuz|platforma|remorca|pompieri|tractor|combina|monstru)/;

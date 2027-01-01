@@ -32,6 +32,8 @@ O scenă nouă se adaugă în `SCENE`, un desen în `js/acasa.js`, replicile în
 
 După o rundă nouă sau schimbată la vedere, se reface planșa jocului: `PORT0=8123 node handoffs/probe/jocuri/poze-runde.mjs <joc>` (la `desfa`, `desfa@sport`), apoi `tools/offline.mjs`. Testul `poze` pică dacă planșa nu are loc pentru toate rundele. Imaginea nu arată răspunsul.
 
+O buclă nouă: `sunete/bucla-<fel>.wav` (capetele se îmbină fără pocnet), cu `inreg` (volumul) și `ritm` (cât i se schimbă viteza) în `BUCLE`. Fără tonuri pure pentru lucruri reale: sună a sintetizator.
+
 Un sunet nou: `sunete/<fel>-<n>.m4a`, numărul de variante în `MOSTRE` (`js/sunet.js`) și sursa în `SURSE.md`. Doar CC0 sau domeniu public. Funcția alege o variantă la întâmplare și are o rezervă din calcule, până se încarcă fișierele.
 
 - **`piese()` trimite piesa la `p.acasa`** când ridici degetul: una pusă care rămâne la vedere (în cărucior, în ladă, la barieră) primește un `acasa` nou.
