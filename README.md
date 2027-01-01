@@ -131,7 +131,7 @@ Sunetele sunt CC0 sau din domeniul public; sursele sunt în [sunete/SURSE.md](su
 
 Mașinile 3D sunt modele CC BY 4.0, modificate, iar utilajele și mobila sunt CC0. Autorii și sursele sunt în [modele/SURSE.md](modele/SURSE.md).
 
-Peisajul de acasă și cele patru gazde (`acasa/`) sunt imagini generate cu AI, prin Picsart.
+Peisajul de acasă, ursul și cele patru gazde (`acasa/`) sunt imagini generate cu AI, prin Picsart.
 
 Jocul 3D folosește [three.js](https://threejs.org), licență MIT.
 

@@ -27,6 +27,7 @@ paths:
 - `incarcaMasinile(ids)` aduce doar mașinile cerute; fără listă, cele trei vechi (`VECHI`, pentru „Desfă motorul”). `modele(runda)` din scenă spune ce cere runda.
 - Modele: merge licența corectă sau originea neclară, nu ce e interzis clar (luat din jocuri, reetichetat). Citește și descrierea modelului, nu doar eticheta.
 - Liniile (`LineSegments`) prind raza de atingere de la un metru: fără `raycast` gol, se alege altă piesă.
+- Ursul și prietenii lui (`PRIETENI`, `js/trei/casa-urs.js`) au același trup și aceleași materiale; un prieten nou primește o față (`FATA`) și o coadă (`COADA`) din materialele de acolo, altfel crește numărul de desenări. Vecinii stau mereu în ordinea din `VECINI`, aceeași cu `fata(i)`.
 - Pe un obiect three.js nu pune `id`: e doar de citit și scena nu mai pornește. Folosește alt nume (`fel`, `camera`).
 - Când un vehicul frânează, se încarcă sau e lovit, se mișcă doar caroseria (`sasiu` la utilaje, nodul `caroserie` la mașini), pe `arc`. Nu turti și nu înclina tot vehiculul: s-ar mișca și roțile.
 - Un material de șantier se face cu `detaliu(...)`: textura se așază după poziție, deci nu cere coordonate, iar `clone()` o păstrează. Culoarea o dă materialul.

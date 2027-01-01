@@ -1,7 +1,7 @@
 // Etapele 7 și 10 ale blocului: contragreutatea liftului, apoi vecinii duși la etajul lor.
 import { T, grup, prinde, vino, camp } from './santier.js';
 import { lift, greutateLift, CABLU } from './bloc-straturi.js';
-import { ursul } from './casa-urs.js';
+import { ursul, PRIETENI } from './casa-urs.js';
 import { banc, cifre } from './bloc-banc.js';
 import { BLOC, ETAJE, TINTE, CONTRA, CABINA, nivel, contraLa, pornire } from '../bloc.js';
 import { amesteca } from '../logica.js';
@@ -124,7 +124,7 @@ export function liftul(A) {
 }
 
 // ---- 10. vecinii se mută ----
-const VECINI = [{ blana: '#6b4a34', vesta: '#3f8fd0' }, { blana: '#c99a5c', vesta: '#d6447f' }, { blana: '#8d9299', vesta: '#4c9a4a' }];
+const VECINI = [PRIETENI.vulpe, PRIETENI.castor, PRIETENI.iepure];
 export function vecinii(A) {
   const { L, scena, facut } = A, F = facut.lift, nr = cifre(A);
   A.priveste(...VEDE);

@@ -29,19 +29,10 @@ export const FUNDAL = `
 
 export const URS = `
   <g id="urs">
-    <path class="blana" d="M-62 -70 Q-66 -128 -22 -132 Q22 -128 20 -70Z"/>
-    <path class="fular" d="M-52 -124 Q-20 -106 12 -124 L10 -108 Q-20 -92 -50 -108Z"/>
+    <image href="acasa/urs-corp.webp" x="-85.9" y="-134.8" width="133.2" height="65.1"/>
     <g id="cap">
-      <circle class="blana" cx="-54" cy="-204" r="16"/><circle class="ureche" cx="-54" cy="-204" r="8"/>
-      <circle class="blana" cx="14" cy="-204" r="16"/><circle class="ureche" cx="14" cy="-204" r="8"/>
-      <ellipse class="blana" cx="-20" cy="-166" rx="48" ry="44"/>
-      <ellipse class="bot" cx="-4" cy="-150" rx="25" ry="19"/>
-      <ellipse class="ochi" cx="0" cy="-161" rx="8" ry="6"/>
-      <g id="vesel"><circle class="ochi" cx="-24" cy="-176" r="5"/><circle class="ochi" cx="12" cy="-176" r="5"/>
-        <path class="zambet" d="M-14 -147 Q-3 -136 8 -147"/></g>
-      <g id="mirat"><circle class="alb" cx="-24" cy="-178" r="11"/><circle class="alb" cx="13" cy="-178" r="11"/>
-        <circle class="ochi" cx="-22" cy="-178" r="5"/><circle class="ochi" cx="15" cy="-178" r="5"/>
-        <ellipse class="gura" cx="-3" cy="-142" rx="7" ry="9"/></g>
+      <g id="vesel"><image href="acasa/urs-cap.webp" x="-76.2" y="-223.6" width="113.2" height="105.1"/></g>
+      <g id="mirat"><image href="acasa/urs-cap-mirat.webp" x="-76.2" y="-223.6" width="113.2" height="105.1"/></g>
       <g id="sapca">${PE_CAP}</g>
     </g>
   </g>`;

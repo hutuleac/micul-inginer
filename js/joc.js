@@ -38,7 +38,7 @@ import blocul from './scene/blocul.js';
 import oras from './scene/oras.js';
 import masina from './scene/masina.js';
 import lift from './scene/lift.js';
-import { arataDosar, dosarulLui } from './acasa.js';
+import { arataDosar, dosarulLui, gazda, gazdaJocului } from './acasa.js';
 import { arataAcasa, eSeara } from './harta.js';
 
 progres.muta();
@@ -56,7 +56,7 @@ if ('serviceWorker' in navigator && (!LOCAL || cereri.has('offline'))) {
 }
 const $ = (id) => document.getElementById(id);
 const svg = $('scena');
-const replici = cuDesene(voce, (id) => arataCerinta(svg, id), { cate: (id) => progres.vazut(scena.id, id), inca: (id) => progres.incaVazut(scena.id, id) }, text.cere);
+const replici = cuDesene(voce, (id) => arataCerinta(svg, id, gazda(gazdaJocului(scena.id), -284, 88, 172)), { cate: (id) => progres.vazut(scena.id, id), inca: (id) => progres.incaVazut(scena.id, id) }, text.cere);
 // `parte`: mașina aleasă, la jocul cu garaj (`scena.parti`); fiecare are rundele și progresul ei.
 let scena = null, parte = null, runda = 0, ajutat = 0, ceas = null, ascunde = null;
 
@@ -148,7 +148,7 @@ function gata() {
     opreste();
     $('trei').hidden = true;
     intreRunde = true;
-    arataUrmeaza(svg, { plansa: plansa(), total: totalul(), runda: runda + 1, gata: () => porneste(scena, runda + 1, parte) });
+    arataUrmeaza(svg, { joc: scena.id, plansa: plansa(), total: totalul(), runda: runda + 1, gata: () => porneste(scena, runda + 1, parte) });
     return;
   }
   if (parte) {

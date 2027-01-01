@@ -1,6 +1,6 @@
 // Runda 12, liberă: toată curtea făcută de copil. Privirea merge de-a lungul ei, iar ce e atins se mișcă. Se încheie din săgeată.
 import { T, prinde } from './santier.js';
-import { ursul } from './casa-urs.js';
+import { ursul, PRIETENI } from './casa-urs.js';
 import { locuita } from './casa-stare.js';
 import { pornesteUsa } from './creste-usa.js';
 import { condu } from './creste-garaj.js';
@@ -57,7 +57,7 @@ export function curtea(A) {
     gsap.delayedCall(t += 1.6, () => { sunet.buf(); parcata.leaga(true); umbraMasinii(false); plecata = false; });
   };
   // ---- casa din copac: puiul merge cu coșul, sus sau jos ----
-  const calator = nou({ blana: '#e0c39a', vesta: '#e0457b' }, 0.62, 0, 0, 0), sus = nou({ blana: '#5f3b22', vesta: '#5c9440' }, 0.84, COPAC_B.x - 1.75, COPAC_B.z + 0.95, -0.4), cos = { h: 0, spre: 0, merge: false };
+  const calator = nou(PRIETENI.iepure, 0.62, 0, 0, 0), sus = nou(PRIETENI.vulpe, 0.84, COPAC_B.x - 1.75, COPAC_B.z + 0.95, -0.4), cos = { h: 0, spre: 0, merge: false };
   P.cos.add(calator); calator.position.set(0, 0.06, 0); sus.position.y = PODEA.y;
   const casaDinCopac = () => {
     if (cos.merge) return;
@@ -67,7 +67,7 @@ export function curtea(A) {
   };
   // ---- foișorul: se face seară și se aprind becurile; încă o atingere, iar e zi ----
   const lumina = new T.PointLight('#ffd08a', 0, 11, 1.3), n = petrecere.n, mesenii = [1, n - 1].map((i, k) => {
-    const [mx, mz] = laMasa(i, n, R_SCAUN - 0.02), u = nou([{ blana: '#5f3b22', vesta: '#eeb01c' }, { blana: '#a9713f', vesta: '#5c9440' }][k], 0.84, FOISOR.x + mx, FOISOR.z + mz, -unghiScaun(i, n) - Math.PI / 2);
+    const [mx, mz] = laMasa(i, n, R_SCAUN - 0.02), u = nou([PRIETENI.castor, PRIETENI.bufnita][k], 0.84, FOISOR.x + mx, FOISOR.z + mz, -unghiScaun(i, n) - Math.PI / 2);
     u.position.y = PE_JOS + SEZUT + 0.09 - 0.32 * 0.84; u.picioare.forEach((p) => { p.rotation.x = -1.45; }); return u;
   });
   lumina.position.set(FOISOR.x, 2.25, FOISOR.z + 1.7); scena.add(lumina);

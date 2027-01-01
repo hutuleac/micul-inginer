@@ -9,7 +9,7 @@ import { NORI, PERECHI, PANA, ACOPERIS, ETAJE, nivel, urmareLumina } from '../bl
 import { amesteca } from '../logica.js';
 import { punctSvg } from '../atinge.js';
 import { arataMana } from '../mana.js';
-import { URS, LIFT_MIC, FELINAR, BECULETE } from '../cerinte-bloc.js';
+import { fata, LIFT_MIC, FELINAR, BECULETE } from '../cerinte-bloc.js';
 import * as sunet from '../sunet.js';
 
 const V = (x, y, z) => new T.Vector3(x, y, z);
@@ -18,7 +18,7 @@ const trece = (de, la, durata, f, gata) => { const u = { k: de }; gsap.to(u, { k
 
 // Seara: câte o celulă pentru două etaje. Copilul aprinde unde e cineva; dacă bateria se golește degeaba, a doua zi soarele o umple la loc.
 export function aprindeLa(A, { acasa, bat, celule = acasa.length, gata }) {
-  const { L, facut } = A, S1 = strat(A), mijloc = (k) => V(-4.7, nivel(PERECHI[k][0]) + 1.5, 2.3), capete = acasa.map((k) => insigna(S1, URS, () => mijloc(k)));
+  const { L, facut } = A, S1 = strat(A), mijloc = (k) => V(-4.7, nivel(PERECHI[k][0]) + 1.5, 2.3), capete = acasa.map((k) => insigna(S1, fata(k % 4), () => mijloc(k)));
   let aprinse = [], apasat = null;
   const lumina = (k, din, la) => PERECHI[k].forEach((n) => trece(din, la, 0.4, (v) => facut.panouri[n].aprinde(v)));
   const cere = () => A.cere('lumini', 'bloc-acasa-lumina');

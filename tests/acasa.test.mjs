@@ -41,3 +41,9 @@ test('cardurile dintr-un loc încap pe ecran, deasupra butoanelor, și după ce 
 test('seara ține de la 19 la 7', () => {
   assert.deepEqual([0, 6, 7, 12, 18, 19, 23].map(eSeara), [true, true, false, false, false, true, true]);
 });
+
+test('fiecare joc are gazda locului lui, iar ursul din mașina mică n-are și fața mirată', async () => {
+  const { gazdaJocului, gazda } = await import('../js/acasa.js'), { MASINA_MICA } = await import('../js/scene/roti.js'), { existsSync } = await import('node:fs');
+  for (const id of IDURI) for (const [, f] of gazda(gazdaJocului(id), 0, 0, 100).matchAll(/href="([^"]+)"/g)) assert.ok(existsSync(new URL(`../${f}`, import.meta.url)), `${id}: ${f}`);
+  assert.ok(MASINA_MICA.includes('urs-cap.webp') && !MASINA_MICA.includes('urs-cap-mirat'));
+});

@@ -8,19 +8,19 @@ import { CHEMARI, ETAJE, butoane, nivel } from '../bloc.js';
 import { amesteca } from '../logica.js';
 import { punctSvg } from '../atinge.js';
 import { arataMana } from '../mana.js';
-import { URS } from '../cerinte-bloc.js';
+import { fata } from '../cerinte-bloc.js';
 import * as sunet from '../sunet.js';
 
 const V = (x, y, z) => new T.Vector3(x, y, z), JOS = nivel(0), LINIE = 'stroke="#23404a" stroke-width="3.5" stroke-linejoin="round"';
 const BUTON = { x: 112, y: [480, 330, 180], r: 62 };
 const etaj = (y, h, plin) => `<rect x="-34" y="${y}" width="68" height="${h}" fill="${plin ? '#ffc42e' : '#e3e8e8'}" ${LINIE}/>${plin ? '' : [-20, 6].map((x) => `<rect x="${x}" y="${y + h * 0.25}" width="14" height="${h * 0.5}" fill="#8fb4c6"/>`).join('')}`;
-const cap = (y) => `<g transform="translate(0 ${y}) scale(.42)">${URS}</g>`;
+const cap = (y, i) => `<g transform="translate(0 ${y}) scale(.42)">${fata(i)}</g>`;
 // Blocul mic, cu etajul cerut luminat: copilul îl numără de jos.
-const blocul = (n) => { const h = 21, y = (i) => 52 - i * h; return `<path fill="#a9b0b0" ${LINIE} d="M-39 ${y(ETAJE) - 7}H39V${y(ETAJE)}H-39Z"/>${Array.from({ length: ETAJE + 1 }, (_, i) => etaj(y(i), h, i === n)).join('')}${cap(y(n) + h / 2)}`; };
+const blocul = (n, cine) => { const h = 21, y = (i) => 52 - i * h; return `<path fill="#a9b0b0" ${LINIE} d="M-39 ${y(ETAJE) - 7}H39V${y(ETAJE)}H-39Z"/>${Array.from({ length: ETAJE + 1 }, (_, i) => etaj(y(i), h, i === n)).join('')}${cap(y(n) + h / 2, cine)}`; };
 // Câte etaje mai sunt până acolo: `d` în sus sau, cu minus, în jos. Ursul stă unde e acum.
-const pasii = (d) => {
+const pasii = (d, cine) => {
   const n = Math.abs(d), h = 24, sus = d > 0, y0 = ((n + 1) * h) / 2 - h, y = (i) => (sus ? y0 - i * h : -y0 - h + i * h), a = sus ? y0 : -y0, b = sus ? y(n) + 6 : y(n) + h - 6, v = sus ? 13 : -13;
-  return `<g transform="translate(-16 0)">${Array.from({ length: n + 1 }, (_, i) => etaj(y(i), h, i > 0)).join('')}${cap(y(0) + h / 2)}</g><path fill="none" stroke="#23404a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" d="M42 ${a}V${b}M30 ${b + v}L42 ${b}L54 ${b + v}"/>`;
+  return `<g transform="translate(-16 0)">${Array.from({ length: n + 1 }, (_, i) => etaj(y(i), h, i > 0)).join('')}${cap(y(0) + h / 2, cine)}</g><path fill="none" stroke="#23404a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" d="M42 ${a}V${b}M30 ${b + v}L42 ${b}L54 ${b + v}"/>`;
 };
 
 export function locatarii(A) {
@@ -72,7 +72,7 @@ export function locatarii(A) {
   const lumina = (n) => { const u = { k: 0 }; sunet.lumina(); gsap.to(u, { k: 0.8, duration: 0.4, onUpdate: () => facut.panouri[n].aprinde(u.k) }); };
   function intreaba() {
     const { de, la, fel } = locul();
-    balon.lastElementChild.innerHTML = fel === 'bloc' ? blocul(la) : pasii(la - de);
+    balon.lastElementChild.innerHTML = fel === 'bloc' ? blocul(la, locul().cine) : pasii(la - de, locul().cine);
     balon.setAttribute('visibility', 'visible');
     gsap.from(balon.lastElementChild, { scale: 0, svgOrigin: '0 0', duration: 0.4, ease: 'back.out(1.6)' });
     arataButoanele();

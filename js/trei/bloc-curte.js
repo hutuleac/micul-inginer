@@ -3,14 +3,15 @@ import { S, T, grup, corp, cutie, cilindru, prinde, sir, topeste } from './santi
 import { bara, macara } from './macara.js';
 import { locuit } from './bloc-scari.js';
 import { banc } from './bloc-banc.js';
-import { ursul } from './casa-urs.js';
+import { ursul, PRIETENI } from './casa-urs.js';
 import { strada, copac, parcul } from './bloc-parc.js';
 import { COPACI, JOACA, POMI, RANDURI, TRONSOANE } from '../bloc.js';
 import { amesteca } from '../logica.js';
 import * as sunet from '../sunet.js';
 
 const V = (x, y, z) => new T.Vector3(x, y, z), MACARAUA = { x: 4.5, z: -3.4 }, MIC = 0.55;
-export const VECINI = [{ blana: '#6b4a34', vesta: '#3f8fd0' }, { blana: '#c99a5c', vesta: '#d6447f' }, { blana: '#8d9299', vesta: '#4c9a4a' }, { blana: '#a5673a', vesta: '#f0b429' }];
+// Vecinii din bloc sunt prietenii ursului, mereu în ordinea aceasta; fața lor, ca desen: `fata(i)` (`cerinte-bloc.js`).
+export const VECINI = ['vulpe', 'castor', 'iepure', 'bufnita'].map((f) => PRIETENI[f]);
 export const vecin = (i) => { const u = ursul({ ...VECINI[i], mic: true }); u.casca.visible = false; return u; };
 const cauciuc = new T.MeshStandardMaterial({ color: '#c96a4a', roughness: 0.95, metalness: 0 }), mov = new T.MeshStandardMaterial({ color: '#8a5cc0', roughness: 0.5, metalness: 0 });
 

@@ -107,9 +107,10 @@ test('degetul trage vehiculul la cel mai apropiat loc de pe drum, fără salturi
 
 test('hărțile mari se rezolvă repede și nu pun nimic pe garaj, pe final sau pe șine', () => {
   for (const h of HARTI) {
-    const pline = [...h.balta, ...h.copaci, ...[...(h.culege ?? []), ...(h.casute ?? [])].map(([c, l]) => [c, l]), ...(h.pisica ? [[h.pisica.c, h.pisica.l]] : [])].map(String), t = performance.now();
+    const pline = [...h.balta, ...h.copaci, ...[...(h.culege ?? []), ...(h.casute ?? [])].map(([c, l]) => [c, l]), ...(h.pisica ? [[h.pisica.c, h.pisica.l]] : [])].map(String), t = process.threadCpuUsage(); // timpul procesorului: un calculator ocupat nu-l mărește
     cale(h, []);
-    assert.ok(performance.now() - t < 50);
+    const { user, system } = process.threadCpuUsage(t);
+    assert.ok(user + system < 50_000, `${(user + system) / 1000} ms`);
     assert.equal(new Set([...pline, `${h.start.c},${h.start.l}`, `${h.final.c},${h.final.l}`]).size, pline.length + 2);
     assert.ok([...h.balta, ...h.copaci, ...(h.culege ?? []), ...(h.casute ?? []), [h.final.c, h.final.l]].every(([c, l]) => c < h.col && l < h.lin && !(h.benzi ?? []).some((b) => b.c === c || b.l === l)));
   }

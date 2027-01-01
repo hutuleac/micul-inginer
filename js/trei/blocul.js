@@ -33,9 +33,11 @@ sticla.opacity = 0.16;
 
 // Un etaj întreg, cu originea pe podeaua lui. Are și fața cu ușă: se vede doar la cel de jos.
 function faEtaj(c, i) {
-  const m = MATERIAL[c], fete = [fatada(0, c, m), fatada(1, c, m)], h = VECINI[i % VECINI.length], blana = new T.MeshStandardMaterial({ color: h.blana, roughness: 0.9 });
+  const m = MATERIAL[c], fete = [fatada(0, c, m), fatada(1, c, m)];
   fete.forEach((f) => { f.position.y = 0; });
-  const cap = topeste(grup(bila(0.26, blana, [0, 0, 0]), [-1, 1].map((k) => [bila(0.09, blana, [k * 0.19, 0.2, 0]), bila(0.034, S.negru, [k * 0.1, 0.06, 0.235])]), bila(0.11, S.toc, [0, -0.07, 0.2], [1.1, 0.8, 0.8]), bila(0.04, S.negru, [0, -0.03, 0.295])));
+  const vecinul = vecin(i % VECINI.length), fata = vecinul.cap, cap = grup(fata); // doar fața lui, la geam
+  gsap.killTweensOf(vecinul.children[0].children[0].scale);
+  fata.position.y = -0.94; fata.scale.setScalar(0.9);
   cap.position.set(FERESTRE[i % 2], 0.62, 2.42);
   cap.visible = false;
   const g = grup(fete, cap, topeste(grup(placa(S.beton), cutie(0.14, HS, BLOC.a, m, [-3.13, HS / 2, 0]), cutie(0.14, HS, BLOC.a, m, [3.13, HS / 2, 0]), cutie(BLOC.l, HS, 0.14, m, [0, HS / 2, -2.13]),

@@ -8,12 +8,12 @@ import { CHEAMA, ETAJE, INCAPE, GREU, MUTARI, nivel, peDrum, greutatea, pasLift 
 import { amesteca } from '../logica.js';
 import { punctSvg } from '../atinge.js';
 import { arataMana } from '../mana.js';
-import { URS } from '../cerinte-bloc.js';
+import { fata } from '../cerinte-bloc.js';
 import * as sunet from '../sunet.js';
 
 const V = (x, y, z) => new T.Vector3(x, y, z), MIC = 0.62;
 const sageata = (s, x = 0, k = 1) => `<g transform="translate(${x} 0) scale(${k} ${s * k})"><path fill="#ffc42e" stroke="#23404a" stroke-width="5" stroke-linejoin="round" d="M0 -30L26 0H11V28H-11V0H-26Z"/></g>`;
-const cheama = (s) => `<g transform="translate(-20 0) scale(.72)">${URS}</g>${sageata(s, 32, 0.78)}`;
+const cheama = (s, i) => `<g transform="translate(-20 0) scale(.72)">${fata(i)}</g>${sageata(s, 32, 0.78)}`;
 
 // ---- cine e în drum ---- În cabină e deja cineva, cu săgeata lui; alți doi cheamă liftul. Îl luăm pe cel din drum, care merge în aceeași parte.
 export function peRand(A, cereri, gata) {
@@ -36,12 +36,12 @@ export function peRand(A, cereri, gata) {
     }
     semne[i].sterge();
     gsap.to(ursi[0].position, { x: -0.21, duration: 0.3 });
-    intra(ursi[1], 0.21);
+    intra(ursi[i + 1], 0.21);
     A.bine(V(2.5, nivel(n) + 0.8, 2.6));
     gsap.delayedCall(1.2, () => mana.du(cerere().la, () => {
       sunet.sonerie();
       alMeu.sterge();
-      iese(ursi[0]); iese(ursi[1]);
+      iese(ursi[0]); iese(ursi[i + 1]);
       gsap.delayedCall(1, () => celalalt(1 - i));
     }));
   });
@@ -51,8 +51,8 @@ export function peRand(A, cereri, gata) {
     mana.du(c.n, () => {
       sunet.sonerie();
       semne[i].sterge();
-      intra(ursi[2], 0);
-      gsap.delayedCall(1, () => mana.du(la, () => { sunet.sonerie(); iese(ursi[2]); gsap.delayedCall(0.9, urmatoarea); }));
+      intra(ursi[i + 1], 0);
+      gsap.delayedCall(1, () => mana.du(la, () => { sunet.sonerie(); iese(ursi[i + 1]); gsap.delayedCall(0.9, urmatoarea); }));
     });
   }
   function urmatoarea() {
@@ -63,7 +63,7 @@ export function peRand(A, cereri, gata) {
       sunet.sonerie();
       intra(ursi[0], 0);
       alMeu = insigna(S1, sageata(Math.sign(la - de)), () => V(1.2, F.y + 0.6, 2.4), 0.8);
-      semne = cine.map((c) => insigna(S1, cheama(c.spre), () => V(5.15, nivel(c.n) + 0.6, 2.1), 1.12));
+      semne = cine.map((c, i) => insigna(S1, cheama(c.spre, i + 1), () => V(5.15, nivel(c.n) + 0.6, 2.1), 1.12));
       gsap.delayedCall(1.1, cere);
     });
   }

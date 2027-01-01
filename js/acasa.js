@@ -89,6 +89,7 @@ export function stadiulDosarului(dosar, stadii) {
 }
 // Gazda unui loc are două înfățișări: liniștită și în plină năzbâtie. `y` e la tălpi.
 export const gazda = (cine, x, y, h) => `<g transform="translate(${x} ${y})"><g class="gazda" data-gazda="${cine}"><g class="leagan">${['', '-haios'].map((f) => `<image class="poza${f}" href="acasa/${cine}${f}.webp" x="${-h * 0.4125}" y="${-h}" width="${h * 0.825}" height="${h}"${f ? ' opacity="0"' : ''}/>`).join('')}</g></g></g>`;
+export const gazdaJocului = (joc) => DOSARE[dosarulLui(joc)]?.gazda;
 const SUNETE = { vulpe: 'tuse', castor: 'boing', iepure: 'sonerie', bufnita: 'hihi' };
 export function nazbatie(el, cuSunet = true) {
   const [bun, haios] = el.querySelectorAll('image');
@@ -99,6 +100,8 @@ export function nazbatie(el, cuSunet = true) {
   gsap.fromTo(el, { scaleX: 1.18, scaleY: 0.82 }, { scaleX: 1, scaleY: 1, transformOrigin: '50% 100%', smoothOrigin: false, duration: 0.9, ease: 'elastic.out(1.1, .35)' });
   el.revine = gsap.delayedCall(1.7, () => { gsap.set(bun, { opacity: 1 }); gsap.set(haios, { opacity: 0 }); gsap.fromTo(el, { scaleY: 0.92 }, { scaleY: 1, transformOrigin: '50% 100%', smoothOrigin: false, duration: 0.4, ease: 'back.out(3)' }); });
 }
+// Gazda de pe un ecran cu alegeri: la atingere face năzbâtia.
+export function ascultaGazda(svg) { const g = svg.querySelector('.gazda'); g?.addEventListener('pointerdown', () => nazbatie(g)); return g; }
 // Cele libere sunt galbene.
 export function arataDosar(svg, alege, stadii, dosar, seara = false) {
   const { nume, fond, jocuri, gazda: cine } = DOSARE[dosar];
@@ -106,8 +109,7 @@ export function arataDosar(svg, alege, stadii, dosar, seara = false) {
     <text class="loc-nume${seara ? ' seara' : ''}" x="566" y="92">${nume}</text>${gazda(cine, 566 - 78 - nume.length * 13, 146, 128)}
     ${jocuri.map((id, i) => { const l = locInDosar(i, jocuri.length); return cardCuRunde(stadii[id] ? { ...DESENE[id], fond } : { ...DESENE[id], fond: '#ffd75e' }, l, l.marime, stadii); }).join('')}`;
   asculta(svg, alege);
-  const g = svg.querySelector('.gazda');
-  g?.addEventListener('pointerdown', () => nazbatie(g));
+  ascultaGazda(svg);
 }
 
 function asculta(svg, alege) {

@@ -12,6 +12,11 @@ Ce s-a schimbat în joc, cu cele mai noi sus. Între paranteze e commitul, pentr
 - Seara, de la 19 la 7, harta și locurile se întunecă, iar geamurile se aprind.
 - „De la zero” și ecranul complet stau acasă după un buton mic, pentru părinte.
 
+### Personajele, în toate jocurile
+- Ursul are blană adevărată, oriunde conduce: mașina, camionul, autobuzul, cu față veselă și față mirată. Pălăriile și vopseaua alese se văd ca înainte.
+- Gazda locului cere ea, lângă balonul cu desenul, în toate cele 28 de jocuri. Stă și pe ecranul cu runde și în garaj, unde răspunde la atingere, iar între runde se bucură lângă imaginea care urmează.
+- În bloc, la casă și în curte, vecinii și musafirii sunt acum vulpea, castorul, iepurele și bufnița, cu urechi, coadă și dinți. Pe semnele de la lift se vede cine cheamă.
+
 ## 31 decembrie 2026
 
 ### Joc nou: „Casa mea crește”

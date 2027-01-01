@@ -1,6 +1,6 @@
-// Runda 11: petrecerea. Câte un scaun și o farfurie pentru fiecare urs, apoi becurile: un singur loc gol le stinge pe toate.
+// Runda 11: petrecerea. Câte un scaun și o farfurie pentru fiecare musafir, apoi becurile: un singur loc gol le stinge pe toate.
 import { S, T, grup, corp, cilindru, prinde } from './santier.js';
-import { ursul } from './casa-urs.js';
+import { ursul, PRIETENI } from './casa-urs.js';
 import { banc, insira, cifre } from './bloc-banc.js';
 import { inceputFoisor } from './creste-foisor.js';
 import { masa, scaunul, tava, peTava, becul, sirul, punctSir, laLoc, PE_JOS, BLAT, SEZUT, R_SCAUN, R_FARFURIE, BATERIE } from './creste-petrecere-forme.js';
@@ -12,7 +12,7 @@ import * as sunet from '../sunet.js';
 
 const V = (x, y, z) => new T.Vector3(x, y, z), { x: X, z: Z } = FOISOR, FATA = Z + 3.35;
 const VEDE = [[X - 0.1, 4.7, 9.2], [X - 0.1, 1.4, Z + 0.4]];
-const HAINE = [{}, { blana: '#c48a4e', vesta: '#2f74b8' }, { blana: '#5f3b22', vesta: '#5c9440' }, { blana: '#e0c39a', vesta: '#e0457b' }], MARIME = 0.84;
+const HAINE = [{}, PRIETENI.vulpe, PRIETENI.iepure, PRIETENI.castor], MARIME = 0.84;
 const cuDeget = (B) => ({ cadru: B.cadru, jos: (e) => B.muta.jos(e), misca: (e) => B.muta.misca(e), sus: (e) => B.muta.sus(e) });
 
 export function petrecerea(A) {

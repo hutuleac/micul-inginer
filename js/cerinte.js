@@ -448,7 +448,7 @@ export const CERINTE = {
   'creste-pluteste': `${la(-160, 0, 0.9, MINGE, 'balon-pleaca')}${la(-104, 6, 0.9, '<path fill="#8b8c88" stroke="#23404a" stroke-width="4" stroke-linejoin="round" d="M-26 20L-22 -10L2 -22L24 -8L28 20Z"/>', 'balon-pleaca')}${sageata(-44)}${la(84, 4, 1.05, piscinaTaiata(1))}${la(84, -26, 0.9, '<text text-anchor="middle" font-size="44" font-weight="800" fill="#23404a">?</text>')}`,
   'creste-frunze': `${la(-150, 6, 0.95, PLASA, 'balon-pleaca')}${sageata(-46)}${la(50, -14, 0.8, FRUNZA)}${la(108, 12, 0.8, `<g transform="rotate(40)">${FRUNZA}</g>`)}${la(160, -14, 0.8, `<g transform="rotate(-30)">${FRUNZA}</g>`)}`,
   'creste-circuit': `${la(-172, 0, 0.62, piscinaSus('fasole', '#7d9c3a'))}${deget(-160, 14)}${sageata(-106)}${la(-34, 0, 0.8, POMPA_MICA, 'balon-sare')}${la(40, 0, 0.8, FILTRU_MIC, 'balon-sare')}${sageata(92)}${la(174, 0, 0.62, piscinaSus('fasole'))}`,
-  'creste-baie': `${la(-130, 4, 0.9, '<circle cy="-6" r="26" fill="#8f5a30" stroke="#23404a" stroke-width="4"/><circle cx="-20" cy="-28" r="9" fill="#8f5a30" stroke="#23404a" stroke-width="4"/><circle cx="20" cy="-28" r="9" fill="#8f5a30" stroke="#23404a" stroke-width="4"/><ellipse cy="4" rx="12" ry="9" fill="#dcb384"/><path stroke="#23404a" stroke-width="6" stroke-linecap="round" d="M-9 -11V-10M9 -11V-10M0 1V2"/>', 'balon-sare')}${sageata(-56)}${la(76, 0, 0.95, TOBOGAN)}${la(4, 34, 0.5, piscinaTaiata(1))}`,
+  'creste-baie': `${la(-130, 4, 0.9, URS_MIC, 'balon-sare')}${sageata(-56)}${la(76, 0, 0.95, TOBOGAN)}${la(4, 34, 0.5, piscinaTaiata(1))}`,
   'creste-garaj': `${la(-122, 6, 0.98, MASINA_BAGAJE, 'balon-pleaca')}${sageata(-46)}${la(16, 6, 0.8, cadru(48, 84))}${la(86, 6, 0.8, cadru(78, 64))}${la(172, 6, 0.8, cadru(92, 44))}`,
   'creste-pereti': `${la(-152, 0, 0.8, PERETE_GEAM, 'balon-pleaca')}${la(-68, 0, 0.75, ACOPERIS_MIC, 'balon-pleaca')}${sageata(0)}${la(112, 4, 1.1, cadru(92, 64))}`,
   'creste-usa': `${la(-184, 0, 0.7, SINA_MICA, 'balon-pleaca')}${la(-122, 0, 0.7, ROLE_MICI, 'balon-pleaca')}${la(-60, 0, 0.7, MOTOR_MIC, 'balon-pleaca')}${sageata(-14)}${la(62, 0, 0.85, usaMica(0))}${sageata(112)}${la(172, 0, 0.85, TELE, 'balon-sare')}`,
@@ -460,9 +460,9 @@ export const CERINTE = {
   'creste-podea': `${la(-118, 0, 1, PODEA_MICA, 'balon-pleaca')}${sageata(-40)}${la(92, 0, 0.95, COPAC_MIC.bun)}`,
   'creste-drept': `${la(-104, 0, 0.92, podeaMica(-14, -34))}${sageata(-14)}${la(100, 0, 0.92, podeaMica(0, 28))}`,
   'creste-casuta': `${la(-118, 0, 1, CASUTA_MICA, 'balon-pleaca')}${sageata(-48)}${la(82, 0, 0.92, podeaMica(0, null))}`,
-  'creste-curte': `${la(-158, 4, 0.72, piscinaSus('fasole'), 'balon-sare')}${la(-54, 0, 0.72, usaMica(0.8))}${la(52, 0, 0.72, scripeteMic(2, URS_MIC), 'balon-sare')}${la(158, 0, 0.72, foisorMic([-38, -14, 14, 38], true))}`,
-  'creste-scaune': `${la(-130, 0, 0.95, SCAUN_MIC, 'balon-pleaca')}${sageata(-74)}${la(20, 4, 0.8, URS_MIC)}${la(86, 4, 0.8, URS_MIC)}${la(152, 4, 0.8, URS_MIC)}`,
-  'creste-farfurii': `${la(-160, 0, 0.9, tavaMica(4), 'balon-pleaca')}${la(-90, 0, 0.9, tavaMica(5), 'balon-pleaca')}${sageata(-36)}${[34, 90, 146].map((x) => `${la(x, -10, 0.62, URS_MIC)}${la(x, 30, 0.8, FARFURIE)}`).join('')}`,
+  'creste-curte': `${la(-158, 4, 0.72, piscinaSus('fasole'), 'balon-sare')}${la(-54, 0, 0.72, usaMica(0.8))}${la(52, 0, 0.72, scripeteMic(2, bl.FETE.iepure), 'balon-sare')}${la(158, 0, 0.72, foisorMic([-38, -14, 14, 38], true))}`,
+  'creste-scaune': `${la(-130, 0, 0.95, SCAUN_MIC, 'balon-pleaca')}${sageata(-74)}${la(20, 4, 0.8, URS_MIC)}${la(86, 4, 0.8, bl.FETE.vulpe)}${la(152, 4, 0.8, bl.FETE.iepure)}`,
+  'creste-farfurii': `${la(-160, 0, 0.9, tavaMica(4), 'balon-pleaca')}${la(-90, 0, 0.9, tavaMica(5), 'balon-pleaca')}${sageata(-36)}${[34, 90, 146].map((x, i) => `${la(x, -10, 0.62, [URS_MIC, bl.FETE.vulpe, bl.FETE.iepure][i])}${la(x, 30, 0.8, FARFURIE)}`).join('')}`,
   'creste-becuri': `${la(-150, 0, 0.95, BEC_MIC, 'balon-pleaca')}${sageata(-96)}${la(24, 0, 0.95, sirulMic([0, 2]))}`,
   'creste-stalpi': `${la(-146, 0, 0.95, STALP_MIC, 'balon-pleaca')}${la(-116, 0, 0.95, STALP_MIC, 'balon-pleaca')}${sageata(-66)}${la(64, 0, 1, foisorSus([]))}`,
   'creste-acoperis': `${la(-122, 6, 0.95, ACOPERIS_ASCUTIT, 'balon-pleaca')}${sageata(-40)}${la(84, 0, 0.95, foisorMic([-38, -14, 14, 38]))}`,
@@ -488,12 +488,14 @@ export const CERINTE = {
 };
 
 // Arată cerința câteva secunde, sus la mijloc, mic: nu acoperă jocul. Nu oprește degetul și dispare la prima atingere.
-export function arataCerinta(svg, id) {
+// `gazda`: desenul celui care cere (`gazda()` din acasa.js), în stânga balonului; pleacă odată cu el.
+export function arataCerinta(svg, id, gazda = '') {
   ascundeCerinta(svg);
   if (!CERINTE[id]) return;
-  svg.insertAdjacentHTML('beforeend', `<g id="balon" transform="translate(566 ${Y}) scale(${MARIME})"><rect class="balon-fond" x="${-LAT / 2}" y="-66" width="${LAT}" height="132" rx="38"/>${CERINTE[id]}</g>`);
+  svg.insertAdjacentHTML('beforeend', `<g id="balon" transform="translate(566 ${Y}) scale(${MARIME})"><rect class="balon-fond" x="${-LAT / 2}" y="-66" width="${LAT}" height="132" rx="38"/>${CERINTE[id]}<g class="balon-gazda" pointer-events="none">${gazda}</g></g>`);
   const balon = svg.querySelector('#balon');
   gsap.timeline().from(balon, { opacity: 0, duration: 0.25 }).to(balon, { opacity: 0, duration: 0.4, delay: 3, onComplete: () => balon.remove() });
+  gsap.fromTo(balon.querySelector('.balon-gazda'), { y: 10 }, { y: 0, duration: 0.18, repeat: 5, yoyo: true, ease: 'sine.out' }); // vorbește
   const misca = (clasa, altele) => { const el = balon.querySelectorAll(clasa); if (el.length) gsap.to(el, altele); };
   misca('.balon-pleaca', { x: 14, duration: 0.45, repeat: 9, yoyo: true, stagger: 0.12, ease: 'sine.inOut' });
   misca('.balon-deget', { y: -16, duration: 0.4, repeat: 11, yoyo: true, ease: 'sine.inOut' });
