@@ -48,7 +48,7 @@ Regulile fiecărui joc, cu fișierele, capcanele și măsurile lui, sunt în `.c
 | `oras` | `oras.md` |
 | orice joc: contractul scenei, gesturi, sunet, cerințe | `comun.md` |
 
-- `js/joc.js`: lista scenelor (`SCENE`), pornire, continuare, butoane. `js/acasa.js`: cardurile de acasă; un joc nou intră și în `DOSARE`, într-unul din cele patru locuri (Atelier, Drumuri, Construim, Numere). `js/harta.js`: harta de acasă, cu ursul, gazdele și ce se mișcă.
+- `js/joc.js`: lista scenelor (`SCENE`), pornire, continuare, butoane. `js/acasa.js`: cardurile de acasă; un joc nou intră și în `DOSARE`, într-unul din cele patru locuri (Atelier, Drumuri, Construim, Numere). `js/loc.js`: un loc pe dinăuntru, cu jocurile ca obiecte. `js/parinte.js`: meniul părintelui. `js/harta.js`: harta de acasă, cu ursul, gazdele și ce se mișcă.
 - `js/scene/`: câte o scenă pe joc. `js/trei/`: tot ce e 3D. `js/*.js`: date, calcule testate, desene.
 - O regulă nouă merge în fișierul jocului ei. Aici rămâne doar ce e valabil peste tot.
 
@@ -65,9 +65,9 @@ Regulile fiecărui joc, cu fișierele, capcanele și măsurile lui, sunt în `.c
 - **Cerința scrisă e pentru părinte:** un rând mic, sus, cât jocul așteaptă ceva (`js/text.js`, din `audio/replici.json`). Vine singură din `voce.spune` și `indiciu.asteapta`; copilul nu trebuie s-o citească.
 - **Semnele** (inel pe piese, cerc punctat la locul lor) vin o dată la fiecare cerere, după 4,5 secunde fără atingere, doar în jocurile din `CU_SEMNE` (`js/joc.js`), de probă. La o alegere, `arataUna` pune inelul pe toate variantele, niciodată pe una.
 - Butonul „?” arată cerința desenată și mâna; a doua atingere face pasul, prin `this.pas`. Deci `pas` trebuie să meargă în orice stare, nu doar la probe.
-- Balonul cu cerința e mic și stă sus (`arataCerinta`). Vine singur doar în primele două runde în care apare cerința, o dată pe rundă (`cuDesene`, numărate în `progres`, șterse cu ↺); apoi doar de la indiciu, difuzor sau „?”.
+- Balonul cu cerința e mic și stă sus (`arataCerinta`). Vine singur doar în primele două runde în care apare cerința, o dată pe rundă (`cuDesene`, numărate în `progres`, șterse la „de la zero”); apoi doar de la indiciu, difuzor sau „?”.
 - Progresul are același cod peste tot (pe ecranul cu runde, chenarul imaginii și numărul ei): verde = rundă jucată, galben = aici a rămas, gol = nejucată, pătrat = runda de acum, stea = joc terminat (`stadiu` în `js/progres.js`, `inel` în `js/acasa.js`, `#etapa` pe butonul din colț). E pentru părinte; nu e scor.
-- Butonul ↺, ținut două secunde, șterge progresul: pe ecranul de acasă la toate jocurile, pe ecranul cu buline doar la jocul acela.
+- „De la zero” stă doar în meniul părintelui, de acasă (`js/parinte.js`): un joc sau toate, ținut apăsat două secunde. Nu pune resetarea pe ecranele copilului.
 - Difuzorul mare repetă cerința și arată sliderul de volum, care dispare singur. Orice sunet nou trece prin `magistrala()` sau `difuzor()`, nu direct la ieșire.
 - Butonul » sare la runda următoare fără s-o noteze ca jucată; la ultima, duce la buline.
 - **Fiecare lucru sună ca el:** claxonul și plecarea unui vehicul se cer cu `glas(vehicul)` (`js/glas.js`), nu se aleg în scenă. Fără tren la mașini, fără motor de mașină la lift. Un sunet pornit la o mișcare ține cât ea (`sunet.camion(1.9)`).

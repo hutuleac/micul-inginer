@@ -12,6 +12,15 @@ Ce s-a schimbat în joc, cu cele mai noi sus. Între paranteze e commitul, pentr
 - Seara, de la 19 la 7, harta și locurile se întunecă, iar geamurile se aprind.
 - „De la zero” și ecranul complet stau acasă după un buton mic, pentru părinte.
 
+### Cele patru locuri, pe dinăuntru
+- Atelierul, drumurile, șantierul și piața cu numere au acum peisajul lor, desenat ca harta. Fiecare joc e un obiect din loc: excavatorul sapă, motorul fumegă, semaforul își schimbă culorile, camioanele pornesc și se opresc.
+- La atingere, obiectul sare și sună ca el, apoi pornește jocul. Seara, locurile se întunecă și obiectele rămân luminate.
+- Aceleași imagini sunt pe cardul galben de pe hartă și pe ecranul cu runde.
+
+### Un singur meniu, pentru părinte
+- Pe ecranul de acasă a rămas un singur buton. În meniul lui sunt volumul, ecranul complet și „de la zero”, pentru toate jocurile sau doar pentru unul, cu rundele jucate lângă fiecare.
+- Resetarea nu mai apare pe ecranul cu runde, la îndemâna copilului. Ce se șterge se ține apăsat două secunde.
+
 ### Personajele, în toate jocurile
 - Ursul are blană adevărată, oriunde conduce: mașina, camionul, autobuzul, cu față veselă și față mirată. Pălăriile și vopseaua alese se văd ca înainte.
 - Gazda locului cere ea, lângă balonul cu desenul, în toate cele 28 de jocuri. Stă și pe ecranul cu runde și în garaj, unde răspunde la atingere, iar între runde se bucură lângă imaginea care urmează.

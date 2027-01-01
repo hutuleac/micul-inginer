@@ -1,6 +1,6 @@
 // `antet`: ce stă deasupra rundelor, în locul desenului jocului (mașinile din garaj).
 // Rundele unui joc, ca imagini din ele: chenar verde = jucată, numărul în pătrat = aici ai rămas (galben, dacă nu e jucată încă). Orice imagine se poate atinge.
-import { DESENE, gazda, gazdaJocului, nazbatie, ascultaGazda } from './acasa.js';
+import { JOCURI, imagineaJocului, gazda, gazdaJocului, nazbatie, ascultaGazda } from './acasa.js';
 import { aseaza, poza } from './poze.js';
 import * as sunet from './sunet.js';
 
@@ -14,7 +14,7 @@ export function arataRunde(svg, { joc, plansa = joc, total, facute, acum, final,
   const cine = gazdaJocului(joc);
   svg.innerHTML = `${PERETE}
     ${antet ? gazda(cine, 128, 228, 176) : gazda(cine, 566 - 250 * scara, susul + 128 * scara, 230 * scara)}
-    ${antet ?? `<g transform="translate(566 ${susul}) scale(${scara})"><rect fill="${DESENE[joc].fond}" x="-130" y="-140" width="260" height="280" rx="40"/>${DESENE[joc].desen}</g>`}
+    ${antet ?? `<g transform="translate(566 ${susul}) scale(${scara})"><rect fill="${JOCURI[joc].fond}" x="-130" y="-140" width="260" height="280" rx="40"/>${imagineaJocului(joc, -114, -118, 228, 236)}</g>`}
     ${Array.from({ length: total }, (_, i) => `<g transform="translate(${loc(i).x} ${loc(i).y})"><g class="piesa bulina${facute.includes(i) ? ' jucata' : ''}${i === acum ? ' acum' : ''}" role="button" aria-label="Runda ${i + 1}" data-runda="${i}">
       <rect class="atins" x="${-pas / 2}" y="${-rand / 2}" width="${pas}" height="${rand}"/><rect fill="#fff" x="${-l / 2}" y="${-h / 2}" width="${l}" height="${h}" rx="16"/>${poza(plansa, i, total, l, h)}${rama(l, h)}<g transform="translate(${-l / 2 + 15} ${-h / 2 + 15})">${numar(i, i === acum, 1)}</g></g></g>`).join('')}`;
   svg.onpointerdown = null;

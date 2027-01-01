@@ -1,5 +1,5 @@
 // Garajul: mașinile unui joc, fiecare cu rundele ei. Inelul se umple pe măsură ce joacă, iar mașina terminată primește o bifă.
-import { DESENE, inel, gazda, gazdaJocului, ascultaGazda } from './acasa.js';
+import { JOCURI, inel, gazda, gazdaJocului, ascultaGazda } from './acasa.js';
 import * as sunet from './sunet.js';
 
 const NUME = { sport: 'Mașina albastră', berlina: 'Mașina galbenă', otel: 'Mașina electrică' };
@@ -29,7 +29,7 @@ function asculta(svg, alege) {
 // `abia`: mașina tocmai terminată, care sare de bucurie.
 export function arataGarajul(svg, { joc, parti, stadii, abia, alege }) {
   svg.onpointerdown = null;
-  svg.innerHTML = `<rect class="perete" x="-2000" y="-1500" width="5200" height="4000"/>${parti.map((p, i) => loc(p, stadii[i], { x: 566 + (i - 1) * 358, y: 352, lat: 334, inalt: 372, fond: DESENE[joc].fond })).join('')}${gazda(gazdaJocului(joc), 1010, 732, 172)}`;
+  svg.innerHTML = `<rect class="perete" x="-2000" y="-1500" width="5200" height="4000"/>${parti.map((p, i) => loc(p, stadii[i], { x: 566 + (i - 1) * 358, y: 352, lat: 334, inalt: 372, fond: JOCURI[joc].fond })).join('')}${gazda(gazdaJocului(joc), 1010, 732, 172)}`;
   ascultaGazda(svg);
   gsap.from(svg.querySelectorAll('.masina-garaj'), { scale: 0.7, autoAlpha: 0, transformOrigin: '50% 50%', duration: 0.35, stagger: 0.08, ease: 'back.out(1.6)' });
   const el = abia && svg.querySelector(`[data-masina="${abia}"]`);
@@ -41,5 +41,5 @@ export function arataGarajul(svg, { joc, parti, stadii, abia, alege }) {
 }
 
 // Deasupra bulinelor stau toate mașinile; cealaltă atinsă își arată bulinele ei.
-export const antetul = (joc, parti, stadii, aleasa) => parti.map((p, i) => loc(p, stadii[i], { x: 566 + (i - 1) * 236, y: 128, lat: 206, inalt: 208, ales: p.id === aleasa, fond: DESENE[joc].fond })).join('');
+export const antetul = (joc, parti, stadii, aleasa) => parti.map((p, i) => loc(p, stadii[i], { x: 566 + (i - 1) * 236, y: 128, lat: 206, inalt: 208, ales: p.id === aleasa, fond: JOCURI[joc].fond })).join('');
 export const ascultaAntetul = asculta;

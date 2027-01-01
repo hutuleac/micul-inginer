@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readdirSync } from 'node:fs';
-import { DESENE, DOSARE, dosarulLui, arataDosar, locInDosar } from '../js/acasa.js';
+import { JOCURI, DOSARE, dosarulLui } from '../js/acasa.js';
+import { arataDosar, locInDosar } from '../js/loc.js';
 import { arataAcasa, LOCURI, eSeara } from '../js/harta.js';
 
 const scene = await Promise.all(readdirSync(new URL('../js/scene/', import.meta.url)).map(async (f) => (await import(`../js/scene/${f}`)).default));
@@ -17,7 +18,7 @@ test('acasă sunt doar cele patru locuri, iar fiecare joc e într-unul singur', 
   assert.deepEqual(Object.keys(LOCURI).sort(), Object.keys(DOSARE).sort());
   const jocuri = Object.keys(DOSARE).flatMap((d) => carduri(ecran(arataDosar, () => {}, stadii, d)));
   assert.deepEqual(jocuri.sort(), [...IDURI].sort());
-  for (const d of Object.keys(DOSARE)) assert.ok(!DESENE[d], `${d} e și joc`);
+  for (const d of Object.keys(DOSARE)) assert.ok(!JOCURI[d], `${d} e și joc`);
   assert.equal(dosarulLui('roti'), 'atelier');
   assert.equal(dosarulLui('convoi'), 'numere');
 });
@@ -32,10 +33,15 @@ test('cardurile dintr-un loc încap pe ecran, deasupra butoanelor, și după ce 
     const locuri = Array.from({ length: n }, (_, i) => locInDosar(i, n));
     for (const [i, a] of locuri.entries()) {
       assert.ok(a.l >= 128 && a.h >= 128, `${n}: card prea mic`);
-      assert.ok(a.x - a.l / 2 >= 10 && a.x + a.l / 2 <= 1123 && a.y - a.h / 2 >= 140 && a.y + a.h / 2 <= 655, `${n}/${i} iese din ecran`);
-      for (const b of locuri.slice(i + 1)) assert.ok(Math.abs(a.x - b.x) >= a.l + 8 || Math.abs(a.y - b.y) >= a.h + 8, `${n}/${i} se suprapune`);
+      assert.ok(a.x - a.l / 2 >= 10 && a.x + a.l / 2 <= 1123 && a.y - a.h >= 180 && a.y + 42 * a.marime <= 655, `${n}/${i} iese din ecran`);
+      for (const b of locuri.slice(i + 1)) assert.ok(Math.abs(a.x - b.x) >= a.l + 8 || Math.abs(a.y - b.y) >= Math.max(a.h, b.h) + 42, `${n}/${i} se suprapune`);
     }
   }
+});
+
+test('fiecare joc și fiecare loc își are imaginea', async () => {
+  const { existsSync } = await import('node:fs');
+  for (const d of Object.keys(DOSARE)) for (const seara of [false, true]) for (const [, f] of ecran(arataDosar, () => {}, stadii, d, seara).matchAll(/href="([^"]+)"/g)) assert.ok(existsSync(new URL(`../${f}`, import.meta.url)), f);
 });
 
 test('seara ține de la 19 la 7', () => {

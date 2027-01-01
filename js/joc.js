@@ -38,8 +38,10 @@ import blocul from './scene/blocul.js';
 import oras from './scene/oras.js';
 import masina from './scene/masina.js';
 import lift from './scene/lift.js';
-import { arataDosar, dosarulLui, gazda, gazdaJocului } from './acasa.js';
+import { dosarulLui, gazda, gazdaJocului } from './acasa.js';
+import { arataDosar } from './loc.js';
 import { arataAcasa, eSeara } from './harta.js';
+import { creeazaMeniulParintelui } from './parinte.js';
 
 progres.muta();
 
@@ -58,7 +60,7 @@ const $ = (id) => document.getElementById(id);
 const svg = $('scena');
 const replici = cuDesene(voce, (id) => arataCerinta(svg, id, gazda(gazdaJocului(scena.id), -284, 88, 172)), { cate: (id) => progres.vazut(scena.id, id), inca: (id) => progres.incaVazut(scena.id, id) }, text.cere);
 // `parte`: mașina aleasă, la jocul cu garaj (`scena.parti`); fiecare are rundele și progresul ei.
-let scena = null, parte = null, runda = 0, ajutat = 0, ceas = null, ascunde = null;
+let scena = null, parte = null, runda = 0, ajutat = 0;
 
 const cheie = () => progres.cheia(scena.id, parte), totalul = () => (parte ?? scena).runde;
 const stadii = (s) => s.parti.map((p) => ({ total: p.runde, ...progres.stadiu(progres.cheia(s.id, p), p.runde) }));
@@ -107,7 +109,6 @@ function strangeButoanele(da) {
 }
 
 function porneste(aleasa, r, p = null) {
-  arataReset(false);
   opreste();
   svg.replaceChildren();
   scena = aleasa;
@@ -168,7 +169,6 @@ function laAles() {
   voce.taci();
   document.body.classList.remove('la-acasa');
   $('proba').hidden = $('ajutor').hidden = $('sari').hidden = true;
-  arataReset(true);
 }
 
 // Garajul: întâi mașina, apoi rundele ei.
@@ -212,21 +212,11 @@ function ultimul() {
   const u = progres.tinut('ultimul'), s = SCENE.find((q) => q.id === u?.joc), p = s?.parti?.find((q) => q.id === u.parte);
   return s && (!s.parti || p) ? { s, p } : null;
 }
-// Acasă, „de la zero” și ecranul complet stau după un buton mic, pentru părinte.
-let inchideParinte = null;
-function arataParintelui(da) {
-  clearTimeout(inchideParinte);
-  document.body.classList.toggle('parinte', da);
-  $('parinte').setAttribute('aria-expanded', da);
-  if (da) inchideParinte = setTimeout(() => arataParintelui(false), 9000);
-}
 function acasa() {
   const venit = !!scena || peEcran === 'dosar';
   iese();
   ecranul('acasa');
   document.body.classList.add('la-acasa');
-  arataReset(true);
-  if (venit) arataParintelui(false);
   const u = ultimul();
   arataAcasa(svg, { stadii: toateStadiile(), ora: new Date().getHours(), ultimul: u?.s.id, alege: dosar, continuaJocul: () => intra(u.s, progres.citeste(progres.cheia(u.s.id, u.p), (u.p ?? u.s).runde).urmatoarea, u.p) });
   if (venit) voce.spune('acasa-cere');
@@ -235,9 +225,8 @@ function acasa() {
 function dosar(id) {
   iese();
   document.body.classList.remove('la-acasa');
-  arataParintelui(false);
+  meniulParintelui.arata(false);
   ecranul('dosar');
-  arataReset(false);
   arataDosar(svg, intraIn, toateStadiile(), id, eSeara(new Date().getHours()));
 }
 
@@ -274,41 +263,21 @@ $('sari').addEventListener('pointerup', () => {
   if (!scena) return;
   if (runda + 1 < totalul()) porneste(scena, runda + 1, parte); else alegeRunda();
 });
-// Alt copil, de la zero: trebuie ținut apăsat două secunde, ca un copil să nu șteargă din greșeală.
-// Pe ecranul de acasă șterge tot; pe ecranul cu buline, doar jocul acela.
-const textReset = $('reset').querySelector('span');
-const lasaReset = () => { clearTimeout(ceas); $('reset').classList.remove('tine'); };
-function vorbesteReset(text) {
-  textReset.textContent = text;
-  $('reset').classList.add('spune');
-  clearTimeout(ascunde);
-  ascunde = setTimeout(() => $('reset').classList.remove('spune'), 3000);
-}
-function arataReset(da) {
-  lasaReset();
-  $('reset').classList.remove('spune');
-  $('reset').hidden = !da;
-}
-$('parinte').addEventListener('pointerup', () => arataParintelui(!document.body.classList.contains('parinte')));
-$('reset').addEventListener('pointerdown', () => {
-  if (document.body.classList.contains('parinte')) arataParintelui(true);
-  lasaReset();
-  vorbesteReset(parte ? 'Ține apăsat: mașina aceasta o ia de la zero' : scena ? 'Ține apăsat: jocul acesta o ia de la zero' : 'Ține apăsat: toate jocurile o iau de la zero');
-  $('reset').classList.add('tine');
-  ceas = setTimeout(() => {
-    if (scena?.parti && !parte) { for (const p of [null, ...scena.parti]) progres.stergeJoc(progres.cheia(scena.id, p)); garajul(scena); }
-    else if (scena) { progres.stergeJoc(cheie()); runda = 0; alegeRunda(); } else { progres.sterge(); uitaAlesele(); acasa(); }
-    lasaReset();
-    bravo();
-    vorbesteReset('Gata, de la zero!');
-  }, 2000);
+// Meniul părintelui, doar acasă: volumul, ecranul complet și „de la zero” (`js/parinte.js`).
+const cheile = (s) => [null, ...(s.parti ?? [])].map((q) => progres.cheia(s.id, q));
+const meniulParintelui = creeazaMeniulParintelui({
+  buton: $('parinte'), fundal: $('parinti'),
+  stadii() {
+    const t = toateStadiile();
+    return Object.fromEntries(SCENE.map((s) => [s.id, { inceput: cheile(s).some((k) => progres.inceput(k)), cat: t[s.id] && `${t[s.id].facute.length}/${t[s.id].total}` }]));
+  },
+  sterge(id) { cheile(SCENE.find((s) => s.id === id)).forEach((k) => progres.stergeJoc(k)); acasa(); bravo(); },
+  stergeTot() { progres.sterge(); uitaAlesele(); acasa(); bravo(); },
 });
-for (const tip of ['pointerup', 'pointercancel', 'pointerleave']) $('reset').addEventListener(tip, lasaReset);
 // Difuzorul mare: repetă cerința și arată pentru câteva secunde volumul.
 let inchide = null;
 function arataVolumul(v) {
-  $('volum').style.setProperty('--v', v);
-  $('volum').setAttribute('aria-valuenow', Math.round(v * 100));
+  for (const id of ['volum', 'volum-lat']) { $(id).style.setProperty('--v', v); $(id).setAttribute('aria-valuenow', Math.round(v * 100)); }
   $('repeta').classList.toggle('mut', !v);
 }
 const ascundeVolumul = () => { clearTimeout(inchide); $('volum').hidden = true; };
@@ -319,14 +288,20 @@ $('repeta').addEventListener('pointerup', async () => {
   await deblocheaza();
   replici.repeta();
 });
-const dupaDeget = (e) => { const r = $('volum').getBoundingClientRect(), m = 26; arataVolumul(puneVolumul(Math.max(0, Math.min(1, (r.bottom - m - e.clientY) / (r.height - 2 * m))))); tineVolumul(); };
-$('volum').addEventListener('pointerdown', (e) => { $('volum').setPointerCapture(e.pointerId); dupaDeget(e); });
-$('volum').addEventListener('pointermove', (e) => { if ($('volum').hasPointerCapture(e.pointerId)) dupaDeget(e); });
-$('volum').addEventListener('pointerup', async () => { await deblocheaza(); if (volum()) ia(); });
-$('volum').addEventListener('keydown', (e) => {
-  const pas = { ArrowUp: 0.1, ArrowRight: 0.1, ArrowDown: -0.1, ArrowLeft: -0.1 }[e.key];
-  if (pas) { arataVolumul(puneVolumul(volum() + pas)); tineVolumul(); }
-});
+// Două slidere, același volum: cel în picioare din joc, care dispare singur, și cel culcat din meniul părintelui.
+for (const [id, cat, dupa] of [
+  ['volum', (r, e) => (r.bottom - 26 - e.clientY) / (r.height - 52), tineVolumul],
+  ['volum-lat', (r, e) => (e.clientX - r.left - 26) / (r.width - 52), () => {}],
+]) {
+  const el = $(id), pune = (v) => { arataVolumul(puneVolumul(Math.max(0, Math.min(1, v)))); dupa(); }, dupaDeget = (e) => pune(cat(el.getBoundingClientRect(), e));
+  el.addEventListener('pointerdown', (e) => { el.setPointerCapture(e.pointerId); dupaDeget(e); });
+  el.addEventListener('pointermove', (e) => { if (el.hasPointerCapture(e.pointerId)) dupaDeget(e); });
+  el.addEventListener('pointerup', async () => { await deblocheaza(); if (volum()) ia(); });
+  el.addEventListener('keydown', (e) => {
+    const pas = { ArrowUp: 0.1, ArrowRight: 0.1, ArrowDown: -0.1, ArrowLeft: -0.1 }[e.key];
+    if (pas) pune(volum() + pas);
+  });
+}
 svg.addEventListener('pointerdown', ascundeVolumul, true);
 // Pornește sunetul de la prima atingere, și pe hartă, și îl repornește după blocarea ecranului.
 addEventListener('pointerup', () => { deblocheaza().catch(() => {}); }, true);

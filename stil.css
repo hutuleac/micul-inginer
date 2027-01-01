@@ -16,34 +16,32 @@ svg { display: block; }
 /* Butoanele: mereu în stânga jos. Cât se joacă, strânse într-unul singur (#meniu), cu celelalte deasupra lui;
    pe ecranul de acasă și la alegerea rundei, pe un rând. `--col` și `--rand`: al câtelea loc, de la colț. */
 body { --m: min(72px, 6.4vw, 11vh); --jos: calc(max(8px, env(safe-area-inset-bottom)) + 1vh); --stanga: calc(12px + env(safe-area-inset-left)); }
-#meniu, #repeta, #ajutor, #runde, #inapoi, #sari, #acasa, #parinte, #reset, #ecran {
+#meniu, #repeta, #ajutor, #runde, #inapoi, #sari, #acasa, #parinte {
   --col: 0; --rand: 0;
   position: absolute; z-index: 1; width: var(--m); height: var(--m); padding: calc(var(--m) * .08); cursor: pointer;
   left: calc(var(--stanga) + var(--col) * var(--m)); bottom: calc(var(--jos) + var(--rand) * var(--m));
 }
-:is(#meniu, #repeta, #ajutor, #runde, #inapoi, #sari, #acasa, #parinte, #ecran) svg { width: 100%; height: 100%; padding: 20%; border-radius: 50%; background: #fff; fill: none; stroke: #23404a; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
-:is(#meniu, #repeta, #ajutor, #runde, #inapoi, #sari, #acasa, #ecran):active svg { transform: scale(.92); }
+:is(#meniu, #repeta, #ajutor, #runde, #inapoi, #sari, #acasa, #parinte) svg { width: 100%; height: 100%; padding: 20%; border-radius: 50%; background: #fff; fill: none; stroke: #23404a; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+:is(#meniu, #repeta, #ajutor, #runde, #inapoi, #sari, #acasa, #parinte):active svg { transform: scale(.92); }
 #repeta svg, #runde svg { fill: #23404a; stroke-width: 2; }
 #repeta path + path, #runde .goala { fill: none; }
 #repeta .taie { stroke: #fff; stroke-width: 0; }
 #repeta.mut path:nth-child(2) { opacity: 0; }
 #repeta.mut .taie { stroke: #c0392b; stroke-width: 2.6; }
 
-/* Rândul: înapoi, acasă, difuzorul, de la zero, ecran complet. Ce lipsește nu lasă gol. */
-body { --cu-acasa: 1; --cu-reset: 1; --cu-sari: 1; }
-body:has(#acasa[hidden]) { --cu-acasa: 0; } body:has(#reset[hidden]) { --cu-reset: 0; } body:has(#sari[hidden]) { --cu-sari: 0; }
-#acasa { --col: 1; } #repeta { --col: calc(1 + var(--cu-acasa)); } #reset { --col: calc(2 + var(--cu-acasa)); } #ecran { --col: calc(2 + var(--cu-acasa) + var(--cu-reset)); }
-.la-acasa #repeta { --col: 0; } .la-acasa #parinte { --col: 1; } .la-acasa #reset { --col: 2; } .la-acasa #ecran { --col: 3; }
-body:not(.la-acasa) #parinte, .la-acasa:not(.parinte) :is(#reset, #ecran) { display: none; }
-#parinte svg { opacity: .6; transform: scale(.78); } .parinte #parinte svg { opacity: 1; }
+/* Rândul: înapoi, acasă, difuzorul. Ce lipsește nu lasă gol. Acasă e doar meniul părintelui. */
+body { --cu-acasa: 1; --cu-sari: 1; }
+body:has(#acasa[hidden]) { --cu-acasa: 0; } body:has(#sari[hidden]) { --cu-sari: 0; }
+#acasa { --col: 1; } #repeta { --col: calc(1 + var(--cu-acasa)); }
+body:not(.la-acasa) #parinte, .la-acasa #repeta { display: none; }
 .strans :is(#repeta, #ajutor, #runde, #inapoi, #sari, #acasa) { --col: 0; }
 .strans #repeta { --rand: 1.15; } .strans #ajutor { --rand: 2.15; } .strans #sari { --rand: 3.15; } .strans :is(#runde, #inapoi) { --rand: calc(3.15 + var(--cu-sari)); } .strans #acasa { --rand: calc(4.15 + var(--cu-sari)); }
-body:not(.strans) #meniu, .strans:not(.deschis) :is(#repeta, #ajutor, #runde, #inapoi, #sari, #acasa), .strans #ecran { display: none; }
+body:not(.strans) #meniu, .strans:not(.deschis) :is(#repeta, #ajutor, #runde, #inapoi, #sari, #acasa) { display: none; }
 .deschis #meniu svg { background: #23404a; stroke: #fff; }
 
 /* Volumul: o bară înaltă, deasupra difuzorului; în joc, la dreapta lui. Zona de atins e cât toată bara. */
 #volum { position: absolute; z-index: 2; left: calc(var(--stanga) + (1 + var(--cu-acasa)) * var(--m)); bottom: calc(var(--jos) + var(--m) * 1.15); width: 72px; height: 260px; border-radius: 36px; background: #fff; box-shadow: 0 6px 24px #23404a33; cursor: pointer; touch-action: none; }
-.la-acasa #volum { left: var(--stanga); } .strans #volum { left: calc(var(--stanga) + var(--m) + 12px); }
+.strans #volum { left: calc(var(--stanga) + var(--m) + 12px); }
 #volum::before, #volum i { content: ''; position: absolute; left: 29px; bottom: 26px; width: 14px; border-radius: 7px; }
 #volum::before { height: 208px; background: #dde6e6; }
 #volum i { height: calc(208px * var(--v)); background: #2f8f5b; }
@@ -88,13 +86,30 @@ body:not(.strans) #meniu, .strans:not(.deschis) :is(#repeta, #ajutor, #runde, #i
 #start { position: absolute; inset: 0; width: 100%; height: 100%; background: #f6efe2; }
 #start svg { width: 240px; height: 240px; margin: auto; }
 
-#reset svg { width: 100%; height: 100%; fill: none; stroke: #23404a; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; opacity: .45; }
-#reset circle { fill: #fff; stroke: none; }
-#reset .inel { fill: none; stroke: #2f8f5b; stroke-width: 5; stroke-linecap: butt; stroke-dasharray: 1; stroke-dashoffset: 1; transform: rotate(-90deg); transform-origin: 50% 50%; }
-#reset.tine svg { opacity: 1; }
-#reset.tine .inel { stroke-dashoffset: 0; transition: stroke-dashoffset 2s linear; }
-#reset span { position: absolute; left: 0; bottom: calc(100% + 8px); padding: 10px 16px; border-radius: 20px; background: #fff; box-shadow: 0 6px 24px #23404a33; white-space: nowrap; font: 600 18px system-ui, sans-serif; color: #23404a; opacity: 0; transition: opacity .2s; pointer-events: none; }
-#reset.spune span { opacity: 1; }
+/* Meniul părintelui: se citește, deci are cuvinte. Ce șterge se umple cât e ținut apăsat. */
+#parinti { position: fixed; inset: 0; z-index: 5; display: grid; place-items: center; background: #23404a80; font: 500 17px system-ui, sans-serif; color: #23404a; }
+#parinti[hidden] { display: none; }
+#parinti section { width: min(980px, 94vw); max-height: 96vh; overflow: auto; padding: 18px 26px 22px; border-radius: 28px; background: #fff; box-shadow: 0 18px 60px #23404a55; }
+#parinti header, #parinti .rand { display: flex; align-items: center; gap: 16px; }
+#parinti header { justify-content: space-between; }
+#parinti h2, #parinti h3, #parinti p { margin: 0; }
+#parinti h2 { font-size: 21px; } #parinti h3 { padding: 4px 12px; font-size: 15px; opacity: .65; } #ce { font-size: 15px; opacity: .8; }
+#parinti button { border: 0; font: inherit; color: inherit; cursor: pointer; border-radius: 14px; background: #eef3f3; }
+#parinti svg { width: 30px; height: 30px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+#inchide { display: grid; place-items: center; width: 48px; height: 48px; }
+#parinti .rand { margin: 6px 0 10px; }
+#ecran { height: 48px; padding: 0 20px; } #ecran[hidden] { display: none; }
+#volum-lat { position: relative; flex: 1; height: 52px; cursor: pointer; touch-action: none; }
+#volum-lat::before, #volum-lat i { content: ''; position: absolute; left: 26px; top: 20px; height: 12px; border-radius: 6px; }
+#volum-lat::before { right: 26px; background: #dde6e6; }
+#volum-lat i { width: calc((100% - 52px) * var(--v)); background: #2f8f5b; }
+#volum-lat::after { content: ''; position: absolute; top: 6px; left: calc(6px + (100% - 52px) * var(--v)); width: 40px; height: 40px; border-radius: 50%; background: #23404a; }
+#jocuri { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+#parinti .joc { display: flex; justify-content: space-between; align-items: center; gap: 8px; width: 100%; height: 44px; margin-top: 5px; padding: 0 12px; font-size: 15px; text-align: left; }
+#parinti .joc:disabled { opacity: .4; cursor: default; }
+#parinti #reset { display: block; width: 100%; height: 52px; margin-top: 14px; font-weight: 650; color: #a3271b; background-color: #fbeae7; }
+#parinti :is(.joc, #reset) { background-image: linear-gradient(#e7a79d, #e7a79d); background-repeat: no-repeat; background-size: 0 100%; transition: background-size .2s; }
+#parinti :is(.joc, #reset).tine { background-size: 100% 100%; transition: background-size 2s linear; }
 
 /* Doar pentru probe */
 #proba { position: absolute; z-index: 1; left: calc(var(--stanga) + 8px); bottom: calc(var(--jos) + var(--m) * 1.15); }
@@ -136,7 +151,7 @@ body:has(#b-schimba) #proba { left: calc(var(--stanga) + var(--m) + 4px); bottom
 .felie { fill: none; stroke: #cfdadd; stroke-width: 8; } .felie.aici-acum { stroke: #ffb81c; } .felie.facuta { stroke: #2f9e58; }
 .stea { fill: #2f9e58; stroke: #fff; stroke-width: 5; stroke-linejoin: round; } .cat { font: 800 22px ui-rounded, "SF Pro Rounded", system-ui, sans-serif; fill: #23404a; text-anchor: middle; } .stea ~ .cat { font-size: 20px; fill: #fff; }
 .loc-garaj { stroke: transparent; stroke-width: 7; } .aleasa .loc-garaj { stroke: #ffb81c; } .bifa circle { fill: #2f9e58; stroke: #fff; stroke-width: 5; } .bifa path { fill: none; stroke: #fff; stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; }
-.loc-nume { font: 800 52px ui-rounded, "SF Pro Rounded", system-ui, sans-serif; fill: #23404a; text-anchor: middle; } .loc-nume.seara { fill: #fff; } .gazda { cursor: pointer; }
+.loc-nume { font: 800 52px ui-rounded, "SF Pro Rounded", system-ui, sans-serif; fill: #23404a; text-anchor: middle; } .placa { fill: #fff; stroke: #23404a; stroke-width: 3; } .placa.libera { fill: #ffd75e; } .gazda { cursor: pointer; }
 .loc-harta, .continua, #ursul { cursor: pointer; } .placuta > rect { fill: #fff; stroke: #23404a; stroke-width: 4; } .placuta .card-nume { font-size: 20px; }
 .continua > rect { fill: #ffd75e; stroke: #23404a; stroke-width: 4; } .mac-fier { fill: none; stroke: #e0a21a; stroke-width: 5; stroke-linecap: round; }
 .card-umbra { fill: #23404a; fill-opacity: .16; } .card-nume { font: 700 16.5px ui-rounded, "SF Pro Rounded", system-ui, sans-serif; fill: #23404a; text-anchor: middle; pointer-events: none; }

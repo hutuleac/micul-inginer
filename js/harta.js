@@ -1,6 +1,6 @@
 // Ecranul de acasă: o hartă cu patru locuri. Atingi unul, ursul merge până acolo și se deschid jocurile lui.
 // Peisajul și gazdele sunt imagini (`acasa/`); ce se mișcă e desenat aici, peste ele.
-import { DESENE, DOSARE, inel, stadiulDosarului, gazda, nazbatie } from './acasa.js';
+import { JOCURI, imagineaJocului, DOSARE, inel, stadiulDosarului, gazda, nazbatie } from './acasa.js';
 import { MASINA_MICA } from './scene/roti.js';
 import * as sunet from './sunet.js';
 
@@ -22,7 +22,7 @@ const placuta = (id, stadii) => {
 };
 const loc = (id, stadii) => `<g class="card loc-harta" role="button" aria-label="${DOSARE[id].nume}" data-joc="${id}"><path class="atins" d="${LOCURI[id].zona}"/>${gazda(DOSARE[id].gazda, ...LOCURI[id].gazda)}${placuta(id, stadii)}</g>`;
 // Ultimul joc jucat, cu semnul roșu de pornire.
-const continua = (id) => `<g transform="translate(640 672)"><g class="card continua" role="button" aria-label="Mai departe: ${DESENE[id].nume}" data-continua="${id}"><rect x="-80" y="-65" width="160" height="130" rx="30"/><g transform="translate(-6 -2) scale(.56)">${DESENE[id].desen}</g><g transform="translate(66 -50)"><circle r="21" fill="#e4572e" stroke="#fff" stroke-width="4"/><path d="M-6 -9L9 0L-6 9Z" fill="#fff" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></g></g></g>`;
+const continua = (id) => `<g transform="translate(640 672)"><g class="card continua" role="button" aria-label="Mai departe: ${JOCURI[id].nume}" data-continua="${id}"><rect x="-80" y="-65" width="160" height="130" rx="30"/>${imagineaJocului(id, -66, -54, 124, 104)}<g transform="translate(66 -50)"><circle r="21" fill="#e4572e" stroke="#fff" stroke-width="4"/><path d="M-6 -9L9 0L-6 9Z" fill="#fff" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></g></g></g>`;
 
 const macara = `<g id="macara" transform="translate(716 226)" stroke-linejoin="round"><path class="mac-fier" d="M-9 0V-178H9V0M-9 -20L9 -50L-9 -80L9 -110L-9 -140L9 -170"/><g id="brat"><path class="mac-fier" d="M-46 -178H128M-46 -178L0 -206L128 -178"/><rect x="-54" y="-180" width="24" height="24" rx="4" fill="#59656b" stroke="#23404a" stroke-width="3"/><g id="carlig"><path d="M104 -178V-112" stroke="#23404a" stroke-width="3"/><path d="M84 -112H124V-94H84Z" fill="#c4643c" stroke="#23404a" stroke-width="3"/></g></g><rect x="-13" y="-184" width="26" height="24" rx="5" fill="#ffc42e" stroke="#23404a" stroke-width="3"/></g>`;
 const liftul = '<g id="lift-cabina" transform="translate(0 500)"><path d="M369 0L394 11L420 0V36L394 48L369 36Z" fill="#ffb81c" stroke="#23404a" stroke-width="3" stroke-linejoin="round"/><circle cx="394" cy="26" r="8" fill="#8a5a3a" stroke="#23404a" stroke-width="2"/></g>';

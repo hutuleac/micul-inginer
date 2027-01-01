@@ -57,6 +57,8 @@ export function virajNou(id, unde = globalThis.localStorage) {
   if (nou) incaVazut('virajul', id, unde);
   return nou;
 }
+// S-a jucat sau s-a construit ceva în el?
+export const inceput = (joc, unde = globalThis.localStorage) => { const j = tot(unde)[joc]; return !!j && (j.facute?.length > 0 || Number.isInteger(j.acum) || j.lucru != null); };
 // Alt copil începe de la zero, la toate jocurile.
 export const sterge = (unde = globalThis.localStorage) => incearca(() => unde.removeItem(CHEIE));
 // La fel, dar numai pentru un joc.

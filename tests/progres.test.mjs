@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { citeste, inceputa, terminata, sterge, stergeJoc, tine, tinut, vazut, incaVazut, virajNou, stadiu, stadiuParti, cheia, muta } from '../js/progres.js';
+import { citeste, inceputa, terminata, sterge, stergeJoc, inceput, tine, tinut, vazut, incaVazut, virajNou, stadiu, stadiuParti, cheia, muta } from '../js/progres.js';
 import { inel } from '../js/acasa.js';
 
 const cutie = () => {
@@ -136,4 +136,13 @@ test('ferma liberă și-a schimbat numărul: progresul vine cu ea, o singură da
   // Runda 14 de acum e alta: jucată după mutare, rămâne pe locul ei.
   terminata('ferma', 13, c); muta(c);
   assert.deepEqual(citeste('ferma', 24, c).facute, [2, 23, 13]);
+});
+
+test('un joc e început dacă s-a jucat, a rămas la mijloc sau s-a construit ceva în el', () => {
+  const c = cutie();
+  for (const j of ['roti', 'cate', 'liber']) assert.equal(inceput(j, c), false);
+  terminata('roti', 0, c); inceputa('cate', 2, c); tine('liber', { x: 1 }, c); incaVazut('rampa', 'a', c);
+  assert.deepEqual(['roti', 'cate', 'liber', 'rampa'].map((j) => inceput(j, c)), [true, true, true, false]);
+  stergeJoc('roti', c); stergeJoc('liber', c);
+  assert.deepEqual(['roti', 'cate', 'liber'].map((j) => inceput(j, c)), [false, true, false]);
 });

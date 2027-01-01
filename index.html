@@ -48,18 +48,23 @@
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l7 7-7 7M12 5l7 7-7 7"/></svg>
 </button>
 
-<button id="parinte" aria-label="Pentru părinte" aria-expanded="false">
-  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h8M18 8h2M4 16h2M12 16h8"/><circle cx="15" cy="8" r="2.6"/><circle cx="9" cy="16" r="2.6"/></svg>
+<button id="parinte" aria-label="Meniul părintelui" aria-expanded="false" aria-controls="parinti">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h14"/></svg>
 </button>
 
-<button id="reset" aria-label="Ține apăsat două secunde ca să o iei de la zero" hidden>
-  <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21"/><circle class="inel" cx="24" cy="24" r="21" pathLength="1"/><path d="M16.5 20a9 9 0 1 1-1.2 6M16 13v7.5h7.5"/></svg>
-  <span>Ține apăsat: toate jocurile o iau de la zero</span>
-</button>
-
-<button id="ecran" aria-label="Ecran complet" hidden>
-  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg>
-</button>
+<div id="parinti" hidden>
+  <section role="dialog" aria-label="Pentru părinte">
+    <header><h2>Pentru părinte</h2><button id="inchide" aria-label="Închide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></header>
+    <div class="rand">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5Z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></svg>
+      <div id="volum-lat" role="slider" tabindex="0" aria-label="Volum" aria-valuemin="0" aria-valuemax="100"><i></i></div>
+      <button id="ecran" hidden>Ecran complet</button>
+    </div>
+    <div class="rand"><h2>De la zero</h2><p id="ce" aria-live="polite"></p></div>
+    <div id="jocuri"></div>
+    <button id="reset">Toate jocurile, de la zero</button>
+  </section>
+</div>
 
 <button id="meniu" aria-label="Butoane" aria-expanded="false">
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h14"/></svg>
