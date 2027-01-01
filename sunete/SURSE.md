@@ -202,3 +202,10 @@ Din [FSD50K](https://zenodo.org/records/4060432), doar cele marcate CC0 de autor
 | abur-2.m4a | freesound.org/s/203175 · BenNevis · Jacobite Steam Train.wav |
 | abur-3.m4a | freesound.org/s/203175 · BenNevis · Jacobite Steam Train.wav |
 | supapa-1.m4a | freesound.org/s/379368 · 13FPanska_Sychra_Petr · bus_air bleed.wav |
+| bucla-suflanta.wav | freesound.org/s/94284 · higginsdj · Vacuum_cleaner_suction_3_zones_24_96_mono.wav |
+| foarfeca-1.m4a | freesound.org/s/426819 · StarTowerStudio · scissors_cut_2.wav |
+| foarfeca-2.m4a | freesound.org/s/426826 · StarTowerStudio · scissors_cut_5.wav |
+| foarfeca-3.m4a | freesound.org/s/426826 · StarTowerStudio · scissors_cut_5.wav |
+| panza-1.m4a | freesound.org/s/371717 · Iamgiorgio · F4_clothes in the wind.mp3 |
+| panza-2.m4a | freesound.org/s/371717 · Iamgiorgio · F4_clothes in the wind.mp3 |
+| panza-3.m4a | freesound.org/s/371717 · Iamgiorgio · F4_clothes in the wind.mp3 |

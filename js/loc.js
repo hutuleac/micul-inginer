@@ -16,7 +16,7 @@ const merge = 'merge', tremura = 'tremura', leagana = 'leagana', sapa = 'sapa';
 const VIATA = {
   roti: [leagana, 'claxon'], rampa: [leagana, 'claxon'], defect: [tremura, 'nuPorneste', { fum: [-52, -112] }], motor: [tremura, 'porneste', { fum: [44, -150] }], desfa: [leagana, 'pistol'], masina: [merge, 'claxon', { faruri: [[-88, -46], [-46, -30]] }],
   drum: [leagana, 'lemn'], robot: [merge, 'boing'], semafor: [null, 'sonerie', { becuri: [[60, -142], [60, -130], [60, -118]] }], curse: [tremura, 'vruum'], liber: [null, 'tren', { fum: [-62, -132] }], oras: [null, 'claxon'],
-  utilaje: [sapa, 'camion'], casa: [null, 'lemn'], creste: [null, 'pleosc'], bloc: [null, 'claxonMare'], ferma: [leagana, 'vaca'], forme: [leagana, 'prinde'], construiesc: [leagana, 'lemn'], blocul: [null, 'sonerie'],
+  utilaje: [sapa, 'camion'], casa: [null, 'lemn'], creste: [null, 'pleosc'], bloc: [null, 'claxonMare'], fabrica: [null, 'panza'], ferma: [leagana, 'vaca'], forme: [leagana, 'prinde'], construiesc: [leagana, 'lemn'], blocul: [null, 'sonerie'],
   lift: [null, 'sonerie'], statia: [merge, 'claxonMare'], cate: [merge, 'claxonMare'], scade: [leagana, 'aer'], remorca: [merge, 'camion'], perechi: [leagana, 'pistol'], ridica: [merge, 'aer'], convoi: [merge, 'claxon'],
 };
 

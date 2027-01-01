@@ -4,7 +4,7 @@
 
 **Ce se întâmplă dacă pui roți triunghiulare la o mașină?**
 
-28 de jocuri despre cum merg lucrurile, pentru copii care încă nu citesc.
+29 de jocuri despre cum merg lucrurile, pentru copii care încă nu citesc.
 
 ### [▶ Joacă acum](https://hutuleac.github.io/micul-inginer/)
 
@@ -12,7 +12,7 @@
 
 </div>
 
-> **In English:** *Micul inginer* ("The Little Engineer") is a set of 28 picture-and-sound games for children who can't read yet: fit wheels on cars, open up a running engine, build a house pipe by pipe, race, run a farm. No ads, no account, no score, no "wrong". Plain HTML, SVG, three.js and GSAP, with no build step. The game itself is in Romanian.
+> **In English:** *Micul inginer* ("The Little Engineer") is a set of 29 picture-and-sound games for children who can't read yet: fit wheels on cars, open up a running engine, build a house pipe by pipe, race, run a farm. No ads, no account, no score, no "wrong". Plain HTML, SVG, three.js and GSAP, with no build step. The game itself is in Romanian.
 
 Copilul alege, apoi vede ce urmează. Roțile pătrate chiar se rostogolesc ca niște pătrate, osiile sunt puse ca la vehiculele adevărate, iar pistoanele urcă și coboară în ordinea lor. Nu există „greșit”: o alegere nepotrivită are o urmare amuzantă, iar reușita e și mai și.
 
@@ -93,6 +93,7 @@ Nu există scor sau „greșit”. Dacă răspunsul nu se potrivește, copilul v
 | **Șantierul** (3D) | Conduce utilajele, de la teren la fundație: curăță locul cu buldozerul, mișcă excavatorul din articulații (brațul, cotul, cupa), află câte cupe încap în camion, sapă groapa, apoi aduce piatră cu basculanta, face betonul în betonieră și toarnă fundația; la urmă conduce toate utilajele, cum vrea | Cum lucrează un braț cu articulații, ordinea mișcărilor |
 | **Construim o casă** (3D) | Sapă groapa, pune fierul și toarnă fundația, întinde straturile de sub podea, ridică zidurile, etajul și acoperișul, pune geamurile, apoi apa, curentul, haina casei și mobila. Apoi casa e locuită: panouri solare, ce duce bateria seara, apă de ploaie pentru flori, căldură în toate camerele, plante, gard și o mașină electrică | Ordinea lucrurilor, lungimi și mărimi, de ce ține un zid, energie și apă folosite cu măsură |
 | **Casa mea crește** (3D) | Adaugă lucruri lângă casa gata: alege piscina care încape în groapă și o coboară cu macaraua, pune scara și toboganul, umple piscina până la dungă și încearcă ce plutește, apoi curăță apa cu pompa și filtrul. Face garajul, îi pune ușa și parchează cu senzorul; construiește casa din copac, cu scară și scripete, apoi foișorul, și pregătește petrecerea. La urmă, toată curtea răspunde la atingere | Formele, nivelul apei, ce plutește, echilibru, cum ajută un scripete, numărat |
+| **Fabrica de perne** (3D) | Lucrează în fabrica gâștei croitorese, pas cu pas, ca într-una adevărată: descarcă sacii cu pene și sulurile de pânză, trage penele pe țeavă cu suflanta, alege din ce bucăți iese o pernă pătrată, rotundă sau lungă și le taie cu foarfeca pe linie. Dacă bucățile nu se potrivesc, rămâne o gaură și zboară penele. Jocul e în lucru: urmează cusutul, sortatul pufului, umplutul și ambalatul |
 | **Construim un bloc** (3D) | Sapă groapa adâncă, toarnă placa mare, înalță macaraua și îi pune contragreutăți, face un etaj în ordine, le ridică pe toate cinci, pune pereții, liftul, apa, lumina și fațada, apoi mută vecinii; pune scările, întoarce panourile după soare, face locul de joacă și duce locatarii cu liftul; apoi are grijă de baterie, de lift la mutări, de parc și de o pană de curent | Echilibru, ordinea pașilor, numărat, cifre, modele care se repetă, energie strânsă și consumată, organizarea spațiului |
 | **Liftul** | Duce liftul la un prieten, apoi ghicește unde se oprește, câte etaje merge sau de unde a pornit; întâi până la 10, apoi la subsol, sub zero, apoi până la 20 | Adunare și scădere pe etaje, numere negative |
 | **Stația de autobuz** | Unii coboară, alții urcă: câți au rămas în autobuz? Mai târziu, cu geamuri aburite și două stații | Adunare și scădere împreună |
@@ -119,7 +120,7 @@ node --test                   # teste
 ~/Projects/Models-Local/voce/.venv/bin/python tools/voce.py   # vocile (Supertonic 3), generate local
 ```
 
-- `?scena=roti&runda=3`, `cate`, `scade`, `remorca`, `perechi`, `ridica`, `rampa`, `drum`, `robot`, `defect`, `motor`, `masina`, `desfa`, `curse`, `utilaje`, `casa`, `creste`, `bloc`, `ferma`, `semafor`, `lift`, `statia`, `convoi`, `forme`, `construiesc`, `blocul`, `oras` sau `liber` pornește direct o rundă.
+- `?scena=roti&runda=3`, `cate`, `scade`, `remorca`, `perechi`, `ridica`, `rampa`, `drum`, `robot`, `defect`, `motor`, `masina`, `desfa`, `curse`, `utilaje`, `casa`, `creste`, `bloc`, `fabrica`, `ferma`, `semafor`, `lift`, `statia`, `convoi`, `forme`, `construiesc`, `blocul`, `oras` sau `liber` pornește direct o rundă.
 - `?proba` arată butonul ›, care face pasul curent. Pe `localhost` apare mereu.
 - Vocea (două voci generate cu Supertonic 3, câte una pe joc, `js/voci.js`) e oprită (`PORNITA` în `js/voce.js`); pornită, se aude doar pe calculatorul de lucru și în rețeaua de acasă; fișierele ei nu sunt în repo. Pe o tabletă din aceeași rețea Wi-Fi: `python3 tools/tableta.py`.
 

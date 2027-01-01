@@ -4,6 +4,13 @@ Ce s-a schimbat în joc, cu cele mai noi sus. Între paranteze e commitul, pentr
 
 ## 1 ianuarie 2027
 
+### Joc nou: Fabrica de perne, primele patru runde
+- În Construim e o fabrică de perne, făcută după filmări din fabrici adevărate de puf. Stăpâna ei e un personaj nou: gâsca croitoreasă, cu ochelari și metrul la gât.
+- **Recepția:** sacii cu pene se golesc în ladă, sulurile de pânză merg pe raft, apoi suflanta trage penele în sus, pe o țeavă prin care se văd trecând.
+- **Croitul, în trei runde:** perna pătrată, cea rotundă și cea lungă. Copilul alege pânza, găsește bucățile din care iese perna și le taie cu foarfeca pe linie. Dacă nu se potrivesc, se vede pe loc gaura, iar penele zboară.
+- Sunete reale noi: suflanta, foarfeca și pânza scuturată.
+- Urmează cusutul, spălatul, sortatul pufului, umplutul și ambalatul.
+
 ### Acasă: o hartă, cu patru locuri
 - Toate jocurile stau acum în patru locuri: Atelier, Drumuri, Construim și Numere. Ursul merge cu mașina până la cel atins, apoi se deschid jocurile lui.
 - Fiecare loc are o gazdă: vulpea mecanic, iepurele de la trecere, castorul constructor și bufnița cu numărătoarea. Pe rând, și la atingere, li se întâmplă câte ceva: vulpea se stropește cu ulei, castorului îi cade casca pe ochi, iepurele suflă prea tare în fluier, bufnița amețește.

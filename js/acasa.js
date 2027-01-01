@@ -6,7 +6,7 @@ export const REPLICI = ['acasa-cere'];
 export const DOSARE = {
   atelier: { nume: 'Atelier', fond: '#ffe2b8', gazda: 'vulpe', jocuri: ['roti', 'rampa', 'defect', 'motor', 'desfa', 'masina'] },
   drumuri: { nume: 'Drumuri', fond: '#cfe9b9', gazda: 'iepure', jocuri: ['drum', 'robot', 'semafor', 'curse', 'liber', 'oras'] },
-  construim: { nume: 'Construim', fond: '#ffd2c4', gazda: 'castor', jocuri: ['utilaje', 'casa', 'creste', 'bloc', 'ferma', 'forme', 'construiesc', 'blocul'] },
+  construim: { nume: 'Construim', fond: '#ffd2c4', gazda: 'castor', jocuri: ['utilaje', 'casa', 'creste', 'bloc', 'fabrica', 'ferma', 'forme', 'construiesc', 'blocul'] },
   numere: { nume: 'Numere', fond: '#cfe6f7', gazda: 'bufnita', jocuri: ['lift', 'statia', 'cate', 'scade', 'remorca', 'perechi', 'ridica', 'convoi'] },
 };
 export const dosarulLui = (id) => Object.keys(DOSARE).find((d) => DOSARE[d].jocuri.includes(id));
@@ -39,6 +39,7 @@ export const JOCURI = {
   blocul: { nume: 'Blocul meu', fond: '#ffd2c4' },
   oras: { nume: 'Orașul meu', fond: '#d3e8b8' },
   creste: { nume: 'Casa mea crește', fond: '#ffd2c4' },
+  fabrica: { nume: 'Fabrica de perne', fond: '#ffd2c4', gazda: 'gasca' },
   construiesc: { nume: 'Atelierul meu', fond: '#ffd2c4' },
 };
 export const imagineaJocului = (id, x, y, l, h) => `<image href="acasa/joc-${id}.webp" x="${x}" y="${y}" width="${l}" height="${h}" preserveAspectRatio="xMidYMax meet"/>`;
@@ -60,8 +61,8 @@ export function stadiulDosarului(dosar, stadii) {
 }
 // Gazda unui loc are două înfățișări: liniștită și în plină năzbâtie. `y` e la tălpi.
 export const gazda = (cine, x, y, h) => `<g transform="translate(${x} ${y})"><g class="gazda" data-gazda="${cine}"><g class="leagan">${['', '-haios'].map((f) => `<image class="poza${f}" href="acasa/${cine}${f}.webp" x="${-h * 0.4125}" y="${-h}" width="${h * 0.825}" height="${h}"${f ? ' opacity="0"' : ''}/>`).join('')}</g></g></g>`;
-export const gazdaJocului = (joc) => DOSARE[dosarulLui(joc)]?.gazda;
-const SUNETE = { vulpe: 'tuse', castor: 'boing', iepure: 'sonerie', bufnita: 'hihi' };
+export const gazdaJocului = (joc) => JOCURI[joc]?.gazda ?? DOSARE[dosarulLui(joc)]?.gazda;
+const SUNETE = { vulpe: 'tuse', castor: 'boing', iepure: 'sonerie', bufnita: 'hihi', gasca: 'mac' };
 export function nazbatie(el, cuSunet = true) {
   const [bun, haios] = el.querySelectorAll('image');
   gsap.killTweensOf(el);

@@ -1,0 +1,16 @@
+// Desenele jocului „Fabrica de perne”, pentru cerințe. Fără id-uri.
+const LINIE = 'stroke="#23404a" stroke-width="4" stroke-linejoin="round"';
+export const SAC_PENE = `<path fill="#fbf7ee" ${LINIE} d="M-26 34Q-38 4 -12 -22L-16 -36H16L12 -22Q38 4 26 34Z"/><path stroke="#9c6a37" stroke-width="6" stroke-linecap="round" d="M-13 -21H13"/>`;
+export const PANA = `<path fill="#fffdf6" ${LINIE} d="M-26 24Q-34 -12 24 -32Q26 8 -8 22Z"/><path ${LINIE} fill="none" d="M-36 34L12 -18"/>`;
+export const SUL_PANZA = (c = '#2f6fb4') => `<path fill="#fbf7ee" ${LINIE} d="M-34 -16H34V16H-34Z"/><path stroke="${c}" stroke-width="7" d="M-20 -14V14M0 -14V14M20 -14V14"/><ellipse cx="36" rx="9" ry="17" fill="#c9a06a" ${LINIE}/><circle cx="36" r="4" fill="#23404a"/>`;
+export const LADA_PENE = (plin = true) => `${plin ? '<path fill="#fffdf6" stroke="#23404a" stroke-width="4" d="M-40 -6Q-34 -30 -16 -22Q0 -42 18 -22Q36 -28 40 -6Z"/>' : ''}<path fill="#8a5f2c" ${LINIE} d="M-48 -8H48L42 32H-42Z"/><path stroke="#23404a" stroke-width="3" d="M-45 12H45"/>`;
+export const RAFT_SUL = `<path fill="none" stroke="#23404a" stroke-width="11" stroke-linecap="round" d="M-34 38V-38M34 38V-38M-34 -16H34M-34 18H34"/><path fill="none" stroke="#1f7a4a" stroke-width="5" stroke-linecap="round" d="M-34 38V-38M34 38V-38M-34 -16H34M-34 18H34"/>`;
+export const BUTON_VERDE = `<rect x="-30" y="-30" width="60" height="60" rx="10" fill="#f0b71d" ${LINIE}/><circle r="19" fill="#3fc46a" ${LINIE}/>`;
+export const TUB_PENE = `<path fill="none" stroke="#23404a" stroke-width="42" d="M-30 46V-6Q-30 -34 0 -34H50"/><path fill="none" stroke="#d5edf3" stroke-width="34" d="M-30 46V-6Q-30 -34 0 -34H50"/><g fill="#fff" stroke="#23404a" stroke-width="2.5"><ellipse cx="-30" cy="26" rx="9" ry="5" transform="rotate(-50 -30 26)"/><ellipse cx="-27" cy="-2" rx="9" ry="5" transform="rotate(-70 -27 -2)"/><ellipse cx="-4" cy="-33" rx="9" ry="5" transform="rotate(-20 -4 -33)"/><ellipse cx="28" cy="-36" rx="9" ry="5"/></g>`;
+export const FOARFECA = `<path fill="#c9d2d5" ${LINIE} d="M-4 6L44 -26L50 -18L6 12ZM-4 -6L44 26L50 18L6 -12Z"/><g fill="none" stroke="#23404a" stroke-width="15"><ellipse cx="-24" cy="-17" rx="15" ry="11"/><ellipse cx="-24" cy="17" rx="15" ry="11"/></g><g fill="none" stroke="#e2402f" stroke-width="8"><ellipse cx="-24" cy="-17" rx="15" ry="11"/><ellipse cx="-24" cy="17" rx="15" ry="11"/></g>`;
+export const PERNA_MICA = `<path fill="#fbf7ee" ${LINIE} d="M-44 -30Q0 -20 44 -30Q34 0 44 30Q0 20 -44 30Q-34 0 -44 -30Z"/>`;
+export const PERNA_ROTUNDA = `<path fill="#e9e2d0" ${LINIE} d="M-48 -6V14A48 24 0 0 0 48 14V-6Z"/><ellipse cy="-6" rx="48" ry="24" fill="#fbf7ee" ${LINIE}/>`;
+export const PERNA_LUNGA = `<path fill="#fbf7ee" ${LINIE} d="M-46 -24H40V24H-46A12 24 0 0 1 -46 -24Z"/><ellipse cx="42" rx="13" ry="24" fill="#e9e2d0" ${LINIE}/>`;
+export const PANZA_MASA = `<path fill="#c9a06a" ${LINIE} d="M-52 -26H52L60 28H-60Z"/><path fill="#fbf7ee" ${LINIE} d="M-40 -18H40L45 18H-45Z"/>`;
+export const BUCATI = `<path fill="#c08d53" ${LINIE} d="M-52 -18H-16V18H-52Z"/><circle cx="8" r="18" fill="#c08d53" ${LINIE}/><path fill="#c08d53" ${LINIE} d="M36 -8H78V8H36Z"/>`;
+export const LINIE_TAIAT = '<path fill="none" stroke="#23404a" stroke-width="5" stroke-dasharray="10 8" d="M-46 24V-24H46V24"/>';

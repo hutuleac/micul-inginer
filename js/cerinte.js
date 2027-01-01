@@ -28,6 +28,7 @@ import * as bl from './cerinte-bloc.js';
 import * as ca from './cerinte-casa.js';
 import { FRUNZA, PLASA, POMPA_MICA, FILTRU_MIC, piscinaTaiata, MINGE, piscinaSus, TOBOGAN, SCARITA, MASINA_BAGAJE, cadru, PERETE_GEAM, ACOPERIS_MIC, usaMica, TELE, SINA_MICA, ROLE_MICI, MOTOR_MIC, GARAJ_DESCHIS, STECHER, baterieMasina, COPAC_MIC, URS_MIC, podeaMica, PODEA_MICA, CASUTA_MICA, SCARA_MICA, GARD_MIC, ROATA_MICA, GUSTARE_MICA, LADA_MICA, scripeteMic, STALP_MIC, ACOPERIS_ASCUTIT, foisorMic, foisorSus, SCAUN_MIC, FARFURIE, tavaMica, BEC_MIC, sirulMic } from './desen-creste.js';
 import { DESENE_FERMA } from './cerinte-ferma.js';
+import * as fb from './desen-fabrica.js';
 import { excavatorul, buldozerul, basculantaMica, betonieraMica, SAC, GRAMADA } from './desen-utilaje.js';
 // Bidonul albastru e de apă, cel roșu de benzină.
 const BENZINA = BIDON.replace('class="bidon"', 'fill="#c4261c"').replace('class="picatura"', 'fill="#ffc42e"');
@@ -443,6 +444,13 @@ export const CERINTE = {
   'utilaje-amesteca': `${la(-176, 0, 0.62, GRAMADA.replace('#8a6446', '#a59f90'), 'balon-pleaca')}${la(-124, 0, 0.62, GRAMADA.replace('#8a6446', '#d3ad6d'), 'balon-pleaca')}${la(-72, 4, 0.8, SAC, 'balon-pleaca')}${la(-30, 6, 1.4, b.PIC, 'balon-pleaca')}${sageata(18)}${la(130, 0, 0.95, betonieraMica)}`,
   'utilaje-invarte': `${la(-50, 0, 1.05, betonieraMica, 'balon-sare')}${deget(-56, 0)}${la(110, 0, 0.8, b.invarte(40))}`,
   'utilaje-toarna': `${la(116, -6, 0.95, betonieraMica)}<path fill="none" stroke="#aab4b8" stroke-width="10" stroke-linecap="round" d="M52 -10L4 6"/><path fill="none" stroke="#6d716e" stroke-width="9" stroke-linecap="round" d="M0 8V26"/>${la(-60, 4, 1, b.GROAPA)}<path fill="#6d716e" d="M-108 20H-12V35H-108Z"/>`,
+  'fabrica-descarca': `${la(-178, -24, 0.72, fb.SAC_PENE, 'balon-pleaca')}${la(-178, 34, 0.72, fb.SUL_PANZA(), 'balon-pleaca')}${sageata(-112)}${la(6, 4, 0.95, fb.LADA_PENE(false))}${la(126, 0, 0.95, fb.RAFT_SUL)}`,
+  'fabrica-absoarbe': `${la(-136, 0, 0.95, fb.BUTON_VERDE, 'balon-sare')}${deget(-132, 14)}${sageata(-64)}${la(30, 14, 0.8, fb.LADA_PENE())}${la(130, 0, 0.95, fb.TUB_PENE)}`,
+  'fabrica-panza': `${la(-160, 0, 0.8, fb.SUL_PANZA('#2f6fb4'), 'balon-pleaca')}${la(-84, 0, 0.8, fb.SUL_PANZA('#7d55c4'), 'balon-pleaca')}${la(-8, 0, 0.8, fb.SUL_PANZA('#d2476f'), 'balon-pleaca')}${sageata(46)}${la(146, 0, 0.9, fb.PANZA_MASA)}`,
+  'fabrica-tipare-patrata': `${la(-130, 0, 0.95, fb.BUCATI, 'balon-pleaca')}${sageata(-10)}${la(110, 0, 1, fb.PERNA_MICA)}`,
+  'fabrica-tipare-rotunda': `${la(-130, 0, 0.95, fb.BUCATI, 'balon-pleaca')}${sageata(-10)}${la(110, 0, 1, fb.PERNA_ROTUNDA)}`,
+  'fabrica-tipare-lunga': `${la(-130, 0, 0.95, fb.BUCATI, 'balon-pleaca')}${sageata(-10)}${la(110, 0, 1, fb.PERNA_LUNGA)}`,
+  'fabrica-taie': `${la(-96, 0, 1, fb.FOARFECA, 'balon-sare')}${sageata(-16)}${la(106, 0, 1, fb.LINIE_TAIAT)}`,
   'creste-forma': `${la(-176, -4, 0.62, piscinaSus('rotunda'))}${la(-98, -4, 0.62, piscinaSus('lunga'), 'balon-pleaca')}${la(-14, -4, 0.62, piscinaSus('fasole'))}${sageata(46)}${la(142, 0, 0.95, `<ellipse rx="60" ry="36" fill="#6a4730" stroke="#23404a" stroke-width="4"/><text y="16" text-anchor="middle" font-size="46" font-weight="800" fill="#fff">?</text>`)}`,
   'creste-umple': `${la(-110, 0, 0.95, piscinaTaiata(0.2))}<path fill="none" stroke="#2f74b8" stroke-width="12" stroke-linecap="round" d="M-176 -30Q-150 -58 -118 -40V-22"/>${sageata(-14)}${la(104, 0, 0.95, piscinaTaiata(1))}`,
   'creste-pluteste': `${la(-160, 0, 0.9, MINGE, 'balon-pleaca')}${la(-104, 6, 0.9, '<path fill="#8b8c88" stroke="#23404a" stroke-width="4" stroke-linejoin="round" d="M-26 20L-22 -10L2 -22L24 -8L28 20Z"/>', 'balon-pleaca')}${sageata(-44)}${la(84, 4, 1.05, piscinaTaiata(1))}${la(84, -26, 0.9, '<text text-anchor="middle" font-size="44" font-weight="800" fill="#23404a">?</text>')}`,

@@ -42,6 +42,7 @@ Regulile fiecărui joc, cu fișierele, capcanele și măsurile lui, sunt în `.c
 | `curse` | `curse.md` + `trei.md` |
 | `utilaje` („Șantierul”) | `utilaje.md` + `trei.md` |
 | `creste` („Casa mea crește”) | `creste.md` + `casa-bloc.md` + `trei.md` |
+| `fabrica` („Fabrica de perne”) | `fabrica.md` + `trei.md` |
 | `casa`, `bloc` | `casa-bloc.md` + `trei.md` |
 | `forme`, `construiesc` | `forme.md` + `trei.md` |
 | `blocul` | `blocul.md` + `trei.md` |
