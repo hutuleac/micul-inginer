@@ -45,12 +45,13 @@ export const corp = (geo, m, [x = 0, y = 0, z = 0] = [], [a = 0, b = 0, c = 0] =
   o.castShadow = o.receiveShadow = true;
   return o;
 };
+// Cât de fin e rotunjit ceva depinde de mărime: la piesele mici, muchiile în plus sunt sub un punct de ecran.
 export const cutie = (l, i, a, m, loc, rot) => corp(new T.BoxGeometry(l, i, a), m, loc, rot);
-export const rotunjit = (l, i, a, r, m, loc, rot) => corp(new T.RoundedBoxGeometry(l, i, a, 3, Math.min(r, l / 2.01, i / 2.01, a / 2.01)), m, loc, rot);
+export const rotunjit = (l, i, a, r, m, loc, rot) => corp(new T.RoundedBoxGeometry(l, i, a, r <= 0.012 ? 1 : r <= 0.06 ? 2 : 3, Math.min(r, l / 2.01, i / 2.01, a / 2.01)), m, loc, rot);
 const AXE = { x: [0, 0, Math.PI / 2], y: [0, 0, 0], z: [Math.PI / 2, 0, 0] };
-export const cilindru = (r, h, m, loc, axa = 'y', r2 = r, laturi = 32) => corp(new T.CylinderGeometry(r2, r, h, laturi), m, loc, AXE[axa]);
-export const inel = (r, gros, m, loc, rot) => corp(new T.TorusGeometry(r, gros, 12, 44), m, loc, rot);
-export const bila = (r, m, loc, [a = 1, b = 1, c = 1] = [], rot) => { const o = corp(new T.SphereGeometry(r, 28, 20), m, loc, rot); o.scale.set(a, b, c); return o; };
+export const cilindru = (r, h, m, loc, axa = 'y', r2 = r, laturi = Math.max(r, r2) <= 0.05 ? 20 : 32) => corp(new T.CylinderGeometry(r2, r, h, laturi), m, loc, AXE[axa]);
+export const inel = (r, gros, m, loc, rot) => corp(new T.TorusGeometry(r, gros, gros <= 0.02 ? 8 : 12, r <= 0.1 ? 28 : 44), m, loc, rot);
+export const bila = (r, m, loc, [a = 1, b = 1, c = 1] = [], rot) => { const R = r * Math.max(a, b, c), o = corp(new T.SphereGeometry(r, ...(R <= 0.03 ? [14, 10] : R <= 0.1 ? [20, 14] : [28, 20])), m, loc, rot); o.scale.set(a, b, c); return o; };
 export const teava = (puncte, r, m, pasi = 24, laturi = 12) => corp(new T.TubeGeometry(new T.CatmullRomCurve3(puncte.map((p) => new T.Vector3(...p))), pasi, r, laturi), m);
 // Piesă strunjită: puncte [rază, lungime] învârtite în jurul axei; lungimea crește spre +x, +y sau +z.
 const STRUNG = { x: [0, 0, -Math.PI / 2], y: [0, 0, 0], z: [Math.PI / 2, 0, 0] };
@@ -100,16 +101,30 @@ export function suprafata({ puncte, fete }, m) {
 }
 
 // Coordonate pentru granulație, la aceeași scară pe orice formă: privim fiecare triunghi dinspre fața lui.
+// Punctele comune rămân comune, iar triunghiurile turtite (din colțurile dublate la `strunjit`) se scot: placa video lucrează de câteva ori mai puțin.
 export function cuGranulatie(geo) {
-  const p = geo.attributes.position, n = geo.attributes.normal, uv = new Float32Array(p.count * 2);
-  for (let i = 0; i < p.count; i += 3) {
-    const s = [n.getX(i) + n.getX(i + 1) + n.getX(i + 2), n.getY(i) + n.getY(i + 1) + n.getY(i + 2), n.getZ(i) + n.getZ(i + 1) + n.getZ(i + 2)].map(Math.abs), ax = s.indexOf(Math.max(...s));
-    for (let k = i; k < i + 3; k++) uv.set(ax === 0 ? [p.getZ(k), p.getY(k)] : ax === 1 ? [p.getX(k), p.getZ(k)] : [p.getX(k), p.getY(k)], k * 2);
+  const p = geo.attributes.position, n = geo.attributes.normal, ix = geo.index?.array, cate = ix?.length ?? p.count;
+  const loc = new Int32Array(p.count * 3).fill(-1), fete = [], din = [], uv = [], la = (v, k) => p.getComponent(v, k);
+  const lipite = (a, b) => [0, 1, 2].every((k) => Math.abs(la(a, k) - la(b, k)) < 2e-5); // colțurile dublate stau la 1e-5
+  // Un punct dublat se mută peste perechea lui, ca după scoaterea fâșiei să nu rămână o crăpătură cât un punct de ecran.
+  const pereche = Int32Array.from({ length: p.count }, (_, i) => i), capat = (q) => { while (pereche[q] !== q) q = pereche[q]; return q; };
+  for (let i = 0; i < cate; i += 3) for (const [a, b] of [[0, 1], [1, 2], [0, 2]]) { const x = ix ? ix[i + a] : i + a, y = ix ? ix[i + b] : i + b; if (lipite(x, y)) { const m = capat(x), n2 = capat(y); pereche[Math.max(m, n2)] = Math.min(m, n2); } }
+  for (let i = 0; i < cate; i += 3) {
+    const v = ix ? [ix[i], ix[i + 1], ix[i + 2]] : [i, i + 1, i + 2];
+    if (lipite(v[0], v[1]) || lipite(v[1], v[2]) || lipite(v[0], v[2])) continue;
+    const s = [0, 1, 2].map((k) => Math.abs(n.getComponent(v[0], k) + n.getComponent(v[1], k) + n.getComponent(v[2], k))), ax = s.indexOf(Math.max(...s));
+    for (const q of v) {
+      const k = q * 3 + ax;
+      if (loc[k] < 0) { loc[k] = din.length; din.push(q); uv.push(la(q, ax === 0 ? 2 : 0), la(q, ax === 1 ? 2 : 1)); }
+      fete.push(loc[k]);
+    }
   }
-  for (const a of Object.keys(geo.attributes)) if (a !== 'position' && a !== 'normal') geo.deleteAttribute(a);
-  geo.morphAttributes = {};
-  geo.setAttribute('uv', new T.BufferAttribute(uv, 2));
-  return geo;
+  const ia = (a, muta) => { const r = new Float32Array(din.length * 3); din.forEach((q0, i) => { const q = muta ? capat(q0) : q0; r[i * 3] = a.getX(q); r[i * 3 + 1] = a.getY(q); r[i * 3 + 2] = a.getZ(q); }); return new T.BufferAttribute(r, 3); };
+  const noua = new T.BufferGeometry();
+  noua.setAttribute('position', ia(p, true)); noua.setAttribute('normal', ia(n));
+  noua.setAttribute('uv', new T.BufferAttribute(new Float32Array(uv), 2));
+  noua.setIndex(fete);
+  return noua;
 }
 
 // Lipește într-un singur obiect toate piesele din același material, ca placa video să deseneze puține.
@@ -122,7 +137,7 @@ export function topeste(g) {
   const strange = (o) => {
     if (o !== g && eSeparat(o)) { separate.push(o); return; }
     if (o.isMesh) {
-      const geo = cuGranulatie((o.geometry.index ? o.geometry.toNonIndexed() : o.geometry.clone()).applyMatrix4(invers.clone().multiply(o.matrixWorld)));
+      const geo = cuGranulatie(o.geometry.clone().applyMatrix4(invers.clone().multiply(o.matrixWorld)));
       const cheie = `${o.material.uuid}${o.castShadow}${o.receiveShadow}`;
       if (!pe.has(cheie)) pe.set(cheie, { o, lista: [] });
       pe.get(cheie).lista.push(geo);

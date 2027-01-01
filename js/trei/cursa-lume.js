@@ -32,7 +32,7 @@ export function forma(parti) {
   const face = (l) => {
     if (!l.length) return null;
     return T.mergeGeometries(l.map(({ g, k, loc = [0, 0, 0], rot = [0, 0, 0], s = [1, 1, 1] }) => {
-      const q = g.index ? g.toNonIndexed() : g, c = C(k), n = q.attributes.position.count, cul = new Float32Array(n * 3);
+      const q = g.index ? g : g.setIndex(Array.from({ length: g.attributes.position.count }, (_, i) => i)), c = C(k), n = q.attributes.position.count, cul = new Float32Array(n * 3);
       for (let i = 0; i < n; i++) cul.set([c.r, c.g, c.b], i * 3);
       q.deleteAttribute('uv');
       q.setAttribute('color', new T.BufferAttribute(cul, 3));

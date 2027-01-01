@@ -35,7 +35,7 @@ const gata = {}, vin = {};
 
 // Forma din fișier e comprimată în numere mici, mărite de nodul ei; pentru granulație ne trebuie mărimea adevărată.
 function laScara(o) {
-  const g = o.geometry.toNonIndexed(), { position: p, normal: n } = g.attributes, f = (a) => new T.BufferAttribute(Float32Array.from({ length: a.count * 3 }, (_, i) => a.getComponent(Math.floor(i / 3), i % 3)), 3);
+  const g = o.geometry.clone(), { position: p, normal: n } = g.attributes, f = (a) => new T.BufferAttribute(Float32Array.from({ length: a.count * 3 }, (_, i) => a.getComponent(Math.floor(i / 3), i % 3)), 3);
   g.setAttribute('position', f(p));
   g.setAttribute('normal', f(n));
   o.updateMatrix();

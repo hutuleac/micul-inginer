@@ -7,6 +7,8 @@ Ce s-a schimbat în joc, cu cele mai noi sus. Între paranteze e commitul, pentr
 ### iPad-ul muncește mai puțin
 - Jocurile 3D se desenau de 60 de ori pe secundă și când copilul doar se uita. Acum fac asta doar cât e degetul pe ecran sau se mișcă ceva; în rest, de 30 de ori, iar la jocurile cu forme, de două ori.
 - Harta și locurile se leagănă la 30 de cadre pe secundă cât nu le atinge nimeni.
+- Umbrele se refac doar când se mișcă ceva care le face. În repaus, cel mult de 15 ori pe secundă, în loc de 60.
+- Motoarele, mașinile și decorul de la curse sunt mai ușoare pentru placa video și arată la fel: la motorul mașinii sport, 546 de mii de triunghiuri în loc de 771.
 - Sunetul se oprește de tot când jocul e ascuns sau ecranul e stins, și pornește la loc la întoarcere.
 
 ### Fabrica de perne: jocul e întreg, cu 12 runde

@@ -16,6 +16,7 @@ paths:
 | `js/scena3d.js` | învelișul comun al jocurilor 3D: încărcare, ieșire, rezervă fără 3D |
 | `js/dinamica.js` | cum se mișcă lucrurile grele: `apropie` (pornește și se oprește lin), `arc` (se leagănă); fără DOM, testat |
 | `js/ritm.js` | cât de des se desenează scena: 60 pe secundă cât e degetul jos sau se mișcă ceva, altfel 30; testat |
+| `js/trei/umbre.js` | harta umbrelor se reface doar când s-a mișcat ceva care face umbră, peste o jumătate de punct din ea; testat |
 | `js/calitate.js` | scade singură rezoluția, apoi umbrele, când dispozitivul nu ține pasul; fără DOM, testat, folosit la `motor` prin `L.calitate()` |
 | `modele/` | mașinile (GLB, CC BY 4.0) utilajele și mobila (CC0), cu autorii în `SURSE.md` |
 | `texturi/` | patru texturi CC0 cenușii, doar pentru detaliu, și `atelier.hdr`, lumina de la motor, cu sursele în `SURSE.md` |
@@ -26,6 +27,8 @@ paths:
 - `creeazaLumea({ atelier: true })` luminează cu fotografia HDR adusă de `incarcaAtelierul()` (`lume.js`), la `motor` și `desfa`; fără el, jocurile păstrează încăperea calculată.
 - Un joc dintr-o clădire folosește tot `santierul()` (`etape.js`), cu `hala(runda)`: fără teren, cer și groapă (vezi `fabrica.md`).
 - **`L.deseneaza()` se cheamă la fiecare cadru, dar nu desenează mereu** (`js/ritm.js`): tot ritmul îl cer degetul, camera și animațiile GSAP cu sfârșit care mișcă ceva din scenă. Ce se mișcă altfel, din `cadru` (motorul pornit, mașina care merge), se spune prin `L.deseneaza(activ)`. `linistita: true` e pentru o scenă în care nimic nu se mișcă singur: de două ori pe secundă. O animație fără sfârșit cere `repeat: -1`; refăcută la nesfârșit din bucăți scurte, ține iPad-ul la 60. Nu folosi `gsap.ticker.fps()` în jocurile 3D: `calitate.js` ar crede că dispozitivul nu ține pasul.
+- **Umbrele nu se refac singure** (`shadowMap.autoUpdate = false`): `umbre.js` urmărește matricea, geometria și vizibilitatea celor cu `castShadow`. Ce schimbă umbra altfel (un shader care mișcă punctele) trebuie spus acolo.
+- **`topeste` și `cuGranulatie` păstrează punctele comune** și scot fâșiile turtite de la `strunjit`, mutând punctul dublat peste perechea lui; fără mutare rămân crăpături, puncte de altă culoare pe fețele netede. Piesele mici (`rotunjit`, `bila`, `inel`, `cilindru`) au mai puține muchii, după mărime. Rezoluția rămâne 2: la 1,5 se vede neclar (hotărât de părinte pe 1 ianuarie 2027).
 - `creeazaLumea` primește `departe`, `umbre`, `cer`; la scene mari, `lumineaza(x)` mută umbrele după acțiune.
 - `incarcaMasinile(ids)` aduce doar mașinile cerute; fără listă, cele trei vechi (`VECHI`, pentru „Desfă motorul”). `modele(runda)` din scenă spune ce cere runda.
 - Modele: merge licența corectă sau originea neclară, nu ce e interzis clar (luat din jocuri, reetichetat). Citește și descrierea modelului, nu doar eticheta.

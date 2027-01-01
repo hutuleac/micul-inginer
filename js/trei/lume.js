@@ -3,7 +3,8 @@ import * as T from '../../lib/three.min.js';
 import { corp, cutie, grup } from './unelte.js';
 import { punctSvg } from '../atinge.js';
 import { creeazaCerul, mediuAfara } from './cer.js';
-import { cadenta, degetul, felul, inScena } from '../ritm.js';
+import { creeazaPaza } from './umbre.js';
+import { cadenta, degetul, felul, inScena, VIU } from '../ritm.js';
 
 const PRIVIRE = 30, RAPORT = 1133 / 744;
 let randare = null, mediu = null, afaraMediu = null, atelierMediu = null;
@@ -36,6 +37,7 @@ export function creeazaLumea(svg, panza, { departe = 60, umbre = 6, cer = '#d8eb
     randare.toneMapping = 7; // neutru: culorile lacului rămân pline, nu se spală spre alb
     randare.toneMappingExposure = 0.95;
     randare.shadowMap.enabled = true;
+    randare.shadowMap.autoUpdate = false; // vezi umbre.js
     randare.localClippingEnabled = true;
     const p = new T.PMREMGenerator(randare);
     mediu = p.fromScene(camera(), 0.03).texture;
@@ -85,14 +87,20 @@ export function creeazaLumea(svg, panza, { departe = 60, umbre = 6, cer = '#d8eb
   addEventListener('resize', masoara);
   // Se cheamă la fiecare cadru, dar desenează doar cât e nevoie (js/ritm.js). `activ`: se mișcă ceva ce nu e nici animație, nici deget (mașina merge, motorul e pornit).
   const ochiVechi = new T.Vector3(), tintaVeche = new T.Vector3();
-  let vazut = 0;
+  const umbreleSeSchimba = creeazaPaza(scena, soare);
+  let vazut = 0, umbrit = -Infinity;
+  scena.matrixWorldAutoUpdate = false; // le aducem la zi aici, înainte de umbre
   function deseneaza(activ = false) {
     ochi.lookAt(tinta);
     const acum = performance.now(), prag = 0.02 * Math.max(0.001, (acum - vazut) / 1000); // camera: peste 2 cm pe secundă
     const misca = activ || ochi.position.distanceTo(ochiVechi) > prag || tinta.distanceTo(tintaVeche) > prag;
     vazut = acum; ochiVechi.copy(ochi.position); tintaVeche.copy(tinta);
-    if (acum - desenat < cadenta({ deget: degetul.aici(acum), misca, linistita, animatii: felul(gsap.globalTimeline.getChildren(false), inScena) })) return;
+    const pas = cadenta({ deget: degetul.aici(acum), misca, linistita, animatii: felul(gsap.globalTimeline.getChildren(false), inScena) });
+    if (acum - desenat < pas) return;
     desenat = acum;
+    scena.updateMatrixWorld();
+    // Cât nu se întâmplă nimic, umbra unei găini care respiră se reface la fiecare a doua desenare.
+    if (soare.castShadow && (pas <= VIU || acum - umbrit > 60 || !soare.shadow.map) && umbreleSeSchimba()) { randare.shadowMap.needsUpdate = true; umbrit = acum; }
     randare.render(scena, ochi);
   }
 
