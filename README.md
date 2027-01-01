@@ -110,7 +110,7 @@ Nu există scor sau „greșit”. Dacă răspunsul nu se potrivește, copilul v
 
 În Safari: Partajare → Adaugă la ecranul principal. Pornit de acolo, ocupă tot ecranul. Accesul ghidat ține copilul în joc.
 
-După prima deschidere cu internet, jocul pornește și fără; o publicare nouă apare la a doua deschidere. E făcut pentru ecran orizontal. A fost încercat pe un iPad doar în parte.
+După prima deschidere cu internet, jocul pornește și fără; o publicare nouă apare la a doua deschidere. Lăsat singur trei minute, se oprește până la prima atingere, ca să nu consume bateria. E făcut pentru ecran orizontal. A fost încercat pe un iPad doar în parte.
 
 ## Pentru dezvoltare
 
