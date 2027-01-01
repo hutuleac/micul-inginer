@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { cadenta, felul, inScena, creeazaDegetul, VIU, BLAND, STA } from '../js/ritm.js';
+import { cadenta, felul, inScena, creeazaDegetul, creeazaEcranul, PAUZA, VIU, IUTE, BLAND, STA } from '../js/ritm.js';
 
 const anim = (activa, tine) => ({ isActive: () => activa, totalDuration: () => tine });
 
@@ -32,10 +32,10 @@ test('cât de des se desenează', () => {
   assert.equal(cadenta({ linistita: true }), STA);
 });
 
-test('pe un ecran de 60 Hz iese 60 sau 30, pe unul de 120 Hz la fel', () => {
+test('pe un ecran de 60 Hz iese 60 sau 30, pe unul de 120 Hz, 40 sau 30', () => {
   const peSecunda = (hz, pas) => { let n = 0, trecut = 0; for (let i = 0; i < hz; i++) { trecut += 1000 / hz; if (trecut >= pas) { n++; trecut = 0; } } return n; };
   assert.equal(peSecunda(60, VIU), 60);
-  assert.equal(peSecunda(120, VIU), 60);
+  assert.equal(peSecunda(120, IUTE), 40);
   assert.equal(peSecunda(60, BLAND), 30);
   assert.equal(peSecunda(120, BLAND), 30);
 });
@@ -48,4 +48,22 @@ test('degetul ține ritmul cât e pe ecran și încă puțin după', () => {
   d.ridica(1, 60000);
   assert.equal(d.aici(61000), true);
   assert.equal(d.aici(62000), false);
+});
+
+test('ecranul iute se află din treizeci de cadre și rămâne așa', () => {
+  const e = creeazaEcranul(), merge = (ms, n) => { let r; for (let i = 0; i < n; i++) r = e(ms); return r; };
+  assert.equal(merge(16.7, 60), false);
+  assert.equal(merge(8.3, 30), true);
+  assert.equal(merge(33, 90), true);
+  assert.equal(cadenta({ deget: true, iute: true }), IUTE);
+  assert.equal(cadenta({ iute: true }), BLAND);
+});
+
+test('jocul e lăsat singur după trei minute fără deget', () => {
+  const d = creeazaDegetul();
+  assert.equal(d.parasit(PAUZA - 1), false);
+  assert.equal(d.parasit(PAUZA + 1), true);
+  d.apasa(1, PAUZA); assert.equal(d.parasit(PAUZA * 5), false); // ține apăsat
+  d.ridica(1, PAUZA * 5); assert.equal(d.parasit(PAUZA * 6), false);
+  assert.equal(d.parasit(PAUZA * 6 + 1), true);
 });

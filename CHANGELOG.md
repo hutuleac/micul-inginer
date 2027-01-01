@@ -4,6 +4,11 @@ Ce s-a schimbat în joc, cu cele mai noi sus. Între paranteze e commitul, pentr
 
 ## 1 ianuarie 2027
 
+### iPad-ul muncește mai puțin, partea a doua
+- Jocul lăsat singur trei minute stă pe loc, cu sunetul oprit, până la prima atingere.
+- Iarba, copacii, zidurile și lemnul se desenează mai ușor, cu aceleași culori.
+- Pe un iPad cu ecran de 120 Hz, jocurile 3D merg la 40 de cadre pe secundă cât se joacă, în loc de 60.
+
 ### iPad-ul muncește mai puțin
 - Jocurile 3D se desenau de 60 de ori pe secundă și când copilul doar se uita. Acum fac asta doar cât e degetul pe ecran sau se mișcă ceva; în rest, de 30 de ori, iar la jocurile cu forme, de două ori.
 - Harta și locurile se leagănă la 30 de cadre pe secundă cât nu le atinge nimeni.

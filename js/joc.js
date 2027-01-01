@@ -1,7 +1,7 @@
 import { arataAcum, arataDevreme, arataSemne } from './indiciu.js';
 import { arataCerinta, ascundeCerinta } from './cerinte.js';
 import { degetul, felul } from './ritm.js';
-import { deblocheaza, opresteTot, bravo, ia, volum, puneVolumul } from './sunet.js';
+import { deblocheaza, odihna, opresteTot, bravo, ia, volum, puneVolumul } from './sunet.js';
 import * as voce from './voce.js';
 import * as text from './text.js';
 import { cuDesene } from './replici.js';
@@ -89,6 +89,25 @@ function pasulInapoi() {
   const d = scena && dosarulLui(scena.id);
   return d ? () => dosar(d) : acasa;
 }
+// Lăsat singur trei minute, jocul stă pe loc, cu sunetul oprit, până la prima atingere sau până revine pe ecran.
+// O animație nouă trezește singură ceasul GSAP; verificarea de la fiecare cadru îl culcă la loc.
+let doarme = false;
+gsap.ticker.add(() => {
+  if (!degetul.parasit(performance.now())) return;
+  if (!doarme) { doarme = true; odihna(true); document.body.classList.add('pauza'); }
+  gsap.ticker.sleep();
+});
+function trezeste() {
+  degetul.misca(performance.now());
+  if (!doarme) return;
+  doarme = false;
+  document.body.classList.remove('pauza');
+  odihna(false);
+  gsap.ticker.wake();
+}
+for (const t of ['pointerdown', 'keydown']) addEventListener(t, trezeste, true);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) trezeste(); });
+
 // Pe hartă, în locuri și la buline totul se leagănă fără sfârșit: 30 de cadre ajung cât nu atinge nimeni și nu pleacă nimic.
 let cadre = 60;
 gsap.ticker.add(() => {

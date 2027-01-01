@@ -61,3 +61,34 @@ float g = max(smoothstep(-.35, .35, d), smoothstep(-.4, .4, raza - 15. - d + (mi
 vec3 c = mix(sol, verde, clamp(g, 0., 1.));
 c *= 1. - uCasa * .34 * (1. - smoothstep(-.2, 2.2, cutia(p, vec2(3.65, 2.65), .1)));
 diffuseColor.rgb = c;`, '', relief ? '(texture2D(tI, vLoc.xz * .42).r * .21 + texture2D(tI, vLoc.xz * 1.1).r * .15 + texture2D(tP, vLoc.xz * .55).r * .15)' : '');
+
+// Suprafețele mate (iarbă, lemn, zid, pânză) n-au luciu care să se vadă, dar calculul lui costă la fiecare punct de pe ecran: îl scoatem.
+// Lumina, umbra și reflexia încăperii rămân, iar luciul slab de dinainte e o valoare fixă, ca nuanțele să fie aceleași; metalul, lacul și sticla nu se ating.
+const CU = 'const in vec3 geometryPosition, const in vec3 geometryNormal, const in vec3 geometryViewDir, const in vec3 geometryClearcoatNormal, const in PhysicalMaterial material, inout ReflectedLight reflectedLight';
+const MAT = `#include <lights_physical_pars_fragment>
+void RE_Direct_Mat( const in IncidentLight directLight, ${CU} ) { reflectedLight.directDiffuse += saturate( dot( geometryNormal, directLight.direction ) ) * directLight.color * ( BRDF_Lambert( material.diffuseContribution ) + 0.0032 ); }
+void RE_IndirectDiffuse_Mat( const in vec3 irradiance, ${CU} ) { reflectedLight.indirectDiffuse += irradiance * BRDF_Lambert( material.diffuseContribution ); }
+void RE_IndirectSpecular_Mat( const in vec3 radiance, const in vec3 clearcoatRadiance, ${CU} ) { reflectedLight.indirectSpecular += radiance * 0.04; }
+#undef RE_Direct
+#define RE_Direct RE_Direct_Mat
+#undef RE_IndirectDiffuse
+#define RE_IndirectDiffuse RE_IndirectDiffuse_Mat
+#undef RE_IndirectSpecular
+#define RE_IndirectSpecular RE_IndirectSpecular_Mat`;
+const MEDIU = `#if defined( RE_IndirectDiffuse ) && defined( USE_ENVMAP )
+vec3 dinJur = getIBLIrradiance( geometryNormal ); irradiance += dinJur; radiance += dinJur * RECIPROCAL_PI;
+#endif`;
+export const eMat = (m) => !!m.isMeshStandardMaterial && !m.isMeshPhysicalMaterial && m.roughness >= 0.8 && !m.metalness && !m.roughnessMap && !m.metalnessMap;
+const vazute = new WeakSet();
+// Se cheamă înainte de prima desenare a materialului; a doua oară nu mai face nimic.
+export function faraLuciu(m) {
+  if (vazute.has(m)) return;
+  vazute.add(m);
+  if (!eMat(m)) return;
+  const dinainte = m.onBeforeCompile, cheie = `${m.customProgramCacheKey()}-mat`;
+  m.onBeforeCompile = (s, r) => {
+    dinainte.call(m, s, r);
+    s.fragmentShader = s.fragmentShader.replace('#include <lights_physical_pars_fragment>', MAT).replace('#include <lights_fragment_maps>', MEDIU);
+  };
+  m.customProgramCacheKey = () => cheie;
+}

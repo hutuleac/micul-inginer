@@ -3,8 +3,9 @@ import * as T from '../../lib/three.min.js';
 import { corp, cutie, grup } from './unelte.js';
 import { punctSvg } from '../atinge.js';
 import { creeazaCerul, mediuAfara } from './cer.js';
+import { faraLuciu } from './materiale.js';
 import { creeazaPaza } from './umbre.js';
-import { cadenta, degetul, felul, inScena, VIU } from '../ritm.js';
+import { cadenta, degetul, ecranIute, felul, inScena, BLAND } from '../ritm.js';
 
 const PRIVIRE = 30, RAPORT = 1133 / 744;
 let randare = null, mediu = null, afaraMediu = null, atelierMediu = null;
@@ -94,13 +95,15 @@ export function creeazaLumea(svg, panza, { departe = 60, umbre = 6, cer = '#d8eb
     ochi.lookAt(tinta);
     const acum = performance.now(), prag = 0.02 * Math.max(0.001, (acum - vazut) / 1000); // camera: peste 2 cm pe secundă
     const misca = activ || ochi.position.distanceTo(ochiVechi) > prag || tinta.distanceTo(tintaVeche) > prag;
+    const vazutInainte = vazut;
     vazut = acum; ochiVechi.copy(ochi.position); tintaVeche.copy(tinta);
-    const pas = cadenta({ deget: degetul.aici(acum), misca, linistita, animatii: felul(gsap.globalTimeline.getChildren(false), inScena) });
+    const pas = cadenta({ deget: degetul.aici(acum), misca, linistita, animatii: felul(gsap.globalTimeline.getChildren(false), inScena), iute: ecranIute(acum - vazutInainte) });
     if (acum - desenat < pas) return;
     desenat = acum;
     scena.updateMatrixWorld();
+    scena.traverseVisible((o) => { if (o.isMesh) for (const m of Array.isArray(o.material) ? o.material : [o.material]) faraLuciu(m); });
     // Cât nu se întâmplă nimic, umbra unei găini care respiră se reface la fiecare a doua desenare.
-    if (soare.castShadow && (pas <= VIU || acum - umbrit > 60 || !soare.shadow.map) && umbreleSeSchimba()) { randare.shadowMap.needsUpdate = true; umbrit = acum; }
+    if (soare.castShadow && (pas < BLAND || acum - umbrit > 60 || !soare.shadow.map) && umbreleSeSchimba()) { randare.shadowMap.needsUpdate = true; umbrit = acum; }
     randare.render(scena, ochi);
   }
 

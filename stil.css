@@ -263,3 +263,5 @@ body:has(#b-schimba) #proba { left: calc(var(--stanga) + var(--m) + 4px); bottom
 :root:is([data-palarie="coroana"], [data-palarie="casca"], [data-palarie="caciula"], [data-palarie="joben"], [data-palarie="floare"]) .pe-cap-sapca { display: none; }
 [data-palarie="coroana"] .pe-cap-coroana, [data-palarie="casca"] .pe-cap-casca, [data-palarie="caciula"] .pe-cap-caciula, [data-palarie="joben"] .pe-cap-joben, [data-palarie="floare"] .pe-cap-floare, [data-abtibild="stea"] .pe-usa-stea, [data-abtibild="inima"] .pe-usa-inima, [data-abtibild="fulger"] .pe-usa-fulger, [data-abtibild="floare"] .pe-usa-floare, [data-abtibild="curcubeu"] .pe-usa-curcubeu, [data-abtibild="flacara"] .pe-usa-flacara { display: inline; }
 .fond-ales { fill: #fffaf0; stroke: #23404a; stroke-width: 4; } .ales-acum { fill: #ffe9a8; }
+/* Jocul lăsat singur (js/joc.js) */
+.pauza, .pauza * { animation-play-state: paused !important; }
