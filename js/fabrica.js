@@ -1,5 +1,5 @@
 // „Fabrica de perne”, fără DOM: formele pernelor, cum se umflă, tiparele din care se croiesc.
-export const RUNDE = 4;
+export const RUNDE = 7;
 
 // ---- perna ---- `l`: latura, diametrul sau lungimea; `h`: cât e de groasă plină; `r`: raza celei cilindrice. În metri, mărimea medie.
 export const FORME = ['patrata', 'rotunda', 'cilindrica'];
@@ -107,3 +107,38 @@ export const SACI = 2, MARFA = [...Array(SACI).fill('sac'), ...PANZE];
 export const undeMerge = (fel) => (fel === 'sac' ? 'lada' : 'raft');
 // Cât durează să urce toate penele, în secunde, cu degetul apăsat; o atingere trage un pic mai mult de o secundă.
 export const TRAS = 5, TRAS_ATINS = 1.2;
+
+// ---- cusutul ---- Husa pătrată se coase pe trei laturi și încă puțin; pe a patra rămâne gura, între două bolduri. Totul în metri de cusătură.
+const LC = PERNE.patrata.l - 0.12;
+export const CUSUT = { l: LC, colturi: [LC, 2 * LC, 3 * LC], gura: [3.42 * LC, 3.92 * LC], tot: 4 * LC };
+export const ATE = ['rosu', 'albastru', 'verde'];
+// Conturul cusăturii, pe pânză, în ordinea în care trece acul: pânza rămâne mereu la stânga mașinii.
+export const COLTURI_HUSA = [[1, -1], [1, 1], [-1, 1], [-1, -1], [1, -1]].map(([x, z]) => [(x * LC) / 2, (z * LC) / 2]);
+export function peHusa(s) { const i = Math.min(3, Math.floor(s / LC + 1e-9)), k = s / LC - i, [a, b] = [COLTURI_HUSA[i], COLTURI_HUSA[i + 1]]; return [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k]; }
+// Mașina se oprește singură la fiecare colț, oricât de repede ar merge.
+export const coase = (s, ds) => Math.min(s + ds, CUSUT.colturi.find((c) => c > s + 1e-6) ?? CUSUT.tot);
+export const laColt = (s) => CUSUT.colturi.some((c) => Math.abs(c - s) < 1e-6);
+// Pe ultima latură merge mai încet, ca degetul să aibă timp să se ridice; după o greșeală, și mai încet.
+export const iuteala = (s, greseli = 0) => (s < CUSUT.colturi[2] - 1e-6 ? 0.62 : greseli ? 0.2 : 0.32);
+// Cum e gura: încă n-a ajuns la ea, e deschisă cât să intre puful, sau s-a cusut prea mult din ea.
+export function cumEGura(s) { const [a, b] = CUSUT.gura; return s < a ? 'departe' : s <= a + (b - a) * 0.65 ? 'deschisa' : 'inchisa'; }
+// O atingere coase până la colț; pe ultima latură, până la primul bold.
+export const coaseAtins = (s) => CUSUT.colturi.find((c) => c > s + 1e-6) ?? CUSUT.gura[0] + 0.02;
+
+// ---- spălatul ---- Ce se poate pune în mașină: doar săpunul spală, celelalte colorează penele.
+export const DE_SPALAT = ['sapun', 'vopsea', 'namol'];
+export const spala = (fel) => fel === 'sapun';
+// Câte ture de tobă, în radiani, până sunt curate; o atingere învârte un sfert. Apoi uscatul, în secunde de buton apăsat.
+export const TURE = 3 * 2 * Math.PI, TURA_ATINSA = TURE / 4, USCAT = 5, USCAT_ATINS = 1.3;
+
+// ---- turnul de sortat ---- Aerul ridică fiecare fel până la o înălțime: puful e cel mai ușor. Peste un perete trece doar ce urcă mai sus decât el.
+export const TREPTE = 4, RIDICA = { puf: 1, mica: 0.62, mare: 0.38 };
+export const PERETI = { jos: [0.9, 1.7], sus: [1.4, 2.4] };
+export const inaltimea = (fel, aer) => RIDICA[fel] * aer;
+// În care despărțitură ajunge: 0 = nu trece nimic, 2 = ultima, a pufului.
+export function despartitura(fel, aer, pereti) { const h = inaltimea(fel, aer); let n = 0; while (n < pereti.length && h > pereti[n]) n++; return n; }
+// Ce se întâmplă la o treaptă de aer: 'slab' = puful nu ajunge; 'tare' = ajung și penele; 'bun' = doar puful.
+export function sorteaza(aer, pereti) {
+  const ultima = pereti.length, ajung = Object.keys(RIDICA).filter((f) => despartitura(f, aer, pereti) === ultima);
+  return !ajung.includes('puf') ? 'slab' : ajung.length > 1 ? 'tare' : 'bun';
+}

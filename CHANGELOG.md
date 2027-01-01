@@ -4,6 +4,12 @@ Ce s-a schimbat în joc, cu cele mai noi sus. Între paranteze e commitul, pentr
 
 ## 1 ianuarie 2027
 
+### Fabrica de perne: încă trei runde
+- **Cusutul:** copilul alege ața, ține apăsat și mașina coase, iar la fiecare colț întoarce pânza. Pe ultima latură se oprește la bolduri, ca să rămână gura pe unde intră puful. Dacă o coase de tot, penele sar înapoi, iar cusătura se desface.
+- **Spălatul și uscatul:** penele murdare se văd prin geamul mașinii. Cu săpun se spală; cu vopsea ies mov, cu nămol ies maro. Copilul învârte toba cu degetul, apoi aerul cald usucă penele și le umflă.
+- **Turnul de sortat:** o manetă dă aerul, iar puful trece peste doi pereți. Cu prea puțin aer nu ajunge, cu prea mult trec și penele. La a doua încărcătură pereții au altă înălțime.
+- Sunete reale noi: mașina de cusut, mașina de spălat și uscătorul.
+
 ### Joc nou: Fabrica de perne, primele patru runde
 - În Construim e o fabrică de perne, făcută după filmări din fabrici adevărate de puf. Stăpâna ei e un personaj nou: gâsca croitoreasă, cu ochelari și metrul la gât.
 - **Recepția:** sacii cu pene se golesc în ladă, sulurile de pânză merg pe raft, apoi suflanta trage penele în sus, pe o țeavă prin care se văd trecând.

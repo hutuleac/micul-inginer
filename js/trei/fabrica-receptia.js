@@ -48,7 +48,7 @@ function sorbul() {
   return Object.assign(grup(fix, tub), { cale: tub.cale });
 }
 // Cutia cu butonul verde.
-function pupitru() {
+export function pupitru() {
   const buton = cilindru(0.17, 0.1, new T.MeshStandardMaterial({ color: '#3fc46a', roughness: 0.35, emissive: '#1f9a48', emissiveIntensity: 0.5 }), [0, 0, 0.07], 'z', 0.15, 28);
   const o = grup(topeste(grup(cutie(0.12, 1, 0.12, H.verdeInchis, [0, -0.5, -0.05]), rotunjit(0.56, 0.56, 0.16, 0.05, H.stalp, [0, 0, -0.03]), cilindru(0.22, 0.05, S.negru, [0, 0, 0.05], 'z', 0.22, 28))), buton);
   o.position.set(LADA.x - 1.62, 0.95, LADA.z + 0.85);

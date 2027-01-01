@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { FORME, PERNE, PANZE, PANZA, SETURI, DE_ALES, MARFA, SACI, ceIese, asezare, conturTipar, lungime, peContur, taiePana, taieAtins, punctPerna, sectiune, contur, undeMerge, formaBuna, panzaBuna } from '../js/fabrica.js';
+import { FORME, PERNE, PANZE, PANZA, SETURI, DE_ALES, MARFA, SACI, ceIese, asezare, conturTipar, lungime, peContur, taiePana, taieAtins, punctPerna, sectiune, contur, undeMerge, formaBuna, panzaBuna, CUSUT, coase, laColt, peHusa, iuteala, cumEGura, coaseAtins, DE_SPALAT, spala, PERETI, TREPTE, sorteaza, despartitura } from '../js/fabrica.js';
 
 const aproape = (a, b, e, m) => assert.ok(Math.abs(a - b) <= e, `${m ?? ''} ${a} ≠ ${b}`);
 
@@ -72,4 +72,37 @@ test('marfa din camion: fiecare lucru are un loc', () => {
 
 test('ce e ținut în progres și nu se mai înțelege se înlocuiește', () => {
   assert.equal(formaBuna('stea'), 'patrata'); assert.equal(panzaBuna(undefined), 'dungi'); assert.equal(panzaBuna('flori'), 'flori');
+});
+
+test('mașina se oprește la fiecare colț, apoi gura rămâne deschisă între bolduri', () => {
+  let s = 0; const opriri = [];
+  for (let i = 0; i < 400 && s < CUSUT.tot; i++) { s = coase(s, 0.3); if (laColt(s)) opriri.push(s); }
+  assert.deepEqual(opriri, CUSUT.colturi); assert.equal(s, CUSUT.tot);
+  assert.equal(cumEGura(CUSUT.colturi[2]), 'departe'); assert.equal(cumEGura(CUSUT.tot), 'inchisa');
+  // patru atingeri: trei laturi și până la bold
+  s = 0; for (let i = 0; i < 4; i++) s = coaseAtins(s);
+  assert.equal(cumEGura(s), 'deschisa');
+});
+
+test('degetul are cel puțin o secundă să se ridice cât gura e deschisă', () => {
+  const [a, b] = CUSUT.gura; let t = 0;
+  for (let s = a; s < b && cumEGura(s) === 'deschisa'; s += iuteala(s) * 0.01) t += 0.01;
+  assert.ok(t > 1, `${t}`);
+});
+
+test('cusătura e pe marginea husei și se închide', () => {
+  const l = CUSUT.l / 2;
+  assert.deepEqual(peHusa(0).map((v) => +v.toFixed(6)), [l, -l].map((v) => +v.toFixed(6)));
+  for (let s = 0; s <= CUSUT.tot; s += 0.07) aproape(Math.max(...peHusa(s).map(Math.abs)), l, 1e-6);
+  aproape(peHusa(CUSUT.tot)[1], -l, 1e-6);
+});
+
+test('doar săpunul spală', () => assert.deepEqual(DE_SPALAT.filter(spala), ['sapun']));
+
+test('turnul: la fiecare perete, o singură treaptă de aer trece doar puful', () => {
+  const bune = Object.values(PERETI).map((p) => [1, 2, 3, 4].filter((a) => sorteaza(a, p) === 'bun'));
+  assert.equal(TREPTE, 4); assert.deepEqual(bune, [[2], [3]]); // perete mai înalt: aer mai mult
+  for (const p of Object.values(PERETI)) { assert.equal(sorteaza(0, p), 'slab'); assert.equal(sorteaza(1, p), 'slab'); assert.equal(sorteaza(4, p), 'tare'); }
+  assert.deepEqual(['mare', 'mica', 'puf'].map((f) => despartitura(f, 2, PERETI.jos)), [0, 1, 2]);
+  assert.deepEqual(['mare', 'mica', 'puf'].map((f) => despartitura(f, 3, PERETI.sus)), [0, 1, 2]);
 });

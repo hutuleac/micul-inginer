@@ -227,6 +227,10 @@ const BUCLE = {
   apa: { filtru: 'bandpass', taie: 1100, volum: 0.3, inreg: 0.3 },
   // Aerul care trage penele pe țeavă, la fabrica de perne.
   suflanta: { filtru: 'bandpass', taie: 800, volum: 0.16, inreg: 0.3, ritm: [0.85, 1.1] },
+  // Mașina de cusut, mașina de spălat și uscătorul, tot de acolo.
+  cusut: { filtru: 'bandpass', taie: 1500, volum: 0.14, inreg: 0.42, ritm: [0.7, 1.1] },
+  spalat: { filtru: 'bandpass', taie: 600, volum: 0.2, inreg: 0.45, ritm: [0.9, 1.3] },
+  uscator: { filtru: 'lowpass', taie: 700, volum: 0.2, inreg: 0.4, ritm: [0.9, 1.05] },
 };
 export const CU_BUCLA = Object.keys(BUCLE).filter((f) => BUCLE[f].inreg); // au înregistrare: sunete/bucla-<fel>.wav
 const pornite = new Map();

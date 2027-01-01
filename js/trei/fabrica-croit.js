@@ -32,7 +32,7 @@ function foaia({ l, a }, m, r) {
   return Object.assign(o, { ruleaza(c) { rulat.value = c; for (let i = 0; i < p.count; i++) { const u = (x0[i] / r) * c; if (c < 0.001) p.setXYZ(i, x0[i], 0, p.getZ(i)); else p.setXYZ(i, (Math.sin(u) * r) / c, ((1 - Math.cos(u)) * r) / c, p.getZ(i)); } p.needsUpdate = true; g.computeVertexNormals(); g.computeBoundingSphere(); } });
 }
 function discul(r, m) { const g = new T.CircleGeometry(r, 48).rotateX(-Math.PI / 2), p = g.attributes.position; for (let i = 0; i < p.count; i++) g.attributes.uv.setXY(i, p.getX(i), p.getZ(i)); return corp(g, m); }
-const doua = (m) => { const q = m.clone(); q.side = 2; return q; };
+export const doua = (m) => { const q = m.clone(); q.side = 2; return q; };
 // Un set de bucăți, întinse cum stau pe pânză; `asambleaza(t)` le ridică și le îmbină în perna care iese din ele, cu găurile ei.
 function bucatile(set, m) {
   const loc = asezare(set), c = set.filter((p) => p.t === 'cerc'), d = set.findIndex((p) => p.t === 'drept'), lat = c.length && set[d].a < 0.5, plat = set[1]?.t === 'drept';
@@ -56,7 +56,7 @@ function bucatile(set, m) {
   } });
 }
 // O dungă subțire de-a lungul conturului; `intre(a, b)` arată doar o parte din ea, în metri.
-function dunga(cale, m, lat, punctat) {
+export function dunga(cale, m, lat, punctat) {
   const tot = lungime(cale), n = Math.round(tot / 0.03), loc = [], idx = [];
   for (let i = 0; i <= n; i++) { const p = peContur(cale, (i * tot) / n), x = -Math.sin(p.u) * lat, z = Math.cos(p.u) * lat; loc.push(p.x + x, 0, p.z + z, p.x - x, 0, p.z - z); if (i < n && !(punctat && i % 5 > 2)) idx.push(2 * i, 2 * i + 1, 2 * i + 2, 2 * i + 1, 2 * i + 3, 2 * i + 2, 2 * i, 2 * i + 2, 2 * i + 1, 2 * i + 1, 2 * i + 2, 2 * i + 3); }
   const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(new Float32Array(loc), 3)); g.setIndex(idx);
@@ -71,7 +71,7 @@ function foarfeca() {
   return Object.assign(grup(miez), { deschide(u) { a.rotation.z = u; b.rotation.z = -u; } });
 }
 // Masa de croit, cu hârtie maro, suportul sulului și un metru de croitorie.
-function masa() {
+export function masa() {
   return topeste(grup(rotunjit(5.7, 0.12, 3.5, 0.04, H.lemn, [0, MASA - 0.066, 0.42]), cutie(5.45, 0.012, 3.25, H.covoras, [0, MASA - 0.006, 0.42]), cutie(5.3, 0.16, 3.3, H.verde, [0, MASA - 0.2, 0.42]), sir(13, (i) => cutie(0.01, 0.004, 3.2, H.caroiaj, [-2.4 + i * 0.4, MASA + 0.001, 0.42])), sir(8, (i) => cutie(5.4, 0.004, 0.01, H.caroiaj, [0, MASA + 0.001, -0.98 + i * 0.4])), [-2.45, 2.45].map((x) => [-1, 1.9].map((z) => cutie(0.14, MASA - 0.2, 0.14, H.verdeInchis, [x, (MASA - 0.2) / 2, z]))),
     cutie(4.6, 0.012, 0.08, H.stalp, [0, MASA + 0.005, 1.0]), sir(24, (i) => cutie(0.012, 0.014, i % 4 ? 0.035 : 0.07, S.negru, [-2.2 + i * 0.19, MASA + 0.006, 1.0]))));
 }
