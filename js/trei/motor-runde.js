@@ -225,7 +225,7 @@ function incetinitorul(J) {
         iute += s * (60 + iute * 0.32);
         if (Math.floor(mana.u / 180) !== Math.floor((mana.u + iute * s) / 180) && iute < 420) sunet.poc();
         mana.u += iute * s;
-        sunet.bucla('motor', Math.max(0, (iute - 420) / 6000));
+        sunet.motorul(Math.max(0, (iute - 420) / 6000));
         curg.cadru(s, { aer: 0.1, gaze: 0.1 });
         if (iute > peEcran(RALANTI)) { mana.gata = true; J.preia(mana.u); M.laRalanti(); sunet.vruum(); J.bord.start = J.bord.gaz = 1; J.dupa(1.5, J.reuseste); }
       } else curg.cadru(s, curgeri(J));

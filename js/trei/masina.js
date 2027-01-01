@@ -517,7 +517,7 @@ export function porneste(svg, panza, { voce }) {
   function sunete() {
     const M = m.M;
     if (M.stare === 'demaror') { sunet.bucla('demaror', 0.35 + 0.3 * Math.sin(timpul * 21)); }
-    if (M.stare === 'pornit') sunet.bucla('motor', Math.max(0, Math.min(1, (cut.n - 700) / (LIMITA - 700))), d.ton);
+    if (M.stare === 'pornit') sunet.motorul(Math.max(0, Math.min(1, (cut.n - 700) / (LIMITA - 700))), d.ton);
     if (cut.schimbat) sunet.viteza();
     if (M.turbo > 0.12 && pedala > 0.15) sunet.bucla('aspira', M.gaze * 1.1);
     const iute = m.v / LIMITA;

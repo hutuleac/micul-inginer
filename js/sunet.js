@@ -233,7 +233,8 @@ function inregistrata(buffer) {
 }
 
 // `ton`: același motor, mai gros (camion) sau mai subțire.
-export function bucla(fel, viteza, ton = 1) {
+// `tare`: cât din volumul buclei; de obicei crește cu viteza.
+export function bucla(fel, viteza, ton = 1, tare = Math.min(1, 0.35 + viteza)) {
   if (ctx?.state !== 'running') return;
   const b = BUCLE[fel], t = ctx.currentTime;
   if (!pornite.has(fel)) {
@@ -252,9 +253,12 @@ export function bucla(fel, viteza, ton = 1) {
   if (areMostra) { if (b.ritm) surse[0].playbackRate.setTargetAtTime((b.ritm[0] + (b.ritm[1] - b.ritm[0]) * viteza) * ton, t, 0.05); }
   else b.surse?.forEach(([, jos, sus], i) => surse[i].frequency.setTargetAtTime((jos + (sus - jos) * viteza) * ton, t, 0.05));
   vol.gain.cancelScheduledValues(t);
-  vol.gain.setTargetAtTime((areMostra ? b.inreg : b.volum) * Math.min(1, 0.35 + viteza), t, 0.04);
+  vol.gain.setTargetAtTime((areMostra ? b.inreg : b.volum) * tare, t, 0.04);
   vol.gain.setTargetAtTime(0, t + 0.12, 0.08);
 }
+
+// Motorul pornit, acolo unde el e jocul: și la ralanti se aude aproape cât demarorul, altfel pare că s-a stins.
+export const motorul = (viteza, ton) => bucla('motor', viteza, ton, 1.5 + 0.6 * viteza);
 
 export function opresteTot() {
   for (const una of seAud) stinge(una, ctx.currentTime, 0.15);

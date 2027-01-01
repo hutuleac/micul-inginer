@@ -19,7 +19,7 @@ Ce s-a schimbat în joc, cu cele mai noi sus. Între paranteze e commitul, pentr
 
 ### „Cum merge motorul?”: văzut din toate părțile
 - Motorul se rotește cu degetul de jur împrejur, și puțin în sus și în jos: din spate se văd galeriile, evacuarea și injectoarele. La prima rundă vine singur din spate, cu o tură aproape întreagă. Când are ceva de făcut, se întoarce cu fața.
-- Pornirea are un demaror adevărat, înregistrat lângă motor, apoi clipa în care motorul prinde. La fel la „Mașina mea”.
+- Pornirea are un demaror adevărat, înregistrat lângă motor, apoi clipa în care motorul prinde. La fel la „Mașina mea”. Motorul pornit se aude mai tare, mai ales la ralanti.
 - La turația maximă nu mai pocnește și nu mai fluieră: se aprind zona roșie și un cerc de lumină în jurul turometrului, iar acul bate în capăt.
 - La roata cu frână, o atingere scurtă a accelerației dă destulă viteză, iar una a frânei oprește roata de tot. Înainte, runda jucată doar cu „?” nu se termina.
 
